@@ -1,6 +1,6 @@
 import "@happy-dom/global-registrator/register";
 import { afterEach, expect, mock, test } from "bun:test";
-const { cleanup, fireEvent, render, screen } = await import("@testing-library/react/pure");
+const { act, cleanup, fireEvent, render, screen } = await import("@testing-library/react/pure");
 
 window.matchMedia = () => ({
   matches: true,
@@ -38,6 +38,29 @@ test("dismiss reports the id and a returned notification is visible again", () =
   expect(stackCount()).toBe("1");
   view.rerender(<NotificationStack notifications={notes} onDismiss={dismiss} />);
   expect(stackCount()).toBe("2");
+  expect(screen.getByText("One")).toBeTruthy();
+});
+
+test("a local card stays until onDismiss resolves and a rejection stays visible", async () => {
+  const gate = Promise.withResolvers();
+  const dismiss = mock(() => gate.promise);
+  const view = render(<NotificationStack messages={["One", "Two"]} onDismiss={dismiss} />);
+  fireEvent.click(screen.getByRole("button", { name: "Скрыть One" }));
+  expect(stackCount()).toBe("2");
+  await act(async () => {
+    gate.resolve();
+  });
+  expect(stackCount()).toBe("1");
+  view.unmount();
+  render(
+    <NotificationStack
+      messages={["One", "Two"]}
+      onDismiss={() => Promise.reject(new Error("offline"))}
+    />,
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Скрыть One" }));
+  await act(async () => {});
+  expect(screen.getByRole("alert").textContent).toContain("Не удалось скрыть");
   expect(screen.getByText("One")).toBeTruthy();
 });
 

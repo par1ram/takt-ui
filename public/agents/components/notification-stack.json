@@ -30,7 +30,7 @@
         "required": false
       },
       "onDismiss": {
-        "type": "((id: string) => void) | undefined",
+        "type": "((id: string) => void | Promise<void>) | undefined",
         "required": false
       }
     }
@@ -43,9 +43,9 @@
   "models": {
     "StackNotification": "type StackNotification = {\n  id: string;\n  title: string;\n  body?: string;\n  time?: string;\n  icon?: ReactNode;\n};"
   },
-  "behavior": "When notifications is passed, visibility matches that array: onDismiss receives the id, the card stays until the app removes the id, and it is visible again if the id returns. Without notifications the stack hides an id while it is in the source and shows it again after the id leaves and comes back.",
+  "behavior": "When notifications is passed, visibility matches that array: onDismiss receives the id, the card stays until the app removes the id, and it is visible again if the id returns. Without notifications the stack hides an id while it remains in the source and shows it again after the id leaves and comes back. If onDismiss returns a Promise, a local card stays until it resolves, and a rejection says “Could not hide”.",
   "a11y": "The list is named Notifications. Dismiss, Delete and Backspace request hiding the focused card. Show all expands the stack.",
-  "motion": "Cards fan out on a spring and slide aside. With reduced motion position and dismissal happen without a slide.",
+  "motion": "Cards spring into place and leave to the side. The list height changes immediately. With reduced motion the position and the hide happen without a slide.",
   "parts": [],
   "related": [],
   "files": [

@@ -149,16 +149,17 @@ export function SlideToConfirm({
           {done ? "Подтверждено" : "Сдвиньте вправо"}
         </span>
         <span className="pointer-events-none absolute inset-x-[5px] top-[5px] mr-11">
+          <span className="absolute inset-0" style={{ transform: "translateX(" + progress + "%)" }}>
           <i
             ref={thumb}
             className={
-              "pointer-events-auto absolute grid size-11 touch-none cursor-grab place-items-center rounded-full shadow-md active:cursor-grabbing " +
+              "pointer-events-auto absolute left-0 grid size-11 touch-none cursor-grab place-items-center rounded-full shadow-md active:cursor-grabbing " +
               (done ? "bg-emerald-700 text-white" : "bg-primary text-primary-foreground")
             }
-            style={{ left: progress + "%" }}
           >
             {done ? <Check size={18} /> : <ChevronsRight size={19} />}
           </i>
+          </span>
         </span>
         <input
           ref={range}

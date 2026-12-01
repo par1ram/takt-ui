@@ -21,6 +21,9 @@ test("a disabled slider ignores the keyboard and an enabled reset reports itself
   render(<SlideToConfirm label="Отправка" onConfirm={confirm} onReset={reset} />);
   const enabled = screen.getByRole("slider", { name: "Отправка" });
   fireEvent.change(enabled, { target: { value: "100" } });
+  const thumb = document.querySelector("i.rounded-full");
+  expect(thumb.style.left).toBe("");
+  expect(thumb.parentElement.style.transform).toContain("translateX");
   expect(confirm).toHaveBeenCalledTimes(1);
   fireEvent.click(screen.getByRole("button", { name: "Сбросить подтверждение" }));
   expect(reset).toHaveBeenCalledTimes(1);

@@ -40,7 +40,6 @@ export function GooThinking({
   return (
     <motion.button
       type="button"
-      layout
       initial={false}
       transition={
         reduced

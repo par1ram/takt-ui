@@ -48,7 +48,7 @@
   "models": {},
   "behavior": "onConfirm may return a Promise. Confirmation appears after it resolves. A rejected Promise returns the thumb and shows an error.",
   "a11y": "Keyboard: Escape. Markup: status.",
-  "motion": "The component does not read prefers-reduced-motion, and the gesture still runs when that setting is on.",
+  "motion": "The fill uses scaleX and the thumb uses a transform. The gesture still runs with reduced motion.",
   "parts": [],
   "related": [
     "/agents/components/hold-button.json",
