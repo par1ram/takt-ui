@@ -116,20 +116,8 @@ export function ChannelList({
             {group.map((channel) => {
               const active = activeId === channel.id;
               const topic = channel.topic?.trim();
-              const nameId = baseId + "-" + channel.id + "-name";
-              const topicId = baseId + "-" + channel.id + "-topic";
               return (
-                <button
-                  type="button"
-                  key={channel.id}
-                  aria-labelledby={topic ? nameId + " " + topicId : nameId}
-                  aria-current={active ? "true" : undefined}
-                  onClick={() => {
-                    if (value === undefined) setLocal(channel.id);
-                    onSelect?.(channel.id);
-                  }}
-                  className="relative isolate flex min-h-9 w-full cursor-pointer items-center gap-2 rounded-lg px-2 text-left text-sm outline-offset-1 hover:bg-muted focus-visible:outline focus-visible:outline-2"
-                >
+                <div key={channel.id} className="relative isolate">
                   {active ? (
                     <motion.span
                       layoutId={indicator}
@@ -141,21 +129,31 @@ export function ChannelList({
                       className="absolute inset-0 -z-10 rounded-lg border border-primary/15 bg-primary/10"
                     />
                   ) : null}
-                  <ChannelGlyph kind={kind} />
-                  <span className="min-w-0 flex-1">
-                    <span id={nameId} className="block truncate">
-                      {channel.name}
-                    </span>
-                    {topic ? (
-                      <span
-                        id={topicId}
-                        className="block truncate text-[11px] text-muted-foreground"
-                      >
-                        {topic}
+                  <button
+                    type="button"
+                    aria-current={active ? "true" : undefined}
+                    onClick={() => {
+                      if (value === undefined) setLocal(channel.id);
+                      onSelect?.(channel.id);
+                    }}
+                    className="absolute inset-0 rounded-lg outline-offset-1 hover:bg-muted focus-visible:outline focus-visible:outline-2"
+                  >
+                    <span className="sr-only">{channel.name}</span>
+                  </button>
+                  <div className="pointer-events-none flex min-h-9 items-center gap-2 px-2 py-1.5 text-left text-sm">
+                    <ChannelGlyph kind={kind} />
+                    <span className="min-w-0 flex-1">
+                      <span aria-hidden className="block truncate">
+                        {channel.name}
                       </span>
-                    ) : null}
-                  </span>
-                </button>
+                      {topic ? (
+                        <span className="block truncate text-[11px] text-muted-foreground">
+                          {topic}
+                        </span>
+                      ) : null}
+                    </span>
+                  </div>
+                </div>
               );
             })}
           </div>

@@ -576,7 +576,7 @@ export default function TeamMessage() {
   },
   "channel-list": {
     behavior: "Укажите стабильный id для каждого канала. Передайте value и обновляйте его через onSelect, чтобы связать навигацию с отображаемой перепиской.",
-    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-current.",
+    a11y: "Имя кнопки совпадает с названием диалога. Тема показана рядом и не входит в имя. В разметке: aria-current.",
     motion: "Подсветка едет через layoutId. При prefers-reduced-motion переход убирается, действие остаётся.",
     related: ["course-messenger"],
   },

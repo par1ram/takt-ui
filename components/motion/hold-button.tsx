@@ -231,7 +231,9 @@ export function HoldButton({
           covered && "text-primary-foreground",
         )}
       >
-        <span>{phase === "idle" || phase === "holding" ? label : instruction(phase)}</span>
+        <span>
+          {phase === "idle" || phase === "holding" ? label + " " : instruction(phase)}
+        </span>
         {phase === "idle" || phase === "holding" ? (
           <span className="text-[10px] font-normal">Удерживайте</span>
         ) : null}
