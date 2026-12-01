@@ -102,6 +102,8 @@ export function CourseMessenger({
   const closeButton = useRef<HTMLButtonElement>(null);
   const navTrigger = useRef<HTMLButtonElement>(null);
   const backButton = useRef<HTMLButtonElement>(null);
+  const composer = useRef<HTMLDivElement>(null);
+  const pendingFocus = useRef<"nav" | "composer" | "thread" | null>(null);
   const channel = channels.find((item) => item.id === channelId) ?? channels[0];
   const id = channel?.id ?? "";
   const seenChannel = useRef(id);
@@ -133,6 +135,18 @@ export function CourseMessenger({
   useLayoutEffect(() => {
     if (showNav) backButton.current?.focus({ preventScroll: true });
   }, [showNav]);
+  useLayoutEffect(() => {
+    const target = pendingFocus.current;
+    if (!target) return;
+    pendingFocus.current = null;
+    const node =
+      target === "nav"
+        ? navTrigger.current
+        : target === "thread"
+          ? threadTrigger.current
+          : composer.current?.querySelector("textarea");
+    node?.focus({ preventScroll: true });
+  });
 
   function updatePost(
     postId: string,
@@ -184,15 +198,11 @@ export function CourseMessenger({
   }
   function closeThread() {
     setThreadId(null);
-    requestAnimationFrame(() =>
-      threadTrigger.current?.focus({ preventScroll: true }),
-    );
+    pendingFocus.current = "thread";
   }
   function hideNav() {
     setShowNav(false);
-    requestAnimationFrame(() =>
-      navTrigger.current?.focus({ preventScroll: true }),
-    );
+    pendingFocus.current = "nav";
   }
   if (!channel)
     return <p className="p-4 text-sm text-muted-foreground">Нет диалогов</p>;
@@ -227,7 +237,10 @@ export function CourseMessenger({
               onSelect={(next) => {
                 select(next);
                 setThreadId(null);
-                if (showNav) hideNav();
+                if (showNav) {
+                  setShowNav(false);
+                  pendingFocus.current = "composer";
+                }
               }}
             />
           </div>
@@ -296,7 +309,10 @@ export function CourseMessenger({
               </ChatPostBody>
             ))}
           </div>
-          <div className="p-2.5 pt-0 @min-[650px]:p-4 @min-[650px]:pt-0">
+          <div
+            ref={composer}
+            className="p-2.5 pt-0 @min-[650px]:p-4 @min-[650px]:pt-0"
+          >
             <ChatComposer
               pending={pending[channelDraft]}
               key={id}
