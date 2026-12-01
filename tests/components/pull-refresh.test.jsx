@@ -59,7 +59,72 @@ test("onRefresh can replace the list slot", async () => {
   expect(screen.queryByText("Старый.fig")).toBeNull();
 });
 
-test("an empty item list does not fall back to the sample file", () => {
+test("an empty item list stays refreshable and says there are no files", () => {
   render(<PullRefresh items={[]} />);
   expect(screen.queryByText("Макет студии.fig")).toBeNull();
+  expect(screen.getByText("Нет файлов")).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Обновить" })).toBeTruthy();
+  expect(screen.getByText("Потяните вниз для синхронизации")).toBeTruthy();
+});
+
+test("the version advances only after onRefresh resolves and a rejection stays visible", async () => {
+  const pending = Promise.withResolvers();
+  const { rerender } = render(
+    <PullRefresh items={[{ title: "Старый.fig" }]} onRefresh={() => pending.promise} />,
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Обновить" }));
+  expect(screen.getByRole("status").textContent).toContain("Обновление");
+  expect(screen.getByText("Старый.fig")).toBeTruthy();
+  await act(async () => {
+    pending.resolve();
+  });
+  expect(screen.getByRole("status").textContent).toContain("Версия 2");
+  rerender(
+    <PullRefresh
+      items={[{ title: "Старый.fig" }]}
+      onRefresh={async () => {
+        throw new Error("offline");
+      }}
+    />,
+  );
+  await act(async () => {
+    fireEvent.click(screen.getByRole("button", { name: "Обновить" }));
+  });
+  expect(screen.getByRole("status").textContent).toContain("Попробуйте ещё раз");
+  rerender(
+    <PullRefresh
+      items={[{ title: "Новый.fig" }]}
+      onRefresh={async () => {
+        throw new Error("offline");
+      }}
+    />,
+  );
+  expect(screen.queryByText("Попробуйте ещё раз")).toBeNull();
+  expect(screen.getByText("Новый.fig")).toBeTruthy();
+});
+
+test("unmount aborts the refresh", async () => {
+  const pending = Promise.withResolvers();
+  let signal;
+  const view = render(
+    <PullRefresh
+      onRefresh={(next) => {
+        signal = next;
+        return pending.promise;
+      }}
+    />,
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Обновить" }));
+  view.unmount();
+  expect(signal.aborted).toBe(true);
+  await act(async () => {
+    pending.reject(new Error("late"));
+  });
+});
+
+test("the list follows the finger with a transform", () => {
+  const { container } = render(<PullRefresh />);
+  const list = container.querySelector(".touch-pan-x");
+  expect(list.className).toContain("motion-safe:translate-y-[var(--pull,0px)]");
+  expect(list.className).toContain("motion-safe:transition-transform");
 });

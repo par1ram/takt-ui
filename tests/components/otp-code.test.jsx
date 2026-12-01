@@ -40,3 +40,21 @@ test("the caret moves from the change event, not only from selection", () => {
   expect(cells[1].getAttribute("data-caret")).toBe("true");
   expect(cells[0].getAttribute("data-caret")).toBe("false");
 });
+
+test("a full code with leading zeros completes once, and a new length clears a local code", () => {
+  const done = mock();
+  const view = render(<OtpCode onComplete={done} />);
+  const input = screen.getByRole("textbox", { name: "Одноразовый код" });
+  expect(screen.getByText("Одноразовый код")).toBeTruthy();
+  fireEvent.change(input, { target: { value: "0123", selectionStart: 4, selectionEnd: 4 } });
+  expect(done.mock.calls).toEqual([["0123"]]);
+  fireEvent.change(input, { target: { value: "0123", selectionStart: 4, selectionEnd: 4 } });
+  expect(done).toHaveBeenCalledTimes(1);
+  view.rerender(<OtpCode length={6} onComplete={done} />);
+  expect(input.value).toBe("");
+  view.rerender(<OtpCode length={0} />);
+  const empty = screen.getByRole("textbox", { name: "Одноразовый код" });
+  empty.focus();
+  expect(document.activeElement).toBe(empty);
+  expect(document.querySelectorAll("[data-cell]")).toHaveLength(0);
+});

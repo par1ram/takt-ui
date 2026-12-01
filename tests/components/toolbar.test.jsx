@@ -1,6 +1,6 @@
 import "@happy-dom/global-registrator/register";
 import { afterEach, expect, mock, test } from "bun:test";
-const { cleanup, fireEvent, render, screen } = await import(
+const { act, cleanup, fireEvent, render, screen } = await import(
   "@testing-library/react/pure"
 );
 import { Toolbar } from "../../components/motion/toolbar";
@@ -34,4 +34,27 @@ test("a local toolbar toggles each style immediately", () => {
   expect(underline.getAttribute("aria-pressed")).toBe("true");
   fireEvent.click(underline);
   expect(underline.getAttribute("aria-pressed")).toBe("false");
+});
+
+test("two presses in one turn accumulate and arrows move focus", () => {
+  const changed = mock();
+  render(<Toolbar value={["bold"]} onChange={changed} />);
+  const bold = screen.getByRole("button", { name: "Полужирный" });
+  const italic = screen.getByRole("button", { name: "Курсив" });
+  const underline = screen.getByRole("button", { name: "Подчёркивание" });
+  expect(bold.getAttribute("aria-label")).toBeNull();
+  act(() => {
+    fireEvent.click(italic);
+    fireEvent.click(underline);
+  });
+  expect(changed.mock.calls).toEqual([
+    [["bold", "italic"]],
+    [["bold", "italic", "underline"]],
+  ]);
+  expect(bold.getAttribute("aria-pressed")).toBe("true");
+  underline.focus();
+  fireEvent.keyDown(underline, { key: "ArrowLeft" });
+  expect(document.activeElement).toBe(italic);
+  fireEvent.keyDown(italic, { key: "Home" });
+  expect(document.activeElement).toBe(bold);
 });

@@ -3,8 +3,7 @@
 // Full license text: https://github.com/par1ram/takt-ui/blob/main/THIRD_PARTY_NOTICES.md
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "motion/react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import {
   AudioLines,
   Check,
@@ -55,6 +54,20 @@ const modes = {
 };
 export type OrbState = keyof typeof modes;
 const phases = Object.keys(modes) as OrbState[];
+
+function subscribeReducedMotion(onStoreChange: () => void) {
+  const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+  media.addEventListener("change", onStoreChange);
+  return () => media.removeEventListener("change", onStoreChange);
+}
+
+function reducedMotionNow() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function reducedMotionOnServer() {
+  return false;
+}
 const around = Array.from({ length: 81 }, (_, i) => {
   const a = (i * Math.PI) / 40;
   return { a, sin: Math.sin(a), cos: Math.cos(a) };
@@ -151,7 +164,7 @@ function OrbSurface({
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     const paint = () => drawOrb(ctx, state, time.current, level.current);
     paint();
-    if (reduced || !modes[state].speed) return;
+    if (reduced || modes[state].speed === 0) return;
     let frame = 0;
     let visible = false;
     let previous = 0;
@@ -193,11 +206,11 @@ function OrbSurface({
         height={160}
         className="absolute inset-0 size-full"
       />
-      {(state === "done" || state === "error") && (
+      {state === "done" || state === "error" ? (
         <span className="absolute bottom-3 right-3 grid size-7 place-items-center rounded-full border bg-card text-foreground">
           {state === "done" ? <Check size={15} /> : <CircleAlert size={15} />}
         </span>
-      )}
+      ) : null}
     </span>
   );
 }
@@ -218,8 +231,13 @@ export function AssistantOrb({
   showControls?: boolean;
 }) {
   const [local, setLocal] = useState<OrbState>("idle");
+  const modesId = useId();
   const current = state ?? local;
-  const reduced = useReducedMotion() === true;
+  const reduced = useSyncExternalStore(
+    subscribeReducedMotion,
+    reducedMotionNow,
+    reducedMotionOnServer,
+  );
   const choose = (next: OrbState) => {
     if (state === undefined) setLocal(next);
     onStateChange?.(next);
@@ -241,41 +259,46 @@ export function AssistantOrb({
       ) : (
         <button
           type="button"
-          aria-label="Сфера ассистента"
           aria-pressed={current !== "idle"}
           onClick={() => choose(current === "idle" ? "listening" : "idle")}
-          className="rounded-full"
+          className="grid justify-items-center gap-1 rounded-full"
         >
           {surface}
+          <span className="text-xs font-medium">Сфера ассистента</span>
         </button>
       )}
       <span role="status" className="text-xs font-medium">
         {modes[current].label}
       </span>
-      {showControls && !readonly && (
+      {showControls && !readonly ? (
         <div
           role="group"
-          aria-label="Режим ассистента"
-          className="mt-1 flex gap-0.5 rounded-full border bg-card p-1 shadow-sm"
+          aria-labelledby={modesId}
+          className="mt-1 grid justify-items-center gap-1"
         >
-          {phases.map((key) => {
-            const Icon = modes[key].icon;
-            return (
-              <button
-                key={key}
-                type="button"
-                aria-label={modes[key].label}
-                title={modes[key].label}
-                aria-pressed={current === key}
-                onClick={() => choose(key)}
-                className="grid size-7 place-items-center rounded-full text-muted-foreground aria-pressed:bg-primary aria-pressed:text-primary-foreground"
-              >
-                <Icon size={14} />
-              </button>
-            );
-          })}
+          <span id={modesId} className="text-xs font-medium">
+            Режим ассистента
+          </span>
+          <div className="flex gap-0.5 rounded-full border bg-card p-1 shadow-sm">
+            {phases.map((key) => {
+              const Icon = modes[key].icon;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  title={modes[key].label}
+                  aria-pressed={current === key}
+                  onClick={() => choose(key)}
+                  className="grid size-7 place-items-center rounded-full text-muted-foreground aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+                >
+                  <Icon aria-hidden size={14} />
+                  <span className="sr-only">{modes[key].label}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
-      )}
+      ) : null}
     </div>
   );
 }

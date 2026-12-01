@@ -30,12 +30,57 @@
         "required": false
       },
       "onScan": {
-        "type": "(() => void) | undefined",
+        "type": "(() => void | Promise<void>) | undefined",
         "required": false
       },
       "onCancel": {
         "type": "(() => void) | undefined",
         "required": false
+      },
+      "fileName": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "defaults.file"
+      },
+      "idleLabel": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "defaults.idle"
+      },
+      "scanningLabel": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "defaults.scanning"
+      },
+      "doneLabel": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "defaults.done"
+      },
+      "grantedLabel": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "defaults.granted"
+      },
+      "retryLabel": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "defaults.retry"
+      },
+      "lockedLabel": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "defaults.locked"
+      },
+      "unrecognizedLabel": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "defaults.unrecognized"
+      },
+      "cancelLabel": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "defaults.cancel"
       }
     }
   ],

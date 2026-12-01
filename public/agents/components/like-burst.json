@@ -34,6 +34,11 @@
         "required": false,
         "default": "false"
       },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
+      },
       "onChange": {
         "type": "((liked: boolean) => void) | undefined",
         "required": false

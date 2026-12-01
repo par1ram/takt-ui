@@ -23,9 +23,19 @@
         "required": false,
         "default": "\"Формирую ответ…\""
       },
+      "idle": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Начать обработку\""
+      },
       "active": {
         "type": "boolean | undefined",
         "required": false
+      },
+      "defaultActive": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
       },
       "onActiveChange": {
         "type": "((active: boolean) => void) | undefined",

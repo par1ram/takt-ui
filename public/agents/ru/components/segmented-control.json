@@ -38,6 +38,11 @@
         "required": false,
         "default": "\"Период\""
       },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
+      },
       "onChange": {
         "type": "((index: number) => void) | undefined",
         "required": false
@@ -52,7 +57,7 @@
   "models": {},
   "behavior": "Передайте варианты в options. onChange сообщает индекс, по которому приложение может переключить набор данных или режим.",
   "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
-  "motion": "Подсветка едет через layoutId. При prefers-reduced-motion переход убирается, действие остаётся.",
+  "motion": "Подсветка переезжает трансформацией и не двигает раскладку. При prefers-reduced-motion переход убирается, действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/swipe-tabs.json",

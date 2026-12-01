@@ -30,7 +30,7 @@
         "required": false
       },
       "onChange": {
-        "type": "((removed: boolean) => void) | undefined",
+        "type": "((removed: boolean) => void | Promise<void>) | undefined",
         "required": false
       }
     }

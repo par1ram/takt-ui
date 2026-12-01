@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type FocusEvent } from "react";
 import { flushSync } from "react-dom";
 import { ChevronDown } from "lucide-react";
 import { panel } from "@/lib/takt-surface";
@@ -15,12 +15,20 @@ function stableKeys(labels: readonly string[]) {
   });
 }
 
+function rememberFocus(
+  event: FocusEvent<HTMLElement>,
+  slot: { current: HTMLElement | null },
+) {
+  if (event.target instanceof HTMLElement) slot.current = event.target;
+}
+
 export function SpringDropdown({
   className,
   options = ["В работе", "На проверке", "Готово"],
-  value,
+  value: valueProp,
   defaultValue,
   label = "Статус",
+  disabled = false,
   onSelect,
 }: {
   className?: string;
@@ -28,19 +36,40 @@ export function SpringDropdown({
   value?: string;
   defaultValue?: string;
   label?: string;
+  disabled?: boolean;
   onSelect?: (value: string) => void;
 }) {
+  const signature = options.join("\0");
+  const [seen, setSeen] = useState(signature);
   const [requested, setRequested] = useState(defaultValue ?? options[0] ?? "");
   const [open, setOpen] = useState(false);
-  const selected = value ?? requested;
-  const shown = options.includes(selected) ? selected : options[0];
+  let stored = requested;
+  if (seen !== signature) {
+    stored = options.includes(requested)
+      ? requested
+      : defaultValue !== undefined && options.includes(defaultValue)
+        ? defaultValue
+        : (options[0] ?? "");
+    setSeen(signature);
+    setRequested(stored);
+    if (!options.length) setOpen(false);
+  }
+  const value = valueProp ?? stored;
+  const shown = options.includes(value) ? value : (options[0] ?? "");
   const trigger = useRef<HTMLButtonElement>(null);
   const root = useRef<HTMLDivElement>(null);
   const optionsRef = useRef<Array<HTMLButtonElement | null>>([]);
+  const empty = useRef<HTMLParagraphElement>(null);
+  const held = useRef<HTMLElement | null>(null);
   const labelId = useId();
   const valueId = useId();
   const contentId = useId();
   const keys = stableKeys(options);
+  useLayoutEffect(() => {
+    if (options.length) return;
+    const previous = held.current;
+    if (previous && !previous.isConnected) empty.current?.focus();
+  }, [options.length, signature]);
 
   function close() {
     trigger.current?.focus({ preventScroll: true });
@@ -48,12 +77,14 @@ export function SpringDropdown({
   }
 
   function choose(option: string) {
-    if (value === undefined) setRequested(option);
+    if (disabled) return;
+    if (valueProp === undefined) setRequested(option);
     close();
     onSelect?.(option);
   }
 
   function focusOption(index: number) {
+    if (!options.length || disabled) return;
     if (!open) flushSync(() => setOpen(true));
     optionsRef.current[index]?.focus();
   }
@@ -71,12 +102,13 @@ export function SpringDropdown({
     return () => document.removeEventListener("pointerdown", outside);
   }, [open]);
 
-  if (!options.length || shown === undefined) return null;
   return (
     <div
       ref={root}
       className={cn("relative w-48 max-w-full", className)}
+      onFocusCapture={(event) => rememberFocus(event, held)}
       onKeyDown={(event) => {
+        if (!options.length || disabled) return;
         if (open && event.key === "Escape") {
           event.preventDefault();
           event.stopPropagation();
@@ -105,34 +137,47 @@ export function SpringDropdown({
       <span id={labelId} className="mb-1 block px-1 text-xs font-medium">
         {label}
       </span>
-      <button
-        ref={trigger}
-        type="button"
-        aria-expanded={open}
-        aria-controls={contentId}
-        aria-labelledby={labelId + " " + valueId}
-        onClick={() => setOpen((previous) => !previous)}
-        className={cn(
-          panel,
-          "group flex w-full cursor-pointer items-center justify-between gap-2 text-left",
-        )}
-      >
-        <span id={valueId}>{shown}</span>
-        <span className="shrink-0 group-aria-expanded:rotate-180 motion-safe:transition-transform motion-safe:duration-[360ms] motion-safe:ease-[cubic-bezier(.22,1,.36,1)]">
-          <ChevronDown size={15} aria-hidden="true" />
-        </span>
-      </button>
-      <div
-        id={contentId}
-        inert={!open}
-        aria-hidden={!open}
-        className={cn(
-          "grid motion-safe:transition-[grid-template-rows,opacity] motion-safe:duration-[360ms] motion-safe:ease-[cubic-bezier(.22,1,.36,1)]",
-          open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
-        )}
-      >
-        <div className="min-h-0 overflow-clip">
-          <div className="pt-1.5 pb-1">
+      {options.length === 0 ? (
+        <p
+          ref={empty}
+          tabIndex={0}
+          role="status"
+          className="rounded-lg border px-3 py-2 text-xs text-muted-foreground"
+        >
+          Вариантов нет
+        </p>
+      ) : (
+        <>
+          <button
+            ref={trigger}
+            type="button"
+            disabled={disabled}
+            aria-expanded={open}
+            aria-controls={contentId}
+            aria-labelledby={labelId + " " + valueId}
+            onClick={() => setOpen((previous) => !previous)}
+            className={cn(
+              panel,
+              "group flex w-full cursor-pointer items-center justify-between gap-2 text-left disabled:cursor-default disabled:opacity-50",
+            )}
+          >
+            <span id={valueId}>{shown}</span>
+            <span className="shrink-0 group-aria-expanded:rotate-180 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none">
+              <ChevronDown size={15} aria-hidden="true" />
+            </span>
+          </button>
+          <div
+            id={contentId}
+            data-spring-panel=""
+            inert={!open}
+            aria-hidden={!open}
+            className={cn(
+              "absolute inset-x-0 top-full z-10 origin-top pt-1.5 motion-safe:transition-[transform,opacity] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none",
+              open
+                ? "scale-y-100 opacity-100"
+                : "pointer-events-none scale-y-0 opacity-0",
+            )}
+          >
             <div className="rounded-lg border bg-popover p-1 text-popover-foreground shadow-sm">
               {options.map((opt, index) => (
                 <button
@@ -151,8 +196,8 @@ export function SpringDropdown({
               ))}
             </div>
           </div>
-        </div>
-      </div>
+        </>
+      )}
     </div>
   );
 }

@@ -20,11 +20,25 @@ test("three steps read as 01 of 03, and a saved index can be restored", () => {
   expect(screen.getByRole("button", { name: "03 Готово" }).getAttribute("aria-current")).toBe("step");
 });
 
-test("defaultValue opens a saved step, and an empty list announces itself", () => {
+test("defaultValue opens a saved step, and an empty list stays focusable", () => {
   const view = render(<StepProgress defaultValue={1} />);
   expect(screen.getByRole("status").textContent).toContain("Шаг 02 из 03");
   expect(screen.getByRole("button", { name: "02 Оформление" }).getAttribute("aria-current")).toBe("step");
+  screen.getByRole("button", { name: "Далее" }).focus();
   view.rerender(<StepProgress steps={[]} />);
-  expect(screen.getByRole("status").textContent).toBe("Шагов нет");
+  const empty = screen.getByRole("status");
+  expect(empty.textContent).toBe("Шагов нет");
+  expect(empty.tabIndex).toBe(0);
   expect(screen.queryByRole("button")).toBeNull();
+  expect(document.activeElement).toBe(empty);
+});
+
+test("a new step list resets an uncontrolled index, and arrows move the current step", () => {
+  const view = render(<StepProgress steps={["One", "Two", "Three"]} />);
+  fireEvent.keyDown(screen.getByRole("button", { name: "01 One" }), { key: "ArrowRight" });
+  expect(screen.getByRole("status").textContent).toContain("Шаг 02 из 03");
+  expect(document.activeElement).toBe(screen.getByRole("button", { name: "02 Two" }));
+  view.rerender(<StepProgress steps={["Alpha", "Beta"]} />);
+  expect(screen.getByRole("status").textContent).toContain("Шаг 01 из 02");
+  expect(screen.getByRole("status").textContent).toContain("Alpha");
 });

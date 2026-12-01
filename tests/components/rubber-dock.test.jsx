@@ -41,3 +41,29 @@ test("slot count follows the array and the selected index stays controlled", () 
   expect(select).toHaveBeenLastCalledWith(0);
   expect(screen.getByRole("button", { name: "Бета" }).getAttribute("aria-pressed")).toBe("true");
 });
+
+test("arrow keys move the selection and an empty dock stays focusable", () => {
+  const view = render(<RubberDock items={items} />);
+  const first = screen.getByRole("button", { name: "Альфа" });
+  first.focus();
+  fireEvent.keyDown(first, { key: "ArrowRight" });
+  const second = screen.getByRole("button", { name: "Бета" });
+  expect(second.getAttribute("aria-pressed")).toBe("true");
+  expect(second).toBe(document.activeElement);
+  fireEvent.keyDown(second, { key: "Home" });
+  expect(screen.getByRole("button", { name: "Альфа" }).getAttribute("aria-pressed")).toBe("true");
+  view.rerender(<RubberDock items={[]} />);
+  const empty = screen.getByRole("group", { name: "Нет пунктов" });
+  expect(empty).toBe(document.activeElement);
+  expect(screen.getByText("Нет пунктов")).toBeTruthy();
+});
+
+test("a shorter dock clamps the selected index", () => {
+  const longer = [...items, { label: "Гамма", icon: Icon }];
+  const view = render(<RubberDock items={longer} defaultIndex={2} />);
+  expect(screen.getByRole("button", { name: "Гамма" }).getAttribute("aria-pressed")).toBe("true");
+  view.rerender(<RubberDock items={items} />);
+  expect(screen.getByRole("button", { name: "Бета" }).getAttribute("aria-pressed")).toBe("true");
+  view.rerender(<RubberDock items={longer} />);
+  expect(screen.getByRole("button", { name: "Бета" }).getAttribute("aria-pressed")).toBe("true");
+});

@@ -31,7 +31,7 @@
         "default": "false"
       },
       "onChange": {
-        "type": "((on: boolean) => void) | undefined",
+        "type": "((on: boolean) => void | Promise<void>) | undefined",
         "required": false
       }
     }

@@ -1,6 +1,6 @@
 "use client";
 import { cn } from "@/lib/utils";
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { FileText, RefreshCw } from "lucide-react";
 import { panel } from "@/lib/takt-surface";
 
@@ -34,7 +34,7 @@ export function PullRefresh({
   label = "Обновить",
 }: {
   className?: string;
-  onRefresh?: () => void | Promise<void>;
+  onRefresh?: (signal: AbortSignal) => void | Promise<void>;
   /** List the parent can replace when onRefresh resolves. */
   items?: readonly PullRefreshEntry[];
   /** Custom list slot. Wins over items. */
@@ -42,15 +42,27 @@ export function PullRefresh({
   /** Accessible name of the refresh button, separate from any file title. */
   label?: string;
 }) {
+  const itemsKey =
+    items === undefined
+      ? "\0default"
+      : items.map((item) => item.title + "\0" + (item.detail ?? "")).join("\n");
+  const [seenItems, setSeenItems] = useState(itemsKey);
   const [count, setCount] = useState(0),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(false);
   const [armed, setArmed] = useState(false);
+  if (seenItems !== itemsKey) {
+    setSeenItems(itemsKey);
+    setError(false);
+  }
   const root = useRef<HTMLDivElement>(null);
   const grip = useRef<{ id: number; y: number } | null>(null);
   const armedRef = useRef(false);
   const pending = useRef(false),
     suppress = useRef(false);
+  const abortRef = useRef<AbortController | null>(null);
+  const flight = useRef(0);
+  useEffect(() => () => abortRef.current?.abort(), []);
   function release() {
     grip.current = null;
     const node = root.current;
@@ -70,17 +82,27 @@ export function PullRefresh({
   }
   async function refresh() {
     if (pending.current) return;
+    const controller = new AbortController();
+    abortRef.current?.abort();
+    abortRef.current = controller;
+    const id = flight.current + 1;
+    flight.current = id;
     pending.current = true;
     setBusy(true);
     setError(false);
     try {
-      await onRefresh?.();
+      await onRefresh?.(controller.signal);
+      if (flight.current !== id || controller.signal.aborted) return;
       setCount((n) => n + 1);
     } catch {
+      if (flight.current !== id || controller.signal.aborted) return;
       setError(true);
     } finally {
-      pending.current = false;
-      setBusy(false);
+      if (flight.current === id) {
+        pending.current = false;
+        setBusy(false);
+        abortRef.current = null;
+      }
     }
   }
   const list =
@@ -153,10 +175,9 @@ export function PullRefresh({
         <strong className="text-sm">Недавние файлы</strong>
         <button
           type="button"
-          aria-label={label}
           disabled={busy}
           className={
-            "grid size-8 place-items-center rounded-full " +
+            "relative grid size-8 place-items-center rounded-full " +
             (armed
               ? "bg-primary text-primary-foreground"
               : "bg-muted")
@@ -167,12 +188,19 @@ export function PullRefresh({
           }}
         >
           <span className={busy ? "motion-safe:animate-spin" : ""}>
-            <RefreshCw size={14} />
+            <RefreshCw aria-hidden size={14} />
           </span>
+          <span className="sr-only">{label}</span>
         </button>
       </span>
       <div className="touch-pan-x motion-safe:translate-y-[var(--pull,0px)] motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out group-data-[pulling]:transition-none">
-        {list}
+        {children === undefined && items !== undefined && items.length === 0 ? (
+          <span className="block py-3 text-xs text-muted-foreground">
+            Нет файлов
+          </span>
+        ) : (
+          list
+        )}
       </div>
       <output className="text-[11px] text-muted-foreground">
         {error

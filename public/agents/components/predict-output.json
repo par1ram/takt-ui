@@ -36,6 +36,14 @@
         "required": false,
         "default": "\"After slice(3), the remaining string \\\"42\\\" has length 2.\""
       },
+      "value": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "onChange": {
+        "type": "((guess: string | undefined) => void) | undefined",
+        "required": false
+      },
       "onAnswer": {
         "type": "((guess: string) => void) | undefined",
         "required": false
@@ -46,7 +54,7 @@
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "en",
   "task": "Predict the output, compare your answer and read the explanation.",
   "page": "/components/predict-output",

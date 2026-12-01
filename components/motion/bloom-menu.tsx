@@ -1,5 +1,4 @@
 "use client";
-import { cn } from "@/lib/utils";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -10,6 +9,7 @@ import {
   Type,
   type LucideIcon,
 } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const defaults = [
   { label: "Фото", icon: Picture },
@@ -36,30 +36,79 @@ function menuMove(key: string): MenuMove | null {
   }
 }
 
+function isPromise(value: unknown): value is Promise<unknown> {
+  if (typeof value !== "object" || value === null || !("then" in value)) return false;
+  return typeof value.then === "function";
+}
+
 export function BloomMenu({
   className,
   actions = defaults,
+  open: valueProp,
+  defaultOpen = false,
+  onOpenChange,
   onSelect,
 }: {
   className?: string;
   actions?: { label: string; icon: LucideIcon }[];
-  onSelect?: (label: string) => void;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  onSelect?: (label: string) => void | Promise<void>;
 }) {
-  const [open, setOpen] = useState(false);
+  const actionsKey = actions.map((action) => action.label).join("\0");
+  const [scope, setScope] = useState(actionsKey);
+  const [internal, setInternal] = useState(defaultOpen);
   const [hovered, setHovered] = useState("");
   const [last, setLast] = useState("");
+  const [pending, setPending] = useState(false);
+  if (scope !== actionsKey) {
+    setScope(actionsKey);
+    setHovered((current) =>
+      actions.some((action) => action.label === current) ? current : "",
+    );
+  }
+  const open = valueProp ?? internal;
+  const rootRef = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const focusRequest = useRef<number | null>(null);
+  const focusInside = useRef(false);
   const menuId = useId();
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotion() === true;
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    function remember() {
+      focusInside.current = true;
+    }
+    root.addEventListener("focusin", remember);
+    return () => root.removeEventListener("focusin", remember);
+  }, []);
   useEffect(() => {
     if (!open) return;
     const index = focusRequest.current;
     focusRequest.current = null;
-    if (index === null) return;
-    itemRefs.current[index]?.focus({ preventScroll: true });
-  }, [open]);
+    if (actions.length === 0) {
+      if (focusInside.current && document.activeElement !== trigger.current) {
+        trigger.current?.focus({ preventScroll: true });
+      }
+      return;
+    }
+    if (index !== null) {
+      itemRefs.current[index]?.focus({ preventScroll: true });
+      return;
+    }
+    if (!focusInside.current) return;
+    const active = document.activeElement;
+    const known = itemRefs.current.some((node) => node === active);
+    if (known || active === trigger.current) return;
+    itemRefs.current[0]?.focus({ preventScroll: true });
+  }, [open, actionsKey, actions.length]);
+  function setOpen(next: boolean) {
+    if (valueProp === undefined) setInternal(next);
+    onOpenChange?.(next);
+  }
   function focusAt(index: number) {
     const count = actions.length;
     if (count === 0) return;
@@ -78,6 +127,29 @@ export function BloomMenu({
     setHovered(actions[next]?.label ?? "");
     setOpen(true);
   }
+  async function choose(label: string) {
+    if (pending) return;
+    let result: void | Promise<unknown>;
+    try {
+      result = onSelect?.(label);
+    } catch {
+      return;
+    }
+    if (isPromise(result)) {
+      setPending(true);
+      try {
+        await result;
+      } catch {
+        return;
+      } finally {
+        setPending(false);
+      }
+    }
+    setLast(label);
+    setHovered("");
+    setOpen(false);
+    trigger.current?.focus({ preventScroll: true });
+  }
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.key === "Escape") {
       if (!open) return;
@@ -94,7 +166,13 @@ export function BloomMenu({
       return;
     }
     const move = menuMove(event.key);
-    if (!move || actions.length === 0) return;
+    if (!move) return;
+    if (actions.length === 0) {
+      event.preventDefault();
+      if (!open) setOpen(true);
+      trigger.current?.focus({ preventScroll: true });
+      return;
+    }
     event.preventDefault();
     if (!open) {
       openAt(move === "previous" || move === "last" ? actions.length - 1 : 0);
@@ -126,8 +204,11 @@ export function BloomMenu({
       }
     }
   }
+  const caption = open ? hovered : last;
+  const status = caption.length > 0 ? caption : actions.length === 0 ? "Действия" : "";
   return (
     <div
+      ref={rootRef}
       className={cn(
         "relative grid h-32 w-48 place-items-center pt-9",
         className,
@@ -141,7 +222,9 @@ export function BloomMenu({
         aria-haspopup="menu"
         aria-controls={menuId}
         aria-expanded={open}
+        aria-disabled={pending ? true : undefined}
         onClick={() => {
+          if (pending) return;
           if (open) {
             setHovered("");
             setOpen(false);
@@ -178,6 +261,7 @@ export function BloomMenu({
                     tabIndex={-1}
                     aria-label={label}
                     title={label}
+                    aria-disabled={pending ? true : undefined}
                     onFocus={() => setHovered(label)}
                     onPointerEnter={() => setHovered(label)}
                     onPointerLeave={() => setHovered("")}
@@ -205,11 +289,7 @@ export function BloomMenu({
                           }
                     }
                     onClick={() => {
-                      setLast(label);
-                      setHovered("");
-                      setOpen(false);
-                      trigger.current?.focus({ preventScroll: true });
-                      onSelect?.(label);
+                      void choose(label);
                     }}
                   >
                     <Icon size={16} />
@@ -223,7 +303,7 @@ export function BloomMenu({
         aria-live="polite"
         className="absolute -bottom-2 text-xs font-medium text-foreground"
       >
-        {open ? hovered : last}
+        {status}
       </span>
     </div>
   );

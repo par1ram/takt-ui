@@ -20,7 +20,13 @@ export function DynamicText({
   index?: number;
   onChange?: (index: number) => void;
 }) {
+  const wordKey = words.join("\0");
+  const [trackedWords, setTrackedWords] = useState(wordKey);
   const [requested, setRequested] = useState(0);
+  if (wordKey !== trackedWords) {
+    setTrackedWords(wordKey);
+    setRequested(0);
+  }
   const count = words.length;
   const selected = indexProp ?? requested;
   const index = count
@@ -30,14 +36,24 @@ export function DynamicText({
       )
     : 0;
   const reduced = useReducedMotion();
-  if (!count) return null;
+  const classNameValue = cn(
+    "grid justify-items-start gap-0.5 rounded-md text-left font-serif text-3xl leading-tight tracking-tight",
+    className,
+  );
+  if (!count) {
+    return (
+      <button type="button" className={classNameValue}>
+        <span className="text-sm font-sans text-muted-foreground">{prefix}</span>
+        <span role="status" className="font-sans text-sm text-muted-foreground">
+          Нет данных
+        </span>
+      </button>
+    );
+  }
   return (
     <button
       type="button"
-      className={cn(
-        "grid justify-items-start gap-0.5 rounded-md text-left font-serif text-3xl leading-tight tracking-tight",
-        className,
-      )}
+      className={classNameValue}
       onClick={() => {
         const next = (index + 1) % count;
         if (indexProp === undefined) setRequested(next);

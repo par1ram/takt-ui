@@ -1,6 +1,6 @@
 "use client";
 import { cn } from "@/lib/utils";
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { orbitCover } from "@/lib/takt-art-orbit";
 import { foldCover } from "@/lib/takt-art-fold";
 import { glassCover } from "@/lib/takt-art-glass";
@@ -32,7 +32,7 @@ export function SwipeDeck({
   className,
   cards = posters,
   onSwipe,
-  index: indexProp,
+  index: valueProp,
   onIndexChange,
 }: {
   className?: string;
@@ -41,7 +41,15 @@ export function SwipeDeck({
   index?: number;
   onIndexChange?: (index: number) => void;
 }) {
-  const [uncontrolled, setUncontrolled] = useState(0);
+  const cardsKey = cards.map((card) => card.title + "\0" + (card.cover ?? card.color)).join("\n");
+  const [seen, setSeen] = useState(cardsKey);
+  const [internal, setInternal] = useState(0);
+  const stored = seen === cardsKey ? internal : 0;
+  if (seen !== cardsKey) {
+    setSeen(cardsKey);
+    setInternal(0);
+  }
+  const value = valueProp ?? stored;
   const lead = useRef<HTMLSpanElement>(null);
   const drag = useRef<{
     id: number;
@@ -57,18 +65,35 @@ export function SwipeDeck({
   const suppressClick = useRef(false);
   const flight = useRef<Animation | null>(null);
   const flightToken = useRef(0);
+  const held = useRef(false);
+  const emptyRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (!cards.length && held.current) emptyRef.current?.focus();
+  }, [cards.length]);
   if (!cards.length) {
     return (
-      <div className={cn("text-sm text-muted-foreground", className)} role="status">
+      <div
+        ref={emptyRef}
+        onFocus={() => {
+          held.current = true;
+        }}
+        onBlur={(event) => {
+          const next = event.relatedTarget;
+          if (next instanceof Node && !event.currentTarget.contains(next)) held.current = false;
+        }}
+        tabIndex={0}
+        className={cn("text-sm text-muted-foreground", className)}
+        role="status"
+      >
         Колода пуста
       </div>
     );
   }
   const span = cards.length;
-  const front = (((indexProp ?? uncontrolled) % span) + span) % span;
+  const front = (((value % span) + span) % span);
   function moveTo(next: number) {
     const wrapped = ((next % span) + span) % span;
-    if (indexProp === undefined) setUncontrolled(wrapped);
+    if (valueProp === undefined) setInternal(wrapped);
     onIndexChange?.(wrapped);
   }
   function commit(move: DeckMove, card: DeckCard) {
@@ -135,13 +160,25 @@ export function SwipeDeck({
     flight.current?.cancel();
     flight.current = null;
   }
+  const visibleIndex = String(front + 1).padStart(2, "0");
   return (
-    <div className={cn("grid justify-items-center gap-3", className)}>
+    <div
+      onFocus={() => {
+        held.current = true;
+      }}
+      onBlur={(event) => {
+        const next = event.relatedTarget;
+        if (next instanceof Node && !event.currentTarget.contains(next)) held.current = false;
+      }}
+      className={cn("grid justify-items-center gap-3", className)}
+    >
       <div className="relative h-[154px] w-[134px]">
         <button
           type="button"
           aria-label={
             cards[front].title +
+            " " +
+            visibleIndex +
             " — показать следующую карточку, " +
             positionOf(front + 1, cards.length)
           }
@@ -278,9 +315,10 @@ export function SwipeDeck({
           <i
             key={i}
             className={
-              "h-1 rounded-full transition-[width] motion-reduce:transition-none " +
-              (i === front ? "w-4 bg-primary" : "w-1 bg-foreground/25")
+              "h-1 w-1 origin-center rounded-full motion-safe:transition-transform motion-reduce:transition-none " +
+              (i === front ? "bg-primary" : "bg-foreground/25")
             }
+            style={{ transform: i === front ? "scaleX(4)" : "scaleX(1)" }}
           />
         ))}
       </span>

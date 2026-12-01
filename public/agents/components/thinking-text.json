@@ -23,9 +23,19 @@
         "required": false,
         "default": "\"Composing a reply…\""
       },
+      "idle": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Start processing\""
+      },
       "active": {
         "type": "boolean | undefined",
         "required": false
+      },
+      "defaultActive": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
       },
       "onActiveChange": {
         "type": "((active: boolean) => void) | undefined",

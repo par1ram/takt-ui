@@ -2,9 +2,11 @@
 // Copyright (c) 2025 kokonutUI. Licensed under the MIT License.
 // Full license text: https://github.com/par1ram/takt-ui/blob/main/THIRD_PARTY_NOTICES.md
 "use client";
-import { cn } from "@/lib/utils";
+
 import { useState } from "react";
 import { Plane, ChevronDown } from "lucide-react";
+import { cn } from "@/lib/utils";
+
 export function BoardingPass({
   className,
   from = "LIS",
@@ -13,6 +15,9 @@ export function BoardingPass({
   seat = "12A",
   gate = "B12",
   boarding = "10:05",
+  open: valueProp,
+  defaultOpen = false,
+  onOpenChange,
 }: {
   className?: string;
   from?: string;
@@ -21,17 +26,26 @@ export function BoardingPass({
   seat?: string;
   gate?: string;
   boarding?: string;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
 }) {
-  const [open, setOpen] = useState(false);
+  const [internal, setInternal] = useState(defaultOpen);
+  const value = valueProp ?? internal;
+  function toggle() {
+    const next = !value;
+    if (valueProp === undefined) setInternal(next);
+    onOpenChange?.(next);
+  }
   return (
     <button
       type="button"
-      aria-expanded={open}
+      aria-expanded={value}
       className={cn(
         "w-64 max-w-full overflow-hidden rounded-xl border border-foreground/10 bg-[#f3f4ed] text-left text-[#222924] shadow-[0_4px_7px_#0001,0_16px_24px_-14px_#0005] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2",
         className,
       )}
-      onClick={() => setOpen((current) => !current)}
+      onClick={toggle}
     >
       <span className="flex items-center justify-between bg-[#254638] px-4 py-2 text-[11px] font-medium tracking-wide text-white">
         <span className="flex items-center gap-1.5">
@@ -53,10 +67,10 @@ export function BoardingPass({
             ["Посадка", boarding],
             ["Место", seat],
           ] as const
-        ).map(([label, value]) => (
+        ).map(([label, field]) => (
           <span key={label}>
             <small className="block text-[9px] text-[#58665f]">{label + " "}</small>
-            <strong className="font-mono text-sm">{value + " "}</strong>
+            <strong className="font-mono text-sm">{field + " "}</strong>
           </span>
         ))}
       </span>
@@ -66,11 +80,11 @@ export function BoardingPass({
           size={14}
           aria-hidden
           className={
-            (open ? "rotate-180 " : "") + "motion-safe:transition-transform"
+            (value ? "rotate-180 " : "") + "motion-safe:transition-transform"
           }
         />
       </span>
-      {open ? (
+      {value ? (
         <span
           aria-hidden
           className="mx-4 mb-3 block h-6 motion-safe:animate-in motion-safe:slide-in-from-top-1"

@@ -1,5 +1,5 @@
 import "@happy-dom/global-registrator/register";
-import { afterEach, expect, test } from "bun:test";
+import { afterEach, expect, mock, test } from "bun:test";
 const { cleanup, fireEvent, render, screen } = await import("@testing-library/react/pure");
 import { CodeExercise } from "../../components/motion/code-exercise";
 
@@ -25,4 +25,23 @@ test("the tutor is a dialog that traps tab and returns focus", () => {
   fireEvent.keyDown(back, { key: "Escape" });
   expect(screen.queryByRole("dialog")).toBeNull();
   expect(document.activeElement).toBe(ask);
+});
+
+test("controlled source waits for value and an empty test list stays focusable", () => {
+  const changed = mock();
+  const view = render(<CodeExercise value="^UI$" onChange={changed} tests={[]} />);
+  const editor = screen.getByRole("textbox", { name: "pattern.regex" });
+  expect(editor.value).toBe("^UI$");
+  fireEvent.change(editor, { target: { value: "^UI-[0-9]+$" } });
+  expect(changed.mock.calls.at(-1)).toEqual(["^UI-[0-9]+$"]);
+  expect(editor.value).toBe("^UI$");
+  const check = screen.getByRole("button", { name: "Проверить решение" });
+  expect(check.getAttribute("aria-disabled")).toBe("true");
+  expect(check.disabled).toBe(false);
+  expect(screen.getByRole("status").textContent).toContain("Нет пунктов");
+  check.focus();
+  view.rerender(<CodeExercise value="^UI-[0-9]+$" onChange={changed} tests={[]} />);
+  const next = screen.getByRole("textbox", { name: "pattern.regex" });
+  expect(next.value).toBe("^UI-[0-9]+$");
+  expect(document.activeElement).toBe(screen.getByRole("button", { name: "Проверить решение" }));
 });

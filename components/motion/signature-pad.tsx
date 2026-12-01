@@ -3,7 +3,7 @@
 // Full license text: https://github.com/par1ram/takt-ui/blob/main/THIRD_PARTY_NOTICES.md
 "use client";
 import { cn } from "@/lib/utils";
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useId, useRef, useState, type PointerEvent } from "react";
 import { Undo2 } from "lucide-react";
 import { panel, secondary } from "@/lib/takt-surface";
 
@@ -63,13 +63,30 @@ function drawScene(
   ctx.fillText(caption, 24, 158);
 }
 
+function cloneStrokes(source: readonly Stroke[]): Stroke[] {
+  return source.map((stroke) => stroke.map((point) => ({ ...point })));
+}
+
+function paintCanvas(
+  node: HTMLCanvasElement | null,
+  scene: Stroke[],
+  text: string,
+) {
+  if (!node) return;
+  const ctx = prepare(node);
+  if (!ctx) return;
+  drawScene(ctx, scene, text);
+}
+
 export function SignaturePad({
   className,
   onSave,
   disabled = false,
-  value,
+  value: valueProp,
   defaultValue = "",
   onValueChange,
+  strokes,
+  onStrokesChange,
 }: {
   className?: string;
   onSave?: (png: string) => void | Promise<void>;
@@ -77,49 +94,83 @@ export function SignaturePad({
   value?: string;
   defaultValue?: string;
   onValueChange?: (text: string) => void;
+  strokes?: readonly (readonly StrokePoint[])[];
+  onStrokesChange?: (strokes: StrokePoint[][]) => void;
 }) {
+  const canvasLabel = useId();
   const canvas = useRef<HTMLCanvasElement>(null);
-  const strokes = useRef<Stroke[]>([]);
+  const owned = useRef<Stroke[]>([]);
+  const drawingStrokes = useRef<Stroke[]>([]);
   const caption = useRef("");
   const drawing = useRef<number | null>(null);
   const [count, setCount] = useState(0);
   const [internal, setInternal] = useState(defaultValue);
   const [saveError, setSaveError] = useState(false);
-  const typed = value ?? internal;
-  const ink = count > 0 || typed.trim().length > 0;
+  const [pending, setPending] = useState(false);
+  const value = valueProp ?? internal;
+  const busy = disabled || pending;
+  const committedCount = strokes ? strokes.length : count;
+  const ink = committedCount > 0 || value.trim().length > 0;
   function setTyped(next: string) {
-    if (value === undefined) setInternal(next);
+    if (valueProp === undefined) setInternal(next);
     onValueChange?.(next);
   }
+  function committed() {
+    return strokes ? cloneStrokes(strokes) : owned.current;
+  }
+  function publish(next: Stroke[]) {
+    drawing.current = null;
+    drawingStrokes.current = next;
+    if (strokes === undefined) owned.current = next;
+    onStrokesChange?.(cloneStrokes(next));
+    setCount(next.length);
+  }
+  function finishStroke() {
+    if (drawing.current === null) return;
+    publish(drawingStrokes.current);
+  }
   async function save() {
+    if (busy) return;
     const png = canvas.current?.toDataURL("image/png");
-    if (!png || disabled) return;
+    if (!png || !onSave) return;
     setSaveError(false);
+    setPending(true);
     try {
-      await onSave?.(png);
+      await onSave(png);
     } catch {
       setSaveError(true);
+    } finally {
+      setPending(false);
     }
   }
 
-  function render(text: string) {
-    const node = canvas.current;
-    if (!node) return;
-    const ctx = prepare(node);
-    if (!ctx) return;
-    drawScene(ctx, strokes.current, text);
-  }
-
   useEffect(() => {
-    caption.current = typed;
-    render(typed);
-    const media = window.matchMedia(
-      "(resolution: " + pixelRatio() + "dppx)",
+    caption.current = value;
+    const node = canvas.current;
+    paintCanvas(
+      node,
+      drawing.current !== null
+        ? drawingStrokes.current
+        : strokes
+          ? cloneStrokes(strokes)
+          : owned.current,
+      value,
     );
-    const redraw = () => render(caption.current);
+    const media = window.matchMedia("(resolution: " + pixelRatio() + "dppx)");
+    const redraw = () => {
+      paintCanvas(
+        canvas.current,
+        drawing.current !== null
+          ? drawingStrokes.current
+          : strokes
+            ? cloneStrokes(strokes)
+            : owned.current,
+        caption.current,
+      );
+    };
     media.addEventListener("change", redraw);
     return () => media.removeEventListener("change", redraw);
-  }, [typed, count]);
+  }, [value, count, strokes]);
 
   function point(event: PointerEvent<HTMLCanvasElement>) {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -131,48 +182,54 @@ export function SignaturePad({
   }
 
   return (
-    <div className={cn(panel + " grid w-72 max-w-full gap-3", className)}>
+    <div
+      aria-busy={pending || undefined}
+      className={cn(panel + " grid w-72 max-w-full gap-3", className)}
+    >
+      <span id={canvasLabel} className="text-xs text-muted-foreground">
+        Поле для рисунка подписи
+      </span>
       <canvas
         ref={canvas}
         width={width}
         height={height}
-        tabIndex={disabled ? -1 : 0}
-        aria-disabled={disabled || undefined}
-        aria-label="Поле для рисунка подписи"
+        tabIndex={busy ? -1 : 0}
+        aria-disabled={busy || undefined}
+        aria-labelledby={canvasLabel}
         className="aspect-[480/192] w-full touch-none rounded-lg border border-foreground/15 bg-[#f5f4ef] bg-[linear-gradient(transparent_77%,#babbad_77.5%,transparent_78%)] outline-offset-4"
         onPointerDown={(event) => {
-          if (disabled || !event.isPrimary || event.button !== 0) return;
-          const ctx = prepare(event.currentTarget);
-          if (!ctx) return;
-          drawing.current = event.pointerId;
-          event.currentTarget.setPointerCapture(event.pointerId);
+          if (busy || !event.isPrimary || event.button !== 0) return;
           const mark = point(event);
-          strokes.current.push([mark]);
-          drawScene(ctx, strokes.current, caption.current);
-          setCount(strokes.current.length);
+          const next = committed();
+          next.push([mark]);
+          drawing.current = event.pointerId;
+          drawingStrokes.current = next;
+          paintCanvas(event.currentTarget, next, caption.current);
+          setCount(next.length);
+          event.currentTarget.setPointerCapture?.(event.pointerId);
         }}
         onPointerMove={(event) => {
           if (drawing.current !== event.pointerId) return;
-          const stroke = strokes.current.at(-1);
+          const stroke = drawingStrokes.current.at(-1);
           if (!stroke) return;
           stroke.push(point(event));
-          render(caption.current);
+          paintCanvas(event.currentTarget, drawingStrokes.current, caption.current);
         }}
         onLostPointerCapture={() => {
-          drawing.current = null;
+          finishStroke();
         }}
         onPointerCancel={() => {
-          drawing.current = null;
+          finishStroke();
         }}
         onPointerUp={() => {
-          drawing.current = null;
+          finishStroke();
         }}
       />
       <label className="grid gap-1 text-xs text-muted-foreground">
         Подпись текстом
         <input
-          value={typed}
-          disabled={disabled}
+          value={value}
+          disabled={busy}
           onChange={(event) => setTyped(event.target.value)}
           className="h-8 rounded-lg border border-foreground/15 bg-background px-2 text-sm text-foreground"
         />
@@ -181,23 +238,24 @@ export function SignaturePad({
         <button
           type="button"
           className={secondary}
-          disabled={disabled || !count}
-          aria-label="Отменить последний штрих"
+          disabled={busy || committedCount === 0}
           onClick={() => {
-            strokes.current = strokes.current.slice(0, -1);
-            setCount(strokes.current.length);
+            const source =
+              drawing.current !== null ? drawingStrokes.current : committed();
+            publish(source.slice(0, -1));
+            setSaveError(false);
           }}
         >
-          <Undo2 size={14} />
+          <Undo2 aria-hidden size={14} />
+          <span className="sr-only">Отменить последний штрих</span>
         </button>
         <button
           type="button"
           className={secondary}
-          disabled={disabled || !ink}
+          disabled={busy || !ink}
           onClick={() => {
-            strokes.current = [];
+            publish([]);
             setTyped("");
-            setCount(0);
             setSaveError(false);
           }}
         >
@@ -206,7 +264,7 @@ export function SignaturePad({
         <button
           type="button"
           className={secondary}
-          disabled={disabled || !ink}
+          disabled={busy || !ink}
           onClick={() => void save()}
         >
           Сохранить

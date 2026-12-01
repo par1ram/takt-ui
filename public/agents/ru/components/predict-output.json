@@ -36,6 +36,14 @@
         "required": false,
         "default": "\"После slice(3) остаётся строка «42» длиной 2.\""
       },
+      "value": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "onChange": {
+        "type": "((guess: string | undefined) => void) | undefined",
+        "required": false
+      },
       "onAnswer": {
         "type": "((guess: string) => void) | undefined",
         "required": false
@@ -46,7 +54,7 @@
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "ru",
   "task": "Прогноз вывода программы с проверкой ответа и объяснением.",
   "page": "/ru/components/predict-output",

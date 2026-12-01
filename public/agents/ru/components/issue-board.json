@@ -33,6 +33,18 @@
         "type": "((issues: TrackerIssue[]) => void) | undefined",
         "required": false
       },
+      "onReject": {
+        "type": "((rejection: TrackerRejection) => void) | undefined",
+        "required": false
+      },
+      "statusLabels": {
+        "type": "Partial<Record<\"done\" | \"backlog\" | \"active\", string>> | undefined",
+        "required": false
+      },
+      "priorityLabels": {
+        "type": "Partial<Record<\"high\" | \"medium\" | \"low\", string>> | undefined",
+        "required": false
+      },
       "className": {
         "type": "string | undefined",
         "required": false
@@ -41,6 +53,24 @@
         "type": "string | undefined",
         "required": false,
         "default": "\"Доска задач\""
+      },
+      "lane": {
+        "type": "\"done\" | \"backlog\" | \"active\" | undefined",
+        "required": false
+      },
+      "defaultLane": {
+        "type": "\"done\" | \"backlog\" | \"active\" | undefined",
+        "required": false,
+        "default": "\"backlog\""
+      },
+      "onLaneChange": {
+        "type": "((lane: IssueStatus) => void) | undefined",
+        "required": false
+      },
+      "pointsUnit": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"pt\""
       }
     }
   ],
@@ -52,11 +82,13 @@
   "models": {
     "TrackerIssue": "type TrackerIssue = {\n  id: string;\n  title: string;\n  status: IssueStatus;\n  priority: IssuePriority;\n  points: number;\n  cycleId?: string;\n};",
     "IssueStatus": "type IssueStatus = \"done\" | \"backlog\" | \"active\";",
-    "IssuePriority": "type IssuePriority = \"high\" | \"medium\" | \"low\";"
+    "IssuePriority": "type IssuePriority = \"high\" | \"medium\" | \"low\";",
+    "TrackerRejection": "type TrackerRejection = {\n  reason: TrackerDropReason;\n  text: string;\n  id: string;\n};",
+    "TrackerDropReason": "type TrackerDropReason =\n  | \"empty-id\"\n  | \"duplicate\"\n  | \"status\"\n  | \"priority\";"
   },
   "behavior": "Передайте defaultIssues для локальной доски. Для синхронизации с таблицей передайте обеим один массив issues и один onIssuesChange. У каждой задачи должен быть стабильный id.",
   "a11y": "С клавиатуры: Escape. В разметке: aria-pressed, aria-expanded.",
-  "motion": "Подсветка едет через layoutId. При prefers-reduced-motion переход убирается, действие остаётся.",
+  "motion": "Подсветка переезжает трансформацией и не двигает раскладку. При prefers-reduced-motion переход убирается, действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/issue-table.json",

@@ -6,47 +6,67 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { panel as surfacePanel } from "@/lib/takt-surface";
 
+const defaultLabel = "Формирую ответ…";
+const defaultIdle = "Начать обработку";
+
+function readable(text: string, fallback: string) {
+  const trimmed = text.trim();
+  return trimmed ? text : fallback;
+}
+
 export function ThinkingText({
   className,
-  label = "Формирую ответ…",
-  active,
+  label = defaultLabel,
+  idle = defaultIdle,
+  active: activeProp,
+  defaultActive = false,
   onActiveChange,
 }: {
   className?: string;
   label?: string;
+  idle?: string;
   active?: boolean;
+  defaultActive?: boolean;
   onActiveChange?: (active: boolean) => void;
 }) {
-  const [internal, setInternal] = useState(false);
-  const on = active ?? internal;
-  const caption = on ? label : "Начать обработку";
+  const [internal, setInternal] = useState(defaultActive);
+  const active = activeProp ?? internal;
+  const caption = readable(label, defaultLabel);
+  const idleText = readable(idle, defaultIdle);
   return (
     <button
       type="button"
       className={cn(surfacePanel + " font-medium", className)}
-      aria-pressed={on}
-      aria-label={caption}
+      aria-pressed={active}
       onClick={() => {
-        const next = !on;
-        if (active === undefined) setInternal(next);
+        const next = !active;
+        if (activeProp === undefined) setInternal(next);
         onActiveChange?.(next);
       }}
     >
-      {on
-        ? Array.from(label).map((letter, index) => (
-            <span
-              key={index}
-              aria-hidden
-              className="motion-safe:animate-pulse"
-              style={{
-                animationDelay: index * 55 + "ms",
-                animationDuration: "1.6s",
-              }}
-            >
-              {letter}
+      <span aria-live="polite">
+        {active ? (
+          <>
+            <span className="sr-only">{caption}</span>
+            <span aria-hidden>
+              {Array.from(caption).map((letter, index) => (
+                <span
+                  key={index}
+                  className="motion-safe:animate-pulse"
+                  style={{
+                    animationDelay: index * 55 + "ms",
+                    animationDuration: "1.6s",
+                  }}
+                >
+                  {letter}
+                </span>
+              ))}
             </span>
-          ))
-        : "Начать обработку"}
+          </>
+        ) : (
+          idleText
+        )}
+      </span>
     </button>
   );
 }

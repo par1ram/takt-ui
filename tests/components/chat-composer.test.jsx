@@ -33,3 +33,26 @@ test("a failed send marks the field invalid and keeps the controlled value", asy
   fireEvent.change(input, { target: { value: "повтор" } });
   expect(input.getAttribute("aria-invalid")).toBeNull();
 });
+
+test("sent is announced only after onSend resolves and a blank draft stays put", async () => {
+  let resolve = () => {};
+  const send = mock(() => new Promise((done) => {
+    resolve = done;
+  }));
+  render(<ChatComposer onSend={send} />);
+  const input = screen.getByRole("textbox", { name: "Написать сообщение" });
+  const submit = screen.getByRole("button", { name: "Отправить сообщение" });
+  expect(submit.disabled).toBe(true);
+  fireEvent.submit(input.form);
+  expect(send).not.toHaveBeenCalled();
+  expect(screen.getByRole("status").textContent).toContain("Shift + Enter");
+  fireEvent.change(input, { target: { value: "привет" } });
+  fireEvent.submit(input.form);
+  expect(screen.getByRole("status").textContent).toContain("Отправка");
+  expect(screen.getByRole("status").textContent).not.toContain("Отправлено");
+  expect(input.value).toBe("привет");
+  await act(async () => resolve());
+  expect(screen.getByRole("status").textContent).toContain("Отправлено");
+  expect(input.value).toBe("");
+  expect(submit.className).toContain("motion-safe:active:scale-90");
+});

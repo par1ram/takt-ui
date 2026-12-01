@@ -37,3 +37,28 @@ test("defaultValue restores a rating without keeping later clicks from updating 
   fireEvent.click(star);
   expect(star.getAttribute("aria-pressed")).toBe("true");
 });
+
+test("arrows change the rating and the group name is the visible score", () => {
+  const changed = mock();
+  render(<StarRating onChange={changed} />);
+  const group = screen.getByRole("group");
+  expect(group.getAttribute("aria-labelledby")).toBeTruthy();
+  expect(group.textContent).toContain("0/5");
+  const first = screen.getByRole("button", { name: "1 из 5" });
+  first.focus();
+  fireEvent.keyDown(group, { key: "ArrowRight" });
+  expect(changed.mock.calls).toEqual([[1]]);
+  expect(first.getAttribute("aria-pressed")).toBe("true");
+  fireEvent.keyDown(group, { key: "End" });
+  expect(screen.getByRole("button", { name: "5 из 5" }).getAttribute("aria-pressed")).toBe("true");
+  fireEvent.keyDown(group, { key: "Home" });
+  expect(document.querySelector("output").textContent).toBe("0/5");
+});
+
+test("a disabled rating ignores clicks", () => {
+  const changed = mock();
+  render(<StarRating value={2} disabled onChange={changed} />);
+  fireEvent.click(screen.getByRole("button", { name: "4 из 5" }));
+  expect(changed).not.toHaveBeenCalled();
+  expect(screen.getByRole("button", { name: "2 из 5" }).getAttribute("aria-pressed")).toBe("true");
+});

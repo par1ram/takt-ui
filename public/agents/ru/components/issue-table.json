@@ -33,6 +33,18 @@
         "type": "((issues: TrackerIssue[]) => void) | undefined",
         "required": false
       },
+      "onReject": {
+        "type": "((rejection: TrackerRejection) => void) | undefined",
+        "required": false
+      },
+      "statusLabels": {
+        "type": "Partial<Record<\"done\" | \"backlog\" | \"active\", string>> | undefined",
+        "required": false
+      },
+      "priorityLabels": {
+        "type": "Partial<Record<\"high\" | \"medium\" | \"low\", string>> | undefined",
+        "required": false
+      },
       "className": {
         "type": "string | undefined",
         "required": false
@@ -41,6 +53,19 @@
         "type": "string | undefined",
         "required": false,
         "default": "\"Реестр задач\""
+      },
+      "sortOrder": {
+        "type": "SortOrder | undefined",
+        "required": false
+      },
+      "defaultSortOrder": {
+        "type": "SortOrder | undefined",
+        "required": false,
+        "default": "\"descending\""
+      },
+      "onSortOrderChange": {
+        "type": "((order: SortOrder) => void) | undefined",
+        "required": false
       }
     }
   ],
@@ -52,7 +77,10 @@
   "models": {
     "TrackerIssue": "type TrackerIssue = {\n  id: string;\n  title: string;\n  status: IssueStatus;\n  priority: IssuePriority;\n  points: number;\n  cycleId?: string;\n};",
     "IssueStatus": "type IssueStatus = \"done\" | \"backlog\" | \"active\";",
-    "IssuePriority": "type IssuePriority = \"high\" | \"medium\" | \"low\";"
+    "IssuePriority": "type IssuePriority = \"high\" | \"medium\" | \"low\";",
+    "TrackerRejection": "type TrackerRejection = {\n  reason: TrackerDropReason;\n  text: string;\n  id: string;\n};",
+    "TrackerDropReason": "type TrackerDropReason =\n  | \"empty-id\"\n  | \"duplicate\"\n  | \"status\"\n  | \"priority\";",
+    "SortOrder": "type SortOrder = \"ascending\" | \"descending\";"
   },
   "behavior": "При внешнем управлении onIssuesChange получает обновления как полный массив TrackerIssue. Передайте обновлённые issues таблице и связанным представлениям.",
   "a11y": "С клавиатуры: Enter, Escape.",

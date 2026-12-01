@@ -2,7 +2,7 @@
 
 import { cn } from "@/lib/utils";
 
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { SmilePlus } from "lucide-react";
 import { Popover } from "radix-ui";
 import { motion, useReducedMotion } from "motion/react";
@@ -44,6 +44,27 @@ export function MessageReactions({
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
   const items = reactions ?? local;
+  const rootRef = useRef<HTMLDivElement>(null);
+  const addRef = useRef<HTMLButtonElement>(null);
+  const emptyRef = useRef<HTMLParagraphElement>(null);
+  const lost = useRef<string | null>(null);
+  useLayoutEffect(() => {
+    const emoji = lost.current;
+    if (!emoji) return;
+    const root = rootRef.current;
+    if (!root) return;
+    const active = document.activeElement;
+    if (active instanceof Node && root.contains(active)) {
+      lost.current = null;
+      return;
+    }
+    lost.current = null;
+    const chip = [...root.querySelectorAll<HTMLButtonElement>("[data-reaction]")].find(
+      (node) => node.getAttribute("data-reaction") === emoji,
+    );
+    const target = chip ?? (items.length === 0 ? emptyRef.current : addRef.current);
+    target?.focus();
+  });
   function toggle(emoji: string) {
     if (reactions === undefined)
       setLocal((previous) => toggleReaction(previous, emoji));
@@ -51,12 +72,18 @@ export function MessageReactions({
   }
   return (
     <div
+      ref={rootRef}
       className={cn("flex flex-wrap gap-1.5", className)}
       role="group"
       aria-label="Реакции"
     >
       {items.length === 0 ? (
-        <p role="status" className="text-xs text-muted-foreground">
+        <p
+          ref={emptyRef}
+          tabIndex={0}
+          role="status"
+          className="rounded text-xs text-muted-foreground outline-offset-2 focus-visible:outline-2"
+        >
           Реакций нет
         </p>
       ) : null}
@@ -66,9 +93,17 @@ export function MessageReactions({
           <button
             type="button"
             key={item.emoji}
+            data-reaction={item.emoji}
             aria-label={item.label + ", " + item.count}
             aria-pressed={item.mine}
-            onClick={() => toggle(item.emoji)}
+            onBlur={(event) => {
+              if (event.relatedTarget instanceof Node) return;
+              lost.current = item.emoji;
+            }}
+            onClick={() => {
+              if (item.mine && item.count <= 1) lost.current = item.emoji;
+              toggle(item.emoji);
+            }}
             className="inline-flex min-h-7 cursor-pointer items-center gap-1.5 rounded-full border bg-card px-2 text-xs font-medium text-muted-foreground tabular-nums transition-colors hover:border-primary/40 aria-pressed:border-primary/40 aria-pressed:bg-primary/10 aria-pressed:text-primary"
           >
             <motion.span
@@ -82,18 +117,23 @@ export function MessageReactions({
             >
               {item.emoji}
             </motion.span>
-            {item.count}
+            {item.label}, {item.count}
           </button>
         ))}
-      {items.some((item) => !item.count) && (
+      {items.some((item) => !item.count) ? (
         <Popover.Root open={open} onOpenChange={setOpen}>
           <Popover.Trigger asChild>
             <button
+              ref={addRef}
               type="button"
               aria-label="Добавить реакцию"
+              onBlur={(event) => {
+                if (event.relatedTarget instanceof Node) return;
+                lost.current = "add";
+              }}
               className="grid size-7 place-items-center rounded-full border border-dashed text-muted-foreground hover:text-primary"
             >
-              <SmilePlus size={14} />
+              <SmilePlus aria-hidden size={14} />
             </button>
           </Popover.Trigger>
           <Popover.Portal>
@@ -113,17 +153,18 @@ export function MessageReactions({
                     aria-label={item.label}
                     className="grid size-8 place-items-center rounded-lg hover:bg-accent"
                     onClick={() => {
+                      lost.current = item.emoji;
                       setOpen(false);
                       toggle(item.emoji);
                     }}
                   >
-                    {item.emoji}
+                    <span aria-hidden>{item.emoji}</span>
                   </button>
                 ))}
             </Popover.Content>
           </Popover.Portal>
         </Popover.Root>
-      )}
+      ) : null}
     </div>
   );
 }

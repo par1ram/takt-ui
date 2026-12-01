@@ -23,11 +23,11 @@ function lensPaint(
   const px = Math.max(0, Math.min(width, x));
   const py = Math.max(0, Math.min(height, y));
   return {
-    left: (100 * px) / width + "%",
-    top: (100 * py) / height + "%",
     backgroundSize: width * zoom + "px " + height * zoom + "px",
     backgroundPosition:
       radius - zoom * px + "px " + (radius - zoom * py) + "px",
+    transform:
+      "translate(" + (px - radius) + "px, " + (py - radius) + "px)",
     x: width > 0 ? px / width : 0,
     y: height > 0 ? py / height : 0,
   };
@@ -37,10 +37,16 @@ export function GlassLens({
   className,
   label = "Линза ×2",
   image = glassCover,
+  zoomed: zoomedProp,
+  defaultZoomed = false,
+  onZoomedChange,
 }: {
   className?: string;
   label?: string;
   image?: string;
+  zoomed?: boolean;
+  defaultZoomed?: boolean;
+  onZoomedChange?: (zoomed: boolean) => void;
 }) {
   const labelId = useId();
   const instructionsId = useId();
@@ -51,8 +57,13 @@ export function GlassLens({
     height: lensFrame,
     radius: lensRadius,
   });
-  const [zoomed, setZoomed] = useState(false);
+  const [internalZoomed, setInternalZoomed] = useState(defaultZoomed);
+  const zoomed = zoomedProp ?? internalZoomed;
   const zoom = zoomed ? 3 : 2;
+  function setZoomed(next: boolean) {
+    if (zoomedProp === undefined) setInternalZoomed(next);
+    onZoomedChange?.(next);
+  }
   function paint(
     x: number,
     y: number,
@@ -66,8 +77,7 @@ export function GlassLens({
     const next = lensPaint(x, y, width, height, nextZoom, radius);
     spot.current = { x: next.x, y: next.y };
     frame.current = { width, height, radius };
-    node.style.left = next.left;
-    node.style.top = next.top;
+    node.style.transform = next.transform;
     node.style.backgroundSize = next.backgroundSize;
     node.style.backgroundPosition = next.backgroundPosition;
   }
@@ -88,8 +98,7 @@ export function GlassLens({
     );
     spot.current = { x: next.x, y: next.y };
     frame.current = { width, height, radius };
-    node.style.left = next.left;
-    node.style.top = next.top;
+    node.style.transform = next.transform;
     node.style.backgroundSize = next.backgroundSize;
     node.style.backgroundPosition = next.backgroundPosition;
   }, [zoom]);
@@ -98,7 +107,7 @@ export function GlassLens({
       role="button"
       aria-pressed={zoomed}
       aria-labelledby={labelId}
-      onClick={() => setZoomed((current) => !current)}
+      onClick={() => setZoomed(!zoomed)}
       tabIndex={0}
       aria-describedby={instructionsId}
       className={cn(
@@ -152,7 +161,7 @@ export function GlassLens({
       <span
         ref={lens}
         aria-hidden
-        className="pointer-events-none absolute size-16 -translate-1/2 rounded-full border border-white/75 shadow-[inset_2px_3px_5px_#ffffff77,inset_-2px_-3px_5px_#0004,0_4px_10px_#0005]"
+        className="pointer-events-none absolute top-0 left-0 size-16 rounded-full border border-white/75 shadow-[inset_2px_3px_5px_#ffffff77,inset_-2px_-3px_5px_#0004,0_4px_10px_#0005]"
         style={{ backgroundImage: coverImage(image) }}
       />
     </div>

@@ -66,6 +66,33 @@ test("changing text restarts from zero and onComplete fires once", async () => {
   }
 });
 
+test("the name contains the visible text and an empty string stays focusable", () => {
+  const preference = motionPreference(false);
+  try {
+    const view = render(<Typewriter text="ab" />);
+    const button = screen.getByRole("button", { name: /Напечатать:/ });
+    expect(button.getAttribute("aria-label")).toBeNull();
+    expect(button.textContent).toContain("ab");
+    view.rerender(<Typewriter text="" />);
+    const empty = screen.getByRole("button", { name: "Напечатать:" });
+    empty.focus();
+    expect(document.activeElement).toBe(empty);
+  } finally {
+    preference.restore();
+  }
+});
+
+test("reduced motion shows the next sentence on the first frame", () => {
+  const preference = motionPreference(true);
+  try {
+    const view = render(<Typewriter text="ab" />);
+    view.rerender(<Typewriter text="cd" />);
+    expect(screen.getByRole("button").textContent).toContain("cd");
+  } finally {
+    preference.restore();
+  }
+});
+
 test("reduced motion applies for the whole run, not only the click", () => {
   const preference = motionPreference(false);
   try {

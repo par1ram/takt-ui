@@ -25,3 +25,17 @@ test("pressed waits for the owner and still toggles locally without it", () => {
   fireEvent.click(local);
   expect(local.getAttribute("aria-pressed")).toBe("true");
 });
+
+test("a new phrase starts unmarked and an empty phrase stays focusable", () => {
+  const view = render(<MarkerText text="Тезис" />);
+  fireEvent.click(screen.getByRole("button", { name: "Тезис" }));
+  view.rerender(<MarkerText text="Другой" />);
+  const next = screen.getByRole("button", { name: "Другой" });
+  expect(next.getAttribute("aria-pressed")).toBe("false");
+  view.rerender(<MarkerText text="Другой" pressed />);
+  expect(next.getAttribute("aria-pressed")).toBe("true");
+  view.rerender(<MarkerText text="" />);
+  const empty = screen.getByRole("button");
+  empty.focus();
+  expect(document.activeElement).toBe(empty);
+});

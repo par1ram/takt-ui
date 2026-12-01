@@ -3,9 +3,11 @@
 import {
   memo,
   useCallback,
+  useEffect,
   useId,
   useLayoutEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 import { Activity, ChevronLeft, ChevronRight } from "lucide-react";
@@ -60,6 +62,31 @@ const example: LatencySample[] = [
   p95,
 }));
 const config = { latency: { color: "var(--primary)" } };
+
+type LatencySeries = "p50" | "p95";
+
+function seriesSlot(series: LatencySeries) {
+  switch (series) {
+    case "p50":
+      return 0;
+    case "p95":
+      return 1;
+    default: {
+      const unexpected: never = series;
+      void unexpected;
+      return 1;
+    }
+  }
+}
+
+function samplesKey(samples: LatencySample[]) {
+  return samples
+    .map(
+      (sample) =>
+        sample.label + "\0" + String(sample.p50) + "\0" + String(sample.p95),
+    )
+    .join("\n");
+}
 
 type Reading =
   | { kind: "missing" }
@@ -173,27 +200,27 @@ function TraceCursor({
   if (!plot) return null;
   return (
     <g aria-hidden pointerEvents="none">
-      <motion.line
-        x1={x}
-        x2={x}
-        y1={plot.y}
-        y2={plot.y + plot.height}
-        stroke="var(--muted-foreground)"
-        strokeOpacity={0.45}
-        strokeDasharray="2 4"
-      />
-      <motion.g style={{ opacity: reduced ? 1 : visibility }}>
-        <motion.g style={{ opacity }}>
-          <motion.circle
-            cx={x}
-            cy={y}
-            r={9}
-            fill="var(--primary)"
-            fillOpacity={0.14}
-          />
-          <motion.circle
-            cx={x}
-            cy={y}
+      <motion.g
+        style={{
+          x,
+          opacity: reduced ? 1 : visibility,
+          transformBox: "view-box",
+        }}
+      >
+        <line
+          x1={0}
+          x2={0}
+          y1={plot.y}
+          y2={plot.y + plot.height}
+          stroke="var(--muted-foreground)"
+          strokeOpacity={0.45}
+          strokeDasharray="2 4"
+        />
+        <motion.g style={{ y, opacity, transformBox: "view-box" }}>
+          <circle cx={0} cy={0} r={9} fill="var(--primary)" fillOpacity={0.14} />
+          <circle
+            cx={0}
+            cy={0}
             r={4}
             fill="var(--primary)"
             stroke="var(--card)"
@@ -301,11 +328,13 @@ const LatencyPlot = memo(function LatencyPlot({
           strokeLinecap="round"
           activeDot={false}
           dot={
-            showDots && {
-              r: 2,
-              fill: "var(--color-latency)",
-              strokeWidth: 0,
-            }
+            showDots
+              ? {
+                  r: 2,
+                  fill: "var(--color-latency)",
+                  strokeWidth: 0,
+                }
+              : false
           }
           isAnimationActive={!reduce}
           animationDuration={620}
@@ -333,21 +362,35 @@ export function LatencyChart({
   unit = "мс",
   className,
   loading = false,
+  error,
   index: indexProp,
   onIndexChange,
+  series: seriesProp,
+  defaultSeries = "p95",
+  onSeriesChange,
 }: {
   samples?: LatencySample[];
   title?: string;
   unit?: string;
   className?: string;
   loading?: boolean;
+  error?: string;
   index?: number;
   onIndexChange?: (index: number) => void;
+  series?: LatencySeries;
+  defaultSeries?: LatencySeries;
+  onSeriesChange?: (series: LatencySeries) => void;
 }) {
-  const [series, setSeries] = useState<"p50" | "p95">("p95");
+  const sourceKey = samplesKey(samples);
+  const [seenSamples, setSeenSamples] = useState(sourceKey);
+  const [internalSeries, setInternalSeries] = useState<LatencySeries>(defaultSeries);
   const [uncontrolled, setUncontrolled] = useState<number | null>(null);
-  const reduce = useReducedMotion();
-  const pill = "latency-pill" + useId().replace(/:/g, "");
+  if (seenSamples !== sourceKey) {
+    setSeenSamples(sourceKey);
+    setUncontrolled(null);
+  }
+  const series = seriesProp ?? internalSeries;
+  const failure = typeof error === "string" ? error.trim() : "";
   const data = useMemo(
     () =>
       samples.map((sample, sampleIndex) => {
@@ -370,8 +413,10 @@ export function LatencyChart({
           data.length - 1,
           Math.max(0, indexProp ?? uncontrolled ?? data.length - 1),
         );
-  const sample = data[index];
+  const sample = failure.length > 0 || loading ? undefined : data[index];
   const target = useMotionValue(Math.max(0, index));
+  const emptyRef = useRef<HTMLParagraphElement>(null);
+  const hadSamples = useRef(false);
   const select = useCallback(
     (next: number) => {
       if (data.length === 0) return;
@@ -381,60 +426,94 @@ export function LatencyChart({
     },
     [data.length, indexProp, onIndexChange],
   );
+  function selectSeries(next: LatencySeries) {
+    if (next === series) return;
+    if (seriesProp === undefined) setInternalSeries(next);
+    onSeriesChange?.(next);
+  }
   useLayoutEffect(() => {
     if (index >= 0) target.set(index);
   }, [index, target]);
+  useEffect(() => {
+    if (
+      failure.length === 0 &&
+      !loading &&
+      data.length === 0 &&
+      hadSamples.current
+    ) {
+      emptyRef.current?.focus({ preventScroll: true });
+    }
+    hadSamples.current = data.length > 0;
+  }, [data.length, failure, loading]);
+  const reading = sample ? readingText(sample.reading[series]) : "";
   return (
     <Card
-      aria-busy={loading}
+      aria-busy={loading && failure.length === 0}
       className={cn("w-full min-w-0 gap-0 p-4 text-left sm:p-5", className)}
     >
       <header className="flex items-center justify-between gap-2">
         <h3 className="flex items-center gap-2 text-sm font-semibold">
-          <Activity size={16} className="text-primary" />
+          <Activity aria-hidden size={16} className="text-primary" />
           {title}
         </h3>
         <div
-          className="flex rounded-full border bg-muted/55 p-0.5"
+          className="relative flex rounded-full border bg-muted/55 p-0.5"
           role="group"
           aria-label="Перцентиль"
         >
+          <span aria-hidden className="pointer-events-none absolute inset-0.5">
+            <span
+              aria-hidden
+              className="absolute inset-y-0 left-0 w-1/2 rounded-[inherit] bg-card shadow-sm motion-safe:transition-transform motion-reduce:transition-none"
+              style={{ transform: "translateX(" + seriesSlot(series) * 100 + "%)" }}
+            />
+          </span>
           {(["p50", "p95"] as const).map((key) => (
             <button
               key={key}
               type="button"
               aria-pressed={series === key}
-              onClick={() => setSeries(key)}
-              className="relative isolate rounded-full px-2 py-1 font-mono text-[10px] font-semibold uppercase text-muted-foreground aria-pressed:text-primary"
+              onClick={() => selectSeries(key)}
+              className="relative flex-1 rounded-full px-2 py-1 font-mono text-[10px] font-semibold uppercase text-muted-foreground aria-pressed:text-primary"
             >
-              {series === key && (
-                <motion.span
-                  aria-hidden
-                  layoutId={pill}
-                  transition={
-                    reduce
-                      ? { duration: 0 }
-                      : { type: "spring", stiffness: 340, damping: 29 }
-                  }
-                  className="absolute inset-0 -z-10 rounded-full bg-card shadow-sm"
-                />
-              )}
               {key}
             </button>
           ))}
         </div>
       </header>
-      {loading ? (
-        <p className="py-8 text-sm text-muted-foreground" role="status">
+      {failure.length > 0 ? (
+        <p
+          tabIndex={0}
+          role="alert"
+          className="py-8 text-sm text-muted-foreground outline-none"
+        >
+          {failure}
+        </p>
+      ) : loading ? (
+        <p
+          tabIndex={0}
+          role="status"
+          className="py-8 text-sm text-muted-foreground outline-none"
+        >
           Загрузка измерений
         </p>
       ) : !sample ? (
-        <p className="py-8 text-sm text-muted-foreground">Пока нет измерений</p>
+        <p
+          ref={emptyRef}
+          tabIndex={0}
+          role="status"
+          className="py-8 text-sm text-muted-foreground outline-none"
+        >
+          Пока нет измерений
+        </p>
       ) : (
         <>
           <div className="mt-4 flex items-baseline gap-1.5">
-            <output className="text-4xl font-semibold tracking-tight tabular-nums">
-              <MetricReading value={readingText(sample.reading[series])} />
+            <output
+              className="text-4xl font-semibold tracking-tight tabular-nums"
+              aria-label={title + " " + series + " " + reading + " " + unit}
+            >
+              <MetricReading value={reading} />
             </output>
             <span className="text-sm text-muted-foreground">{unit}</span>
           </div>
@@ -460,7 +539,7 @@ export function LatencyChart({
                 disabled={index <= 0}
                 onClick={() => select(index - 1)}
               >
-                <ChevronLeft />
+                <ChevronLeft aria-hidden />
               </Button>
               <Button
                 size="icon-xs"
@@ -469,7 +548,7 @@ export function LatencyChart({
                 disabled={index === data.length - 1}
                 onClick={() => select(index + 1)}
               >
-                <ChevronRight />
+                <ChevronRight aria-hidden />
               </Button>
             </div>
           </div>

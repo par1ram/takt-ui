@@ -1,6 +1,6 @@
 "use client";
 import { cn } from "@/lib/utils";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Minus, Plus } from "lucide-react";
 
 function clampNumber(value: number, lo: number, hi: number) {
@@ -65,10 +65,11 @@ function Digit({
 }
 export function FlipCounter({
   className,
-  value,
+  value: valueProp,
   defaultValue = 12,
   min = 0,
   max = 99,
+  disabled = false,
   onValueChange,
 }: {
   className?: string;
@@ -76,20 +77,22 @@ export function FlipCounter({
   defaultValue?: number;
   min?: number;
   max?: number;
+  disabled?: boolean;
   onValueChange?: (value: number) => void;
 }) {
+  const valueId = useId();
   const lo = Math.min(min, max);
   const hi = Math.max(min, max);
   const [count, setCount] = useState(() =>
     clampNumber(defaultValue, Math.min(min, max), Math.max(min, max)),
   );
-  const shown = clampNumber(value ?? count, lo, hi);
+  const shown = clampNumber(valueProp ?? count, lo, hi);
   const [before, setBefore] = useState(shown);
   const [prevShown, setPrevShown] = useState(shown);
   const [bounds, setBounds] = useState({ lo, hi });
   if (bounds.lo !== lo || bounds.hi !== hi) {
     setBounds({ lo, hi });
-    if (value === undefined) {
+    if (valueProp === undefined) {
       const next = clampNumber(count, lo, hi);
       if (next !== count) setCount(next);
     }
@@ -98,10 +101,12 @@ export function FlipCounter({
     setBefore(prevShown);
     setPrevShown(shown);
   }
+  const locked = disabled || (shown <= lo && shown >= hi);
   function step(delta: number) {
+    if (disabled) return;
     const next = clampNumber(shown + delta, lo, hi);
     if (next === shown) return;
-    if (value === undefined) setCount(next);
+    if (valueProp === undefined) setCount(next);
     onValueChange?.(next);
   }
   const digits = digitsOf(shown);
@@ -111,7 +116,8 @@ export function FlipCounter({
   return (
     <div
       role="group"
-      aria-label="Счётчик"
+      aria-labelledby={valueId}
+      tabIndex={locked ? 0 : undefined}
       onKeyDown={(event) => {
         if (event.key === "ArrowUp" || event.key === "ArrowDown") {
           event.preventDefault();
@@ -124,13 +130,15 @@ export function FlipCounter({
         type="button"
         className={control}
         aria-label="Уменьшить"
-        disabled={shown <= lo}
+        disabled={disabled || shown <= lo}
         onClick={() => step(-1)}
       >
         <Minus size={16} />
       </button>
       <output aria-live="polite">
-        <span className="sr-only">{shown}</span>
+        <span id={valueId} className="sr-only">
+          {shown}
+        </span>
         <span
           aria-hidden
           className="flex gap-[3px] rounded-xl border border-black/30 bg-[#191a1d] p-[4px] shadow-[0_9px_16px_-8px_#0007]"
@@ -149,7 +157,7 @@ export function FlipCounter({
         type="button"
         className={control}
         aria-label="Увеличить"
-        disabled={shown >= hi}
+        disabled={disabled || shown >= hi}
         onClick={() => step(1)}
       >
         <Plus size={16} />

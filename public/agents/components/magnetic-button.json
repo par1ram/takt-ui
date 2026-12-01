@@ -27,6 +27,11 @@
         "required": false,
         "default": "\"Pull me\""
       },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
+      },
       "onClick": {
         "type": "(() => void) | undefined",
         "required": false

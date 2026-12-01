@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { Grid2X2 } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { Card } from "@/components/ui/card";
@@ -145,6 +145,8 @@ export function CohortRetention({
   title = "Удержание по когортам",
   periodLabel = "Неделя",
   locale = "ru-RU",
+  value: valueProp,
+  defaultValue,
   onSelect,
   className,
 }: {
@@ -152,16 +154,31 @@ export function CohortRetention({
   title?: string;
   periodLabel?: string;
   locale?: string;
+  value?: { id: string; period: number };
+  defaultValue?: { id: string; period: number };
   onSelect?: (id: string, period: number) => void;
   className?: string;
 }) {
-  const [selected, setSelected] = useState<{ id: string; period: number }>();
+  const cohortsKey = cohorts
+    .map(
+      (cohort) =>
+        cohort.id + "\0" + cohort.size + "\0" + cohort.retained.join(","),
+    )
+    .join("\n");
+  const [seen, setSeen] = useState(cohortsKey);
+  const [internal, setInternal] = useState(defaultValue);
   const grid = useRef<HTMLTableElement>(null);
+  const empty = useRef<HTMLDivElement>(null);
   const moveFocus = useRef(false);
+  const inside = useRef(false);
   // null is "not known yet". Treating it as reduced would hold the first
   // frame at the hidden pose for people who did not ask for reduced motion.
   const reduce = useReducedMotion() === true;
-  const indicator = useId();
+  if (seen !== cohortsKey) {
+    setSeen(cohortsKey);
+    setInternal(defaultValue);
+  }
+  const value = valueProp ?? internal;
   const percent = new Intl.NumberFormat(locale, {
     style: "percent",
     maximumFractionDigits: 0,
@@ -170,26 +187,31 @@ export function CohortRetention({
     (max, c) => Math.max(max, c.retained.length),
     0,
   );
-  const requested = cohorts.find((c) => c.id === selected?.id);
+  const requested = cohorts.find((c) => c.id === value?.id);
   const hasSelection =
     requested &&
-    selected &&
-    observed(requested.retained[selected.period], requested.size);
+    value &&
+    observed(requested.retained[value.period], requested.size);
   const row = hasSelection
     ? requested
     : cohorts.find((c) => c.retained.some((v) => observed(v, c.size)));
-  const period = hasSelection
-    ? selected.period
-    : (row?.retained.findLastIndex((v) => observed(v, row.size)) ?? -1);
+  const period =
+    hasSelection && value
+      ? value.period
+      : (row?.retained.findLastIndex((v) => observed(v, row.size)) ?? -1);
   const count = row?.retained[period];
   useLayoutEffect(() => {
-    if (!moveFocus.current) return;
-    moveFocus.current = false;
-    grid.current?.querySelector<HTMLElement>("[aria-pressed='true']")?.focus();
-  }, [row?.id, period]);
+    if (moveFocus.current) {
+      moveFocus.current = false;
+      grid.current?.querySelector<HTMLElement>("[aria-pressed='true']")?.focus();
+      return;
+    }
+    if (row || !inside.current) return;
+    empty.current?.focus();
+  }, [row, period]);
   function choose(id: string, nextPeriod: number, focus: boolean) {
     if (focus) moveFocus.current = true;
-    setSelected({ id, period: nextPeriod });
+    if (valueProp === undefined) setInternal({ id, period: nextPeriod });
     onSelect?.(id, nextPeriod);
   }
   function onGridKey(event: ReactKeyboardEvent<HTMLTableElement>) {
@@ -203,13 +225,30 @@ export function CohortRetention({
   return (
     <Card
       className={cn("w-full min-w-0 gap-0 p-4 text-left sm:p-5", className)}
+      onFocusCapture={() => {
+        inside.current = true;
+      }}
+      onBlurCapture={(event) => {
+        const next = event.relatedTarget;
+        if (next instanceof Node && event.currentTarget.contains(next)) return;
+        if (!row) return;
+        inside.current = false;
+      }}
     >
       <h3 className="flex items-center gap-2 text-sm font-semibold">
         <Grid2X2 size={16} />
         {title}
       </h3>
       {!periods || !row ? (
-        <p className="py-8 text-sm text-muted-foreground">Нет наблюдений</p>
+        <div
+          ref={empty}
+          role="grid"
+          tabIndex={0}
+          aria-label={title}
+          className="py-8 text-sm text-muted-foreground outline-none"
+        >
+          <p role="status">Нет наблюдений</p>
+        </div>
       ) : (
         <>
           <div className="mt-4 flex items-baseline gap-2">
@@ -223,7 +262,7 @@ export function CohortRetention({
           <p className="mt-1 text-xs text-muted-foreground">
             {row.label} · {count} / {row.size}
           </p>
-          <motion.div layoutScroll className="mt-3 overflow-x-auto p-1">
+          <div className="mt-3 overflow-x-auto p-1">
             <motion.table
               ref={grid}
               initial="hidden"
@@ -250,18 +289,12 @@ export function CohortRetention({
                     >
                       <span className="sr-only">{periodLabel} </span>
                       {i}
-                      {period === i && (
-                        <motion.span
+                      {period === i ? (
+                        <span
                           aria-hidden
-                          layoutId={indicator + "-week"}
-                          transition={
-                            reduce
-                              ? { duration: 0 }
-                              : { type: "spring", stiffness: 320, damping: 31 }
-                          }
-                          className="absolute inset-x-1/4 bottom-0 h-0.5 rounded-full bg-primary/55"
+                          className="absolute inset-x-1/4 bottom-0 h-0.5 origin-center rounded-full bg-primary/55 motion-safe:animate-in motion-safe:zoom-in-0"
                         />
-                      )}
+                      ) : null}
                     </th>
                   ))}
                 </tr>
@@ -331,22 +364,12 @@ export function CohortRetention({
                                 : "var(--card-foreground)",
                             }}
                           >
-                            {active && (
-                              <motion.span
+                            {active ? (
+                              <span
                                 aria-hidden
-                                layoutId={indicator + "-cell"}
-                                transition={
-                                  reduce
-                                    ? { duration: 0 }
-                                    : {
-                                        type: "spring",
-                                        stiffness: 310,
-                                        damping: 30,
-                                      }
-                                }
-                                className="pointer-events-none absolute -inset-0.5 rounded-[inherit] border-2 border-primary shadow-[inset_0_0_0_1px_var(--card)]"
+                                className="pointer-events-none absolute -inset-0.5 rounded-[inherit] border-2 border-primary shadow-[inset_0_0_0_1px_var(--card)] motion-safe:animate-in motion-safe:zoom-in-95"
                               />
-                            )}
+                            ) : null}
                             {percent.format(ratio)}
                           </motion.button>
                         </td>
@@ -356,9 +379,10 @@ export function CohortRetention({
                 ))}
               </tbody>
             </motion.table>
-          </motion.div>
+          </div>
           <div className="mt-3 flex items-center gap-2 border-t pt-2 text-[11px] text-muted-foreground">
-            <span aria-hidden>—</span>Нет наблюдения
+            <span>—</span>
+            <span>Нет наблюдения</span>
           </div>
         </>
       )}

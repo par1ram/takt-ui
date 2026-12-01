@@ -46,12 +46,29 @@
         "required": false,
         "default": "false"
       },
+      "error": {
+        "type": "string | undefined",
+        "required": false
+      },
       "index": {
         "type": "number | undefined",
         "required": false
       },
       "onIndexChange": {
         "type": "((index: number) => void) | undefined",
+        "required": false
+      },
+      "series": {
+        "type": "LatencySeries | undefined",
+        "required": false
+      },
+      "defaultSeries": {
+        "type": "LatencySeries | undefined",
+        "required": false,
+        "default": "\"p95\""
+      },
+      "onSeriesChange": {
+        "type": "((series: LatencySeries) => void) | undefined",
         "required": false
       }
     }
@@ -62,11 +79,12 @@
   "page": "/ru/components/latency-chart",
   "example": "import { LatencyChart } from \"@/components/ui/latency-chart\";\n\nexport default function Example() {\n  return <LatencyChart title=\"API latency\" unit=\"ms\" samples={[{ label: \"10:00\", p50: 18, p95: 42 }, { label: \"10:05\", p50: 20, p95: null }]} />;\n}",
   "models": {
-    "LatencySample": "type LatencySample = {\n  label: string;\n  p50: number | null;\n  p95: number | null;\n};"
+    "LatencySample": "type LatencySample = {\n  label: string;\n  p50: number | null;\n  p95: number | null;\n};",
+    "LatencySeries": "type LatencySeries = \"p50\" | \"p95\";"
   },
   "behavior": "Передайте samples в хронологическом порядке. null означает отсутствие замера, а 0 отображается как измеренное значение.",
   "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed, role=\"status\".",
-  "motion": "Подсветка едет через layoutId. При prefers-reduced-motion переход убирается, действие остаётся.",
+  "motion": "Подсветка переезжает трансформацией и не двигает раскладку. При prefers-reduced-motion переход убирается, действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/conversion-funnel.json",

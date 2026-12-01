@@ -31,3 +31,18 @@ test("without an index the button advances the word itself", () => {
   fireEvent.click(screen.getByRole("button"));
   expect(screen.getByText("бета")).toBeTruthy();
 });
+
+test("an empty word list stays focusable and a replaced list starts at the first word", () => {
+  const view = render(<DynamicText words={[]} prefix="Создавай" />);
+  const empty = screen.getByRole("button", { name: /Создавай/ });
+  expect(empty.textContent).toContain("Нет данных");
+  empty.focus();
+  expect(document.activeElement).toBe(empty);
+  view.rerender(<DynamicText words={["раз", "два", "три"]} prefix="Создавай" />);
+  fireEvent.click(screen.getByRole("button"));
+  expect(screen.getByText("два")).toBeTruthy();
+  view.rerender(<DynamicText words={["альфа", "бета"]} prefix="Создавай" />);
+  expect(screen.getByRole("button").textContent).toContain("альфа");
+  fireEvent.click(screen.getByRole("button"));
+  expect(screen.getByRole("button").textContent).toContain("бета");
+});

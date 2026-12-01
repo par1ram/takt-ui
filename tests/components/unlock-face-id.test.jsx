@@ -72,6 +72,41 @@ test("the demo timer still reaches success when the scan is not cancelled", () =
   }
 });
 
+test("onScan marks success only after the promise resolves", async () => {
+  const timers = captureScanTimer();
+  const pending = Promise.withResolvers();
+  const done = mock();
+  try {
+    render(<UnlockFaceId onDemoComplete={done} onScan={() => pending.promise} />);
+    fireEvent.click(screen.getByRole("button", { name: /Начать сканирование/ }));
+    expect(screen.getByText("Сканирование…")).toBeTruthy();
+    expect(screen.queryByText(/Готово/)).toBeNull();
+    expect(timers.pending.length).toBe(0);
+    await act(async () => pending.resolve());
+    expect(screen.getByText(/Готово/)).toBeTruthy();
+    expect(done).toHaveBeenCalledTimes(1);
+  } finally {
+    timers.restore();
+  }
+});
+
+test("a rejected scan shows the error and a late resolve does not unlock", async () => {
+  const rejected = Promise.withResolvers();
+  const late = Promise.withResolvers();
+  const view = render(<UnlockFaceId onScan={() => rejected.promise} />);
+  fireEvent.click(screen.getByRole("button", { name: /Начать сканирование/ }));
+  await act(async () => rejected.reject(new Error("no")));
+  expect(screen.getByText("Лицо не распознано")).toBeTruthy();
+  expect(screen.queryByText(/Готово/)).toBeNull();
+  view.rerender(<UnlockFaceId onScan={() => late.promise} />);
+  fireEvent.click(screen.getByRole("button", { name: /Повторить сканирование/ }));
+  fireEvent.click(screen.getByRole("button", { name: "Отмена" }));
+  await act(async () => late.resolve());
+  expect(screen.queryByText(/Готово/)).toBeNull();
+  expect(screen.getByText("Бриф проекта.fig")).toBeTruthy();
+  expect(screen.getByRole("button", { name: /Начать сканирование/ })).toBeTruthy();
+});
+
 test("controlled scanning reports cancellation and stays put", () => {
   const cancel = mock();
   render(<UnlockFaceId status="scanning" onCancel={cancel} />);

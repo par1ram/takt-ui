@@ -49,3 +49,44 @@ test("a linked lesson shows its excerpt and a plain lesson reveals it on open", 
   fireEvent.click(screen.getByRole("button", { name: "Открыть урок" }));
   expect(screen.getByRole("status").textContent).toContain("Якоря строки");
 });
+
+test("a new lesson list clears the local choice and an empty list stays focusable", () => {
+  const changed = mock();
+  const view = render(<LessonOutline items={items} title="Курс" onCurrentChange={changed} />);
+  expect(screen.getByRole("navigation", { name: "Курс" })).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: /Второй/ }));
+  expect(changed.mock.calls).toEqual([["b"]]);
+  expect(screen.getByRole("button", { name: /Второй/ }).getAttribute("aria-current")).toBe(
+    "step",
+  );
+  view.rerender(
+    <LessonOutline
+      title="Курс"
+      onCurrentChange={changed}
+      items={[
+        { id: "z", title: "Новый" },
+        { id: "b", title: "Второй", complete: true },
+      ]}
+    />,
+  );
+  expect(screen.getByRole("button", { name: /Новый/ }).getAttribute("aria-current")).toBe(
+    "step",
+  );
+  view.rerender(
+    <LessonOutline
+      title="Курс"
+      items={[
+        { id: "a", title: "Первый" },
+        { id: "a", title: "Копия" },
+      ]}
+    />,
+  );
+  expect(screen.getAllByRole("button", { name: /Первый/ }).length).toBe(1);
+  expect(screen.queryByText("Копия")).toBeNull();
+  view.rerender(<LessonOutline title="Курс" items={[]} />);
+  const empty = screen.getByRole("status");
+  expect(empty.textContent).toContain("Нет данных");
+  expect(empty.tabIndex).toBe(0);
+  expect(screen.queryByRole("button", { name: "Открыть урок" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Открыть урок" })).toBeNull();
+});

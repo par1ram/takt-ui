@@ -42,3 +42,40 @@ test("labels come from props and a late clipboard result does not replace the ne
   expect(screen.queryByRole("button", { name: "Failed" })).toBeNull();
   expect(screen.queryByText("Скопировано")).toBeNull();
 });
+
+test("a clipboard failure stays on the error label and a new text clears a stale result", async () => {
+  const write = mock()
+    .mockRejectedValueOnce(new Error("denied"))
+    .mockImplementationOnce(() => new Promise(() => {}));
+  const copied = mock();
+  Object.defineProperty(navigator, "clipboard", {
+    configurable: true,
+    value: { writeText: write },
+  });
+  const view = render(
+    <CopyButton text="alpha" label="Copy" copiedLabel="Copied" errorLabel="Failed" onCopy={copied} />,
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Copy" }));
+  await act(async () => {});
+  expect(copied).not.toHaveBeenCalled();
+  expect(screen.getByRole("button", { name: "Failed" })).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: "Failed" }));
+  view.rerender(
+    <CopyButton text="beta" label="Copy" copiedLabel="Copied" errorLabel="Failed" onCopy={copied} />,
+  );
+  await act(async () => {});
+  expect(screen.getByRole("button", { name: "Copy" })).toBeTruthy();
+  expect(screen.queryByRole("button", { name: "Copied" })).toBeNull();
+  expect(write.mock.calls[1]).toEqual(["alpha"]);
+});
+
+test("a disabled button does not write to the clipboard", () => {
+  const write = mock();
+  Object.defineProperty(navigator, "clipboard", {
+    configurable: true,
+    value: { writeText: write },
+  });
+  render(<CopyButton disabled text="alpha" label="Copy" />);
+  fireEvent.click(screen.getByRole("button", { name: "Copy" }));
+  expect(write).not.toHaveBeenCalled();
+});

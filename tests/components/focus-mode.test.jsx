@@ -29,6 +29,32 @@ test("zero minutes does not start a one-second session", () => {
   expect(screen.getByRole("timer", { hidden: true }).textContent).toBe("0:00");
 });
 
+test("an empty stack stays focusable and keeps its status", () => {
+  render(<FocusMode notifications={[]} />);
+  const status = screen.getByRole("status");
+  expect(status.textContent).toContain("Новых уведомлений нет");
+  status.focus();
+  expect(document.activeElement).toBe(status);
+  expect(screen.getByRole("button", { name: "Фокус" }).getAttribute("aria-pressed")).toBe(
+    "false",
+  );
+});
+
+test("active stays off until the owner turns the session on", () => {
+  const changed = mock();
+  const view = render(<FocusMode minutes={25} active={false} onChange={changed} />);
+  fireEvent.click(screen.getByRole("button", { name: "Фокус" }));
+  expect(changed.mock.calls).toEqual([[true]]);
+  expect(screen.getByRole("button", { name: "Фокус" }).getAttribute("aria-pressed")).toBe(
+    "false",
+  );
+  view.rerender(<FocusMode minutes={25} active={true} onChange={changed} />);
+  expect(screen.getByRole("button", { name: "Фокус" }).getAttribute("aria-pressed")).toBe(
+    "true",
+  );
+  expect(screen.getByRole("timer").textContent).toBe("25:00");
+});
+
 test("a positive session reports its full duration", () => {
   const changed = mock();
   render(<FocusMode minutes={25} onChange={changed} />);

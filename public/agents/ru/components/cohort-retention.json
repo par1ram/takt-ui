@@ -39,6 +39,14 @@
         "required": false,
         "default": "\"ru-RU\""
       },
+      "value": {
+        "type": "{ id: string; period: number; } | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "{ id: string; period: number; } | undefined",
+        "required": false
+      },
       "onSelect": {
         "type": "((id: string, period: number) => void) | undefined",
         "required": false
@@ -49,7 +57,7 @@
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "ru",
   "task": "Показать возвращаемость участников по когортам и периодам.",
   "page": "/ru/components/cohort-retention",
@@ -59,7 +67,7 @@
   },
   "behavior": "size задаёт размер когорты. В retained передайте число вернувшихся по каждому периоду. null обозначает будущий или неизмеренный период.",
   "a11y": "С клавиатуры: ArrowLeft, ArrowRight, ArrowUp, ArrowDown, Home, End. В разметке: aria-pressed.",
-  "motion": "Подсветка едет через layoutId. При prefers-reduced-motion переход убирается, действие остаётся.",
+  "motion": "Подсветка переезжает трансформацией и не двигает раскладку. При prefers-reduced-motion переход убирается, действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/conversion-funnel.json",

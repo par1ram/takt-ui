@@ -25,18 +25,32 @@
         "required": false,
         "default": "[\"PDF\", \"SVG\"]"
       },
+      "value": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "view": {
+        "type": "MenuView | undefined",
+        "required": false
+      },
       "onChoose": {
         "type": "((format: string) => void) | undefined",
+        "required": false
+      },
+      "onViewChange": {
+        "type": "((view: MenuView) => void) | undefined",
         "required": false
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "ru",
   "task": "Меню с вложенным разделом и выбранным форматом.",
   "page": "/ru/components/dynamic-menu",
   "example": "import { DynamicMenu } from \"@/components/ui/dynamic-menu\";\n\nexport default function Example() {\n  return <DynamicMenu formats={[\"PNG\", \"WebP\"]} />;\n}",
-  "models": {},
+  "models": {
+    "MenuView": "type MenuView = \"closed\" | \"root\" | \"more\";"
+  },
   "behavior": "Передайте форматы в formats и подключите экспорт через onChoose. Обработчик получает название формата.",
   "a11y": "С клавиатуры: Escape. В разметке: aria-expanded.",
   "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",

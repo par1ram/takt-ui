@@ -25,6 +25,24 @@ test("value stays with the owner and the score leaves with the password", () => 
 test("without value the field keeps what was typed", () => {
   render(<PasswordStrength defaultValue="" />);
   const input = screen.getByLabelText("Пароль");
+  const hint = document.getElementById(input.getAttribute("aria-describedby"));
+  expect(hint.textContent).toBe("8 символов · Заглавная буква · Цифра · Спецсимвол");
+  expect(hint.textContent).not.toContain("Осталось:");
   fireEvent.change(input, { target: { value: "a1" } });
   expect(input.value).toBe("a1");
+});
+
+test("disabled blocks typing and an error is not a passing score", () => {
+  const change = mock();
+  render(<PasswordStrength value="Abcdef1!" disabled error="Ошибка" onChange={change} />);
+  const input = screen.getByLabelText("Пароль");
+  expect(input.disabled).toBe(true);
+  expect(input.getAttribute("aria-invalid")).toBe("true");
+  fireEvent.change(input, { target: { value: "other" } });
+  expect(change).not.toHaveBeenCalled();
+  expect(screen.getByRole("alert").textContent).toBe("Ошибка");
+  expect(screen.queryByText("Все критерии выполнены")).toBeNull();
+  const meter = screen.getByRole("meter");
+  expect(meter.getAttribute("aria-valuenow")).toBe("0");
+  expect(meter.getAttribute("aria-valuemax")).toBe("4");
 });

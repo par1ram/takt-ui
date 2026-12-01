@@ -31,3 +31,19 @@ test("a controlled like waits for the owner's count", () => {
     "false",
   );
 });
+
+test("a non-finite count is visible as not-a-number and a disabled control does not toggle", () => {
+  const change = mock();
+  const view = render(<LikeBurst likes={Number.NaN} onChange={change} />);
+  const invalid = screen.getByRole("button", { name: "Нравится, не число" });
+  expect(invalid.textContent).toContain("не число");
+  fireEvent.click(invalid);
+  expect(change.mock.calls).toEqual([[true]]);
+  view.unmount();
+  render(<LikeBurst likes={2} disabled onChange={change} />);
+  const locked = screen.getByRole("button", { name: "Нравится, 2" });
+  expect(locked.disabled).toBe(true);
+  fireEvent.click(locked);
+  expect(change).toHaveBeenCalledTimes(1);
+  expect(locked.getAttribute("aria-pressed")).toBe("false");
+});

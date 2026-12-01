@@ -30,7 +30,13 @@ export function Scrubber({
   onChange?: (frame: number) => void;
 }) {
   const max = upperBound(frames);
+  const [cap, setCap] = useState(max);
   const [internal, setInternal] = useState(defaultValue);
+  if (cap !== max) {
+    const nextCap = Math.min(cap, max);
+    setCap(max);
+    if (value === undefined) setInternal((current) => clampFrame(current, nextCap));
+  }
   const requested = value ?? internal;
   const frame = clampFrame(requested, max);
   const notified = useRef<number | null>(null);
@@ -63,13 +69,19 @@ export function Scrubber({
             "repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 8px)",
         }}
       >
-        <i
-          className="absolute -top-1 h-9 w-[2px] -translate-x-1/2 rounded bg-primary before:absolute before:-left-1 before:h-2 before:w-2.5 before:rounded-sm before:bg-primary"
-          style={{ left: (frame / Math.max(1, max)) * 100 + "%" }}
-        />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-y-0 left-0 w-full"
+          style={{
+            transform:
+              "translateX(" + (frame / Math.max(1, max)) * 100 + "%)",
+          }}
+        >
+          <i className="absolute -top-1 left-0 h-9 w-[2px] -translate-x-1/2 rounded bg-primary before:absolute before:-left-1 before:h-2 before:w-2.5 before:rounded-sm before:bg-primary" />
+        </span>
         <input
           className="absolute inset-0 w-full cursor-ew-resize opacity-0"
-          aria-label="Кадр"
+          aria-label={"Кадр " + frame + " / " + max}
           type="range"
           min={0}
           max={max}

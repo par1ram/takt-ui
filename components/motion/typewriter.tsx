@@ -6,9 +6,18 @@ import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
+const promptLabel = "Напечатать:";
+
+function prefersReducedMotion() {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia(reducedMotionQuery).matches
+  );
+}
 
 function usePrefersReducedMotion() {
-  const [reduced, setReduced] = useState(false);
+  const [reduced, setReduced] = useState(prefersReducedMotion);
   useEffect(() => {
     const media = window.matchMedia(reducedMotionQuery);
     const sync = () => {
@@ -51,7 +60,7 @@ export function Typewriter({
   const doneRun = useRef(0);
   useEffect(() => {
     onCompleteRef.current = onComplete;
-  });
+  }, [onComplete]);
 
   useEffect(() => {
     const total = Array.from(text).length;
@@ -63,8 +72,7 @@ export function Typewriter({
       return;
     }
     const previous = Array.from(text)[length - 1] ?? "";
-    const delay =
-      Math.max(12, interval) * (/[.,!?…]/.test(previous) ? 3 : 1);
+    const delay = Math.max(12, interval) * (/[.,!?…]/.test(previous) ? 3 : 1);
     const timer = setTimeout(() => {
       setProgress((current) =>
         current.text === text && current.run === run
@@ -75,10 +83,10 @@ export function Typewriter({
     return () => clearTimeout(timer);
   }, [reduced, length, text, interval, run]);
 
+  const typed = chars.slice(0, shown).join("");
   return (
     <button
       type="button"
-      aria-label={"Напечатать: " + text}
       className={cn(
         "w-56 rounded-xl border border-foreground/10 bg-card px-3 py-3 text-left font-mono text-sm font-medium text-card-foreground shadow-sm",
         className,
@@ -91,11 +99,21 @@ export function Typewriter({
         }));
       }}
     >
-      <span aria-hidden>
-        <i className="mr-2 text-muted-foreground not-italic">›</i>
-        {chars.slice(0, shown).join("")}
-        <i className="ml-0.5 inline-block h-[1em] w-px align-[-.1em] bg-current motion-safe:animate-pulse" />
-      </span>
+      {chars.length === 0 ? (
+        <span role="status">{promptLabel}</span>
+      ) : (
+        <>
+          <span className="sr-only">{promptLabel}</span>{" "}
+          <span aria-hidden>
+            <i className="mr-2 text-muted-foreground not-italic">›</i>
+          </span>
+          <span>{typed}</span>
+          <i
+            aria-hidden
+            className="ml-0.5 inline-block h-[1em] w-px align-[-.1em] bg-current motion-safe:animate-pulse"
+          />
+        </>
+      )}
     </button>
   );
 }

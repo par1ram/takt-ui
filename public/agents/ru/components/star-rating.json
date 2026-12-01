@@ -32,6 +32,11 @@
       "onChange": {
         "type": "((value: number) => void) | undefined",
         "required": false
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
       }
     }
   ],

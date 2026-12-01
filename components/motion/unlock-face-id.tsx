@@ -3,7 +3,7 @@
 // Full license text: https://github.com/par1ram/takt-ui/blob/main/THIRD_PARTY_NOTICES.md
 "use client";
 
-import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { FileText, LockKeyhole, LockKeyholeOpen } from "lucide-react";
 import { panel } from "@/lib/takt-surface";
@@ -18,16 +18,51 @@ const corners = [
 ];
 const face = ["M22 25v4", "M42 25v4", "M32 25v10l-3 1", "M24 40q8 7 16 0"];
 
-function scanCaption(phase: ScanState, controlled: boolean) {
+const defaults = {
+  idle: "Начать сканирование",
+  scanning: "Сканирование…",
+  done: "Готово · Закрыть доступ",
+  granted: "Доступ открыт",
+  retry: "Повторить сканирование",
+  file: "Бриф проекта.fig",
+  locked: "Закрытый файл",
+  unrecognized: "Лицо не распознано",
+  cancel: "Отмена",
+};
+
+function readable(text: string, fallback: string) {
+  return text.trim() ? text : fallback;
+}
+
+function isPromise(value: unknown): value is Promise<void> {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "then" in value &&
+    typeof value.then === "function"
+  );
+}
+
+function scanCaption(
+  phase: ScanState,
+  controlled: boolean,
+  labels: {
+    idle: string;
+    scanning: string;
+    done: string;
+    granted: string;
+    retry: string;
+  },
+) {
   switch (phase) {
     case "idle":
-      return "Начать сканирование";
+      return labels.idle;
     case "scanning":
-      return "Сканирование…";
+      return labels.scanning;
     case "success":
-      return controlled ? "Доступ открыт" : "Готово · Закрыть доступ";
+      return controlled ? labels.granted : labels.done;
     case "error":
-      return "Повторить сканирование";
+      return labels.retry;
     default: {
       const unreachable: never = phase;
       return unreachable;
@@ -35,15 +70,18 @@ function scanCaption(phase: ScanState, controlled: boolean) {
   }
 }
 
-function fileCaption(phase: ScanState) {
+function fileCaption(
+  phase: ScanState,
+  labels: { granted: string; unrecognized: string; locked: string },
+) {
   switch (phase) {
     case "success":
-      return "Доступ открыт";
+      return labels.granted;
     case "error":
-      return "Лицо не распознано";
+      return labels.unrecognized;
     case "idle":
     case "scanning":
-      return "Закрытый файл";
+      return labels.locked;
     default: {
       const unreachable: never = phase;
       return unreachable;
@@ -57,50 +95,130 @@ export function UnlockFaceId({
   status,
   onScan,
   onCancel,
+  fileName = defaults.file,
+  idleLabel = defaults.idle,
+  scanningLabel = defaults.scanning,
+  doneLabel = defaults.done,
+  grantedLabel = defaults.granted,
+  retryLabel = defaults.retry,
+  lockedLabel = defaults.locked,
+  unrecognizedLabel = defaults.unrecognized,
+  cancelLabel = defaults.cancel,
 }: {
   className?: string;
   onDemoComplete?: () => void;
   status?: ScanState;
-  onScan?: () => void;
+  onScan?: () => void | Promise<void>;
   onCancel?: () => void;
+  fileName?: string;
+  idleLabel?: string;
+  scanningLabel?: string;
+  doneLabel?: string;
+  grantedLabel?: string;
+  retryLabel?: string;
+  lockedLabel?: string;
+  unrecognizedLabel?: string;
+  cancelLabel?: string;
 }) {
+  const labels = {
+    idle: readable(idleLabel, defaults.idle),
+    scanning: readable(scanningLabel, defaults.scanning),
+    done: readable(doneLabel, defaults.done),
+    granted: readable(grantedLabel, defaults.granted),
+    retry: readable(retryLabel, defaults.retry),
+    locked: readable(lockedLabel, defaults.locked),
+    unrecognized: readable(unrecognizedLabel, defaults.unrecognized),
+    cancel: readable(cancelLabel, defaults.cancel),
+    file: readable(fileName, defaults.file),
+  };
   const [demo, setDemo] = useState<ScanState>("idle");
   const phase = status ?? demo;
   const scanning = phase === "scanning";
   const unlocked = phase === "success";
-  const caption = scanCaption(phase, status !== undefined);
+  const caption = scanCaption(phase, status !== undefined, labels);
   const reduced = useReducedMotion();
   const attempt = useRef(0);
-  const complete = useEffectEvent(() => onDemoComplete?.());
+  const promised = useRef(false);
+  const wasScanning = useRef(false);
+  const mainButton = useRef<HTMLButtonElement>(null);
+  const cancelButton = useRef<HTMLButtonElement>(null);
+  const onDemoCompleteRef = useRef(onDemoComplete);
   useEffect(() => {
-    if (status !== undefined || demo !== "scanning") return;
+    onDemoCompleteRef.current = onDemoComplete;
+  }, [onDemoComplete]);
+  useEffect(() => {
+    if (status !== undefined || demo !== "scanning" || promised.current)
+      return;
     const current = attempt.current;
     const timer = setTimeout(() => {
       if (attempt.current !== current) return;
       setDemo("success");
-      complete();
+      onDemoCompleteRef.current?.();
     }, 1800);
     return () => clearTimeout(timer);
   }, [demo, status]);
+  useEffect(() => {
+    const active = document.activeElement;
+    const lost =
+      active === mainButton.current ||
+      active === cancelButton.current ||
+      active === document.body;
+    if (scanning && !wasScanning.current && lost) cancelButton.current?.focus();
+    if (!scanning && wasScanning.current && lost) mainButton.current?.focus();
+    wasScanning.current = scanning;
+  }, [scanning]);
+  function finishDemo(next: ScanState) {
+    promised.current = false;
+    if (status !== undefined) return;
+    setDemo(next);
+    if (next === "success") onDemoCompleteRef.current?.();
+  }
+  function beginScan() {
+    if (unlocked) {
+      if (status === undefined) setDemo("idle");
+      return;
+    }
+    if (scanning) return;
+    let result: void | Promise<void>;
+    try {
+      result = onScan?.();
+    } catch {
+      finishDemo("error");
+      return;
+    }
+    if (isPromise(result)) {
+      const current = attempt.current + 1;
+      attempt.current = current;
+      promised.current = true;
+      if (status === undefined) setDemo("scanning");
+      void result.then(
+        () => {
+          if (attempt.current !== current) return;
+          finishDemo("success");
+        },
+        () => {
+          if (attempt.current !== current) return;
+          finishDemo("error");
+        },
+      );
+      return;
+    }
+    promised.current = false;
+    if (status === undefined) setDemo("scanning");
+  }
   function cancelScan() {
     attempt.current += 1;
+    promised.current = false;
     if (status === undefined) setDemo("idle");
     onCancel?.();
   }
   return (
     <section className={cn(panel, "w-[246px] max-w-full", className)}>
       <button
+        ref={mainButton}
         type="button"
-        aria-label={"Face ID " + caption}
         disabled={scanning || (status !== undefined && unlocked)}
-        onClick={() => {
-          if (unlocked) {
-            setDemo("idle");
-            return;
-          }
-          if (status === undefined) setDemo("scanning");
-          onScan?.();
-        }}
+        onClick={beginScan}
         className="flex w-full items-center gap-3 rounded-xl text-left disabled:cursor-default"
       >
         <span
@@ -158,14 +276,14 @@ export function UnlockFaceId({
               ))
             )}
           </svg>
-          {scanning && !reduced && (
+          {scanning && reduced !== true ? (
             <motion.span
               initial={{ y: 0, opacity: 0 }}
               animate={{ y: [0, 42, 0], opacity: [0, 1, 0] }}
               transition={{ duration: 1.5, ease: "easeInOut" }}
-              className="absolute inset-x-2 top-3 h-2 border-b border-emerald-200 bg-linear-to-b from-transparent to-emerald-300/35"
+              className="absolute inset-x-2 top-3 h-2 border-b border-emerald-200 bg-linear-to-b from-transparent to-emerald-300/35 motion-reduce:hidden"
             />
-          )}
+          ) : null}
         </span>
         <span className="grid gap-1">
           <strong className="text-base leading-5 tracking-tight">
@@ -181,11 +299,12 @@ export function UnlockFaceId({
       </button>
       {scanning ? (
         <button
+          ref={cancelButton}
           type="button"
           className="mt-3 text-xs font-medium text-muted-foreground"
           onClick={cancelScan}
         >
-          Отмена
+          {labels.cancel}
         </button>
       ) : null}
       <div className="mt-4 flex items-center gap-2.5 border-t pt-3">
@@ -203,10 +322,10 @@ export function UnlockFaceId({
             )}
             aria-hidden={!unlocked}
           >
-            Бриф проекта.fig
+            {labels.file}
           </span>
           <span className="text-[10px] text-muted-foreground">
-            {fileCaption(phase)}
+            {fileCaption(phase, labels)}
           </span>
         </span>
         {unlocked ? (

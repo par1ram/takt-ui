@@ -1,6 +1,6 @@
 "use client";
 
-import { type CSSProperties, useId, useState } from "react";
+import { type CSSProperties, useId, useLayoutEffect, useRef, useState } from "react";
 import { ListFilter } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { Card } from "@/components/ui/card";
@@ -22,7 +22,7 @@ export function ConversionFunnel({
   stages = example,
   title = "Воронка обучения",
   locale = "ru-RU",
-  value,
+  value: valueProp,
   defaultValue,
   onSelect,
   className,
@@ -35,15 +35,25 @@ export function ConversionFunnel({
   onSelect?: (id: string) => void;
   className?: string;
 }) {
-  const [picked, setPicked] = useState(defaultValue);
-  const selected = value ?? picked;
+  const stagesKey = stages
+    .map((stage) => stage.id + "\0" + stage.label + "\0" + stage.count)
+    .join("\n");
+  const [seen, setSeen] = useState(stagesKey);
+  const [internal, setInternal] = useState(defaultValue);
+  const empty = useRef<HTMLParagraphElement>(null);
+  const invalidList = useRef<HTMLUListElement>(null);
+  const inside = useRef(false);
   // null is "not known yet". Treating it as reduced would freeze the first
   // frame at scale 0 for people who did not ask for reduced motion.
   const reduce = useReducedMotion() === true;
-  const highlight = useId();
-  const tip = useId();
+  const titleId = useId();
+  if (seen !== stagesKey) {
+    setSeen(stagesKey);
+    setInternal(defaultValue);
+  }
+  const value = valueProp ?? internal;
   const selectable = stages.filter((stage) => validCount(stage.count));
-  const requested = selectable.findIndex((stage) => stage.id === selected);
+  const requested = selectable.findIndex((stage) => stage.id === value);
   const current = requested >= 0 ? selectable[requested] : selectable.at(-1);
   const position = current
     ? stages.findIndex((stage) => stage.id === current.id)
@@ -69,23 +79,46 @@ export function ConversionFunnel({
       ? percent.format(last.count / first.count)
       : "—";
   function choose(id: string) {
-    if (value === undefined) setPicked(id);
+    if (valueProp === undefined) setInternal(id);
     onSelect?.(id);
   }
+  useLayoutEffect(() => {
+    if (current || !inside.current) return;
+    (stages.length === 0 ? empty.current : invalidList.current)?.focus();
+  }, [current, stages.length]);
   return (
     <Card
       className={cn("w-full min-w-0 gap-0 p-4 text-left sm:p-5", className)}
+      onFocusCapture={() => {
+        inside.current = true;
+      }}
+      onBlurCapture={(event) => {
+        const next = event.relatedTarget;
+        if (next instanceof Node && event.currentTarget.contains(next)) return;
+        if (!current) return;
+        inside.current = false;
+      }}
     >
-      <h3 className="flex items-center gap-2 text-sm font-semibold">
+      <h3 id={titleId} className="flex items-center gap-2 text-sm font-semibold">
         <ListFilter size={16} />
         {title}
       </h3>
       {stages.length === 0 ? (
-        <p className="py-8 text-sm text-muted-foreground">
+        <p
+          ref={empty}
+          tabIndex={0}
+          role="status"
+          className="py-8 text-sm text-muted-foreground outline-none"
+        >
           Нет данных по этапам
         </p>
       ) : !current ? (
-        <ul className="mt-4 grid gap-2 text-sm">
+        <ul
+          ref={invalidList}
+          tabIndex={0}
+          role="status"
+          className="mt-4 grid gap-2 text-sm outline-none"
+        >
           {stages.map((stage) => (
             <li key={stage.id}>
               {stage.label}
@@ -106,8 +139,8 @@ export function ConversionFunnel({
             whileInView="shown"
             viewport={{ once: true }}
             role="group"
-            aria-label="Этапы воронки"
-            className="mt-3 grid gap-0.5"
+            aria-labelledby={titleId}
+            className="relative mt-3 grid gap-0.5"
           >
             {stages.map((stage, i) => {
               if (!validCount(stage.count)) {
@@ -135,18 +168,12 @@ export function ConversionFunnel({
                   onClick={() => choose(stage.id)}
                   className="group relative isolate rounded-lg px-1.5 py-1.5 text-left hover:bg-muted/60 focus-visible:outline-offset-0"
                 >
-                  {stage.id === current.id && (
-                    <motion.span
+                  {stage.id === current.id ? (
+                    <span
                       aria-hidden
-                      layoutId={highlight}
-                      transition={
-                        reduce
-                          ? { duration: 0 }
-                          : { type: "spring", stiffness: 440, damping: 38 }
-                      }
-                      className="absolute inset-0 -z-10 rounded-lg bg-muted/70"
+                      className="absolute inset-0 -z-10 rounded-lg bg-muted/70 motion-safe:animate-in motion-safe:fade-in"
                     />
-                  )}
+                  ) : null}
                   <span className="mb-1 flex items-baseline justify-between gap-2 text-xs">
                     <span>{stage.label}</span>
                     <span className="font-mono tabular-nums">
@@ -172,42 +199,32 @@ export function ConversionFunnel({
                       style={{ "--stage-ratio": fraction } as CSSProperties}
                       className="block h-full origin-left rounded-full motion-reduce:transform-[scaleX(var(--stage-ratio))]! bg-primary/50 group-aria-pressed:bg-primary"
                     />
-                    {loss > 0 && (
-                      <motion.span
+                    {loss > 0 ? (
+                      <span
                         aria-hidden
-                        initial={false}
-                        animate={{ scaleX: active ? 1 : 0 }}
-                        transition={
-                          reduce
-                            ? { duration: 0 }
-                            : { duration: 0.34, ease: [0.2, 0.75, 0.2, 1] }
-                        }
-                        className="absolute inset-y-0 origin-left rounded-r-full text-primary/35"
+                        data-loss=""
+                        className="absolute inset-y-0 left-0 w-full origin-left rounded-r-full text-primary/35 motion-safe:transition-transform"
                         style={{
-                          left: fraction * 100 + "%",
-                          width: loss * 100 + "%",
+                          transform: `translateX(${fraction * 100}%) scaleX(${active ? loss : 0})`,
                           backgroundImage:
                             "repeating-linear-gradient(120deg, transparent 0 2px, currentColor 2px 3px)",
                         }}
                       />
-                    )}
-                    {active && (
+                    ) : null}
+                    {fraction > 0 ? (
                       <span
-                        className="absolute inset-y-0 w-0"
-                        style={{ left: fraction * 100 + "%" }}
+                        aria-hidden
+                        className="pointer-events-none absolute inset-y-0 left-0 w-full origin-left"
+                        style={{ transform: `scaleX(${fraction})` }}
                       >
-                        <motion.span
-                          aria-hidden
-                          layoutId={tip}
-                          transition={
-                            reduce
-                              ? { duration: 0 }
-                              : { type: "spring", stiffness: 285, damping: 30 }
-                          }
-                          className="absolute -inset-y-0.5 -left-0.5 w-1 rounded-full bg-primary ring-1 ring-card"
-                        />
+                        {active ? (
+                          <span
+                            className="absolute -inset-y-0.5 right-0 w-1 origin-right rounded-full bg-primary ring-1 ring-card"
+                            style={{ transform: `scaleX(${1 / fraction})` }}
+                          />
+                        ) : null}
                       </span>
-                    )}
+                    ) : null}
                   </span>
                 </button>
               );

@@ -1,5 +1,5 @@
 import "@happy-dom/global-registrator/register";
-import { afterEach, expect, test } from "bun:test";
+import { afterEach, expect, mock, test } from "bun:test";
 const { cleanup, fireEvent, render, screen } = await import("@testing-library/react/pure");
 import { GlassLens } from "../../components/motion/glass-lens";
 
@@ -34,5 +34,21 @@ test("the lens starts from the same placement formula and keeps a custom label",
   fireEvent.click(button);
   expect(screen.getByRole("button", { name: "Орбита" })).toBeTruthy();
   expect(screen.queryByText("Линза ×3")).toBeNull();
+  expectPaint(button, 3);
+  expect(lens.style.transform).toContain("translate(");
+  expect(lens.style.left).toBe("");
+  expect(lens.style.top).toBe("");
+});
+
+test("zoomed stays with the owner", () => {
+  const changed = mock();
+  const view = render(<GlassLens zoomed={false} onZoomedChange={changed} />);
+  const button = screen.getByRole("button", { name: "Линза ×2" });
+  fireEvent.click(button);
+  expect(changed.mock.calls).toEqual([[true]]);
+  expect(button.getAttribute("aria-pressed")).toBe("false");
+  expectPaint(button, 2);
+  view.rerender(<GlassLens zoomed onZoomedChange={changed} />);
+  expect(button.getAttribute("aria-pressed")).toBe("true");
   expectPaint(button, 3);
 });

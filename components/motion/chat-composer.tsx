@@ -6,8 +6,27 @@ import { ArrowUp, Check } from "lucide-react";
 import { useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 
+type ComposerStatus = "idle" | "sending" | "sent" | "error";
+
+function statusText(status: ComposerStatus, busy: boolean) {
+  switch (status) {
+    case "sent":
+      return "Отправлено";
+    case "error":
+      return "Ошибка отправки. Попробуйте ещё раз.";
+    case "sending":
+      return "Отправка…";
+    case "idle":
+      return busy ? "Отправка…" : "Shift + Enter · новая строка";
+    default: {
+      const exhaustive: never = status;
+      return exhaustive;
+    }
+  }
+}
+
 export function ChatComposer({
-  value,
+  value: valueProp,
   onChange,
   onSend,
   placeholder = "Написать сообщение",
@@ -21,25 +40,25 @@ export function ChatComposer({
   onSend?: (text: string) => void | Promise<void>;
   placeholder?: string;
 }) {
-  const [draft, setDraft] = useState("");
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
-    "idle",
-  );
+  const [internal, setInternal] = useState("");
+  const [status, setStatus] = useState<ComposerStatus>("idle");
   const sending = useRef(false);
   const input = useRef<HTMLTextAreaElement>(null);
   const errorId = useId();
-  const text = value ?? draft;
+  const fieldId = useId();
+  const labelId = useId();
+  const value = valueProp ?? internal;
   const busy = pending || status === "sending";
   function update(next: string) {
-    if (value === undefined) setDraft(next);
+    if (valueProp === undefined) setInternal(next);
     onChange?.(next);
   }
   async function submit() {
-    if (!text.trim() || busy || sending.current) return;
+    if (!value.trim() || busy || sending.current) return;
     sending.current = true;
     setStatus("sending");
     try {
-      await onSend?.(text.trim());
+      await onSend?.(value.trim());
       update("");
       setStatus("sent");
     } catch {
@@ -56,18 +75,22 @@ export function ChatComposer({
       }}
       className={cn(
         "w-full min-w-0 rounded-xl border bg-background p-2.5 text-left shadow-xs has-[textarea:focus-visible]:border-ring has-[textarea:focus-visible]:ring-2 has-[textarea:focus-visible]:ring-ring/55 forced-colors:has-[textarea:focus-visible]:outline-2",
-        status === "error" && "border-destructive",
+        status === "error" ? "border-destructive" : undefined,
         className,
       )}
     >
+      <label id={labelId} htmlFor={fieldId} className="sr-only">
+        {placeholder}
+      </label>
       <textarea
         ref={input}
+        id={fieldId}
         rows={2}
-        aria-label={placeholder}
+        aria-labelledby={labelId}
         aria-invalid={status === "error" ? true : undefined}
         aria-errormessage={status === "error" ? errorId : undefined}
         placeholder={placeholder}
-        value={text}
+        value={value}
         readOnly={busy}
         onChange={(event) => {
           update(event.target.value);
@@ -92,28 +115,19 @@ export function ChatComposer({
           role="status"
           className="flex items-center gap-1 px-1 text-[11px] text-muted-foreground"
         >
-          {status === "sent" ? (
-            <>
-              <Check size={13} />
-              Отправлено
-            </>
-          ) : status === "error" ? (
-            "Ошибка отправки. Попробуйте ещё раз."
-          ) : busy ? (
-            "Отправка…"
-          ) : (
-            "Shift + Enter · новая строка"
-          )}
+          {status === "sent" ? <Check size={13} /> : null}
+          {statusText(status, busy)}
         </span>
         <Button
           type="submit"
           size="icon"
           aria-label="Отправить сообщение"
-          disabled={!text.trim() || busy}
+          disabled={!value.trim() || busy}
           className="rounded-full motion-safe:active:scale-90"
           onClick={() => input.current?.focus({ preventScroll: true })}
         >
           <ArrowUp />
+          <span className="sr-only">Отправить сообщение</span>
         </Button>
       </div>
     </form>

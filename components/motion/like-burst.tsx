@@ -3,17 +3,26 @@ import { cn } from "@/lib/utils";
 import { useState } from "react";
 import { Heart } from "lucide-react";
 
+function shownCount(likes: number, active: boolean, included: boolean) {
+  const total = likes + Number(active) - Number(included);
+  if (typeof likes !== "number" || !Number.isFinite(likes) || !Number.isFinite(total))
+    return "не число";
+  return String(Math.max(0, total));
+}
+
 export function LikeBurst({
   className,
   likes = 24,
   liked,
   defaultLiked = false,
+  disabled = false,
   onChange,
 }: {
   className?: string;
   likes?: number;
   liked?: boolean;
   defaultLiked?: boolean;
+  disabled?: boolean;
   onChange?: (liked: boolean) => void;
 }) {
   const [uncontrolled, setUncontrolled] = useState(defaultLiked);
@@ -22,8 +31,9 @@ export function LikeBurst({
   // `likes` already includes this user when the owned flag is on.
   // Toggling only moves the total by the difference, so unliking cannot add a second copy.
   const included = liked ?? defaultLiked;
-  const total = Math.max(0, likes + Number(active) - Number(included));
+  const total = shownCount(likes, active, included);
   function toggle() {
+    if (disabled) return;
     const next = !active;
     if (liked === undefined) setUncontrolled(next);
     setRevision((value) => value + 1);
@@ -34,6 +44,7 @@ export function LikeBurst({
       type="button"
       aria-label={"Нравится, " + total}
       aria-pressed={active}
+      disabled={disabled}
       onClick={toggle}
       className={cn(
         "inline-flex h-12 items-center gap-2.5 rounded-full border border-foreground/10 bg-card px-5 text-card-foreground shadow-[0_3px_8px_#0001,inset_0_1px_0_#ffffff33]",

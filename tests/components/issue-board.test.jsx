@@ -69,6 +69,63 @@ test("a new task is created in the selected column rather than the hidden backlo
   expect(backlog.className).toContain("@min-[34rem]:block!");
 });
 
+test("a controlled list keeps the draft until the new issue arrives", () => {
+  const issues = [];
+  const changed = mock();
+  const view = render(<IssueBoard issues={issues} onIssuesChange={changed} />);
+  fireEvent.click(screen.getByRole("button", { name: "Добавить задачу" }));
+  fireEvent.change(screen.getByRole("textbox", { name: "Название задачи" }), {
+    target: { value: "Новая" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Создать" }));
+  expect(screen.getByRole("textbox", { name: "Название задачи" }).value).toBe(
+    "Новая",
+  );
+  expect(screen.queryByRole("button", { name: /Новая/ })).toBeNull();
+  expect(changed).toHaveBeenCalledTimes(1);
+  view.rerender(
+    <IssueBoard issues={changed.mock.calls[0][0]} onIssuesChange={changed} />,
+  );
+  expect(screen.queryByRole("textbox", { name: "Название задачи" })).toBeNull();
+  expect(screen.getByRole("button", { name: /Новая/ }).textContent).toContain(
+    "Новая",
+  );
+});
+
+test("arrow keys move a card and the lane stays with the owner", () => {
+  const changed = mock();
+  const issue = { ...good, title: "Good" };
+  const view = render(
+    <IssueBoard
+      issues={[issue]}
+      lane="backlog"
+      onLaneChange={changed}
+      pointsUnit="pt"
+    />,
+  );
+  expect(screen.getByText("1 pt")).toBeTruthy();
+  const card = screen.getByRole("button", { name: /Good/ });
+  fireEvent.keyDown(card, { key: "ArrowRight" });
+  expect(changed.mock.calls).toEqual([["active"]]);
+  expect(screen.getByRole("region", { name: "Очередь" }).textContent).toContain(
+    "Good",
+  );
+  view.rerender(
+    <IssueBoard
+      issues={[{ ...issue, status: "active" }]}
+      lane="active"
+      onLaneChange={changed}
+      pointsUnit="pt"
+    />,
+  );
+  expect(screen.getByRole("region", { name: "В работе" }).textContent).toContain(
+    "Good",
+  );
+  const empty = screen.getByRole("region", { name: "Очередь" });
+  expect(empty.textContent).toContain("Пока нет задач");
+  expect(empty.tabIndex).toBe(0);
+});
+
 test("an unknown field or value does not crash the property control", () => {
   const issue = { ...good, status: "nope" };
   const { rerender } = render(

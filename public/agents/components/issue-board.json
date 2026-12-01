@@ -33,6 +33,18 @@
         "type": "((issues: TrackerIssue[]) => void) | undefined",
         "required": false
       },
+      "onReject": {
+        "type": "((rejection: TrackerRejection) => void) | undefined",
+        "required": false
+      },
+      "statusLabels": {
+        "type": "Partial<Record<\"done\" | \"backlog\" | \"active\", string>> | undefined",
+        "required": false
+      },
+      "priorityLabels": {
+        "type": "Partial<Record<\"high\" | \"medium\" | \"low\", string>> | undefined",
+        "required": false
+      },
       "className": {
         "type": "string | undefined",
         "required": false
@@ -41,6 +53,24 @@
         "type": "string | undefined",
         "required": false,
         "default": "\"Issue board\""
+      },
+      "lane": {
+        "type": "\"done\" | \"backlog\" | \"active\" | undefined",
+        "required": false
+      },
+      "defaultLane": {
+        "type": "\"done\" | \"backlog\" | \"active\" | undefined",
+        "required": false,
+        "default": "\"backlog\""
+      },
+      "onLaneChange": {
+        "type": "((lane: IssueStatus) => void) | undefined",
+        "required": false
+      },
+      "pointsUnit": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"pt\""
       }
     }
   ],
@@ -52,11 +82,13 @@
   "models": {
     "TrackerIssue": "type TrackerIssue = {\n  id: string;\n  title: string;\n  status: IssueStatus;\n  priority: IssuePriority;\n  points: number;\n  cycleId?: string;\n};",
     "IssueStatus": "type IssueStatus = \"done\" | \"backlog\" | \"active\";",
-    "IssuePriority": "type IssuePriority = \"high\" | \"medium\" | \"low\";"
+    "IssuePriority": "type IssuePriority = \"high\" | \"medium\" | \"low\";",
+    "TrackerRejection": "type TrackerRejection = {\n  reason: TrackerDropReason;\n  text: string;\n  id: string;\n};",
+    "TrackerDropReason": "type TrackerDropReason =\n  | \"empty-id\"\n  | \"duplicate\"\n  | \"status\"\n  | \"priority\";"
   },
   "behavior": "Use defaultIssues for a local board. To synchronize with the table, give both the same issues array and onIssuesChange handler. Each issue needs a stable ID.",
   "a11y": "Keyboard: Escape. Markup: aria-pressed, aria-expanded.",
-  "motion": "The highlight moves with layoutId. With prefers-reduced-motion the transition is removed and the action still runs.",
+  "motion": "The highlight moves with a transform and does not move layout. With prefers-reduced-motion the transition is removed and the action still runs.",
   "parts": [],
   "related": [
     "/agents/components/issue-table.json",

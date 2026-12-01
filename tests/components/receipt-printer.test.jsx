@@ -25,6 +25,36 @@ test("a rejected payment is visible", async () => {
   expect(screen.getByRole("button", { name: "Повторить оплату" })).toBeTruthy();
 });
 
+test("locale formats the amount and the section uses the visible merchant", () => {
+  const { container } = render(
+    <ReceiptPrinter merchant="Studio" locale="en-US" order={order} />,
+  );
+  const button = screen.getByRole("button", { name: /Оплатить/ });
+  expect(button.textContent).toContain("5.00");
+  expect(button.textContent).not.toContain("5,00");
+  const section = container.querySelector("section");
+  expect(section.getAttribute("aria-label")).toBeNull();
+  const title = document.getElementById(section.getAttribute("aria-labelledby"));
+  expect(title.textContent).toContain("Studio");
+});
+
+test("the receipt is withheld until onPay resolves", async () => {
+  const pending = Promise.withResolvers();
+  render(<ReceiptPrinter order={order} onPay={() => pending.promise} />);
+  fireEvent.click(screen.getByRole("button", { name: /Оплатить/ }));
+  expect(screen.getByRole("status").textContent).toContain("Обрабатываем заказ");
+  expect(screen.queryByText(/OK-1/)).toBeNull();
+  await act(async () => {
+    pending.resolve({ orderId: "OK-1" });
+  });
+  expect(screen.queryByText(/OK-1/)).toBeNull();
+  expect(screen.getByRole("status").textContent).toContain("Обрабатываем заказ");
+  await act(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 40));
+  });
+  expect(screen.getByText(/OK-1/)).toBeTruthy();
+});
+
 test("cancel aborts onPay and ignores a late receipt", async () => {
   const pending = Promise.withResolvers();
   let signal;

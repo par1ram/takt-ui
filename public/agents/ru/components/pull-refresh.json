@@ -21,7 +21,7 @@
         "required": false
       },
       "onRefresh": {
-        "type": "(() => void | Promise<void>) | undefined",
+        "type": "((signal: AbortSignal) => void | Promise<void>) | undefined",
         "required": false
       },
       "items": {

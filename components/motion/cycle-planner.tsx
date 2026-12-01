@@ -1,5 +1,6 @@
 "use client";
 
+import { useId, useLayoutEffect, useRef } from "react";
 import { Check, Plus, Repeat2 } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { Card } from "@/components/ui/card";
@@ -26,11 +27,26 @@ export function CyclePlanner({
   const limit = points(capacity);
   const difference = limit - planned;
   const ratio = limit ? Math.min(planned / limit, 1) : 0;
+  const status =
+    difference < 0 ? "Сверх плана" : difference === 0 ? "План заполнен" : "Резерв";
+  const detail = difference === 0 ? "" : " · " + Math.abs(difference) + " pt";
+  const titleId = useId();
+  const group = useRef<HTMLDivElement>(null);
+  const held = useRef(false);
+  const count = available.length;
+  useLayoutEffect(() => {
+    const node = group.current;
+    if (!node || !held.current || count > 0) return;
+    if (node.contains(document.activeElement)) return;
+    node.focus();
+  }, [count]);
   return (
     <Card className={cn("w-full min-w-0 gap-0 p-3.5 text-left", className)}>
       <header className="mb-3 flex items-center gap-2">
         <Repeat2 size={16} />
-        <h3 className="flex-1 text-sm font-semibold">{title}</h3>
+        <h3 id={titleId} className="flex-1 text-sm font-semibold">
+          {title}
+        </h3>
         <span className="rounded-full border px-2 py-0.5 font-mono text-[10px]">
           #{cycleId}
         </span>
@@ -42,6 +58,7 @@ export function CyclePlanner({
               key={planned}
               initial={reduced ? false : { y: 3, opacity: 0.6 }}
               animate={{ y: 0, opacity: 1 }}
+              transition={reduced ? { duration: 0 } : undefined}
               className="text-3xl tracking-tight"
             >
               {planned}
@@ -49,12 +66,8 @@ export function CyclePlanner({
             <span className="text-xs text-muted-foreground">/ {limit} pt</span>
           </span>
           <span role="status" className="text-xs font-medium">
-            {difference < 0
-              ? "Сверх плана"
-              : difference === 0
-                ? "План заполнен"
-                : "Резерв"}
-            {difference !== 0 && <> · {Math.abs(difference)} pt</>}
+            {status}
+            {detail}
           </span>
         </div>
         <div
@@ -81,46 +94,61 @@ export function CyclePlanner({
         </div>
       </div>
       <div
+        ref={group}
+        tabIndex={count === 0 ? 0 : -1}
         className="mt-2 grid max-h-64 gap-px overflow-y-auto"
         role="group"
-        aria-label="Состав цикла"
+        aria-labelledby={titleId}
+        onFocus={() => {
+          held.current = true;
+        }}
+        onBlur={(event) => {
+          const next = event.relatedTarget;
+          if (!(next instanceof Node) || event.currentTarget.contains(next)) return;
+          held.current = false;
+        }}
       >
-        {available.map((row) => {
-          const assigned = row.cycleId === cycleId;
-          return (
-            <button
-              key={row.id}
-              type="button"
-              aria-pressed={assigned}
-              onClick={() =>
-                update(row.id, { cycleId: assigned ? undefined : cycleId })
-              }
-              className="group flex min-h-10 w-full items-center gap-2 rounded-lg px-1.5 py-1 text-left hover:bg-muted/55"
-            >
-              <span className="sr-only">{row.id} · </span>
-              <span className="grid size-5 shrink-0 place-items-center rounded-md border bg-card text-muted-foreground group-aria-pressed:border-primary/30 group-aria-pressed:bg-primary group-aria-pressed:text-primary-foreground">
-                <motion.span
-                  key={String(assigned)}
-                  initial={reduced ? false : { scale: 0.65, rotate: -25 }}
-                  animate={{ scale: 1, rotate: 0 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 23 }}
-                >
-                  {assigned ? <Check size={13} /> : <Plus size={13} />}
-                </motion.span>
-              </span>
-              <span className="min-w-0 flex-1 text-xs font-medium wrap-anywhere">
-                {row.title}
-              </span>
-              <span className="shrink-0 rounded border px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-muted-foreground">
-                {points(row.points)} pt
-              </span>
-            </button>
-          );
-        })}
-        {!available.length && (
+        {count === 0 ? (
           <p className="py-4 text-center text-xs text-muted-foreground">
             Нет задач для планирования
           </p>
+        ) : (
+          available.map((row) => {
+            const assigned = row.cycleId === cycleId;
+            return (
+              <button
+                key={row.id}
+                type="button"
+                aria-pressed={assigned}
+                onClick={() =>
+                  update(row.id, { cycleId: assigned ? undefined : cycleId })
+                }
+                className="group flex min-h-10 w-full items-center gap-2 rounded-lg px-1.5 py-1 text-left hover:bg-muted/55"
+              >
+                <span className="sr-only">{row.id} · </span>
+                <span className="grid size-5 shrink-0 place-items-center rounded-md border bg-card text-muted-foreground group-aria-pressed:border-primary/30 group-aria-pressed:bg-primary group-aria-pressed:text-primary-foreground">
+                  <motion.span
+                    key={String(assigned)}
+                    initial={reduced ? false : { scale: 0.65, rotate: -25 }}
+                    animate={{ scale: 1, rotate: 0 }}
+                    transition={
+                      reduced
+                        ? { duration: 0 }
+                        : { type: "spring", stiffness: 400, damping: 23 }
+                    }
+                  >
+                    {assigned ? <Check size={13} /> : <Plus size={13} />}
+                  </motion.span>
+                </span>
+                <span className="min-w-0 flex-1 text-xs font-medium wrap-anywhere">
+                  {row.title}
+                </span>
+                <span className="shrink-0 rounded border px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-muted-foreground">
+                  {points(row.points)} pt
+                </span>
+              </button>
+            );
+          })
         )}
       </div>
     </Card>

@@ -1,6 +1,6 @@
 import "@happy-dom/global-registrator/register";
 import { afterEach, expect, mock, test } from "bun:test";
-const { cleanup, fireEvent, render, screen } = await import(
+const { act, cleanup, fireEvent, render, screen } = await import(
   "@testing-library/react/pure"
 );
 import { BellButton } from "../../components/motion/bell-button";
@@ -42,6 +42,18 @@ test("defaultValue restores a saved subscription", () => {
   render(<BellButton defaultValue />);
   const button = screen.getByRole("button", { name: "Оповещения" });
   expect(button.getAttribute("aria-pressed")).toBe("true");
+  expect(button.querySelector("[aria-hidden]")).toBeTruthy();
   fireEvent.click(button);
+  expect(button.getAttribute("aria-pressed")).toBe("false");
+});
+
+test("a rejected change keeps the bell off", async () => {
+  const changed = mock(() => Promise.reject(new Error("offline")));
+  render(<BellButton onChange={changed} />);
+  const button = screen.getByRole("button", { name: "Оповещения" });
+  await act(async () => {
+    fireEvent.click(button);
+  });
+  expect(changed).toHaveBeenCalledTimes(1);
   expect(button.getAttribute("aria-pressed")).toBe("false");
 });

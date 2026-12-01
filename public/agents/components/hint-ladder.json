@@ -45,6 +45,31 @@
       "className": {
         "type": "string | undefined",
         "required": false
+      },
+      "title": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Hints\""
+      },
+      "emptyLabel": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"No hints\""
+      },
+      "revealLabel": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Reveal hint\""
+      },
+      "moreLabel": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Next hint\""
+      },
+      "hideLabel": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Hide hints\""
       }
     }
   ],

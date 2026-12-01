@@ -46,6 +46,14 @@
         "required": false,
         "default": "[\n  { input: \"UI-7\", expected: true },\n  { input: \"UI-X\", expected: false },\n  { input: \"7\", expected: false },\n  { input: \"UI-\", expected: false },\n  { input: \"UI-42\", expected: true },\n]"
       },
+      "value": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "onChange": {
+        "type": "((source: string) => void) | undefined",
+        "required": false
+      },
       "onExecute": {
         "type": "Runner | undefined",
         "required": false,
@@ -65,7 +73,7 @@
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "en",
   "task": "Edit an exercise, run a sample and investigate a failing test.",
   "page": "/components/code-exercise",

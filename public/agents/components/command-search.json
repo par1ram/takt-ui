@@ -31,8 +31,21 @@
         "required": false,
         "default": "\"Search project\""
       },
-      "onSearch": {
+      "value": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"\""
+      },
+      "onChange": {
         "type": "((query: string) => void) | undefined",
+        "required": false
+      },
+      "onSearch": {
+        "type": "((query: string) => void | Promise<void>) | undefined",
         "required": false
       },
       "shortcut": {
@@ -42,7 +55,7 @@
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "en",
   "task": "Submit a free-text query to application search.",
   "page": "/components/command-search",

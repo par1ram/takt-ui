@@ -27,3 +27,13 @@ test("a controlled value changes only when the owner adopts it", () => {
   view.rerender(<LetterLimit value="абв" limit={4} onChange={change} />);
   expect(input.value).toBe("абв");
 });
+
+test("reaching the limit announces the existing status and keeps the visible label", () => {
+  render(<LetterLimit limit={1} />);
+  const input = screen.getByRole("textbox", { name: "Заметка" });
+  fireEvent.change(input, { target: { value: "аб" } });
+  expect(input.value).toBe("а");
+  const status = screen.getByRole("status");
+  expect(status.textContent).toContain("Лимит достигнут");
+  expect(input.getAttribute("aria-describedby")).toBe(status.id);
+});

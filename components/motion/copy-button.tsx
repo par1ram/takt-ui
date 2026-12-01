@@ -2,7 +2,7 @@
 import { cn } from "@/lib/utils";
 import { action as surfaceAction } from "@/lib/takt-surface";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Copy, Check } from "lucide-react";
 
 type Phase = "idle" | "copied" | "error";
@@ -31,6 +31,7 @@ export function CopyButton({
   label = "Скопировать",
   copiedLabel = "Скопировано",
   errorLabel = "Копирование недоступно",
+  disabled = false,
   onCopy,
 }: {
   className?: string;
@@ -38,22 +39,29 @@ export function CopyButton({
   label?: string;
   copiedLabel?: string;
   errorLabel?: string;
+  disabled?: boolean;
   onCopy?: (text: string) => void | Promise<void>;
 }) {
   const [phase, setPhase] = useState<Phase>("idle");
+  const [pending, setPending] = useState(0);
+  const [trackedText, setTrackedText] = useState(text);
   const generation = useRef(0);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const onCopyRef = useRef(onCopy);
+  if (text !== trackedText) {
+    setTrackedText(text);
+    setPhase("idle");
+  }
   useEffect(() => {
     onCopyRef.current = onCopy;
   }, [onCopy]);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const current = generation;
     return () => {
       current.current += 1;
       clearTimeout(timer.current);
     };
-  }, []);
+  }, [text]);
   const message = caption(phase, {
     idle: label,
     copied: copiedLabel,
@@ -62,16 +70,23 @@ export function CopyButton({
   return (
     <button
       type="button"
+      disabled={disabled}
+      aria-busy={pending > 0}
       className={cn(surfaceAction, "min-w-36", className)}
       onClick={async () => {
+        if (disabled) return;
         const id = ++generation.current;
+        const snapshot = text;
         clearTimeout(timer.current);
+        setPending((count) => count + 1);
         let next: Phase = "copied";
         try {
-          await navigator.clipboard.writeText(text);
-          await onCopyRef.current?.(text);
+          await navigator.clipboard.writeText(snapshot);
+          await onCopyRef.current?.(snapshot);
         } catch {
           next = "error";
+        } finally {
+          setPending((count) => Math.max(0, count - 1));
         }
         if (generation.current !== id) return;
         setPhase(next);

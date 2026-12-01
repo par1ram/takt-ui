@@ -9,7 +9,7 @@ export function SpringSwitch({
   className,
   label = "Уведомления",
   defaultChecked = true,
-  checked,
+  checked: valueProp,
   disabled = false,
   onCheckedChange,
 }: {
@@ -21,19 +21,19 @@ export function SpringSwitch({
   onCheckedChange?: (value: boolean) => void;
 }) {
   const [internal, setInternal] = useState(defaultChecked);
-  const active = checked ?? internal;
+  const value = valueProp ?? internal;
   const reduced = useReducedMotion();
-  const Icon = active ? Bell : BellOff;
+  const Icon = value ? Bell : BellOff;
   return (
     <button
       type="button"
       role="switch"
-      aria-checked={active}
+      aria-checked={value}
       disabled={disabled}
       onClick={() => {
         if (disabled) return;
-        if (checked === undefined) setInternal((current) => !current);
-        onCheckedChange?.(!active);
+        if (valueProp === undefined) setInternal((current) => !current);
+        onCheckedChange?.(!value);
       }}
       className={cn(
         "inline-flex cursor-pointer items-center gap-3 rounded-[20px] border border-foreground/10 bg-card p-3 pr-4 text-sm font-medium text-card-foreground shadow-[0_8px_18px_-10px_#0005] disabled:cursor-default disabled:opacity-50",
@@ -48,12 +48,12 @@ export function SpringSwitch({
         aria-hidden
         className={
           "relative inline-flex h-6 w-10 rounded-full p-[3px] " +
-          (active ? "bg-primary" : "bg-muted-foreground/50")
+          (value ? "bg-primary" : "bg-muted-foreground/50")
         }
       >
         <motion.span
           initial={false}
-          animate={{ x: active ? 16 : 0 }}
+          animate={{ x: value ? 16 : 0 }}
           transition={
             reduced
               ? { duration: 0 }
@@ -63,11 +63,10 @@ export function SpringSwitch({
         >
           <i
             className={
-              "h-1.5 rounded-full " +
-              (active
-                ? "w-1 bg-primary"
-                : "w-1.5 border border-neutral-500")
+              "h-1.5 w-1.5 rounded-full " +
+              (value ? "bg-primary" : "border border-neutral-500")
             }
+            style={{ transform: value ? "scaleX(0.67)" : "scaleX(1)" }}
           />
         </motion.span>
       </span>

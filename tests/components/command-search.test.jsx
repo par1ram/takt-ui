@@ -24,4 +24,43 @@ test("search does not spring the width and ignores Enter during composition", as
   await act(async () => {});
   fireEvent.submit(form);
   expect(search.mock.calls).toEqual([["каталог"]]);
+  await act(async () => {});
+  expect(screen.getByRole("button", { name: /каталог/ })).toBeTruthy();
+  expect(form.className).not.toMatch(/transition|layoutId/);
+});
+
+test("a search result is shown only after onSearch resolves", async () => {
+  let resolve = () => {};
+  let reject = () => {};
+  const search = mock(
+    () =>
+      new Promise((done, fail) => {
+        resolve = done;
+        reject = fail;
+      }),
+  );
+  const changed = mock();
+  const view = render(
+    <CommandSearch value="" onChange={changed} onSearch={search} />,
+  );
+  fireEvent.click(screen.getByRole("button", { name: /Поиск/ }));
+  const input = screen.getByRole("textbox", { name: "Найти в проекте" });
+  fireEvent.submit(input.form);
+  expect(search).not.toHaveBeenCalled();
+  expect(screen.getByRole("textbox")).toBeTruthy();
+  fireEvent.change(input, { target: { value: "каталог" } });
+  expect(changed.mock.calls).toEqual([["каталог"]]);
+  expect(input.value).toBe("");
+  view.rerender(
+    <CommandSearch value="каталог" onChange={changed} onSearch={search} />,
+  );
+  fireEvent.submit(screen.getByRole("textbox").form);
+  expect(search.mock.calls).toEqual([["каталог"]]);
+  expect(screen.queryByRole("button", { name: /каталог/ })).toBeNull();
+  await act(async () => reject(new Error("offline")));
+  expect(screen.getByRole("status").textContent).toContain("Ошибка");
+  expect(screen.getByRole("textbox").value).toBe("каталог");
+  fireEvent.submit(screen.getByRole("textbox").form);
+  await act(async () => resolve());
+  expect(screen.getByRole("button", { name: /каталог/ })).toBeTruthy();
 });

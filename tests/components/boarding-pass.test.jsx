@@ -1,5 +1,5 @@
 import "@happy-dom/global-registrator/register";
-import { afterEach, expect, test } from "bun:test";
+import { afterEach, expect, mock, test } from "bun:test";
 const { cleanup, fireEvent, render, screen } = await import(
   "@testing-library/react/pure"
 );
@@ -31,4 +31,16 @@ test("the accessible name includes the flight and the visible details", () => {
   expect(pass.getAttribute("aria-expanded")).toBe("true");
   fireEvent.click(pass);
   expect(pass.getAttribute("aria-expanded")).toBe("false");
+});
+
+test("a controlled pass waits for the owner", () => {
+  const changed = mock();
+  const view = render(<BoardingPass open={false} onOpenChange={changed} />);
+  const pass = screen.getByRole("button", { name: /Посадочный талон/ });
+  fireEvent.click(pass);
+  expect(changed.mock.calls).toEqual([[true]]);
+  expect(pass.getAttribute("aria-expanded")).toBe("false");
+  view.rerender(<BoardingPass open onOpenChange={changed} />);
+  expect(pass.getAttribute("aria-expanded")).toBe("true");
+  expect(pass.getAttribute("aria-label")).toBeNull();
 });

@@ -35,6 +35,14 @@
         "type": "string | undefined",
         "required": false,
         "default": "orbitCover"
+      },
+      "back": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "onBackChange": {
+        "type": "((back: boolean) => void) | undefined",
+        "required": false
       }
     }
   ],

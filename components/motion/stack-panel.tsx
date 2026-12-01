@@ -147,6 +147,78 @@ function studioPages(
   };
 }
 
+function StackPageBody({
+  page,
+  onOpen,
+}: {
+  page: StackPage;
+  onOpen: (row: Row, label: HTMLElement) => void;
+}) {
+  const rows = page.rows ?? [];
+  return (
+    <div className="grid gap-2 p-2">
+      {rows.length > 0 ? (
+        <div className="divide-y divide-border/65 overflow-clip rounded-xl bg-muted/65">
+          {rows.map((row) => (
+            <button
+              key={row.id}
+              type="button"
+              data-entry={row.id}
+              aria-pressed={row.selected}
+              onClick={(event) => {
+                const label = event.currentTarget.querySelector("[data-label]");
+                if (!(label instanceof HTMLElement)) return;
+                onOpen(row, label);
+              }}
+              className="flex min-h-11 w-full items-center gap-2.5 px-3 text-left text-[13px] hover:bg-foreground/5 focus-visible:-outline-offset-2!"
+            >
+              {row.icon ? (
+                <span
+                  aria-hidden
+                  className="grid size-7 shrink-0 place-items-center rounded-[8px] border bg-card text-card-foreground shadow-xs [&>svg]:size-3.5"
+                >
+                  {row.icon}
+                </span>
+              ) : null}
+              <span
+                data-label
+                className="pointer-events-none min-w-0 flex-1 truncate font-medium"
+              >
+                {row.label}
+              </span>
+              {row.detail ? (
+                <span className="pointer-events-none max-w-[35%] truncate text-xs text-muted-foreground">
+                  {row.detail}
+                </span>
+              ) : null}
+              {row.to ? (
+                <ChevronRight
+                  size={13}
+                  aria-hidden
+                  className="shrink-0 text-muted-foreground"
+                />
+              ) : row.selected ? (
+                <Check size={15} aria-hidden />
+              ) : null}
+            </button>
+          ))}
+        </div>
+      ) : page.content == null ? (
+        <p
+          tabIndex={0}
+          role="status"
+          className="px-3 py-4 text-center text-xs text-muted-foreground"
+        >
+          Вариантов нет
+        </p>
+      ) : null}
+      {page.content != null ? (
+        <div className="rounded-xl bg-muted/55 p-2 text-sm">{page.content}</div>
+      ) : null}
+    </div>
+  );
+}
+
 export function StackPanel({
   className,
   title = "Библиотека",
@@ -174,9 +246,20 @@ export function StackPanel({
   );
   const custom = items !== undefined || !!renderPanel;
   const names = items ?? ["Проекты", "Архив"];
+  const sourceKey = pages ? Object.keys(pages).join("\0") : names.join("\0");
+  const [seenSource, setSeenSource] = useState(sourceKey);
+  let trailNow = trail;
+  let openersNow = openers;
+  if (seenSource !== sourceKey) {
+    trailNow = [];
+    openersNow = {};
+    setSeenSource(sourceKey);
+    setTrail([]);
+    setOpeners({});
+  }
   const stack = controlledPath
-    ? controlledPath.map((page) => ({ page, opener: openers[page] }))
-    : trail;
+    ? controlledPath.map((page) => ({ page, opener: openersNow[page] }))
+    : trailNow;
   function commit(next: Visit[]) {
     if (controlledPath === undefined) setTrail(next);
     else
@@ -257,16 +340,17 @@ export function StackPanel({
   function push(row: Row, label: HTMLElement) {
     if (popping.current) return;
     row.onSelect?.();
-    if (!row.to || !book[row.to]) return;
+    const target = row.to;
+    if (!target || !book[target]) return;
     const origin = label.getBoundingClientRect();
     x.jump(reduced ? 0 : width.get());
     flushSync(() =>
-      commit([...visits.slice(1), { page: row.to!, opener: row.id }]),
+      commit([...visits.slice(1), { page: target, opener: row.id }]),
     );
-    const target = heading.current;
-    if (target && !reduced) {
-      const dest = target.getBoundingClientRect();
-      target.animate(
+    const titleNode = heading.current;
+    if (titleNode && !reduced) {
+      const dest = titleNode.getBoundingClientRect();
+      titleNode.animate(
         [
           {
             transform:
@@ -309,62 +393,26 @@ export function StackPanel({
         )
         ?.focus({ preventScroll: true });
   }
-  function content(page: StackPage) {
+  const currentPage = book[top.page];
+  const underPage = previous ? book[previous.page] : undefined;
+  if (!currentPage) {
     return (
-      <div className="grid gap-2 p-2">
-        {!!page.rows?.length && (
-          <div className="divide-y divide-border/65 overflow-clip rounded-xl bg-muted/65">
-            {page.rows.map((row) => (
-              <button
-                key={row.id}
-                type="button"
-                data-entry={row.id}
-                aria-pressed={row.selected}
-                onClick={(e) =>
-                  push(row, e.currentTarget.querySelector("[data-label]")!)
-                }
-                className="flex min-h-11 w-full items-center gap-2.5 px-3 text-left text-[13px] hover:bg-foreground/5 focus-visible:-outline-offset-2!"
-              >
-                {row.icon && (
-                  <span
-                    aria-hidden
-                    className="grid size-7 shrink-0 place-items-center rounded-[8px] border bg-card text-card-foreground shadow-xs [&>svg]:size-3.5"
-                  >
-                    {row.icon}
-                  </span>
-                )}
-                <span
-                  data-label
-                  className="pointer-events-none min-w-0 flex-1 truncate font-medium"
-                >
-                  {row.label}
-                </span>
-                {row.detail && (
-                  <span className="pointer-events-none max-w-[35%] truncate text-xs text-muted-foreground">
-                    {row.detail}
-                  </span>
-                )}
-                {row.to ? (
-                  <ChevronRight
-                    size={13}
-                    className="shrink-0 text-muted-foreground"
-                  />
-                ) : row.selected ? (
-                  <Check size={15} />
-                ) : null}
-              </button>
-            ))}
-          </div>
+      <section
+        tabIndex={0}
+        className={cn(
+          "relative w-[286px] max-w-full overflow-hidden rounded-[19px] border bg-card text-card-foreground shadow-[0_6px_20px_-12px_#0005]",
+          className,
         )}
-        {page.content != null && (
-          <div className="rounded-xl bg-muted/55 p-2 text-sm">
-            {page.content}
-          </div>
-        )}
-      </div>
+      >
+        <p
+          role="status"
+          className="px-4 py-6 text-center text-sm text-muted-foreground"
+        >
+          Вариантов нет
+        </p>
+      </section>
     );
   }
-  if (!book[top.page]) return null;
   return (
     <section
       ref={panel}
@@ -387,39 +435,40 @@ export function StackPanel({
       }}
     >
       <header className="relative z-10 flex h-11 items-center justify-center border-b border-border/65 bg-card px-10">
-        {previous && (
+        {previous ? (
           <button
             ref={back}
             type="button"
-            aria-label="Назад"
             onClick={() => void pop()}
             className="absolute left-2 grid size-8 place-items-center rounded-full hover:bg-muted"
           >
-            <ChevronLeft size={17} />
+            <ChevronLeft aria-hidden size={17} />
+            <span className="sr-only">Назад</span>
           </button>
-        )}
+        ) : null}
         <h3
           ref={heading}
           className="truncate text-sm font-semibold tracking-tight"
         >
-          {book[top.page].title}
+          {currentPage.title}
         </h3>
       </header>
-      <motion.div
-        initial={false}
-        animate={{ height }}
-        transition={transition}
+      <div
+        data-stack-frame=""
+        style={{
+          height,
+          touchAction: previous ? "pan-y pinch-zoom" : undefined,
+        }}
         className="relative overflow-hidden"
         onPointerDown={(e) => {
           ignoreClick.current = false;
+          const hit = e.target instanceof Element ? e.target : null;
           if (
             !previous ||
             !e.isPrimary ||
             e.button !== 0 ||
             popping.current ||
-            (e.target as Element).closest(
-              "input,textarea,select,[contenteditable=true]",
-            )
+            hit?.closest("input,textarea,select,[contenteditable=true]")
           )
             return;
           gesture.current = {
@@ -464,26 +513,25 @@ export function StackPanel({
           if (gesture.current?.dragging) animate(x, 0, transition);
           gesture.current = null;
         }}
-        style={{ touchAction: previous ? "pan-y pinch-zoom" : undefined }}
       >
-        {previous && (
+        {underPage ? (
           <motion.div
             inert
             aria-hidden
             className="absolute inset-x-0 top-0 opacity-65"
             style={{ x: under }}
           >
-            {content(book[previous.page])}
+            <StackPageBody page={underPage} onOpen={push} />
           </motion.div>
-        )}
+        ) : null}
         <motion.div
           ref={body}
           style={{ x, touchAction: previous ? "pan-y pinch-zoom" : undefined }}
           className="relative max-h-44 overflow-y-auto bg-card"
         >
-          {content(book[top.page])}
+          <StackPageBody page={currentPage} onOpen={push} />
         </motion.div>
-      </motion.div>
+      </div>
     </section>
   );
 }

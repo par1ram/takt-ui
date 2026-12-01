@@ -8,10 +8,12 @@ import { Button } from "@/components/ui/button";
 export function MagneticButton({
   className,
   children = "Притянуть",
+  disabled = false,
   onClick,
 }: {
   className?: string;
   children?: ReactNode;
+  disabled?: boolean;
   onClick?: () => void;
 }) {
   const follower = useRef<HTMLDivElement>(null);
@@ -28,7 +30,7 @@ export function MagneticButton({
     <div
       className="relative inline-grid place-items-center p-4"
       onPointerMove={(event) => {
-        if (event.pointerType === "touch") return;
+        if (disabled || event.pointerType === "touch") return;
         const rect = event.currentTarget.getBoundingClientRect();
         move(
           (event.clientX - rect.left - rect.width / 2) * 0.32,
@@ -43,16 +45,18 @@ export function MagneticButton({
         ref={follower}
         className="relative transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transform-none! motion-reduce:transition-none"
       >
-        {pulse > 0 && (
+        {pulse > 0 ? (
           <span
             key={pulse}
             aria-hidden
             className="pointer-events-none absolute inset-0 rounded-full border border-primary/60 opacity-0 motion-safe:animate-ping [animation-iteration-count:1]"
           />
-        )}
+        ) : null}
         <Button
           type="button"
+          disabled={disabled}
           onClick={() => {
+            if (disabled) return;
             setPulse((p) => p + 1);
             onClick?.();
           }}

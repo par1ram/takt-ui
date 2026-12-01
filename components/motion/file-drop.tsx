@@ -3,6 +3,7 @@ import { useActionFocus } from "@/lib/takt-focus";
 import { cn } from "@/lib/utils";
 import { useEffect, useRef, useState } from "react";
 import { Upload, X } from "lucide-react";
+
 function FileMark({ file }: { file: File }) {
   const tile = useRef<HTMLSpanElement>(null);
   useEffect(() => {
@@ -37,6 +38,7 @@ function FileMark({ file }: { file: File }) {
     </span>
   );
 }
+
 function fileMatchesAccept(file: File, accept: string) {
   const rules = accept
     .split(",")
@@ -51,27 +53,74 @@ function fileMatchesAccept(file: File, accept: string) {
     return type === rule;
   });
 }
+
+function isPromise(value: unknown): value is Promise<void> {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "then" in value &&
+    typeof value.then === "function"
+  );
+}
+
 export function FileDrop({
   className,
   onFiles,
   files: filesProp,
   accept,
+  disabled = false,
 }: {
   className?: string;
-  onFiles?: (files: File[]) => void;
+  onFiles?: (files: File[]) => void | Promise<void>;
   files?: File[];
   accept?: string;
+  disabled?: boolean;
 }) {
   const { root, focusAfterRender } = useActionFocus<HTMLDivElement>();
   const [internal, setInternal] = useState<File[]>([]);
   const files = filesProp ?? internal;
   const [over, setOver] = useState(false);
+  const [busy, setBusy] = useState(false);
   const depth = useRef(0);
+  const request = useRef(0);
+  const alive = useRef(true);
+  const locked = disabled || busy;
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+    };
+  }, []);
   function commit(next: File[]) {
-    if (filesProp === undefined) setInternal(next);
-    onFiles?.(next);
+    let result: void | Promise<void>;
+    try {
+      result = onFiles?.(next);
+    } catch {
+      return;
+    }
+    const owned = filesProp === undefined;
+    const pending = isPromise(result) ? result : null;
+    if (pending) {
+      const id = request.current + 1;
+      request.current = id;
+      setBusy(true);
+      void pending.then(
+        () => {
+          if (!alive.current || request.current !== id) return;
+          if (owned) setInternal(next);
+          setBusy(false);
+        },
+        () => {
+          if (!alive.current || request.current !== id) return;
+          setBusy(false);
+        },
+      );
+      return;
+    }
+    if (owned) setInternal(next);
   }
   function receive(incoming: File[]) {
+    if (locked) return;
     const next =
       accept === undefined
         ? incoming
@@ -79,9 +128,15 @@ export function FileDrop({
     if (incoming.length > 0 && next.length === 0) return;
     commit(next);
   }
+  const heading = over
+    ? "Отпустите файлы"
+    : files.length > 0
+      ? "Заменить файлы"
+      : "Прикрепить файлы";
   return (
     <div
       ref={root}
+      aria-busy={busy}
       className={cn(
         "w-72 max-w-full rounded-xl border bg-card p-2 shadow-sm",
         className,
@@ -89,14 +144,15 @@ export function FileDrop({
     >
       <label
         className={
-          "group relative grid min-h-20 cursor-pointer grid-cols-[36px_1fr] items-center gap-x-3 rounded-lg border p-3 text-sm motion-safe:transition-[border-color,background-color] focus-within:outline-2 " +
+          "group relative grid min-h-20 grid-cols-[36px_1fr] items-center gap-x-3 rounded-lg border p-3 text-sm motion-safe:transition-[border-color,background-color] focus-within:outline-2 " +
+          (locked ? "cursor-not-allowed opacity-60 " : "cursor-pointer ") +
           (over
             ? "border-primary bg-primary/10"
             : "border-transparent bg-muted/45 text-card-foreground")
         }
         onDragEnter={(e) => {
           e.preventDefault();
-          if (!e.dataTransfer.types.includes("Files")) return;
+          if (locked || !e.dataTransfer.types.includes("Files")) return;
           depth.current++;
           setOver(true);
         }}
@@ -119,22 +175,16 @@ export function FileDrop({
         >
           <Upload size={17} className={over ? "-translate-y-1" : ""} />
         </span>
-        <strong className="self-end text-sm">
-          {over
-            ? "Отпустите файлы"
-            : files.length > 0
-              ? "Заменить файлы"
-              : "Прикрепить файлы"}
-        </strong>
+        <strong className="self-end text-sm">{heading}</strong>
         <small className="self-start text-xs text-muted-foreground">
           Перетащите сюда или{" "}
           <span className="underline underline-offset-2">выберите</span>
         </small>
         <input
-          aria-label="Выбрать файлы"
           type="file"
           multiple
           accept={accept}
+          disabled={locked}
           className="sr-only"
           onChange={(e) => {
             if (e.target.files?.length) receive(Array.from(e.target.files));
@@ -149,7 +199,7 @@ export function FileDrop({
         >
           {files.map((f, i) => (
             <li
-              key={f.name + i}
+              key={f.name + "\n" + i}
               className="flex items-center gap-2 rounded-lg border bg-card px-2 py-1 text-xs text-card-foreground motion-safe:animate-in motion-safe:slide-in-from-bottom-1"
             >
               <FileMark file={f} />
@@ -159,6 +209,7 @@ export function FileDrop({
                 type="button"
                 aria-label={"Убрать " + f.name}
                 className="p-1"
+                disabled={locked}
                 data-file-index={i}
                 onClick={() => {
                   focusAfterRender(
@@ -176,7 +227,11 @@ export function FileDrop({
             </li>
           ))}
         </ul>
-      ) : null}
+      ) : (
+        <p role="status" className="px-2 pt-1 text-xs text-muted-foreground">
+          Нет файлов
+        </p>
+      )}
     </div>
   );
 }
