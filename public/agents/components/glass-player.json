@@ -33,6 +33,38 @@
         "type": "string | undefined",
         "required": false,
         "default": "foldCover"
+      },
+      "playing": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "onPlayingChange": {
+        "type": "((playing: boolean) => void) | undefined",
+        "required": false
+      },
+      "time": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "onTimeChange": {
+        "type": "((time: number) => void) | undefined",
+        "required": false
+      },
+      "loop": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "onLoopChange": {
+        "type": "((loop: boolean) => void) | undefined",
+        "required": false
+      },
+      "muted": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "onMutedChange": {
+        "type": "((muted: boolean) => void) | undefined",
+        "required": false
       }
     }
   ],
@@ -42,7 +74,7 @@
   "page": "/components/glass-player",
   "example": "import { GlassPlayer } from \"@/components/ui/glass-player\";\n\nexport default function Example() {\n  return <GlassPlayer src=\"/audio/intro.mp3\" title=\"Introduction\" />;\n}",
   "models": {},
-  "behavior": "Set src to a browser-accessible audio file and cover to an image. Replace /audio/intro.mp3 in the example with your recording.",
+  "behavior": "src sets the audio file and cover sets the artwork. playing, time, loop and muted, with onPlayingChange, onTimeChange, onLoopChange and onMutedChange, give playback to the page.",
   "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-pressed, status.",
   "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],

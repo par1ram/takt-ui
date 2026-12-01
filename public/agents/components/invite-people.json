@@ -39,7 +39,7 @@
   "models": {
     "ProjectMember": "type ProjectMember = { name: string; email: string; avatar?: string };"
   },
-  "behavior": "Supply existing members in members. onInvite receives a normalized email address. Reject its Promise to keep the address available for retry.",
+  "behavior": "Pass the participants in members. A new list replaces people added in the form. onInvite receives the normalized email. If the Promise rejects, the form keeps the address for another try.",
   "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-pressed, status.",
   "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],

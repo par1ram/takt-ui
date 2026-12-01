@@ -26,19 +26,27 @@
         "required": false,
         "default": "\"Фокус\""
       },
+      "index": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "onIndexChange": {
+        "type": "((index: number) => void) | undefined",
+        "required": false
+      },
       "onCall": {
         "type": "((accepted: boolean) => void) | undefined",
         "required": false
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "ru",
   "task": "Панель для таймера, экспорта и входящего звонка.",
   "page": "/ru/components/morph-island",
   "example": "\"use client\";\n\nimport { MorphIsland } from \"@/components/ui/morph-island\";\n\nexport default function Example() {\n  return <MorphIsland title=\"Studio\" onCall={(accepted) => console.info({ accepted })} />;\n}",
   "models": {},
-  "behavior": "title задаёт подпись звонка. onCall получает логический результат принятия или отклонения.",
+  "behavior": "title задаёт подпись звонка. index и onIndexChange держат состояние острова. onCall получает логический результат принятия или отклонения.",
   "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
   "motion": "Жест ведёт пружина. При prefers-reduced-motion переход убирается, действие остаётся.",
   "parts": [],

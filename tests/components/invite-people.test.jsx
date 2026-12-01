@@ -42,3 +42,20 @@ test("a busy invite keeps a status message until the promise settles", async () 
   await act(async () => resolve());
   expect(screen.getByRole("status").textContent).toContain("Добавлен a@b.co");
 });
+
+test("a replacement member list drops people added in the form", async () => {
+  const view = render(
+    <InvitePeople members={[{ name: "Мира", email: "mira@example.com" }]} />,
+  );
+  const input = screen.getByRole("textbox", { name: "Адрес коллеги" });
+  fireEvent.change(input, { target: { value: "nova@example.com" } });
+  await act(async () => {
+    fireEvent.submit(input.form);
+  });
+  expect(screen.getByRole("button", { name: "nova" })).toBeTruthy();
+  view.rerender(
+    <InvitePeople members={[{ name: "Алекс", email: "alex@example.com" }]} />,
+  );
+  expect(screen.queryByRole("button", { name: "nova" })).toBeNull();
+  expect(screen.getByRole("button", { name: "Алекс" })).toBeTruthy();
+});
