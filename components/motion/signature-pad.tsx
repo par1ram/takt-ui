@@ -9,6 +9,7 @@ import { panel, secondary } from "@/lib/takt-surface";
 
 type StrokePoint = { x: number; y: number; width: number };
 type Stroke = StrokePoint[];
+type StrokeSource = readonly (readonly StrokePoint[])[];
 const width = 480;
 const height = 192;
 
@@ -63,7 +64,7 @@ function drawScene(
   ctx.fillText(caption, 24, 158);
 }
 
-function cloneStrokes(source: readonly Stroke[]): Stroke[] {
+function cloneStrokes(source: StrokeSource): Stroke[] {
   return source.map((stroke) => stroke.map((point) => ({ ...point })));
 }
 
@@ -94,7 +95,7 @@ export function SignaturePad({
   value?: string;
   defaultValue?: string;
   onValueChange?: (text: string) => void;
-  strokes?: readonly (readonly StrokePoint[])[];
+  strokes?: StrokeSource;
   onStrokesChange?: (strokes: StrokePoint[][]) => void;
 }) {
   const canvasLabel = useId();

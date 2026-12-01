@@ -43,7 +43,7 @@
         "required": false
       },
       "strokes": {
-        "type": "readonly (readonly StrokePoint[])[] | undefined",
+        "type": "StrokeSource | undefined",
         "required": false
       },
       "onStrokesChange": {
@@ -58,6 +58,7 @@
   "page": "/components/signature-pad",
   "example": "\"use client\";\n\nimport { SignaturePad } from \"@/components/ui/signature-pad\";\n\nexport default function Example() {\n  return <SignaturePad onSave={png => { const link = document.createElement(\"a\"); link.download = \"signature.png\"; link.href = png; link.click(); }} />;\n}",
   "models": {
+    "StrokeSource": "type StrokeSource = readonly (readonly StrokePoint[])[];",
     "StrokePoint": "type StrokePoint = { x: number; y: number; width: number };"
   },
   "behavior": "value and onValueChange control the typed signature. onSave receives a PNG data URL and may return a rejected Promise. disabled blocks the canvas and the buttons.",

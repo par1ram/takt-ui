@@ -2527,7 +2527,7 @@
             "required": false
           },
           "strokes": {
-            "type": "readonly (readonly StrokePoint[])[] | undefined",
+            "type": "StrokeSource | undefined",
             "required": false
           },
           "onStrokesChange": {
