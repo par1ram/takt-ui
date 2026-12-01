@@ -757,6 +757,9 @@
       "name": "tag-input",
       "title": "Tag Input",
       "description": "A tag list that adds on Enter and removes tags.",
+      "dependencies": [
+        "lucide-react"
+      ],
       "files": [
         {
           "path": "components/motion/tag-input.tsx",

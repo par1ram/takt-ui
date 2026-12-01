@@ -84,10 +84,13 @@ export function HoldButton({
   function paint(ratio: number | null) {
     const node = progressNode.current;
     if (!node) return;
-    const percent =
-      ratio === null
-        ? 0
-        : Math.max(0, Math.min(100, Math.round(ratio * 100)));
+    if (ratio === null) {
+      node.textContent = "";
+      node.setAttribute("aria-valuenow", "0");
+      node.setAttribute("aria-valuetext", "0%");
+      return;
+    }
+    const percent = Math.max(0, Math.min(100, Math.round(ratio * 100)));
     node.textContent = percent + "%";
     node.setAttribute("aria-valuenow", String(percent));
     node.setAttribute("aria-valuetext", percent + "%");
@@ -252,14 +255,13 @@ export function HoldButton({
       <span
         ref={progressNode}
         role="progressbar"
+        aria-label="Прогресс"
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={0}
         aria-valuetext="0%"
         className="relative z-10 min-w-8 text-right font-mono text-[10px] font-normal tabular-nums"
-      >
-        0%
-      </span>
+      />
       <span
         aria-hidden
         data-fill={covered ? "full" : "empty"}

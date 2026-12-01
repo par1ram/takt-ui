@@ -158,6 +158,7 @@ function PrinterView({
   const demo = !onPay;
   const reduced = useReducedMotion() === true;
   const titleId = useId();
+  const statusId = useId();
   const total = formatAmount(order, locale);
   // The demo simulates processing. Live checkout waits for the merchant's confirmation.
   useEffect(() => {
@@ -264,12 +265,13 @@ function PrinterView({
         </div>
         <button
           type="button"
+          aria-labelledby={statusId}
           disabled={phaseLocked(phase)}
           onClick={pay}
           className="flex min-h-9 w-full items-center justify-center gap-2 rounded-[9px] bg-[#fafbf8] px-2 text-[12px] font-medium shadow-[inset_0_0_0_1px_#ffffffb0] dark:bg-zinc-800 dark:shadow-[inset_0_0_0_1px_#ffffff25]"
         >
           {phaseIcon(phase)}
-          <span role="status">{status}</span>
+          <span id={statusId} role="status">{status}</span>
         </button>
         {alert !== null ? (
           <p role="alert" className="mt-2 text-center text-xs text-destructive">

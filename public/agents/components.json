@@ -2022,7 +2022,9 @@
         "In a media library, a teammate opens an asset’s existing keywords and adds more so it is easier to find later."
       ],
       "registryItem": "/r/tag-input.json",
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [],
       "props": [
         {
