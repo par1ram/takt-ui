@@ -64,7 +64,12 @@ test("the same string can be selected twice when value stays equal", () => {
   expect(first.getAttribute("aria-pressed")).toBe("false");
 });
 
-test("an empty list renders nothing", () => {
-  const { container } = render(<WheelPicker items={[]} />);
-  expect(container.firstChild).toBeNull();
+test("an empty list keeps a focusable announcement", () => {
+  const view = render(<WheelPicker items={["08:00"]} />);
+  const option = screen.getByRole("button", { name: "08:00" });
+  option.focus();
+  view.rerender(<WheelPicker items={[]} />);
+  const status = screen.getByRole("status");
+  expect(status.textContent).toBe("Вариантов нет");
+  expect(document.activeElement).toBe(status);
 });

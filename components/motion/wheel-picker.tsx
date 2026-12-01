@@ -17,6 +17,11 @@ function optionKeys(items: readonly string[]) {
   });
 }
 
+function optionNode(root: ParentNode, index: number) {
+  const node = root.querySelectorAll("button").item(index);
+  return node instanceof HTMLButtonElement ? node : null;
+}
+
 function clampIndex(index: number, count: number) {
   if (count <= 0) return 0;
   return Math.min(count - 1, Math.max(0, index));
@@ -53,6 +58,8 @@ export function WheelPicker({
   onChange?: (value: string) => void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const empty = useRef<HTMLParagraphElement>(null);
+  const held = useRef(false);
   const [internalIndex, setInternalIndex] = useState(defaultIndex);
   const keys = optionKeys(items);
   const signature = items.join("\0");
@@ -73,9 +80,8 @@ export function WheelPicker({
     onChange?.(items[index]);
   }
   function optionAt(index: number) {
-    return ref.current?.querySelectorAll("button")[index] as
-      | HTMLButtonElement
-      | undefined;
+    const root = ref.current;
+    return root ? optionNode(root, index) : null;
   }
   function focusOption(index: number) {
     const root = ref.current;
@@ -86,25 +92,46 @@ export function WheelPicker({
     select(index);
   }
   useLayoutEffect(() => {
+    if (!items.length) {
+      if (held.current) empty.current?.focus();
+      return;
+    }
     const root = ref.current;
-    if (!root || !items.length) return;
-    const option = root.querySelectorAll("button")[active] as
-      | HTMLButtonElement
-      | undefined;
+    if (!root) return;
+    const option = optionNode(root, active);
     if (!option) return;
     const top = active * (option.offsetHeight || optionHeight);
     if (Math.abs(root.scrollTop - top) > 1) root.scrollTop = top;
     if (root.contains(document.activeElement) && document.activeElement !== option)
       option.focus({ preventScroll: true });
   }, [active, signature, items.length]);
-  if (!items.length) return null;
   return (
     <div
       className={cn(
         surfacePanel + " relative w-36 overflow-hidden p-0",
         className,
       )}
+      onFocus={() => {
+        held.current = true;
+      }}
+      onBlur={(event) => {
+        const next = event.relatedTarget;
+        if (!(next instanceof Node) || event.currentTarget.contains(next)) return;
+        held.current = false;
+      }}
     >
+      {items.length === 0 ? (
+        <p
+          ref={empty}
+          tabIndex={0}
+          role="status"
+          className="p-3 text-center text-sm text-muted-foreground"
+        >
+          Вариантов нет
+        </p>
+      ) : null}
+      {items.length === 0 ? null : (
+      <>
       <span
         aria-hidden
         className="pointer-events-none absolute inset-x-2 top-8 h-8 rounded-md border border-foreground/10 bg-muted"
@@ -118,9 +145,7 @@ export function WheelPicker({
           const root = event.currentTarget;
           const height = root.querySelector("button")?.offsetHeight || optionHeight;
           const index = clampIndex(Math.round(root.scrollTop / height), items.length);
-          const option = root.querySelectorAll("button")[index] as
-            | HTMLButtonElement
-            | undefined;
+          const option = optionNode(root, index);
           if (
             option &&
             root.contains(document.activeElement) &&
@@ -155,6 +180,8 @@ export function WheelPicker({
           </button>
         ))}
       </div>
+      </>
+      )}
     </div>
   );
 }

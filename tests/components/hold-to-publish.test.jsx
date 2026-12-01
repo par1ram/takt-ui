@@ -57,6 +57,7 @@ test("publication is announced only after the promise resolves", async () => {
   expect(screen.queryByRole("button", { name: "Опубликовано" })).toBeNull();
   await act(async () => resolve());
   expect(screen.getByRole("button", { name: "Опубликовано" })).toBeTruthy();
+  expect(screen.getByText("Опубликовано")).toBeTruthy();
 });
 
 test("a rejected publish stays on the button as text", async () => {

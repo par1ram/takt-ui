@@ -43,7 +43,7 @@
   "page": "/components/hold-to-publish",
   "example": "\"use client\";\n\nimport { HoldToPublish } from \"@/components/ui/hold-to-publish\";\n\nexport default function Example() {\n  return <HoldToPublish onPublish={() => console.log('published')} />;\n}",
   "models": {},
-  "behavior": "duration sets the hold time in milliseconds. Connect publishing to onPublish, invoked after a completed hold.",
+  "behavior": "duration sets the hold length in milliseconds. onPublish runs when the hold finishes. After success the button shows the text “Published”.",
   "a11y": "Keyboard: Enter, Space. Markup: progressbar.",
   "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],

@@ -3513,6 +3513,10 @@
             "type": "string | undefined",
             "required": false
           },
+          "value": {
+            "type": "Blob | null | undefined",
+            "required": false
+          },
           "onRecord": {
             "type": "((blob: Blob) => void) | undefined",
             "required": false
@@ -3523,7 +3527,7 @@
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "hold-to-publish",

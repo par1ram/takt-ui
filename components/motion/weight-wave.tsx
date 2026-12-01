@@ -60,7 +60,12 @@ export function WeightWave({
 }) {
   const root = useRef<HTMLButtonElement>(null);
   const [variable, setVariable] = useState(false);
+  const [seen, setSeen] = useState(text);
   const [index, setIndex] = useState(-1);
+  if (seen !== text) {
+    setSeen(text);
+    setIndex(-1);
+  }
   const letters = Array.from(text);
   useLayoutEffect(() => {
     const family = root.current
@@ -68,7 +73,17 @@ export function WeightWave({
       : "sans-serif";
     setVariable(fontHasWghtAxis(family || "sans-serif"));
   }, [text]);
-  if (!letters.length) return null;
+  if (!letters.length) {
+    return (
+      <button
+        ref={root}
+        type="button"
+        className={cn("text-sm text-muted-foreground", className)}
+      >
+        Текста нет
+      </button>
+    );
+  }
   return (
     <button
       ref={root}

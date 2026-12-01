@@ -53,10 +53,12 @@ function noteTitle(status: VoiceStatus, ready: boolean) {
 
 export function VoiceInput({
   className,
+  value,
   onRecord,
   onError,
 }: {
   className?: string;
+  value?: Blob | null;
   onRecord?: (blob: Blob) => void;
   onError?: (error: unknown) => void;
 }) {
@@ -69,6 +71,7 @@ export function VoiceInput({
   const recorder = useRef<MediaRecorder | null>(null);
   const session = useRef({ active: false });
   const [recording, setRecording] = useState<Blob | null>(null);
+  const clip = value !== undefined ? value : recording;
   const [status, setStatus] = useState<VoiceStatus>("idle");
   const [seconds, setSeconds] = useState(0);
   useEffect(() => {
@@ -178,11 +181,11 @@ export function VoiceInput({
     };
   }, []);
   useEffect(() => {
-    if (!recording) return;
-    const objectUrl = URL.createObjectURL(recording);
+    if (!clip) return;
+    const objectUrl = URL.createObjectURL(clip);
     if (playback.current) playback.current.src = objectUrl;
     return () => URL.revokeObjectURL(objectUrl);
-  }, [recording]);
+  }, [clip]);
   async function record() {
     const generation = session.current;
     if (requesting.current || status === "waiting" || status === "stopping")
@@ -216,7 +219,7 @@ export function VoiceInput({
         setDuration(Math.max(0.01, (performance.now() - started) / 1000));
         setPosition(0);
         setPlayError(false);
-        setRecording(blob);
+        if (value === undefined) setRecording(blob);
         setStatus("idle");
         onRecord?.(blob);
       };
@@ -252,7 +255,7 @@ export function VoiceInput({
   }
   const capturing = status === "recording";
   const busy = status === "waiting" || status === "stopping";
-  const ready = !!recording && !capturing && !busy;
+  const ready = !!clip && !capturing && !busy;
   async function togglePlayback() {
     const player = playback.current;
     if (!player) return;
@@ -400,7 +403,7 @@ export function VoiceInput({
           }
         })()}
       </div>
-      {recording && (
+      {clip ? (
         <audio
           ref={playback}
           hidden
@@ -416,7 +419,7 @@ export function VoiceInput({
             if (Number.isFinite(d) && d > 0) setDuration(d);
           }}
         />
-      )}
+      ) : null}
     </section>
   );
 }
