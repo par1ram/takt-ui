@@ -43,6 +43,35 @@ test("swipe right keeps the card, and back is a separate move", async () => {
   expect(screen.getByRole("button", { name: /Orbit/ }).getAttribute("aria-label")).toContain("1 из 3");
 });
 
+test("arrow left skips the card the same way a swipe left does", async () => {
+  settleAnimation();
+  const swiped = mock();
+  render(<SwipeDeck onSwipe={swiped} />);
+  await act(async () => {
+    fireEvent.keyDown(screen.getByRole("button", { name: /Orbit/ }), { key: "ArrowLeft" });
+  });
+  expect(swiped.mock.calls).toEqual([[expect.objectContaining({ title: "Orbit" }), "left"]]);
+  expect(screen.getByRole("button", { name: /Fold/ })).toBeTruthy();
+});
+
+test("an empty deck announces itself and a controlled index stays on the chosen card", async () => {
+  settleAnimation();
+  const { rerender } = render(<SwipeDeck cards={[]} />);
+  expect(screen.getByRole("status").textContent).toBe("Колода пуста");
+  const cards = [
+    { title: "Orbit", color: "#ccc", ink: "#111" },
+    { title: "Fold", color: "#ddd", ink: "#111" },
+  ];
+  const changed = mock();
+  rerender(<SwipeDeck cards={cards} index={1} onIndexChange={changed} />);
+  expect(screen.getByRole("button", { name: /Fold/ })).toBeTruthy();
+  await act(async () => {
+    fireEvent.keyDown(screen.getByRole("button", { name: /Fold/ }), { key: "ArrowRight" });
+  });
+  expect(changed).toHaveBeenCalledWith(0);
+  expect(screen.getByRole("button", { name: /Fold/ })).toBeTruthy();
+});
+
 test("an exit animation can be cancelled before the card leaves", async () => {
   let rejectFinished = () => {};
   HTMLElement.prototype.animate = () => ({
@@ -59,7 +88,7 @@ test("an exit animation can be cancelled before the card leaves", async () => {
   fireEvent.keyDown(card, { key: "ArrowRight" });
   expect(swiped).not.toHaveBeenCalled();
   await act(async () => {
-    fireEvent.keyDown(card, { key: "ArrowLeft" });
+    fireEvent.click(screen.getByRole("button", { name: "Назад" }));
   });
   expect(swiped).not.toHaveBeenCalled();
   expect(screen.getByRole("button", { name: /Glass/ }).getAttribute("aria-label")).toContain("3 из 3");

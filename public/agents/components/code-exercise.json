@@ -52,7 +52,7 @@
         "default": "(source, inputs, signal, onRunning) =>\n  new Promise((resolve, reject) => {\n    signal.throwIfAborted();\n    const url = URL.createObjectURL(\n      new Blob([workerProgram], { type: \"text/javascript\" }),\n    );\n    let worker: Worker;\n    try {\n      worker = new Worker(url);\n    } finally {\n      URL.revokeObjectURL(url);\n    }\n    function stop() {\n      cleanup();\n      reject(signal.reason);\n    }\n    function cleanup() {\n      worker.terminate();\n      signal.removeEventListener(\"abort\", stop);\n    }\n    signal.addEventListener(\"abort\", stop, { once: true });\n    worker.onmessage = ({ data }) => {\n      if (data.running) {\n        onRunning();\n        return;\n      }\n      cleanup();\n      if (data.error) reject(new Error(data.error));\n      else resolve(data.values);\n    };\n    worker.onerror = (event) => {\n      cleanup();\n      reject(new Error(event.message));\n    };\n    worker.postMessage({ source, inputs: inputs.map((item) => item.input) });\n  })"
       },
       "onAsk": {
-        "type": "((question: string, context: string[]) => Promise<TutorAnswer>) | undefined",
+        "type": "((question: string, context: string[], signal: AbortSignal) => Promise<TutorAnswer>) | undefined",
         "required": false
       },
       "draftKey": {

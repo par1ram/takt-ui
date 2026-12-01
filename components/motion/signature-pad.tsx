@@ -66,17 +66,41 @@ function drawScene(
 export function SignaturePad({
   className,
   onSave,
+  disabled = false,
+  value,
+  defaultValue = "",
+  onValueChange,
 }: {
   className?: string;
-  onSave?: (png: string) => void;
+  onSave?: (png: string) => void | Promise<void>;
+  disabled?: boolean;
+  value?: string;
+  defaultValue?: string;
+  onValueChange?: (text: string) => void;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const strokes = useRef<Stroke[]>([]);
   const caption = useRef("");
   const drawing = useRef<number | null>(null);
   const [count, setCount] = useState(0);
-  const [typed, setTyped] = useState("");
+  const [internal, setInternal] = useState(defaultValue);
+  const [saveError, setSaveError] = useState(false);
+  const typed = value ?? internal;
   const ink = count > 0 || typed.trim().length > 0;
+  function setTyped(next: string) {
+    if (value === undefined) setInternal(next);
+    onValueChange?.(next);
+  }
+  async function save() {
+    const png = canvas.current?.toDataURL("image/png");
+    if (!png || disabled) return;
+    setSaveError(false);
+    try {
+      await onSave?.(png);
+    } catch {
+      setSaveError(true);
+    }
+  }
 
   function render(text: string) {
     const node = canvas.current;
@@ -112,10 +136,12 @@ export function SignaturePad({
         ref={canvas}
         width={width}
         height={height}
+        tabIndex={disabled ? -1 : 0}
+        aria-disabled={disabled || undefined}
         aria-label="Поле для рисунка подписи"
-        className="aspect-[480/192] w-full touch-none rounded-lg border border-foreground/15 bg-[#f5f4ef] bg-[linear-gradient(transparent_77%,#babbad_77.5%,transparent_78%)]"
+        className="aspect-[480/192] w-full touch-none rounded-lg border border-foreground/15 bg-[#f5f4ef] bg-[linear-gradient(transparent_77%,#babbad_77.5%,transparent_78%)] outline-offset-4"
         onPointerDown={(event) => {
-          if (!event.isPrimary || event.button !== 0) return;
+          if (disabled || !event.isPrimary || event.button !== 0) return;
           const ctx = prepare(event.currentTarget);
           if (!ctx) return;
           drawing.current = event.pointerId;
@@ -146,6 +172,7 @@ export function SignaturePad({
         Подпись текстом
         <input
           value={typed}
+          disabled={disabled}
           onChange={(event) => setTyped(event.target.value)}
           className="h-8 rounded-lg border border-foreground/15 bg-background px-2 text-sm text-foreground"
         />
@@ -154,7 +181,7 @@ export function SignaturePad({
         <button
           type="button"
           className={secondary}
-          disabled={!count}
+          disabled={disabled || !count}
           aria-label="Отменить последний штрих"
           onClick={() => {
             strokes.current = strokes.current.slice(0, -1);
@@ -166,11 +193,12 @@ export function SignaturePad({
         <button
           type="button"
           className={secondary}
-          disabled={!ink}
+          disabled={disabled || !ink}
           onClick={() => {
             strokes.current = [];
             setTyped("");
             setCount(0);
+            setSaveError(false);
           }}
         >
           Очистить
@@ -178,15 +206,17 @@ export function SignaturePad({
         <button
           type="button"
           className={secondary}
-          disabled={!ink}
-          onClick={() => {
-            const png = canvas.current?.toDataURL("image/png");
-            if (png) onSave?.(png);
-          }}
+          disabled={disabled || !ink}
+          onClick={() => void save()}
         >
           Сохранить
         </button>
       </div>
+      {saveError ? (
+        <p role="alert" className="text-xs text-destructive">
+          Не удалось сохранить подпись
+        </p>
+      ) : null}
     </div>
   );
 }

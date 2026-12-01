@@ -22,7 +22,7 @@
         "default": "[\"lesson.md § 2.3\", \"pattern.regex\"]"
       },
       "onAsk": {
-        "type": "((question: string, context: string[]) => Promise<TutorAnswer>) | undefined",
+        "type": "((question: string, context: string[], signal: AbortSignal) => Promise<TutorAnswer>) | undefined",
         "required": false
       },
       "onReturn": {
@@ -44,7 +44,7 @@
     "TutorAnswer": "type TutorAnswer = { text: string; citation?: Citation };",
     "Citation": "type Citation = Pick<\n  React.ComponentProps<typeof LessonCitation>,\n  \"title\" | \"locator\" | \"excerpt\" | \"href\"\n>;"
   },
-  "behavior": "onAsk receives the question and the remaining sources from context. Return a Promise with text and an optional citation. Omitting the handler enables the demo reply.",
+  "behavior": "onAsk receives the question, the remaining context sources, and an AbortSignal. After cancel the answer is not written. A new context shows every source again. Without a handler the demo answer is shown.",
   "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-pressed, aria-live.",
   "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [

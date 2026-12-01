@@ -26,10 +26,18 @@
       "onSwipe": {
         "type": "((card: DeckCard, direction: \"left\" | \"right\") => void) | undefined",
         "required": false
+      },
+      "index": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "onIndexChange": {
+        "type": "((index: number) => void) | undefined",
+        "required": false
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "ru",
   "task": "Стопка арт-принтов следует за жестом и раскрывает следующий постер.",
   "page": "/ru/components/swipe-deck",
@@ -37,8 +45,8 @@
   "models": {
     "DeckCard": "type DeckCard = {\n  title: string;\n  color: string;\n  ink: string;\n  cover?: string;\n};"
   },
-  "behavior": "Передайте cards в порядке показа. onSwipe получает саму карточку и направление left или right.",
-  "a11y": "С клавиатуры: ArrowLeft, ArrowRight. В разметке: aria-live.",
+  "behavior": "Передайте cards в порядке показа. onSwipe получает саму карточку и направление left или right. index и onIndexChange управляют верхней карточкой. Пустой список показывает «Колода пуста».",
+  "a11y": "ArrowRight оставляет карточку, ArrowLeft и клик пропускают её, как свайп влево. Назад — отдельная кнопка. Пустая колода объявляется как статус.",
   "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [],

@@ -1327,5 +1327,14 @@
   "С клавиатуры: ArrowLeft, ArrowRight, ArrowUp, ArrowDown, Home, End. В разметке: aria-pressed.": "Keyboard: Left, Right, Up, Down, Home, End. Markup: aria-pressed.",
   "С клавиатуры: Enter, Escape.": "Keyboard: Enter, Escape.",
   "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
-  "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.": "The component does not read prefers-reduced-motion, and the gesture still runs when that setting is on."
+  "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.": "The component does not read prefers-reduced-motion, and the gesture still runs when that setting is on.",
+  "Передайте cards в порядке показа. onSwipe получает саму карточку и направление left или right. index и onIndexChange управляют верхней карточкой. Пустой список показывает «Колода пуста».": "Pass cards in display order. onSwipe receives the card and a direction of left or right. index and onIndexChange control the front card. An empty list shows “The deck is empty”.",
+  "ArrowRight оставляет карточку, ArrowLeft и клик пропускают её, как свайп влево. Назад — отдельная кнопка. Пустая колода объявляется как статус.": "ArrowRight keeps the card. ArrowLeft and a click skip it, the same as a swipe left. Back is a separate button. An empty deck is announced as a status.",
+  "value и onValueChange управляют текстом подписи. onSave получает PNG в виде data URL и может вернуть отклонённый Promise. disabled блокирует холст и кнопки.": "value and onValueChange control the typed signature. onSave receives a PNG data URL and may return a rejected Promise. disabled blocks the canvas and the buttons.",
+  "Холст фокусируется с клавиатуры. Ошибка сохранения объявляется в alert. Кнопки отвечают на Enter и Space.": "The canvas can be focused from the keyboard. A failed save is announced in an alert. The buttons answer Enter and Space.",
+  "onAsk получает вопрос, оставшиеся источники из context и AbortSignal. После отмены ответ не записывается. Новый context снова показывает все источники. Без обработчика отображается демонстрационный ответ.": "onAsk receives the question, the remaining context sources, and an AbortSignal. After cancel the answer is not written. A new context shows every source again. Without a handler the demo answer is shown.",
+  "При переданном reactions список управляется приложением. onToggle получает emoji, а экспорт toggleReaction вычисляет новый массив для обновления состояния. Пустой список объявляет «Реакций нет».": "When reactions is passed, the app owns the list. onToggle receives the emoji, and the exported toggleReaction computes the next array. An empty list announces “No reactions”.",
+  "Колода пуста": "The deck is empty",
+  "Не удалось сохранить подпись": "The signature could not be saved",
+  "Реакций нет": "No reactions"
 }

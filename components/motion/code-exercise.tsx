@@ -130,7 +130,11 @@ export function CodeExercise({
   initialInput?: string;
   tests?: InputCase[];
   onExecute?: Runner;
-  onAsk?: (question: string, context: string[]) => Promise<TutorAnswer>;
+  onAsk?: (
+    question: string,
+    context: string[],
+    signal: AbortSignal,
+  ) => Promise<TutorAnswer>;
   draftKey?: string;
   className?: string;
 }) {

@@ -105,8 +105,8 @@ export default function TeamMessage() {
     motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "swipe-deck": {
-    behavior: "Передайте cards в порядке показа. onSwipe получает саму карточку и направление left или right.",
-    a11y: "С клавиатуры: ArrowLeft, ArrowRight. В разметке: aria-live.",
+    behavior: "Передайте cards в порядке показа. onSwipe получает саму карточку и направление left или right. index и onIndexChange управляют верхней карточкой. Пустой список показывает «Колода пуста».",
+    a11y: "ArrowRight оставляет карточку, ArrowLeft и клик пропускают её, как свайп влево. Назад — отдельная кнопка. Пустая колода объявляется как статус.",
     motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "glass-player": {
@@ -355,8 +355,8 @@ export default function TeamMessage() {
     motion: "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
   },
   "signature-pad": {
-    behavior: "onSave получает PNG в виде data URL. Его можно скачать или преобразовать в файл для загрузки.",
-    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет.",
+    behavior: "value и onValueChange управляют текстом подписи. onSave получает PNG в виде data URL и может вернуть отклонённый Promise. disabled блокирует холст и кнопки.",
+    a11y: "Холст фокусируется с клавиатуры. Ошибка сохранения объявляется в alert. Кнопки отвечают на Enter и Space.",
     motion: "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
     related: ["file-drop"],
   },
@@ -548,7 +548,7 @@ export default function TeamMessage() {
     related: ["code-exercise", "run-console", "ask-tutor"],
   },
   "ask-tutor": {
-    behavior: "onAsk получает вопрос и оставшиеся источники из context. Верните Promise с текстом и необязательной цитатой. Без обработчика отображается демонстрационный ответ.",
+    behavior: "onAsk получает вопрос, оставшиеся источники из context и AbortSignal. После отмены ответ не записывается. Новый context снова показывает все источники. Без обработчика отображается демонстрационный ответ.",
     a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed, aria-live.",
     motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["code-exercise", "run-console", "test-results", "lesson-citation"],
@@ -598,7 +598,7 @@ export default function Reactions() {
     />
   );
 }`,
-    behavior: "При переданном reactions список управляется приложением. onToggle получает emoji, а экспорт toggleReaction вычисляет новый массив для обновления состояния.",
+    behavior: "При переданном reactions список управляется приложением. onToggle получает emoji, а экспорт toggleReaction вычисляет новый массив для обновления состояния. Пустой список объявляет «Реакций нет».",
     a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
     motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["chat-post"],

@@ -1,6 +1,6 @@
 import "@happy-dom/global-registrator/register";
 import { afterEach, expect, mock, test } from "bun:test";
-const { cleanup, fireEvent, render, screen } = await import(
+const { act, cleanup, fireEvent, render, screen } = await import(
   "@testing-library/react/pure"
 );
 import { SignaturePad } from "../../components/motion/signature-pad";
@@ -42,6 +42,32 @@ test("a typed signature saves through onSave, scales the canvas and does not dow
       value: previous,
     });
   }
+});
+
+test("a controlled signature, a disabled pad, and a rejected save stay visible", async () => {
+  const changed = mock();
+  const { rerender } = render(
+    <SignaturePad value="Анна" onValueChange={changed} />,
+  );
+  const canvas = document.querySelector("canvas");
+  expect(canvas.tabIndex).toBe(0);
+  expect(screen.getByRole("textbox", { name: "Подпись текстом" }).value).toBe("Анна");
+  fireEvent.change(screen.getByRole("textbox", { name: "Подпись текстом" }), {
+    target: { value: "Борис" },
+  });
+  expect(changed).toHaveBeenCalledWith("Борис");
+  rerender(<SignaturePad value="Анна" disabled />);
+  expect(canvas.tabIndex).toBe(-1);
+  expect(screen.getByRole("button", { name: "Сохранить" }).disabled).toBe(true);
+  cleanup();
+  const save = mock(async () => {
+    throw new Error("offline");
+  });
+  render(<SignaturePad defaultValue="Анна" onSave={save} />);
+  await act(async () => {
+    fireEvent.click(screen.getByRole("button", { name: "Сохранить" }));
+  });
+  expect(screen.getByRole("alert").textContent).toBe("Не удалось сохранить подпись");
 });
 
 test("saving without onSave still does not download signature.png", () => {

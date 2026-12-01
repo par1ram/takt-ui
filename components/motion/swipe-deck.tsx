@@ -32,12 +32,16 @@ export function SwipeDeck({
   className,
   cards = posters,
   onSwipe,
+  index: indexProp,
+  onIndexChange,
 }: {
   className?: string;
   cards?: DeckCard[];
   onSwipe?: (card: DeckCard, direction: "left" | "right") => void;
+  index?: number;
+  onIndexChange?: (index: number) => void;
 }) {
-  const [index, setIndex] = useState(0);
+  const [uncontrolled, setUncontrolled] = useState(0);
   const lead = useRef<HTMLSpanElement>(null);
   const drag = useRef<{
     id: number;
@@ -53,8 +57,20 @@ export function SwipeDeck({
   const suppressClick = useRef(false);
   const flight = useRef<Animation | null>(null);
   const flightToken = useRef(0);
-  if (!cards.length) return null;
-  const front = index % cards.length;
+  if (!cards.length) {
+    return (
+      <div className={cn("text-sm text-muted-foreground", className)} role="status">
+        Колода пуста
+      </div>
+    );
+  }
+  const span = cards.length;
+  const front = (((indexProp ?? uncontrolled) % span) + span) % span;
+  function moveTo(next: number) {
+    const wrapped = ((next % span) + span) % span;
+    if (indexProp === undefined) setUncontrolled(wrapped);
+    onIndexChange?.(wrapped);
+  }
   function commit(move: DeckMove, card: DeckCard) {
     const node = lead.current;
     node?.style.removeProperty("--keep");
@@ -62,14 +78,14 @@ export function SwipeDeck({
     switch (move) {
       case "keep":
         onSwipe?.(card, "right");
-        setIndex((i) => (i + 1) % cards.length);
+        moveTo(front + 1);
         return;
       case "skip":
         onSwipe?.(card, "left");
-        setIndex((i) => (i + 1) % cards.length);
+        moveTo(front + 1);
         return;
       case "back":
-        setIndex((i) => (i - 1 + cards.length) % cards.length);
+        moveTo(front - 1);
         return;
       default: {
         const unreachable: never = move;
@@ -199,7 +215,7 @@ export function SwipeDeck({
           onKeyDown={(e) => {
             if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
             e.preventDefault();
-            void play(e.key === "ArrowRight" ? "keep" : "back");
+            void play(e.key === "ArrowRight" ? "keep" : "skip");
           }}
         />
         {Array.from({ length: Math.min(3, cards.length) }, (_, depth) => {

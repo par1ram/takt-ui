@@ -363,11 +363,11 @@ const scenarios = {
   "swipe-deck": async (s) => {
     const b = first(s),
       start = await b.getAttribute("aria-label");
-    await b.click();
+    await b.press("ArrowLeft");
     await s
       .getByRole("button", { name: start, exact: true })
       .waitFor({ state: "detached" });
-    await b.press("ArrowLeft");
+    await s.getByRole("button", { name: "Назад" }).click();
     await s.getByRole("button", { name: start, exact: true }).waitFor();
   },
   "spring-dock": selections,

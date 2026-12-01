@@ -52,18 +52,29 @@ export function AskTutor({
   className,
 }: {
   context?: string[];
-  onAsk?: (question: string, context: string[]) => Promise<TutorAnswer>;
+  onAsk?: (
+    question: string,
+    context: string[],
+    signal: AbortSignal,
+  ) => Promise<TutorAnswer>;
   onReturn?: () => void;
   className?: string;
 }) {
+  const contextKey = context.join("\0");
+  const [scope, setScope] = useState(contextKey);
   const [removed, setRemoved] = useState<string[]>([]);
   const [answer, setAnswer] = useState<TutorAnswer | null>(null);
+  if (scope !== contextKey) {
+    setScope(contextKey);
+    setRemoved([]);
+  }
   const attached = context.filter((value) => !removed.includes(value));
-  async function ask(question: string) {
+  async function ask(question: string, signal: AbortSignal) {
     setAnswer(null);
     const result = onAsk
-      ? await onAsk(question, attached)
+      ? await onAsk(question, attached, signal)
       : demoAnswer(question, attached);
+    if (signal.aborted) return;
     setAnswer(visibleAnswer(result));
   }
   return (

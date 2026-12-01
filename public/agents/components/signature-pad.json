@@ -21,19 +21,37 @@
         "required": false
       },
       "onSave": {
-        "type": "((png: string) => void) | undefined",
+        "type": "((png: string) => void | Promise<void>) | undefined",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
+      },
+      "value": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"\""
+      },
+      "onValueChange": {
+        "type": "((text: string) => void) | undefined",
         "required": false
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "en",
   "task": "Draw a signature and save it",
   "page": "/components/signature-pad",
   "example": "\"use client\";\n\nimport { SignaturePad } from \"@/components/ui/signature-pad\";\n\nexport default function Example() {\n  return <SignaturePad onSave={png => { const link = document.createElement(\"a\"); link.download = \"signature.png\"; link.href = png; link.click(); }} />;\n}",
   "models": {},
-  "behavior": "onSave receives the PNG as a data URL. Download it or convert it to a file for upload.",
-  "a11y": "The button answers Enter and Space. The source adds no arrow keys.",
+  "behavior": "value and onValueChange control the typed signature. onSave receives a PNG data URL and may return a rejected Promise. disabled blocks the canvas and the buttons.",
+  "a11y": "The canvas can be focused from the keyboard. A failed save is announced in an alert. The buttons answer Enter and Space.",
   "motion": "The component does not read prefers-reduced-motion, and the gesture still runs when that setting is on.",
   "parts": [],
   "related": [

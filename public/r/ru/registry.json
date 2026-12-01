@@ -2600,7 +2600,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "message-reactions-demo",
       "title": "Message Reactions · Интеграция",
-      "description": "При переданном reactions список управляется приложением. onToggle получает emoji, а экспорт toggleReaction вычисляет новый массив для обновления состояния.",
+      "description": "При переданном reactions список управляется приложением. onToggle получает emoji, а экспорт toggleReaction вычисляет новый массив для обновления состояния. Пустой список объявляет «Реакций нет».",
       "dependencies": [
         "motion",
         "radix-ui",

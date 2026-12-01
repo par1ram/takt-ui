@@ -26,10 +26,18 @@
       "onSwipe": {
         "type": "((card: DeckCard, direction: \"left\" | \"right\") => void) | undefined",
         "required": false
+      },
+      "index": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "onIndexChange": {
+        "type": "((index: number) => void) | undefined",
+        "required": false
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "en",
   "task": "Swipe through a stack of art prints to reveal the next poster.",
   "page": "/components/swipe-deck",
@@ -37,8 +45,8 @@
   "models": {
     "DeckCard": "type DeckCard = {\n  title: string;\n  color: string;\n  ink: string;\n  cover?: string;\n};"
   },
-  "behavior": "Pass cards in display order. onSwipe receives the card object and the direction left or right.",
-  "a11y": "Keyboard: Left, Right. Markup: aria-live.",
+  "behavior": "Pass cards in display order. onSwipe receives the card and a direction of left or right. index and onIndexChange control the front card. An empty list shows “The deck is empty”.",
+  "a11y": "ArrowRight keeps the card. ArrowLeft and a click skip it, the same as a swipe left. Back is a separate button. An empty deck is announced as a status.",
   "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
