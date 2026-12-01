@@ -53,6 +53,8 @@
   "example": "import { PredictOutput } from \"@/components/ui/predict-output\";\n\nexport default function Example() {\n  return <PredictOutput code=\"2 ** 3\" options={[\"6\", \"8\"]} answer=\"8\" explanation=\"2 × 2 × 2\" />;\n}",
   "models": {},
   "behavior": "The component owns the choice. Changing answer or options clears the choice and the check. onAnswer receives the chosen string when it is checked. explanation describes the result.",
+  "a11y": "The options are buttons with aria-pressed. After the check, focus moves to the result. Try again clears the choice.",
+  "motion": "The result enters from below. With reduced motion it appears immediately.",
   "parts": [],
   "related": [],
   "files": [

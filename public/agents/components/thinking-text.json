@@ -2,7 +2,7 @@
   "name": "thinking-text",
   "title": "Thinking Text",
   "category": "AI",
-  "description": "Start the thinking indicator",
+  "description": "A text processing indicator that the page turns on and off.",
   "export": "ThinkingText",
   "usage": "<ThinkingText label=\"Loading context\" />",
   "useCases": [
@@ -33,9 +33,9 @@
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "en",
-  "task": "Start the thinking indicator",
+  "task": "A text processing indicator that the page turns on and off.",
   "page": "/components/thinking-text",
   "example": "import { ThinkingText } from \"@/components/ui/thinking-text\";\n\nexport default function Example() {\n  return <ThinkingText label=\"Loading context\" />;\n}",
   "models": {},

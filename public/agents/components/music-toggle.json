@@ -2,7 +2,7 @@
   "name": "music-toggle",
   "title": "Music Toggle",
   "category": "Buttons",
-  "description": "Toggle the equalizer animation",
+  "description": "A music toggle with an equalizer and an on or off state.",
   "export": "MusicToggle",
   "usage": "<MusicToggle onChange={enabled => localStorage.setItem(\"music\", String(enabled))} />",
   "useCases": [
@@ -33,13 +33,15 @@
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "en",
-  "task": "Toggle the equalizer animation",
+  "task": "A music toggle with an equalizer and an on or off state.",
   "page": "/components/music-toggle",
   "example": "\"use client\";\n\nimport { MusicToggle } from \"@/components/ui/music-toggle\";\n\nexport default function Example() {\n  return <MusicToggle onChange={enabled => localStorage.setItem(\"music\", String(enabled))} />;\n}",
   "models": {},
   "behavior": "pressed gives the state to the app: a click calls onChange and does not change pressed until the app passes it again. defaultOn only sets the local start. onChange receives the next boolean.",
+  "a11y": "A button with aria-pressed. The name is Music plus On or Off.",
+  "motion": "The active bars share one pulse duration, set in style. With reduced motion there is no pulse, and the height shows the state immediately.",
   "parts": [],
   "related": [],
   "files": [

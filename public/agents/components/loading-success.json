@@ -2,7 +2,7 @@
   "name": "loading-success",
   "title": "Loading Success",
   "category": "Buttons",
-  "description": "Start the action and wait for the result",
+  "description": "A button that waits, succeeds, and can run the same action again.",
   "export": "LoadingSuccess",
   "usage": "<LoadingSuccess onRun={async () => { const response = await fetch(\"/api/status\"); if (!response.ok) throw new Error(\"HTTP \" + response.status); }} />",
   "useCases": [
@@ -28,7 +28,7 @@
   ],
   "control": "uncontrolled",
   "locale": "en",
-  "task": "Start the action and wait for the result",
+  "task": "A button that waits, succeeds, and can run the same action again.",
   "page": "/components/loading-success",
   "example": "\"use client\";\n\nimport { LoadingSuccess } from \"@/components/ui/loading-success\";\n\nexport default function Example() {\n  return <LoadingSuccess onRun={async () => { const response = await fetch(\"/api/status\"); if (!response.ok) throw new Error(\"HTTP \" + response.status); }} />;\n}",
   "models": {},

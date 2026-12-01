@@ -2,7 +2,7 @@
   "name": "wheel-picker",
   "title": "Wheel Picker",
   "category": "Ввод",
-  "description": "Прокрутите список до нужного значения",
+  "description": "Вертикальный список, который останавливается на выбранной строке.",
   "export": "WheelPicker",
   "usage": "<WheelPicker label=\"UTC\" items={[\"UTC−1\", \"UTC\", \"UTC+1\"]} />",
   "useCases": [
@@ -45,7 +45,7 @@
   ],
   "control": "both",
   "locale": "ru",
-  "task": "Прокрутите список до нужного значения",
+  "task": "Вертикальный список, который останавливается на выбранной строке.",
   "page": "/ru/components/wheel-picker",
   "example": "import { WheelPicker } from \"@/components/ui/wheel-picker\";\n\nexport default function Example() {\n  return <WheelPicker label=\"UTC\" items={[\"UTC−1\", \"UTC\", \"UTC+1\"]} />;\n}",
   "models": {},

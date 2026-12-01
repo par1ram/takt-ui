@@ -2,7 +2,7 @@
   "name": "tool-approval",
   "title": "Tool Approval",
   "category": "AI",
-  "description": "Разрешите или отклоните действие",
+  "description": "Запрос разрешения на действие с успехом, отказом и ошибкой.",
   "export": "ToolApproval",
   "usage": "<ToolApproval action=\"Запустить сборку\" resource=\"package.json\" onDecision={allowed => console.info({ allowed })} />",
   "useCases": [
@@ -38,7 +38,7 @@
   ],
   "control": "uncontrolled",
   "locale": "ru",
-  "task": "Разрешите или отклоните действие",
+  "task": "Запрос разрешения на действие с успехом, отказом и ошибкой.",
   "page": "/ru/components/tool-approval",
   "example": "\"use client\";\n\nimport { ToolApproval } from \"@/components/ui/tool-approval\";\n\nexport default function Example() {\n  return <ToolApproval action=\"Запустить сборку\" resource=\"package.json\" onDecision={allowed => console.info({ allowed })} />;\n}",
   "models": {},

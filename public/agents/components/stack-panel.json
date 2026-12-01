@@ -2,7 +2,7 @@
   "name": "stack-panel",
   "title": "Stack Panel",
   "category": "Navigation",
-  "description": "Open a project and swipe right to go back",
+  "description": "Nested project panels with a way back to the previous level.",
   "export": "StackPanel",
   "usage": "<StackPanel title=\"Settings\" items={[\"API\", \"CLI\"]} renderPanel={name => <p>{name}</p>} />",
   "useCases": [
@@ -55,7 +55,7 @@
   ],
   "control": "uncontrolled",
   "locale": "en",
-  "task": "Open a project and swipe right to go back",
+  "task": "Nested project panels with a way back to the previous level.",
   "page": "/components/stack-panel",
   "example": "\"use client\";\n\nimport { StackPanel } from \"@/components/ui/stack-panel\";\n\nexport default function Example() {\n  return <StackPanel title=\"Settings\" items={[\"API\", \"CLI\"]} renderPanel={name => <p>{name}</p>} />;\n}",
   "models": {

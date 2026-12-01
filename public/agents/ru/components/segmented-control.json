@@ -2,7 +2,7 @@
   "name": "segmented-control",
   "title": "Segmented Control",
   "category": "Навигация",
-  "description": "Выберите период",
+  "description": "Переключатель периода, который меняет связанные данные.",
   "export": "SegmentedControl",
   "usage": "<SegmentedControl options={[\"p50\", \"p95\", \"p99\"]} />",
   "useCases": [
@@ -46,7 +46,7 @@
   ],
   "control": "both",
   "locale": "ru",
-  "task": "Выберите период",
+  "task": "Переключатель периода, который меняет связанные данные.",
   "page": "/ru/components/segmented-control",
   "example": "import { SegmentedControl } from \"@/components/ui/segmented-control\";\n\nexport default function Example() {\n  return <SegmentedControl options={[\"p50\", \"p95\", \"p99\"]} />;\n}",
   "models": {},

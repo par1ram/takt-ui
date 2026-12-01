@@ -2,7 +2,7 @@
   "name": "scrubber",
   "title": "Scrubber",
   "category": "Inputs",
-  "description": "Scrub the timeline",
+  "description": "A frame scale with a current position.",
   "export": "Scrubber",
   "usage": "<Scrubber frames={24} />",
   "useCases": [
@@ -40,7 +40,7 @@
   ],
   "control": "both",
   "locale": "en",
-  "task": "Scrub the timeline",
+  "task": "A frame scale with a current position.",
   "page": "/components/scrubber",
   "example": "import { Scrubber } from \"@/components/ui/scrubber\";\n\nexport default function Example() {\n  return <Scrubber frames={24} />;\n}",
   "models": {},

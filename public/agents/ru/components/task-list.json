@@ -2,7 +2,7 @@
   "name": "task-list",
   "title": "Task List",
   "category": "AI",
-  "description": "Пройдите очередь задач",
+  "description": "Очередь задач с несколькими отметками и счётчиком.",
   "export": "TaskList",
   "usage": "<TaskList tasks={[\"Lint\", \"Build\", \"Deploy\"]} />",
   "useCases": [
@@ -42,7 +42,7 @@
   ],
   "control": "both",
   "locale": "ru",
-  "task": "Пройдите очередь задач",
+  "task": "Очередь задач с несколькими отметками и счётчиком.",
   "page": "/ru/components/task-list",
   "example": "import { TaskList } from \"@/components/ui/task-list\";\n\nexport default function Example() {\n  return <TaskList tasks={[\"Lint\", \"Build\", \"Deploy\"]} />;\n}",
   "models": {

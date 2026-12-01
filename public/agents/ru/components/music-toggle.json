@@ -2,7 +2,7 @@
   "name": "music-toggle",
   "title": "Music Toggle",
   "category": "Кнопки",
-  "description": "Переключите анимацию эквалайзера",
+  "description": "Переключатель музыки с эквалайзером и состоянием включения.",
   "export": "MusicToggle",
   "usage": "<MusicToggle onChange={enabled => localStorage.setItem(\"music\", String(enabled))} />",
   "useCases": [
@@ -33,13 +33,15 @@
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "ru",
-  "task": "Переключите анимацию эквалайзера",
+  "task": "Переключатель музыки с эквалайзером и состоянием включения.",
   "page": "/ru/components/music-toggle",
   "example": "\"use client\";\n\nimport { MusicToggle } from \"@/components/ui/music-toggle\";\n\nexport default function Example() {\n  return <MusicToggle onChange={enabled => localStorage.setItem(\"music\", String(enabled))} />;\n}",
   "models": {},
   "behavior": "pressed отдаёт состояние приложению: клик вызывает onChange и не меняет pressed, пока приложение не передаст его снова. defaultOn задаёт только локальный старт. onChange получает следующее логическое значение.",
+  "a11y": "Кнопка с aria-pressed. Имя складывается из «Музыка» и «Включена» или «Выключена».",
+  "motion": "У включённых столбиков одна длительность пульсации, она задана в style. При reduced motion пульсации нет, высота показывает состояние сразу.",
   "parts": [],
   "related": [],
   "files": [

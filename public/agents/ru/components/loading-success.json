@@ -2,7 +2,7 @@
   "name": "loading-success",
   "title": "Loading Success",
   "category": "Кнопки",
-  "description": "Запустите действие и дождитесь результата",
+  "description": "Кнопка проходит ожидание, успех и повтор одного действия.",
   "export": "LoadingSuccess",
   "usage": "<LoadingSuccess onRun={async () => { const response = await fetch(\"/api/status\"); if (!response.ok) throw new Error(\"HTTP \" + response.status); }} />",
   "useCases": [
@@ -28,7 +28,7 @@
   ],
   "control": "uncontrolled",
   "locale": "ru",
-  "task": "Запустите действие и дождитесь результата",
+  "task": "Кнопка проходит ожидание, успех и повтор одного действия.",
   "page": "/ru/components/loading-success",
   "example": "\"use client\";\n\nimport { LoadingSuccess } from \"@/components/ui/loading-success\";\n\nexport default function Example() {\n  return <LoadingSuccess onRun={async () => { const response = await fetch(\"/api/status\"); if (!response.ok) throw new Error(\"HTTP \" + response.status); }} />;\n}",
   "models": {},

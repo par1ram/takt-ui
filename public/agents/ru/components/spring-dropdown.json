@@ -2,7 +2,7 @@
   "name": "spring-dropdown",
   "title": "Spring Dropdown",
   "category": "Ввод",
-  "description": "Раскройте список и выберите статус",
+  "description": "Список статусов, который раскрывается из кнопки.",
   "export": "SpringDropdown",
   "usage": "<SpringDropdown options={[\"PNG\", \"WebP\", \"SVG\"]} />",
   "useCases": [
@@ -46,7 +46,7 @@
   ],
   "control": "both",
   "locale": "ru",
-  "task": "Раскройте список и выберите статус",
+  "task": "Список статусов, который раскрывается из кнопки.",
   "page": "/ru/components/spring-dropdown",
   "example": "import { SpringDropdown } from \"@/components/ui/spring-dropdown\";\n\nexport default function Example() {\n  return <SpringDropdown options={[\"PNG\", \"WebP\", \"SVG\"]} />;\n}",
   "models": {},

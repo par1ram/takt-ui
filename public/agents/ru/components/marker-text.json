@@ -2,7 +2,7 @@
   "name": "marker-text",
   "title": "Marker Text",
   "category": "Текст",
-  "description": "Выделите фразу маркером",
+  "description": "Фраза с включаемой линией маркера.",
   "export": "MarkerText",
   "usage": "<MarkerText text=\"Новая версия\" />",
   "useCases": [
@@ -33,9 +33,9 @@
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "ru",
-  "task": "Выделите фразу маркером",
+  "task": "Фраза с включаемой линией маркера.",
   "page": "/ru/components/marker-text",
   "example": "import { MarkerText } from \"@/components/ui/marker-text\";\n\nexport default function Example() {\n  return <MarkerText text=\"Новая версия\" />;\n}",
   "models": {},

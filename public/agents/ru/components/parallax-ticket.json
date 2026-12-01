@@ -2,7 +2,7 @@
   "name": "parallax-ticket",
   "title": "Parallax Ticket",
   "category": "Карточки",
-  "description": "Наклоните билет курсором",
+  "description": "Билет с наклоном и оборотом.",
   "export": "ParallaxTicket",
   "usage": "<ParallaxTicket title=\"Studio Night\" date=\"2027-04-17\" />",
   "useCases": [
@@ -40,11 +40,13 @@
   ],
   "control": "uncontrolled",
   "locale": "ru",
-  "task": "Наклоните билет курсором",
+  "task": "Билет с наклоном и оборотом.",
   "page": "/ru/components/parallax-ticket",
   "example": "import { ParallaxTicket } from \"@/components/ui/parallax-ticket\";\n\nexport default function Example() {\n  return <ParallaxTicket title=\"Studio Night\" date=\"2027-04-17\" />;\n}",
   "models": {},
   "behavior": "title, date и cover задают надпись, дату и адрес обложки. Оборот хранит сам билет. cover передаётся в src изображения и не собирается в строку url(\"…\").",
+  "a11y": "Кнопка с aria-pressed показывает, открыт ли оборот. Имя складывается из видимых названия и даты.",
+  "motion": "Наклон следует за указателем, кадр обложки сдвигается. При reduced motion наклон и поворот значка выключены, кадр сменяется сразу.",
   "parts": [],
   "related": [],
   "files": [

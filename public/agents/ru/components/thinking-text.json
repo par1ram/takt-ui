@@ -2,7 +2,7 @@
   "name": "thinking-text",
   "title": "Thinking Text",
   "category": "AI",
-  "description": "Включите текстовый индикатор",
+  "description": "Текстовый индикатор обработки, который страница включает и выключает.",
   "export": "ThinkingText",
   "usage": "<ThinkingText label=\"Загружаем контекст\" />",
   "useCases": [
@@ -33,9 +33,9 @@
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "ru",
-  "task": "Включите текстовый индикатор",
+  "task": "Текстовый индикатор обработки, который страница включает и выключает.",
   "page": "/ru/components/thinking-text",
   "example": "import { ThinkingText } from \"@/components/ui/thinking-text\";\n\nexport default function Example() {\n  return <ThinkingText label=\"Загружаем контекст\" />;\n}",
   "models": {},

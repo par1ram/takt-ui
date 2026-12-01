@@ -171,7 +171,7 @@
       "name": "morph-tooltip",
       "title": "Morph Tooltip",
       "category": "Navigation",
-      "task": "Hover or focus with the keyboard",
+      "task": "Action buttons grow out of the tooltip and remember what was pressed.",
       "useCases": [
         "In a reading list, a reader opens an article’s actions and bookmarks it for later.",
         "On a research board, a contributor pins an important reference. The app handles the pin action for that entry."
@@ -193,7 +193,7 @@
       "name": "loading-success",
       "title": "Loading Success",
       "category": "Buttons",
-      "task": "Start the action and wait for the result",
+      "task": "A button that waits, succeeds, and can run the same action again.",
       "useCases": [
         "In integration settings, an admin tests a connection. The button waits for the server and offers another attempt if the check fails.",
         "In a report, an analyst starts a sync and sees confirmation once the request completes."
@@ -204,7 +204,7 @@
       "name": "copy-button",
       "title": "Copy Button",
       "category": "Buttons",
-      "task": "Copy the text",
+      "task": "Copy text, then show confirmation or a clipboard error.",
       "useCases": [
         "In documentation, a developer copies the entire installation command and pastes it into a terminal.",
         "On an order page, a customer copies the ticket number for a support email and gets confirmation."
@@ -215,7 +215,7 @@
       "name": "like-burst",
       "title": "Like Burst",
       "category": "Buttons",
-      "task": "Add or remove a like",
+      "task": "A like toggle with a count and a burst.",
       "useCases": [
         "In a community feed, a reader likes a post and immediately sees its count change.",
         "On an illustration page, a viewer presses again to remove their like. The app saves the new flag through onChange."
@@ -248,7 +248,7 @@
       "name": "undo-button",
       "title": "Undo Button",
       "category": "Buttons",
-      "task": "Delete the entry and undo the change",
+      "task": "Delete a record, bring it back, and show the status in text.",
       "useCases": [
         "In a draft list, an author removes an entry and restores it immediately after spotting a mistaken selection.",
         "In a reading collection, an editor temporarily excludes an article. The app updates its visibility and supports undo."
@@ -259,7 +259,7 @@
       "name": "bell-button",
       "title": "Bell Button",
       "category": "Buttons",
-      "task": "Toggle notifications",
+      "task": "A notification toggle that exposes its pressed state.",
       "useCases": [
         "On a project page, a member subscribes to updates and presses again to unsubscribe.",
         "On a livestream page, a viewer enables a reminder. The app uses the new flag to schedule a notification."
@@ -270,7 +270,7 @@
       "name": "unlock-face-id",
       "title": "Unlock Face ID",
       "category": "Cards",
-      "task": "Try the scan demo",
+      "task": "A face-scan demonstration with success, error, and cancel.",
       "useCases": [
         "In an interactive prototype, a client tries a simulated scan and sees the unlocked file state.",
         "In a protected vault UI, a user starts verification. The app runs its authentication mechanism and passes the result through status."
@@ -281,7 +281,7 @@
       "name": "spring-dropdown",
       "title": "Spring Dropdown",
       "category": "Inputs",
-      "task": "Open the list and choose a status",
+      "task": "A status list that opens from its button.",
       "useCases": [
         "In an illustration editor, an author selects a file format from a short list before exporting.",
         "In an order list, a manager selects a sort order. The app receives the chosen option and reorders the list."
@@ -303,7 +303,7 @@
       "name": "tab-pill",
       "title": "Tab Pill",
       "category": "Navigation",
-      "task": "Switch tabs",
+      "task": "Tabs that share one highlight and show a single panel.",
       "useCases": [
         "In a setup guide, a developer switches between API and CLI tabs to read the relevant snippet.",
         "In a material description, a shopper opens care instructions beside the specifications without leaving the product page."
@@ -314,7 +314,7 @@
       "name": "segmented-control",
       "title": "Segmented Control",
       "category": "Navigation",
-      "task": "Choose a period",
+      "task": "A period switch that changes the data tied to it.",
       "useCases": [
         "In a performance report, an analyst switches between p50 and p95. The app supplies the series for the selected metric.",
         "In a file manager, a user chooses a grid or list. The app changes how it displays the same files."
@@ -325,7 +325,7 @@
       "name": "rubber-dock",
       "title": "Rubber Dock",
       "category": "Navigation",
-      "task": "Move across the icons",
+      "task": "An icon dock that magnifies under the pointer and keeps a selection.",
       "useCases": [
         "In a workspace shell, a user moves from Files to Calendar using the built-in four-section dock.",
         "In a mobile desktop prototype, a designer moves across the dock, previews its labels and selects Photos."
@@ -336,7 +336,7 @@
       "name": "dynamic-menu",
       "title": "Dynamic Menu",
       "category": "Navigation",
-      "task": "Open the menu and explore a submenu",
+      "task": "A menu with a nested section and a chosen format.",
       "useCases": [
         "In a diagram editor, an author opens the export submenu and selects SVG. The app starts the corresponding exporter.",
         "In a report builder, an analyst opens the format list, goes back a level and revisits the export choice."
@@ -358,7 +358,7 @@
       "name": "pagination-dots",
       "title": "Pagination Dots",
       "category": "Navigation",
-      "task": "Go to another page",
+      "task": "A page indicator with arrows and a current dot.",
       "useCases": [
         "In a product gallery, a shopper jumps to a particular photo using the dots below the image.",
         "In an onboarding tour, a user jumps to the last screen with the keyboard. The app displays the slide at the selected index."
@@ -380,7 +380,7 @@
       "name": "step-progress",
       "title": "Step Progress",
       "category": "Navigation",
-      "task": "Move to the next step",
+      "task": "A step wizard with a current step and a continue button.",
       "useCases": [
         "In an application form, a customer moves through contact details, options and review. The app shows the fields for the selected step.",
         "In a setup wizard, an admin returns to a numbered step to correct settings before finishing."
@@ -391,7 +391,7 @@
       "name": "toolbar",
       "title": "Toolbar",
       "category": "Navigation",
-      "task": "Toggle text formatting",
+      "task": "Text styles with more than one button pressed at once.",
       "useCases": [
         "In a note editor, an author turns on bold and italic and immediately sees the combination in a text sample.",
         "In a template builder, a designer removes one style. The app receives the remaining styles for the selected label."
@@ -402,7 +402,7 @@
       "name": "morph-popover",
       "title": "Morph Popover",
       "category": "Buttons",
-      "task": "Open the feedback button to leave a comment",
+      "task": "A button that expands into a feedback form.",
       "useCases": [
         "A reader spots an error in the docs and sends feedback from a small form beside the article.",
         "During a mockup review, a designer leaves a short comment. If the service is unavailable, they retry from the same form."
@@ -413,7 +413,7 @@
       "name": "letter-limit",
       "title": "Letter Limit",
       "category": "Inputs",
-      "task": "Type until you reach the character limit",
+      "task": "A note field with a character count and a limit.",
       "useCases": [
         "On a profile page, an author trims their bio to the platform limit and sees how much space it uses.",
         "When writing a short caption, an editor pastes text containing emoji. The field enforces the limit without splitting combined characters."
@@ -424,7 +424,7 @@
       "name": "springy-input",
       "title": "Springy Input",
       "category": "Inputs",
-      "task": "Focus the field and start typing",
+      "task": "A request field with waiting, success, and error.",
       "useCases": [
         "In a knowledge base, a teammate enters a question and submits it with Enter. The app opens the results page.",
         "In a swatch catalog, a designer types part of a name. The app uses onChange to filter swatches as they type."
@@ -435,7 +435,7 @@
       "name": "otp-code",
       "title": "OTP Code",
       "category": "Inputs",
-      "task": "Enter or paste a numeric code",
+      "task": "A one-time code field with typing, paste, and an error.",
       "useCases": [
         "At sign-in, a user pastes a one-time code from a message. The app submits the complete code for verification, including leading zeros.",
         "When confirming a new email, a user enters four digits. The app sets the field length to match its verification code."
@@ -446,7 +446,7 @@
       "name": "star-rating",
       "title": "Star Rating",
       "category": "Inputs",
-      "task": "Rate from one to five stars",
+      "task": "A one-to-five star rating that the page can own.",
       "useCases": [
         "After a class, a student rates the lesson. The app records the selected number of stars against that lesson.",
         "In a prototype gallery, a participant rates each design. The app collects the scores for comparison."
@@ -457,7 +457,7 @@
       "name": "tag-input",
       "title": "Tag Input",
       "category": "Inputs",
-      "task": "Type a tag and press Enter",
+      "task": "A tag list that adds on Enter and removes tags.",
       "useCases": [
         "Before publishing an article, an editor adds topics, removes an accidental tag and saves the resulting list.",
         "In a media library, a teammate opens an asset’s existing keywords and adds more so it is easier to find later."
@@ -468,7 +468,7 @@
       "name": "password-strength",
       "title": "Password Strength",
       "category": "Inputs",
-      "task": "Watch the strength indicator as you type",
+      "task": "A password field with a local score and a list of rules.",
       "useCases": [
         "At signup, a user watches the local strength estimate change as they type a new password.",
         "In a password change form, a user improves the candidate before submitting. The app applies its own policy when saving."
@@ -479,7 +479,7 @@
       "name": "checkbox-list",
       "title": "Checkbox List",
       "category": "Inputs",
-      "task": "Check off completed items",
+      "task": "Several independent checks with a count.",
       "useCases": [
         "When exporting a report, an analyst selects the sections to include. The app builds the file from those choices.",
         "In newsletter settings, a subscriber selects topics of interest and saves several preferences at once."
@@ -490,7 +490,7 @@
       "name": "jelly-slider",
       "title": "Jelly Slider",
       "category": "Inputs",
-      "task": "Drag the elastic handle",
+      "task": "A slider with a value and a springy thumb.",
       "useCases": [
         "In a sticker editor, a designer moves an opacity slider. The app applies the selected percentage to the sticker.",
         "In a motion demo, a visitor adjusts an effect’s intensity and sees the numeric value beside the slider."
@@ -501,7 +501,7 @@
       "name": "detent-dial",
       "title": "Detent Dial",
       "category": "Inputs",
-      "task": "Turn the dial with the arrow keys or a swipe",
+      "task": "A circular dial with steps and a value the page can set.",
       "useCases": [
         "On a synthesizer panel, a musician turns a dial to select one of eleven effect levels.",
         "In a lamp prototype, a designer selects a brightness step. The app maps the 0–10 position to a light output level."
@@ -523,7 +523,7 @@
       "name": "wheel-picker",
       "title": "Wheel Picker",
       "category": "Inputs",
-      "task": "Scroll to a value",
+      "task": "A vertical list that settles on the selected row.",
       "useCases": [
         "When setting up a profile, a user scrolls through time zones and saves their selection.",
         "In a mobile timer, a user selects a duration from preset intervals. The app maps the selection to a timer value."
@@ -534,7 +534,7 @@
       "name": "scrubber",
       "title": "Scrubber",
       "category": "Inputs",
-      "task": "Scrub the timeline",
+      "task": "A frame scale with a current position.",
       "useCases": [
         "In an animation preview, a designer scrubs to an individual frame to inspect an object’s position.",
         "When reviewing an experiment recording, a researcher selects a sample number. The app displays the data for that position."
@@ -578,7 +578,7 @@
       "name": "parallax-ticket",
       "title": "Parallax Ticket",
       "category": "Cards",
-      "task": "Move the pointer to tilt the ticket",
+      "task": "A ticket that tilts and turns over.",
       "useCases": [
         "On a concert page, a visitor explores the ticket artwork and flips it over to see the date.",
         "In an identity design portfolio, a designer presents a pass mockup with custom artwork, an event name and a date."
@@ -611,7 +611,7 @@
       "name": "expand-card",
       "title": "Expand Card",
       "category": "Cards",
-      "task": "Select a collection to reveal its cover and details",
+      "task": "A collection row that opens into a card with a cover.",
       "useCases": [
         "In a collection list, a shopper opens a card, reads the details and returns to the overview.",
         "In a workshop listing, an organizer puts the full session description behind a compact cover that visitors can expand."
@@ -633,7 +633,7 @@
       "name": "profile-card",
       "title": "Profile Card",
       "category": "Cards",
-      "task": "Follow the profile to see the count and actions change",
+      "task": "A profile card with a follow state, a counter, and a message.",
       "useCases": [
         "In a mentor directory, a student opens a conversation with a particular mentor. The app receives the name through onMessage.",
         "In a community, a reader follows an author from their profile card. The app persists the follow state."
@@ -655,7 +655,7 @@
       "name": "notification-stack",
       "title": "Notification Stack",
       "category": "Cards",
-      "task": "Expand the stack or swipe a notification away",
+      "task": "A notification stack that expands and dismisses a card.",
       "useCases": [
         "On a team dashboard, a teammate reviews stacked build notifications and dismisses the ones they have read.",
         "In an activity center, the app updates notifications with stable IDs while the user works through the remaining cards."
@@ -677,7 +677,7 @@
       "name": "stack-panel",
       "title": "Stack Panel",
       "category": "Navigation",
-      "task": "Open a project and swipe right to go back",
+      "task": "Nested project panels with a way back to the previous level.",
       "useCases": [
         "In compact settings, a user moves from the root menu into notification preferences and then goes back one level.",
         "In product help, a reader picks a topic. The app displays the associated content in the same panel through renderPanel."
@@ -688,7 +688,7 @@
       "name": "weight-wave",
       "title": "Weight Wave",
       "category": "Text",
-      "task": "Move across the letters or tap",
+      "task": "A line of letters whose active character changes weight.",
       "useCases": [
         "On a type studio’s page, a visitor moves across a word to see how the weight of nearby letters changes.",
         "In an interactive wordmark specimen, a designer moves the emphasis across letters with the keyboard to inspect each shape."
@@ -699,7 +699,7 @@
       "name": "goo-morph",
       "title": "Goo Morph",
       "category": "Text",
-      "task": "Switch the liquid lettering",
+      "task": "A button that cycles one word from a given list.",
       "useCases": [
         "In a brand presentation, a viewer taps a keyword to reveal the next principle in the series.",
         "In a motion showcase, a designer supplies their own words to compare transitions between short and long names."
@@ -710,7 +710,7 @@
       "name": "scramble-text",
       "title": "Scramble Text",
       "category": "Text",
-      "task": "Reveal the scrambled text",
+      "task": "A line that stays scrambled until it is revealed.",
       "useCases": [
         "On a game promo page, a visitor triggers a decoding effect that reveals the mission name.",
         "In a release presentation, the presenter reveals the version’s codename as an animated label."
@@ -732,7 +732,7 @@
       "name": "roll-links",
       "title": "Roll Links",
       "category": "Text",
-      "task": "Hover or focus the link",
+      "task": "A link with two label lines for hover and focus.",
       "useCases": [
         "In portfolio navigation, a visitor sees a hover response on a section name and follows its link.",
         "At the end of an article, a reader focuses the documentation link with the keyboard and opens it without a mouse."
@@ -743,7 +743,7 @@
       "name": "marker-text",
       "title": "Marker Text",
       "category": "Text",
-      "task": "Highlight the phrase",
+      "task": "A phrase with a marker line that can be turned on.",
       "useCases": [
         "In lecture notes, an instructor taps a short quotation to highlight it during an explanation.",
         "During a presentation, an editor highlights a key point and clears the mark before showing it again."
@@ -754,7 +754,7 @@
       "name": "dynamic-text",
       "title": "Dynamic Text",
       "category": "Text",
-      "task": "Change the word in the headline",
+      "task": "A heading with a fixed part and a word that changes.",
       "useCases": [
         "In a product-family heading, the brand name stays fixed while a visitor taps through the product names.",
         "In a classroom example, a student changes the ending of a short phrase to explore combinations with a fixed opening."
@@ -765,7 +765,7 @@
       "name": "typewriter",
       "title": "Typewriter",
       "category": "Text",
-      "task": "Start typing the text",
+      "task": "Text that types itself one letter at a time after it starts.",
       "useCases": [
         "In a terminal demo, a reader starts the character-by-character reveal of a prepared command.",
         "On a game introduction screen, the author chooses a slow reveal so the player can read a line as dialogue."
@@ -776,7 +776,7 @@
       "name": "music-toggle",
       "title": "Music Toggle",
       "category": "Buttons",
-      "task": "Toggle the equalizer animation",
+      "task": "A music toggle with an equalizer and an on or off state.",
       "useCases": [
         "On an exhibition site, a visitor enables background music. The app starts the track when the toggle changes.",
         "In an interactive story, a reader turns off the soundtrack and continues reading in silence."
@@ -787,7 +787,7 @@
       "name": "prompt-box",
       "title": "Prompt Box",
       "category": "AI",
-      "task": "Enter a prompt and send it",
+      "task": "A prompt field with send, cancel, and an error message.",
       "useCases": [
         "On an assistant’s empty screen, an analyst picks “Summarize the report,” refines the prompt and submits it.",
         "In a writing assistant, an author enters a custom request. The app returns its request promise so the form shows progress and allows a retry on failure."
@@ -798,7 +798,7 @@
       "name": "streaming-reply",
       "title": "Streaming Reply",
       "category": "AI",
-      "task": "Reveal the reply in chunks",
+      "task": "A reply that appears word by word and can pause.",
       "useCases": [
         "In a chatbot demo, a visitor starts the gradual reveal of a prepared reply and watches the words appear.",
         "In a worked example, a learner reads an explanation in stages. The app supplies the completed text for playback."
@@ -809,7 +809,7 @@
       "name": "ghost-suggestion",
       "title": "Ghost Suggestion",
       "category": "AI",
-      "task": "Start typing and accept the suggestion with the right arrow",
+      "task": "A field with a grey suggestion tail from a word list.",
       "useCases": [
         "In a travel form, a user starts typing a city and completes its name from a matching suggestion.",
         "In a command field, a developer enters the prefix of a known command. The app supplies the vocabulary used for inline completion."
@@ -820,7 +820,7 @@
       "name": "goo-thinking",
       "title": "Goo Thinking",
       "category": "AI",
-      "task": "Tap the dots to reveal the answer",
+      "task": "Dots that gather into a finished reply.",
       "useCases": [
         "In an assistant prototype, a designer taps the processing indicator to reveal a short sample reply.",
         "In a search presentation, a presenter replays the transition from “Finding matches” to a prepared result."
@@ -831,7 +831,7 @@
       "name": "siri-orb",
       "title": "Assistant Orb",
       "category": "AI",
-      "task": "Switch assistant states",
+      "task": "An orb that visualizes six assistant states and responds to audio amplitude.",
       "useCases": [
         "In a voice assistant, the user sees when the app is listening, processing or speaking. The app passes the current state to AssistantOrb.",
         "On a recording screen, the app supplies normalized microphone amplitude so the orb reacts to voice volume."
@@ -842,7 +842,7 @@
       "name": "agent-steps",
       "title": "Agent Steps",
       "category": "AI",
-      "task": "Walk through the agent’s steps",
+      "task": "An agent step list with a counter and a way to advance.",
       "useCases": [
         "In a training demo, a user advances an agent from reading a file to preparing a result and sees how many steps are complete.",
         "During a presentation, the presenter advances each step with a button. The app uses onStep to display that step’s artifact alongside it."
@@ -853,7 +853,7 @@
       "name": "tool-approval",
       "title": "Tool Approval",
       "category": "AI",
-      "task": "Approve or decline the action",
+      "task": "An action approval with success, rejection, and an error.",
       "useCases": [
         "Before creating an event, an assistant shows the calendar and proposed action. The user approves or declines, and the app handles the decision.",
         "In a workspace, an agent proposes changing a specific file. The editor checks the resource name before approving the write."
@@ -864,7 +864,7 @@
       "name": "thinking-text",
       "title": "Thinking Text",
       "category": "AI",
-      "task": "Start the thinking indicator",
+      "task": "A text processing indicator that the page turns on and off.",
       "useCases": [
         "While an assistant gathers document context, the reader sees a short status beside the reply area.",
         "On a report page, the app displays “Processing rows” while a background calculation runs, then replaces it with the result."
@@ -875,7 +875,7 @@
       "name": "task-list",
       "title": "Task List",
       "category": "AI",
-      "task": "Work through the task queue",
+      "task": "A task queue with several checks and a count.",
       "useCases": [
         "Before a release, a teammate checks off completed reviews and sees how many items remain.",
         "In a lab workbook, a student checks off finished tasks. The app saves the completed task names through onChange."
@@ -886,7 +886,7 @@
       "name": "voice-input",
       "title": "Voice Input",
       "category": "AI",
-      "task": "Record and play a voice note",
+      "task": "A voice note with a wave, a stop, and playback.",
       "useCases": [
         "In a discussion, a user records a voice comment and stops recording. The app attaches the resulting audio file to the message.",
         "In a notes form, an author dictates an idea. The app sends the Blob from onRecord to its transcription service."

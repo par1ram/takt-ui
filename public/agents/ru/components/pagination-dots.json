@@ -2,7 +2,7 @@
   "name": "pagination-dots",
   "title": "Pagination Dots",
   "category": "Навигация",
-  "description": "Перейдите к другой странице",
+  "description": "Индикатор страниц со стрелками и текущей точкой.",
   "export": "PaginationDots",
   "usage": "<PaginationDots pages={5} />",
   "useCases": [
@@ -35,11 +35,13 @@
   ],
   "control": "both",
   "locale": "ru",
-  "task": "Перейдите к другой странице",
+  "task": "Индикатор страниц со стрелками и текущей точкой.",
   "page": "/ru/components/pagination-dots",
   "example": "import { PaginationDots } from \"@/components/ui/pagination-dots\";\n\nexport default function Example() {\n  return <PaginationDots pages={5} />;\n}",
   "models": {},
   "behavior": "pages задаёт число страниц. value — индекс с нуля, которым владеет приложение, поэтому внешний свайп двигает точки. Без value индекс хранится внутри. onChange получает выбранный индекс.",
+  "a11y": "Точки — кнопки «Страница N», текущая отмечена aria-current. Стрелки влево и вправо, Home и End меняют страницу. Неактивная точка рисуется цветом foreground без прозрачности, чтобы контраст к карточке оставался не ниже 3:1.",
+  "motion": "Меняется ширина активной точки. При reduced motion ширина сменяется сразу.",
   "parts": [],
   "related": [],
   "files": [

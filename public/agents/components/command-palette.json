@@ -2,7 +2,7 @@
   "name": "command-palette",
   "title": "Command Palette",
   "category": "Navigation",
-  "description": "Find and run a command",
+  "description": "Find a command and run it from a dialog.",
   "export": "CommandPalette",
   "usage": "<CommandPalette commands={[\"Print\"]} onExecute={() => window.print()} />",
   "useCases": [

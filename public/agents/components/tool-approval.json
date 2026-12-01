@@ -2,7 +2,7 @@
   "name": "tool-approval",
   "title": "Tool Approval",
   "category": "AI",
-  "description": "Approve or decline the action",
+  "description": "An action approval with success, rejection, and an error.",
   "export": "ToolApproval",
   "usage": "<ToolApproval action=\"Run build\" resource=\"package.json\" onDecision={allowed => console.info({ allowed })} />",
   "useCases": [
@@ -38,7 +38,7 @@
   ],
   "control": "uncontrolled",
   "locale": "en",
-  "task": "Approve or decline the action",
+  "task": "An action approval with success, rejection, and an error.",
   "page": "/components/tool-approval",
   "example": "\"use client\";\n\nimport { ToolApproval } from \"@/components/ui/tool-approval\";\n\nexport default function Example() {\n  return <ToolApproval action=\"Run build\" resource=\"package.json\" onDecision={allowed => console.info({ allowed })} />;\n}",
   "models": {},

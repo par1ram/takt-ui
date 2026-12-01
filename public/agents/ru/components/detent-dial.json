@@ -2,7 +2,7 @@
   "name": "detent-dial",
   "title": "Detent Dial",
   "category": "Ввод",
-  "description": "Поверните регулятор стрелками или свайпом",
+  "description": "Круговой регулятор с шагами и значением страницы.",
   "export": "DetentDial",
   "usage": "<DetentDial label=\"Яркость\" />",
   "useCases": [
@@ -40,7 +40,7 @@
   ],
   "control": "both",
   "locale": "ru",
-  "task": "Поверните регулятор стрелками или свайпом",
+  "task": "Круговой регулятор с шагами и значением страницы.",
   "page": "/ru/components/detent-dial",
   "example": "import { DetentDial } from \"@/components/ui/detent-dial\";\n\nexport default function Example() {\n  return <DetentDial label=\"Яркость\" />;\n}",
   "models": {},

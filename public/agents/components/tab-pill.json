@@ -2,7 +2,7 @@
   "name": "tab-pill",
   "title": "Tab Pill",
   "category": "Navigation",
-  "description": "Switch tabs",
+  "description": "Tabs that share one highlight and show a single panel.",
   "export": "TabPill",
   "usage": "<TabPill options={[\"API\", \"CLI\"]} panels={[\"POST /messages\", \"bun run build\"]} />",
   "useCases": [
@@ -47,7 +47,7 @@
   ],
   "control": "both",
   "locale": "en",
-  "task": "Switch tabs",
+  "task": "Tabs that share one highlight and show a single panel.",
   "page": "/components/tab-pill",
   "example": "import { TabPill } from \"@/components/ui/tab-pill\";\n\nexport default function Example() {\n  return <TabPill options={[\"API\", \"CLI\"]} panels={[\"POST /messages\", \"bun run build\"]} />;\n}",
   "models": {},

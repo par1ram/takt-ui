@@ -2,7 +2,7 @@
   "name": "otp-code",
   "title": "OTP Code",
   "category": "Inputs",
-  "description": "Enter or paste a numeric code",
+  "description": "A one-time code field with typing, paste, and an error.",
   "export": "OtpCode",
   "usage": "<OtpCode length={6} />",
   "useCases": [
@@ -45,11 +45,13 @@
   ],
   "control": "uncontrolled",
   "locale": "en",
-  "task": "Enter or paste a numeric code",
+  "task": "A one-time code field with typing, paste, and an error.",
   "page": "/components/otp-code",
   "example": "import { OtpCode } from \"@/components/ui/otp-code\";\n\nexport default function Example() {\n  return <OtpCode length={6} />;\n}",
   "models": {},
   "behavior": "length sets the number of digits. The field owns the code. onComplete receives the full string once and keeps leading zeroes. disabled blocks input. invalid or an error string shows an error; the app performs the check.",
+  "a11y": "A single One-time code field. The caret highlight updates on input and on selection. On error the field has aria-invalid, and the error text is associated with it and announced as an alert.",
+  "motion": "A digit enters with a shift and a fade. With reduced motion the digit and the frame change without animation.",
   "parts": [],
   "related": [
     "/agents/components/unlock-face-id.json"

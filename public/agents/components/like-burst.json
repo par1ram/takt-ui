@@ -2,7 +2,7 @@
   "name": "like-burst",
   "title": "Like Burst",
   "category": "Buttons",
-  "description": "Add or remove a like",
+  "description": "A like toggle with a count and a burst.",
   "export": "LikeBurst",
   "usage": "<LikeBurst likes={12} />",
   "useCases": [
@@ -40,9 +40,9 @@
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "en",
-  "task": "Add or remove a like",
+  "task": "A like toggle with a count and a burst.",
   "page": "/components/like-burst",
   "example": "import { LikeBurst } from \"@/components/ui/like-burst\";\n\nexport default function Example() {\n  return <LikeBurst likes={12} />;\n}",
   "models": {},

@@ -2,7 +2,7 @@
   "name": "step-progress",
   "title": "Step Progress",
   "category": "Навигация",
-  "description": "Перейдите к следующему этапу",
+  "description": "Мастер этапов с текущим шагом и кнопкой перехода.",
   "export": "StepProgress",
   "usage": "<StepProgress steps={[\"Черновик\", \"Проверка\", \"Готово\"]} />",
   "useCases": [
@@ -42,7 +42,7 @@
   ],
   "control": "both",
   "locale": "ru",
-  "task": "Перейдите к следующему этапу",
+  "task": "Мастер этапов с текущим шагом и кнопкой перехода.",
   "page": "/ru/components/step-progress",
   "example": "import { StepProgress } from \"@/components/ui/step-progress\";\n\nexport default function Example() {\n  return <StepProgress steps={[\"Черновик\", \"Проверка\", \"Готово\"]} />;\n}",
   "models": {},

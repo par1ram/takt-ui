@@ -2,7 +2,7 @@
   "name": "checkbox-list",
   "title": "Checkbox List",
   "category": "Ввод",
-  "description": "Отметьте выполненные пункты",
+  "description": "Несколько независимых отметок со счётчиком.",
   "export": "CheckboxList",
   "usage": "<CheckboxList items={[\"Lint\", \"Build\", \"Review\"]} />",
   "useCases": [
@@ -40,7 +40,7 @@
   ],
   "control": "both",
   "locale": "ru",
-  "task": "Отметьте выполненные пункты",
+  "task": "Несколько независимых отметок со счётчиком.",
   "page": "/ru/components/checkbox-list",
   "example": "import { CheckboxList } from \"@/components/ui/checkbox-list\";\n\nexport default function Example() {\n  return <CheckboxList items={[\"Lint\", \"Build\", \"Review\"]} />;\n}",
   "models": {

@@ -2,7 +2,7 @@
   "name": "like-burst",
   "title": "Like Burst",
   "category": "Кнопки",
-  "description": "Поставьте или снимите отметку",
+  "description": "Отметка «нравится» со счётчиком и вспышкой.",
   "export": "LikeBurst",
   "usage": "<LikeBurst likes={12} />",
   "useCases": [
@@ -40,9 +40,9 @@
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "ru",
-  "task": "Поставьте или снимите отметку",
+  "task": "Отметка «нравится» со счётчиком и вспышкой.",
   "page": "/ru/components/like-burst",
   "example": "import { LikeBurst } from \"@/components/ui/like-burst\";\n\nexport default function Example() {\n  return <LikeBurst likes={12} />;\n}",
   "models": {},

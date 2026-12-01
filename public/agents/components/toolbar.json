@@ -2,7 +2,7 @@
   "name": "toolbar",
   "title": "Toolbar",
   "category": "Navigation",
-  "description": "Toggle text formatting",
+  "description": "Text styles with more than one button pressed at once.",
   "export": "Toolbar",
   "usage": "<Toolbar text=\"Editor note\" />",
   "useCases": [
@@ -37,7 +37,7 @@
   ],
   "control": "both",
   "locale": "en",
-  "task": "Toggle text formatting",
+  "task": "Text styles with more than one button pressed at once.",
   "page": "/components/toolbar",
   "example": "import { Toolbar } from \"@/components/ui/toolbar\";\n\nexport default function Example() {\n  return <Toolbar text=\"Editor note\" />;\n}",
   "models": {},

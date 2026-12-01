@@ -2,7 +2,7 @@
   "name": "tag-input",
   "title": "Tag Input",
   "category": "Inputs",
-  "description": "Type a tag and press Enter",
+  "description": "A tag list that adds on Enter and removes tags.",
   "export": "TagInput",
   "usage": "<TagInput initial={[\"design\", \"review\"]} />",
   "useCases": [
@@ -38,7 +38,7 @@
   ],
   "control": "both",
   "locale": "en",
-  "task": "Type a tag and press Enter",
+  "task": "A tag list that adds on Enter and removes tags.",
   "page": "/components/tag-input",
   "example": "import { TagInput } from \"@/components/ui/tag-input\";\n\nexport default function Example() {\n  return <TagInput initial={[\"design\", \"review\"]} />;\n}",
   "models": {},

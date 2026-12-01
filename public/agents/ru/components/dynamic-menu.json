@@ -2,7 +2,7 @@
   "name": "dynamic-menu",
   "title": "Dynamic Menu",
   "category": "Навигация",
-  "description": "Откройте меню и вложенный раздел",
+  "description": "Меню с вложенным разделом и выбранным форматом.",
   "export": "DynamicMenu",
   "usage": "<DynamicMenu formats={[\"PNG\", \"WebP\"]} />",
   "useCases": [
@@ -33,7 +33,7 @@
   ],
   "control": "uncontrolled",
   "locale": "ru",
-  "task": "Откройте меню и вложенный раздел",
+  "task": "Меню с вложенным разделом и выбранным форматом.",
   "page": "/ru/components/dynamic-menu",
   "example": "import { DynamicMenu } from \"@/components/ui/dynamic-menu\";\n\nexport default function Example() {\n  return <DynamicMenu formats={[\"PNG\", \"WebP\"]} />;\n}",
   "models": {},

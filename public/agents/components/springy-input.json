@@ -2,7 +2,7 @@
   "name": "springy-input",
   "title": "Springy Input",
   "category": "Inputs",
-  "description": "Focus the field and start typing",
+  "description": "A request field with waiting, success, and error.",
   "export": "SpringyInput",
   "usage": "<SpringyInput placeholder=\"Search project\" onSubmit={query => location.assign(\"/search?q=\" + encodeURIComponent(query))} />",
   "useCases": [
@@ -46,7 +46,7 @@
   ],
   "control": "both",
   "locale": "en",
-  "task": "Focus the field and start typing",
+  "task": "A request field with waiting, success, and error.",
   "page": "/components/springy-input",
   "example": "\"use client\";\n\nimport { SpringyInput } from \"@/components/ui/springy-input\";\n\nexport default function Example() {\n  return <SpringyInput placeholder=\"Search project\" onSubmit={query => location.assign(\"/search?q=\" + encodeURIComponent(query))} />;\n}",
   "models": {},

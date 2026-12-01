@@ -2,7 +2,7 @@
   "name": "marker-text",
   "title": "Marker Text",
   "category": "Text",
-  "description": "Highlight the phrase",
+  "description": "A phrase with a marker line that can be turned on.",
   "export": "MarkerText",
   "usage": "<MarkerText text=\"New release\" />",
   "useCases": [
@@ -33,9 +33,9 @@
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "en",
-  "task": "Highlight the phrase",
+  "task": "A phrase with a marker line that can be turned on.",
   "page": "/components/marker-text",
   "example": "import { MarkerText } from \"@/components/ui/marker-text\";\n\nexport default function Example() {\n  return <MarkerText text=\"New release\" />;\n}",
   "models": {},

@@ -2,7 +2,7 @@
   "name": "morph-tooltip",
   "title": "Morph Tooltip",
   "category": "Navigation",
-  "description": "Hover or focus with the keyboard",
+  "description": "Action buttons grow out of the tooltip and remember what was pressed.",
   "export": "MorphTooltip",
   "usage": "<MorphTooltip label=\"Article\" onAction={(action) => console.info(action)} />",
   "useCases": [
@@ -41,7 +41,7 @@
   ],
   "control": "uncontrolled",
   "locale": "en",
-  "task": "Hover or focus with the keyboard",
+  "task": "Action buttons grow out of the tooltip and remember what was pressed.",
   "page": "/components/morph-tooltip",
   "example": "\"use client\";\n\nimport { MorphTooltip } from \"@/components/ui/morph-tooltip\";\n\nexport default function Example() {\n  return <MorphTooltip label=\"Article\" onAction={(action) => console.info(action)} />;\n}",
   "models": {

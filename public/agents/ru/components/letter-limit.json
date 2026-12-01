@@ -2,7 +2,7 @@
   "name": "letter-limit",
   "title": "Letter Limit",
   "category": "Ввод",
-  "description": "Введите текст до лимита",
+  "description": "Поле заметки со счётчиком символов и лимитом.",
   "export": "LetterLimit",
   "usage": "<LetterLimit label=\"Bio\" limit={160} />",
   "useCases": [
@@ -45,7 +45,7 @@
   ],
   "control": "both",
   "locale": "ru",
-  "task": "Введите текст до лимита",
+  "task": "Поле заметки со счётчиком символов и лимитом.",
   "page": "/ru/components/letter-limit",
   "example": "import { LetterLimit } from \"@/components/ui/letter-limit\";\n\nexport default function Example() {\n  return <LetterLimit label=\"Bio\" limit={160} />;\n}",
   "models": {},

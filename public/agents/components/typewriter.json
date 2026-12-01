@@ -2,7 +2,7 @@
   "name": "typewriter",
   "title": "Typewriter",
   "category": "Text",
-  "description": "Start typing the text",
+  "description": "Text that types itself one letter at a time after it starts.",
   "export": "Typewriter",
   "usage": "<Typewriter text=\"Hello, Takt.\" interval={70} />",
   "useCases": [
@@ -36,7 +36,7 @@
   ],
   "control": "uncontrolled",
   "locale": "en",
-  "task": "Start typing the text",
+  "task": "Text that types itself one letter at a time after it starts.",
   "page": "/components/typewriter",
   "example": "import { Typewriter } from \"@/components/ui/typewriter\";\n\nexport default function Example() {\n  return <Typewriter text=\"Hello, Takt.\" interval={70} />;\n}",
   "models": {},

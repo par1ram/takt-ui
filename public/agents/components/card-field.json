@@ -2,7 +2,7 @@
   "name": "card-field",
   "title": "Card Field",
   "category": "Inputs",
-  "description": "Try the test card",
+  "description": "A test card number or a payment field.",
   "export": "CardField",
   "usage": "<CardField mode=\"demo\" />",
   "useCases": [

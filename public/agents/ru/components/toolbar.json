@@ -2,7 +2,7 @@
   "name": "toolbar",
   "title": "Toolbar",
   "category": "Навигация",
-  "description": "Включите стили текста",
+  "description": "Набор стилей текста с несколькими включёнными кнопками.",
   "export": "Toolbar",
   "usage": "<Toolbar text=\"Заметка редактора\" />",
   "useCases": [
@@ -37,7 +37,7 @@
   ],
   "control": "both",
   "locale": "ru",
-  "task": "Включите стили текста",
+  "task": "Набор стилей текста с несколькими включёнными кнопками.",
   "page": "/ru/components/toolbar",
   "example": "import { Toolbar } from \"@/components/ui/toolbar\";\n\nexport default function Example() {\n  return <Toolbar text=\"Заметка редактора\" />;\n}",
   "models": {},

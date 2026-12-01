@@ -2,7 +2,7 @@
   "name": "wheel-picker",
   "title": "Wheel Picker",
   "category": "Inputs",
-  "description": "Scroll to a value",
+  "description": "A vertical list that settles on the selected row.",
   "export": "WheelPicker",
   "usage": "<WheelPicker label=\"UTC\" items={[\"UTC−1\", \"UTC\", \"UTC+1\"]} />",
   "useCases": [
@@ -45,7 +45,7 @@
   ],
   "control": "both",
   "locale": "en",
-  "task": "Scroll to a value",
+  "task": "A vertical list that settles on the selected row.",
   "page": "/components/wheel-picker",
   "example": "import { WheelPicker } from \"@/components/ui/wheel-picker\";\n\nexport default function Example() {\n  return <WheelPicker label=\"UTC\" items={[\"UTC−1\", \"UTC\", \"UTC+1\"]} />;\n}",
   "models": {},

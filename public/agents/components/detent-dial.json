@@ -2,7 +2,7 @@
   "name": "detent-dial",
   "title": "Detent Dial",
   "category": "Inputs",
-  "description": "Turn the dial with the arrow keys or a swipe",
+  "description": "A circular dial with steps and a value the page can set.",
   "export": "DetentDial",
   "usage": "<DetentDial label=\"Brightness\" />",
   "useCases": [
@@ -40,7 +40,7 @@
   ],
   "control": "both",
   "locale": "en",
-  "task": "Turn the dial with the arrow keys or a swipe",
+  "task": "A circular dial with steps and a value the page can set.",
   "page": "/components/detent-dial",
   "example": "import { DetentDial } from \"@/components/ui/detent-dial\";\n\nexport default function Example() {\n  return <DetentDial label=\"Brightness\" />;\n}",
   "models": {},

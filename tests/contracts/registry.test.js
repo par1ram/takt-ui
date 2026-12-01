@@ -52,6 +52,10 @@ for (const locale of ["en", "ru"]) {
         expect(card.useCases).toEqual(cases);
         expect(row.useCases).toEqual(cases);
         expect(card.behavior.length).toBeGreaterThan(0);
+        const guide = guideFor(entry.slug);
+        const text = locale === "en" ? english : value => value;
+        if (guide.a11y) expect(card.a11y).toBe(text(guide.a11y));
+        if (guide.motion) expect(card.motion).toBe(text(guide.motion));
         expect(card.example).toContain('from "@/components/ui/' + entry.slug + '"');
         expect(card.props.every(variant => variant.className?.type.includes("string"))).toBe(true);
         expect(card.props.length).toBeGreaterThan(0);

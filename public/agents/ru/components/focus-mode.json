@@ -36,7 +36,7 @@
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "ru",
   "task": "Уведомления сворачиваются, пока идёт сессия фокуса.",
   "page": "/ru/components/focus-mode",

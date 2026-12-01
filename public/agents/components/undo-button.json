@@ -2,7 +2,7 @@
   "name": "undo-button",
   "title": "Undo Button",
   "category": "Buttons",
-  "description": "Delete the entry and undo the change",
+  "description": "Delete a record, bring it back, and show the status in text.",
   "export": "UndoButton",
   "usage": "<UndoButton label=\"Draft\" onChange={(removed) => console.info({ removed })} />",
   "useCases": [
@@ -35,9 +35,9 @@
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "en",
-  "task": "Delete the entry and undo the change",
+  "task": "Delete a record, bring it back, and show the status in text.",
   "page": "/components/undo-button",
   "example": "\"use client\";\n\nimport { UndoButton } from \"@/components/ui/undo-button\";\n\nexport default function Example() {\n  return <UndoButton label=\"Draft\" onChange={(removed) => console.info({ removed })} />;\n}",
   "models": {},

@@ -2,7 +2,7 @@
   "name": "jelly-slider",
   "title": "Jelly Slider",
   "category": "Inputs",
-  "description": "Drag the elastic handle",
+  "description": "A slider with a value and a springy thumb.",
   "export": "JellySlider",
   "usage": "<JellySlider label=\"Volume\" />",
   "useCases": [
@@ -46,7 +46,7 @@
   ],
   "control": "both",
   "locale": "en",
-  "task": "Drag the elastic handle",
+  "task": "A slider with a value and a springy thumb.",
   "page": "/components/jelly-slider",
   "example": "import { JellySlider } from \"@/components/ui/jelly-slider\";\n\nexport default function Example() {\n  return <JellySlider label=\"Volume\" />;\n}",
   "models": {},

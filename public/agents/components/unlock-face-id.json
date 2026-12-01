@@ -2,7 +2,7 @@
   "name": "unlock-face-id",
   "title": "Unlock Face ID",
   "category": "Cards",
-  "description": "Try the scan demo",
+  "description": "A face-scan demonstration with success, error, and cancel.",
   "export": "UnlockFaceId",
   "usage": "<UnlockFaceId onDemoComplete={() => console.info(\"Demo complete\")} />",
   "useCases": [
@@ -41,7 +41,7 @@
   ],
   "control": "uncontrolled",
   "locale": "en",
-  "task": "Try the scan demo",
+  "task": "A face-scan demonstration with success, error, and cancel.",
   "page": "/components/unlock-face-id",
   "example": "\"use client\";\n\nimport { UnlockFaceId } from \"@/components/ui/unlock-face-id\";\n\nexport default function Example() {\n  return <UnlockFaceId onDemoComplete={() => console.info(\"Demo complete\")} />;\n}",
   "models": {

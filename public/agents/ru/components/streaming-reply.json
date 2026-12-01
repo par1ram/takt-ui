@@ -2,7 +2,7 @@
   "name": "streaming-reply",
   "title": "Streaming Reply",
   "category": "AI",
-  "description": "Покажите ответ по частям",
+  "description": "Ответ, который появляется по словам и умеет встать на паузу.",
   "export": "StreamingReply",
   "usage": "<StreamingReply text=\"Черновик ответа готов.\" />",
   "useCases": [
@@ -29,7 +29,7 @@
   ],
   "control": "uncontrolled",
   "locale": "ru",
-  "task": "Покажите ответ по частям",
+  "task": "Ответ, который появляется по словам и умеет встать на паузу.",
   "page": "/ru/components/streaming-reply",
   "example": "import { StreamingReply } from \"@/components/ui/streaming-reply\";\n\nexport default function Example() {\n  return <StreamingReply text=\"Черновик ответа готов.\" />;\n}",
   "models": {},

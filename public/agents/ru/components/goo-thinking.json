@@ -2,7 +2,7 @@
   "name": "goo-thinking",
   "title": "Goo Thinking",
   "category": "AI",
-  "description": "Нажмите на капли, чтобы раскрыть ответ",
+  "description": "Капли, которые складываются в готовый ответ.",
   "export": "GooThinking",
   "usage": "<GooThinking label=\"Анализ\" reply=\"Готово\" />",
   "useCases": [
@@ -41,9 +41,9 @@
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "ru",
-  "task": "Нажмите на капли, чтобы раскрыть ответ",
+  "task": "Капли, которые складываются в готовый ответ.",
   "page": "/ru/components/goo-thinking",
   "example": "import { GooThinking } from \"@/components/ui/goo-thinking\";\n\nexport default function Example() {\n  return <GooThinking label=\"Анализ\" reply=\"Готово\" />;\n}",
   "models": {

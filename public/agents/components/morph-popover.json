@@ -2,7 +2,7 @@
   "name": "morph-popover",
   "title": "Morph Popover",
   "category": "Buttons",
-  "description": "Open the feedback button to leave a comment",
+  "description": "A button that expands into a feedback form.",
   "export": "MorphPopover",
   "usage": "<MorphPopover title=\"Feedback\" onSubmit={text => localStorage.setItem(\"feedback\", text)} />",
   "useCases": [
@@ -38,7 +38,7 @@
   ],
   "control": "uncontrolled",
   "locale": "en",
-  "task": "Open the feedback button to leave a comment",
+  "task": "A button that expands into a feedback form.",
   "page": "/components/morph-popover",
   "example": "\"use client\";\n\nimport { MorphPopover } from \"@/components/ui/morph-popover\";\n\nexport default function Example() {\n  return <MorphPopover title=\"Feedback\" onSubmit={text => localStorage.setItem(\"feedback\", text)} />;\n}",
   "models": {},

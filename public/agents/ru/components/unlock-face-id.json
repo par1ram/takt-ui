@@ -2,7 +2,7 @@
   "name": "unlock-face-id",
   "title": "Unlock Face ID",
   "category": "Карточки",
-  "description": "Запустите демонстрацию сканирования",
+  "description": "Демонстрация сканирования лица с успехом, ошибкой и отменой.",
   "export": "UnlockFaceId",
   "usage": "<UnlockFaceId onDemoComplete={() => console.info(\"Demo complete\")} />",
   "useCases": [
@@ -41,7 +41,7 @@
   ],
   "control": "uncontrolled",
   "locale": "ru",
-  "task": "Запустите демонстрацию сканирования",
+  "task": "Демонстрация сканирования лица с успехом, ошибкой и отменой.",
   "page": "/ru/components/unlock-face-id",
   "example": "\"use client\";\n\nimport { UnlockFaceId } from \"@/components/ui/unlock-face-id\";\n\nexport default function Example() {\n  return <UnlockFaceId onDemoComplete={() => console.info(\"Demo complete\")} />;\n}",
   "models": {

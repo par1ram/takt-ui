@@ -24,7 +24,7 @@
       "words": {
         "type": "readonly string[] | undefined",
         "required": false,
-        "default": "[\"Hello\", \"Bonjour\", \"Hello\"]"
+        "default": "[\"Welcome\", \"Bonjour\", \"Hello\"]"
       },
       "index": {
         "type": "number | undefined",

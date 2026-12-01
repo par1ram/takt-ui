@@ -2,7 +2,7 @@
   "name": "jelly-slider",
   "title": "Jelly Slider",
   "category": "Ввод",
-  "description": "Потяните упругий бегунок",
+  "description": "Ползунок со значением и упругим бегунком.",
   "export": "JellySlider",
   "usage": "<JellySlider label=\"Громкость\" />",
   "useCases": [
@@ -46,7 +46,7 @@
   ],
   "control": "both",
   "locale": "ru",
-  "task": "Потяните упругий бегунок",
+  "task": "Ползунок со значением и упругим бегунком.",
   "page": "/ru/components/jelly-slider",
   "example": "import { JellySlider } from \"@/components/ui/jelly-slider\";\n\nexport default function Example() {\n  return <JellySlider label=\"Громкость\" />;\n}",
   "models": {},

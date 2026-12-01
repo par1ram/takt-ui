@@ -2,7 +2,7 @@
   "name": "copy-button",
   "title": "Copy Button",
   "category": "Buttons",
-  "description": "Copy the text",
+  "description": "Copy text, then show confirmation or a clipboard error.",
   "export": "CopyButton",
   "usage": "<CopyButton text=\"bun run build\" />",
   "useCases": [
@@ -48,7 +48,7 @@
   ],
   "control": "uncontrolled",
   "locale": "en",
-  "task": "Copy the text",
+  "task": "Copy text, then show confirmation or a clipboard error.",
   "page": "/components/copy-button",
   "example": "import { CopyButton } from \"@/components/ui/copy-button\";\n\nexport default function Example() {\n  return <CopyButton text=\"bun run build\" />;\n}",
   "models": {},

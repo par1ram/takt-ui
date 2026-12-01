@@ -77,7 +77,7 @@
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "swipe-deck",
@@ -528,7 +528,7 @@
           "words": {
             "type": "readonly string[] | undefined",
             "required": false,
-            "default": "[\"Hello\", \"Bonjour\", \"Hello\"]"
+            "default": "[\"Welcome\", \"Bonjour\", \"Hello\"]"
           },
           "index": {
             "type": "number | undefined",
@@ -637,7 +637,7 @@
       "name": "morph-tooltip",
       "title": "Morph Tooltip",
       "category": "Navigation",
-      "description": "Hover or focus with the keyboard",
+      "description": "Action buttons grow out of the tooltip and remember what was pressed.",
       "export": "MorphTooltip",
       "usage": "<MorphTooltip label=\"Article\" onAction={(action) => console.info(action)} />",
       "useCases": [
@@ -720,7 +720,7 @@
       "name": "loading-success",
       "title": "Loading Success",
       "category": "Buttons",
-      "description": "Start the action and wait for the result",
+      "description": "A button that waits, succeeds, and can run the same action again.",
       "export": "LoadingSuccess",
       "usage": "<LoadingSuccess onRun={async () => { const response = await fetch(\"/api/status\"); if (!response.ok) throw new Error(\"HTTP \" + response.status); }} />",
       "useCases": [
@@ -750,7 +750,7 @@
       "name": "copy-button",
       "title": "Copy Button",
       "category": "Buttons",
-      "description": "Copy the text",
+      "description": "Copy text, then show confirmation or a clipboard error.",
       "export": "CopyButton",
       "usage": "<CopyButton text=\"bun run build\" />",
       "useCases": [
@@ -800,7 +800,7 @@
       "name": "like-burst",
       "title": "Like Burst",
       "category": "Buttons",
-      "description": "Add or remove a like",
+      "description": "A like toggle with a count and a burst.",
       "export": "LikeBurst",
       "usage": "<LikeBurst likes={12} />",
       "useCases": [
@@ -838,7 +838,7 @@
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "slide-to-confirm",
@@ -947,7 +947,7 @@
       "name": "undo-button",
       "title": "Undo Button",
       "category": "Buttons",
-      "description": "Delete the entry and undo the change",
+      "description": "Delete a record, bring it back, and show the status in text.",
       "export": "UndoButton",
       "usage": "<UndoButton label=\"Draft\" onChange={(removed) => console.info({ removed })} />",
       "useCases": [
@@ -980,13 +980,13 @@
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "bell-button",
       "title": "Bell Button",
       "category": "Buttons",
-      "description": "Toggle notifications",
+      "description": "A notification toggle that exposes its pressed state.",
       "export": "BellButton",
       "usage": "<BellButton onChange={(enabled) => localStorage.setItem(\"alerts\", String(enabled))} />",
       "useCases": [
@@ -1026,7 +1026,7 @@
       "name": "unlock-face-id",
       "title": "Unlock Face ID",
       "category": "Cards",
-      "description": "Try the scan demo",
+      "description": "A face-scan demonstration with success, error, and cancel.",
       "export": "UnlockFaceId",
       "usage": "<UnlockFaceId onDemoComplete={() => console.info(\"Demo complete\")} />",
       "useCases": [
@@ -1069,7 +1069,7 @@
       "name": "spring-dropdown",
       "title": "Spring Dropdown",
       "category": "Inputs",
-      "description": "Open the list and choose a status",
+      "description": "A status list that opens from its button.",
       "export": "SpringDropdown",
       "usage": "<SpringDropdown options={[\"PNG\", \"WebP\", \"SVG\"]} />",
       "useCases": [
@@ -1153,7 +1153,7 @@
       "name": "tab-pill",
       "title": "Tab Pill",
       "category": "Navigation",
-      "description": "Switch tabs",
+      "description": "Tabs that share one highlight and show a single panel.",
       "export": "TabPill",
       "usage": "<TabPill options={[\"API\", \"CLI\"]} panels={[\"POST /messages\", \"bun run build\"]} />",
       "useCases": [
@@ -1202,7 +1202,7 @@
       "name": "segmented-control",
       "title": "Segmented Control",
       "category": "Navigation",
-      "description": "Choose a period",
+      "description": "A period switch that changes the data tied to it.",
       "export": "SegmentedControl",
       "usage": "<SegmentedControl options={[\"p50\", \"p95\", \"p99\"]} />",
       "useCases": [
@@ -1250,7 +1250,7 @@
       "name": "rubber-dock",
       "title": "Rubber Dock",
       "category": "Navigation",
-      "description": "Move across the icons",
+      "description": "An icon dock that magnifies under the pointer and keeps a selection.",
       "export": "RubberDock",
       "usage": "<RubberDock onSelect={(index) => console.info({ index })} />",
       "useCases": [
@@ -1294,7 +1294,7 @@
       "name": "dynamic-menu",
       "title": "Dynamic Menu",
       "category": "Navigation",
-      "description": "Open the menu and explore a submenu",
+      "description": "A menu with a nested section and a chosen format.",
       "export": "DynamicMenu",
       "usage": "<DynamicMenu formats={[\"PNG\", \"WebP\"]} />",
       "useCases": [
@@ -1367,7 +1367,7 @@
       "name": "pagination-dots",
       "title": "Pagination Dots",
       "category": "Navigation",
-      "description": "Go to another page",
+      "description": "A page indicator with arrows and a current dot.",
       "export": "PaginationDots",
       "usage": "<PaginationDots pages={5} />",
       "useCases": [
@@ -1404,7 +1404,7 @@
       "name": "command-palette",
       "title": "Command Palette",
       "category": "Navigation",
-      "description": "Find and run a command",
+      "description": "Find a command and run it from a dialog.",
       "export": "CommandPalette",
       "usage": "<CommandPalette commands={[\"Print\"]} onExecute={() => window.print()} />",
       "useCases": [
@@ -1439,7 +1439,7 @@
       "name": "step-progress",
       "title": "Step Progress",
       "category": "Navigation",
-      "description": "Move to the next step",
+      "description": "A step wizard with a current step and a continue button.",
       "export": "StepProgress",
       "usage": "<StepProgress steps={[\"Draft\", \"Review\", \"Done\"]} />",
       "useCases": [
@@ -1483,7 +1483,7 @@
       "name": "toolbar",
       "title": "Toolbar",
       "category": "Navigation",
-      "description": "Toggle text formatting",
+      "description": "Text styles with more than one button pressed at once.",
       "export": "Toolbar",
       "usage": "<Toolbar text=\"Editor note\" />",
       "useCases": [
@@ -1522,7 +1522,7 @@
       "name": "morph-popover",
       "title": "Morph Popover",
       "category": "Buttons",
-      "description": "Open the feedback button to leave a comment",
+      "description": "A button that expands into a feedback form.",
       "export": "MorphPopover",
       "usage": "<MorphPopover title=\"Feedback\" onSubmit={text => localStorage.setItem(\"feedback\", text)} />",
       "useCases": [
@@ -1562,7 +1562,7 @@
       "name": "letter-limit",
       "title": "Letter Limit",
       "category": "Inputs",
-      "description": "Type until you reach the character limit",
+      "description": "A note field with a character count and a limit.",
       "export": "LetterLimit",
       "usage": "<LetterLimit label=\"Bio\" limit={160} />",
       "useCases": [
@@ -1609,7 +1609,7 @@
       "name": "springy-input",
       "title": "Springy Input",
       "category": "Inputs",
-      "description": "Focus the field and start typing",
+      "description": "A request field with waiting, success, and error.",
       "export": "SpringyInput",
       "usage": "<SpringyInput placeholder=\"Search project\" onSubmit={query => location.assign(\"/search?q=\" + encodeURIComponent(query))} />",
       "useCases": [
@@ -1657,7 +1657,7 @@
       "name": "otp-code",
       "title": "OTP Code",
       "category": "Inputs",
-      "description": "Enter or paste a numeric code",
+      "description": "A one-time code field with typing, paste, and an error.",
       "export": "OtpCode",
       "usage": "<OtpCode length={6} />",
       "useCases": [
@@ -1704,7 +1704,7 @@
       "name": "star-rating",
       "title": "Star Rating",
       "category": "Inputs",
-      "description": "Rate from one to five stars",
+      "description": "A one-to-five star rating that the page can own.",
       "export": "StarRating",
       "usage": "<StarRating onChange={stars => localStorage.setItem(\"rating\", String(stars))} />",
       "useCases": [
@@ -1743,7 +1743,7 @@
       "name": "tag-input",
       "title": "Tag Input",
       "category": "Inputs",
-      "description": "Type a tag and press Enter",
+      "description": "A tag list that adds on Enter and removes tags.",
       "export": "TagInput",
       "usage": "<TagInput initial={[\"design\", \"review\"]} />",
       "useCases": [
@@ -1783,7 +1783,7 @@
       "name": "password-strength",
       "title": "Password Strength",
       "category": "Inputs",
-      "description": "Watch the strength indicator as you type",
+      "description": "A password field with a local score and a list of rules.",
       "export": "PasswordStrength",
       "usage": "<PasswordStrength onChange={password => console.info({ length: password.length })} />",
       "useCases": [
@@ -1820,7 +1820,7 @@
       "name": "checkbox-list",
       "title": "Checkbox List",
       "category": "Inputs",
-      "description": "Check off completed items",
+      "description": "Several independent checks with a count.",
       "export": "CheckboxList",
       "usage": "<CheckboxList items={[\"Lint\", \"Build\", \"Review\"]} />",
       "useCases": [
@@ -1862,7 +1862,7 @@
       "name": "jelly-slider",
       "title": "Jelly Slider",
       "category": "Inputs",
-      "description": "Drag the elastic handle",
+      "description": "A slider with a value and a springy thumb.",
       "export": "JellySlider",
       "usage": "<JellySlider label=\"Volume\" />",
       "useCases": [
@@ -1910,7 +1910,7 @@
       "name": "detent-dial",
       "title": "Detent Dial",
       "category": "Inputs",
-      "description": "Turn the dial with the arrow keys or a swipe",
+      "description": "A circular dial with steps and a value the page can set.",
       "export": "DetentDial",
       "usage": "<DetentDial label=\"Brightness\" />",
       "useCases": [
@@ -2006,7 +2006,7 @@
       "name": "wheel-picker",
       "title": "Wheel Picker",
       "category": "Inputs",
-      "description": "Scroll to a value",
+      "description": "A vertical list that settles on the selected row.",
       "export": "WheelPicker",
       "usage": "<WheelPicker label=\"UTC\" items={[\"UTC−1\", \"UTC\", \"UTC+1\"]} />",
       "useCases": [
@@ -2053,7 +2053,7 @@
       "name": "scrubber",
       "title": "Scrubber",
       "category": "Inputs",
-      "description": "Scrub the timeline",
+      "description": "A frame scale with a current position.",
       "export": "Scrubber",
       "usage": "<Scrubber frames={24} />",
       "useCases": [
@@ -2136,7 +2136,7 @@
       "name": "card-field",
       "title": "Card Field",
       "category": "Inputs",
-      "description": "Try the test card",
+      "description": "A test card number or a payment field.",
       "export": "CardField",
       "usage": "<CardField mode=\"demo\" />",
       "useCases": [
@@ -2216,7 +2216,7 @@
       "name": "parallax-ticket",
       "title": "Parallax Ticket",
       "category": "Cards",
-      "description": "Move the pointer to tilt the ticket",
+      "description": "A ticket that tilts and turns over.",
       "export": "ParallaxTicket",
       "usage": "<ParallaxTicket title=\"Studio Night\" date=\"2027-04-17\" />",
       "useCases": [
@@ -2337,7 +2337,7 @@
       "name": "expand-card",
       "title": "Expand Card",
       "category": "Cards",
-      "description": "Select a collection to reveal its cover and details",
+      "description": "A collection row that opens into a card with a cover.",
       "export": "ExpandCard",
       "usage": "<ExpandCard title=\"Studio\" body=\"Workshop schedule\" />",
       "useCases": [
@@ -2411,7 +2411,7 @@
       "name": "profile-card",
       "title": "Profile Card",
       "category": "Cards",
-      "description": "Follow the profile to see the count and actions change",
+      "description": "A profile card with a follow state, a counter, and a message.",
       "export": "ProfileCard",
       "usage": "<ProfileCard name=\"Sam Lee\" role=\"Designer\" />",
       "useCases": [
@@ -2468,7 +2468,7 @@
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "boarding-pass",
@@ -2530,7 +2530,7 @@
       "name": "notification-stack",
       "title": "Notification Stack",
       "category": "Cards",
-      "description": "Expand the stack or swipe a notification away",
+      "description": "A notification stack that expands and dismisses a card.",
       "export": "NotificationStack",
       "usage": "<NotificationStack notifications={[{ id: \"build-24\", title: \"Build finished\", time: \"10:00\" }]} />",
       "useCases": [
@@ -2563,7 +2563,7 @@
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "page-flip",
@@ -2600,7 +2600,7 @@
       "name": "stack-panel",
       "title": "Stack Panel",
       "category": "Navigation",
-      "description": "Open a project and swipe right to go back",
+      "description": "Nested project panels with a way back to the previous level.",
       "export": "StackPanel",
       "usage": "<StackPanel title=\"Settings\" items={[\"API\", \"CLI\"]} renderPanel={name => <p>{name}</p>} />",
       "useCases": [
@@ -2657,7 +2657,7 @@
       "name": "weight-wave",
       "title": "Weight Wave",
       "category": "Text",
-      "description": "Move across the letters or tap",
+      "description": "A line of letters whose active character changes weight.",
       "export": "WeightWave",
       "usage": "<WeightWave text=\"Takt Studio\" />",
       "useCases": [
@@ -2686,7 +2686,7 @@
       "name": "goo-morph",
       "title": "Goo Morph",
       "category": "Text",
-      "description": "Switch the liquid lettering",
+      "description": "A button that cycles one word from a given list.",
       "export": "GooMorph",
       "usage": "<GooMorph words={[\"Design\", \"Build\", \"Ship\"]} />",
       "useCases": [
@@ -2717,7 +2717,7 @@
       "name": "scramble-text",
       "title": "Scramble Text",
       "category": "Text",
-      "description": "Reveal the scrambled text",
+      "description": "A line that stays scrambled until it is revealed.",
       "export": "ScrambleText",
       "usage": "<ScrambleText text=\"STUDIO\" />",
       "useCases": [
@@ -2783,7 +2783,7 @@
       "name": "roll-links",
       "title": "Roll Links",
       "category": "Text",
-      "description": "Hover or focus the link",
+      "description": "A link with two label lines for hover and focus.",
       "export": "RollLinks",
       "usage": "<RollLinks label=\"Documentation\" href=\"/docs\" />",
       "useCases": [
@@ -2817,7 +2817,7 @@
       "name": "marker-text",
       "title": "Marker Text",
       "category": "Text",
-      "description": "Highlight the phrase",
+      "description": "A phrase with a marker line that can be turned on.",
       "export": "MarkerText",
       "usage": "<MarkerText text=\"New release\" />",
       "useCases": [
@@ -2848,13 +2848,13 @@
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "dynamic-text",
       "title": "Dynamic Text",
       "category": "Text",
-      "description": "Change the word in the headline",
+      "description": "A heading with a fixed part and a word that changes.",
       "export": "DynamicText",
       "usage": "<DynamicText prefix=\"Takt\" words={[\"Studio\", \"Motion\"]} />",
       "useCases": [
@@ -2898,7 +2898,7 @@
       "name": "typewriter",
       "title": "Typewriter",
       "category": "Text",
-      "description": "Start typing the text",
+      "description": "Text that types itself one letter at a time after it starts.",
       "export": "Typewriter",
       "usage": "<Typewriter text=\"Hello, Takt.\" interval={70} />",
       "useCases": [
@@ -2936,7 +2936,7 @@
       "name": "music-toggle",
       "title": "Music Toggle",
       "category": "Buttons",
-      "description": "Toggle the equalizer animation",
+      "description": "A music toggle with an equalizer and an on or off state.",
       "export": "MusicToggle",
       "usage": "<MusicToggle onChange={enabled => localStorage.setItem(\"music\", String(enabled))} />",
       "useCases": [
@@ -2967,13 +2967,13 @@
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "prompt-box",
       "title": "Prompt Box",
       "category": "AI",
-      "description": "Enter a prompt and send it",
+      "description": "A prompt field with send, cancel, and an error message.",
       "export": "PromptBox",
       "usage": "<PromptBox suggestions={[\"Explain this example\"]} onSend={text => localStorage.setItem(\"last-prompt\", text)} />",
       "useCases": [
@@ -3016,7 +3016,7 @@
       "name": "streaming-reply",
       "title": "Streaming Reply",
       "category": "AI",
-      "description": "Reveal the reply in chunks",
+      "description": "A reply that appears word by word and can pause.",
       "export": "StreamingReply",
       "usage": "<StreamingReply text=\"The draft reply is ready.\" />",
       "useCases": [
@@ -3047,7 +3047,7 @@
       "name": "ghost-suggestion",
       "title": "Ghost Suggestion",
       "category": "AI",
-      "description": "Start typing and accept the suggestion with the right arrow",
+      "description": "A field with a grey suggestion tail from a word list.",
       "export": "GhostSuggestion",
       "usage": "<GhostSuggestion options={[\"Amsterdam\", \"Athens\", \"Lisbon\"]} />",
       "useCases": [
@@ -3080,7 +3080,7 @@
       "name": "goo-thinking",
       "title": "Goo Thinking",
       "category": "AI",
-      "description": "Tap the dots to reveal the answer",
+      "description": "Dots that gather into a finished reply.",
       "export": "GooThinking",
       "usage": "<GooThinking label=\"Analysis\" reply=\"Ready\" />",
       "useCases": [
@@ -3119,13 +3119,13 @@
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "siri-orb",
       "title": "Assistant Orb",
       "category": "AI",
-      "description": "Switch assistant states",
+      "description": "An orb that visualizes six assistant states and responds to audio amplitude.",
       "export": "AssistantOrb",
       "usage": "<AssistantOrb state=\"thinking\" />",
       "useCases": [
@@ -3174,7 +3174,7 @@
       "name": "agent-steps",
       "title": "Agent Steps",
       "category": "AI",
-      "description": "Walk through the agent’s steps",
+      "description": "An agent step list with a counter and a way to advance.",
       "export": "AgentSteps",
       "usage": "<AgentSteps steps={[\"Read\", \"Verify\", \"Save\"]} />",
       "useCases": [
@@ -3218,7 +3218,7 @@
       "name": "tool-approval",
       "title": "Tool Approval",
       "category": "AI",
-      "description": "Approve or decline the action",
+      "description": "An action approval with success, rejection, and an error.",
       "export": "ToolApproval",
       "usage": "<ToolApproval action=\"Run build\" resource=\"package.json\" onDecision={allowed => console.info({ allowed })} />",
       "useCases": [
@@ -3258,7 +3258,7 @@
       "name": "thinking-text",
       "title": "Thinking Text",
       "category": "AI",
-      "description": "Start the thinking indicator",
+      "description": "A text processing indicator that the page turns on and off.",
       "export": "ThinkingText",
       "usage": "<ThinkingText label=\"Loading context\" />",
       "useCases": [
@@ -3289,13 +3289,13 @@
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "task-list",
       "title": "Task List",
       "category": "AI",
-      "description": "Work through the task queue",
+      "description": "A task queue with several checks and a count.",
       "export": "TaskList",
       "usage": "<TaskList tasks={[\"Lint\", \"Build\", \"Deploy\"]} />",
       "useCases": [
@@ -3339,7 +3339,7 @@
       "name": "voice-input",
       "title": "Voice Input",
       "category": "AI",
-      "description": "Record and play a voice note",
+      "description": "A voice note with a wave, a stop, and playback.",
       "export": "VoiceInput",
       "usage": "<VoiceInput onRecord={blob => console.info(blob.type, blob.size)} />",
       "useCases": [
@@ -3793,7 +3793,7 @@
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "predict-output",

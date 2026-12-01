@@ -2,7 +2,7 @@
   "name": "bell-button",
   "title": "Bell Button",
   "category": "Buttons",
-  "description": "Toggle notifications",
+  "description": "A notification toggle that exposes its pressed state.",
   "export": "BellButton",
   "usage": "<BellButton onChange={(enabled) => localStorage.setItem(\"alerts\", String(enabled))} />",
   "useCases": [
@@ -38,7 +38,7 @@
   ],
   "control": "both",
   "locale": "en",
-  "task": "Toggle notifications",
+  "task": "A notification toggle that exposes its pressed state.",
   "page": "/components/bell-button",
   "example": "\"use client\";\n\nimport { BellButton } from \"@/components/ui/bell-button\";\n\nexport default function Example() {\n  return <BellButton onChange={(enabled) => localStorage.setItem(\"alerts\", String(enabled))} />;\n}",
   "models": {},

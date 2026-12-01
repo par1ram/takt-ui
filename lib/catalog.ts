@@ -246,7 +246,7 @@ export const entries = [
     category: "Текст",
     description: "Буквы нового слова по очереди вкатываются в строку.",
     gesture: "Нажмите на слово",
-    usage: '<RollingText words={["Привет", "Bonjour", "Hello"]} />',
+    usage: '<RollingText words={["Добро пожаловать", "Bonjour", "Hello"]} />',
     references: [
       {
         id: "db-word-roll",
@@ -301,7 +301,7 @@ export const entries = [
     ],
     title: "Morph Tooltip",
     category: "Навигация",
-    description: "Наведите курсор или переведите фокус",
+    description: "Кнопки действий появляются из подсказки и запоминают нажатие.",
     gesture: "Наведите курсор или переведите фокус",
     usage: "<MorphTooltip label=\"Статья\" onAction={(action) => console.info(action)} />",
     references: [
@@ -339,7 +339,7 @@ export const entries = [
     ],
     title: "Loading Success",
     category: "Кнопки",
-    description: "Запустите действие и дождитесь результата",
+    description: "Кнопка проходит ожидание, успех и повтор одного действия.",
     gesture: "Запустите действие и дождитесь результата",
     usage: "<LoadingSuccess onRun={async () => { const response = await fetch(\"/api/status\"); if (!response.ok) throw new Error(\"HTTP \" + response.status); }} />",
     references: [
@@ -358,7 +358,7 @@ export const entries = [
     ],
     title: "Copy Button",
     category: "Кнопки",
-    description: "Скопируйте текст",
+    description: "Копирование текста с подтверждением и ошибкой буфера.",
     gesture: "Скопируйте текст",
     usage: "<CopyButton text=\"bun run build\" />",
     references: [
@@ -377,7 +377,7 @@ export const entries = [
     ],
     title: "Like Burst",
     category: "Кнопки",
-    description: "Поставьте или снимите отметку",
+    description: "Отметка «нравится» со счётчиком и вспышкой.",
     gesture: "Поставьте или снимите отметку",
     usage: "<LikeBurst likes={12} />",
     references: [
@@ -436,7 +436,7 @@ export const entries = [
     ],
     title: "Undo Button",
     category: "Кнопки",
-    description: "Удалите запись и верните её",
+    description: "Удаление записи с возвратом и текстом статуса.",
     gesture: "Удалите запись и верните её",
     usage: "<UndoButton label=\"Черновик\" onChange={(removed) => console.info({ removed })} />",
     references: [
@@ -455,7 +455,7 @@ export const entries = [
     ],
     title: "Bell Button",
     category: "Кнопки",
-    description: "Переключите оповещения",
+    description: "Переключатель оповещений с нажатым состоянием.",
     gesture: "Переключите оповещения",
     usage: "<BellButton onChange={(enabled) => localStorage.setItem(\"alerts\", String(enabled))} />",
     references: [
@@ -474,7 +474,7 @@ export const entries = [
     ],
     title: "Unlock Face ID",
     category: "Карточки",
-    description: "Запустите демонстрацию сканирования",
+    description: "Демонстрация сканирования лица с успехом, ошибкой и отменой.",
     gesture: "Запустите демонстрацию сканирования",
     usage: "<UnlockFaceId onDemoComplete={() => console.info(\"Demo complete\")} />",
     references: [
@@ -493,7 +493,7 @@ export const entries = [
     ],
     title: "Spring Dropdown",
     category: "Ввод",
-    description: "Раскройте список и выберите статус",
+    description: "Список статусов, который раскрывается из кнопки.",
     gesture: "Раскройте список и выберите статус",
     usage: "<SpringDropdown options={[\"PNG\", \"WebP\", \"SVG\"]} />",
     references: [
@@ -531,7 +531,7 @@ export const entries = [
     ],
     title: "Tab Pill",
     category: "Навигация",
-    description: "Переключите вкладку",
+    description: "Вкладки с общей подложкой и одной выбранной панелью.",
     gesture: "Переключите вкладку",
     usage: "<TabPill options={[\"API\", \"CLI\"]} panels={[\"POST /messages\", \"bun run build\"]} />",
     references: [
@@ -550,7 +550,7 @@ export const entries = [
     ],
     title: "Segmented Control",
     category: "Навигация",
-    description: "Выберите период",
+    description: "Переключатель периода, который меняет связанные данные.",
     gesture: "Выберите период",
     usage: "<SegmentedControl options={[\"p50\", \"p95\", \"p99\"]} />",
     references: [
@@ -569,7 +569,7 @@ export const entries = [
     ],
     title: "Rubber Dock",
     category: "Навигация",
-    description: "Проведите по иконкам",
+    description: "Панель иконок с увеличением под курсором и выбранным пунктом.",
     gesture: "Проведите по иконкам",
     usage: "<RubberDock onSelect={(index) => console.info({ index })} />",
     references: [
@@ -588,7 +588,7 @@ export const entries = [
     ],
     title: "Dynamic Menu",
     category: "Навигация",
-    description: "Откройте меню и вложенный раздел",
+    description: "Меню с вложенным разделом и выбранным форматом.",
     gesture: "Откройте меню и вложенный раздел",
     usage: "<DynamicMenu formats={[\"PNG\", \"WebP\"]} />",
     references: [
@@ -627,7 +627,7 @@ export const entries = [
     ],
     title: "Pagination Dots",
     category: "Навигация",
-    description: "Перейдите к другой странице",
+    description: "Индикатор страниц со стрелками и текущей точкой.",
     gesture: "Перейдите к другой странице",
     usage: "<PaginationDots pages={5} />",
     references: [
@@ -647,7 +647,7 @@ export const entries = [
     task: "Найти и выполнить действие из известного списка команд.",
     title: "Command Palette",
     category: "Навигация",
-    description: "Найдите и выполните команду",
+    description: "Поиск команды и её запуск из диалога.",
     gesture: "Найдите и выполните команду",
     usage: "<CommandPalette commands={[\"Печать\"]} onExecute={() => window.print()} />",
     references: [
@@ -666,7 +666,7 @@ export const entries = [
     ],
     title: "Step Progress",
     category: "Навигация",
-    description: "Перейдите к следующему этапу",
+    description: "Мастер этапов с текущим шагом и кнопкой перехода.",
     gesture: "Перейдите к следующему этапу",
     usage: "<StepProgress steps={[\"Черновик\", \"Проверка\", \"Готово\"]} />",
     references: [
@@ -685,7 +685,7 @@ export const entries = [
     ],
     title: "Toolbar",
     category: "Навигация",
-    description: "Включите стили текста",
+    description: "Набор стилей текста с несколькими включёнными кнопками.",
     gesture: "Включите стили текста",
     usage: "<Toolbar text=\"Заметка редактора\" />",
     references: [
@@ -704,7 +704,7 @@ export const entries = [
     ],
     title: "Morph Popover",
     category: "Кнопки",
-    description: "Оставьте отзыв: кнопка развернётся в форму",
+    description: "Кнопка, которая разворачивается в форму отзыва.",
     gesture: "Оставьте отзыв: кнопка развернётся в форму",
     usage: "<MorphPopover title=\"Обратная связь\" onSubmit={text => localStorage.setItem(\"feedback\", text)} />",
     references: [
@@ -723,7 +723,7 @@ export const entries = [
     ],
     title: "Letter Limit",
     category: "Ввод",
-    description: "Введите текст до лимита",
+    description: "Поле заметки со счётчиком символов и лимитом.",
     gesture: "Введите текст до лимита",
     usage: "<LetterLimit label=\"Bio\" limit={160} />",
     references: [
@@ -742,7 +742,7 @@ export const entries = [
     ],
     title: "Springy Input",
     category: "Ввод",
-    description: "Нажмите на поле и начните ввод",
+    description: "Поле запроса с ожиданием, успехом и ошибкой.",
     gesture: "Нажмите на поле и начните ввод",
     usage: "<SpringyInput placeholder=\"Поиск по проекту\" onSubmit={query => location.assign(\"/search?q=\" + encodeURIComponent(query))} />",
     references: [
@@ -761,7 +761,7 @@ export const entries = [
     ],
     title: "OTP Code",
     category: "Ввод",
-    description: "Введите или вставьте цифровой код",
+    description: "Поле одноразового кода с вводом, вставкой и ошибкой.",
     gesture: "Введите или вставьте цифровой код",
     usage: "<OtpCode length={6} />",
     references: [
@@ -780,7 +780,7 @@ export const entries = [
     ],
     title: "Star Rating",
     category: "Ввод",
-    description: "Оцените от одной до пяти звёзд",
+    description: "Оценка от одной до пяти звёзд, которую хранит страница.",
     gesture: "Оцените от одной до пяти звёзд",
     usage: "<StarRating onChange={stars => localStorage.setItem(\"rating\", String(stars))} />",
     references: [
@@ -799,7 +799,7 @@ export const entries = [
     ],
     title: "Tag Input",
     category: "Ввод",
-    description: "Введите метку и нажмите Enter",
+    description: "Список меток с добавлением по Enter и удалением.",
     gesture: "Введите метку и нажмите Enter",
     usage: "<TagInput initial={[\"design\", \"review\"]} />",
     references: [
@@ -818,7 +818,7 @@ export const entries = [
     ],
     title: "Password Strength",
     category: "Ввод",
-    description: "Проверьте индикатор при вводе",
+    description: "Поле пароля с локальной оценкой и списком правил.",
     gesture: "Проверьте индикатор при вводе",
     usage: "<PasswordStrength onChange={password => console.info({ length: password.length })} />",
     references: [
@@ -837,7 +837,7 @@ export const entries = [
     ],
     title: "Checkbox List",
     category: "Ввод",
-    description: "Отметьте выполненные пункты",
+    description: "Несколько независимых отметок со счётчиком.",
     gesture: "Отметьте выполненные пункты",
     usage: "<CheckboxList items={[\"Lint\", \"Build\", \"Review\"]} />",
     references: [
@@ -856,7 +856,7 @@ export const entries = [
     ],
     title: "Jelly Slider",
     category: "Ввод",
-    description: "Потяните упругий бегунок",
+    description: "Ползунок со значением и упругим бегунком.",
     gesture: "Потяните упругий бегунок",
     usage: "<JellySlider label=\"Громкость\" />",
     references: [
@@ -875,7 +875,7 @@ export const entries = [
     ],
     title: "Detent Dial",
     category: "Ввод",
-    description: "Поверните регулятор стрелками или свайпом",
+    description: "Круговой регулятор с шагами и значением страницы.",
     gesture: "Поверните регулятор стрелками или свайпом",
     usage: "<DetentDial label=\"Яркость\" />",
     references: [
@@ -914,7 +914,7 @@ export const entries = [
     ],
     title: "Wheel Picker",
     category: "Ввод",
-    description: "Прокрутите список до нужного значения",
+    description: "Вертикальный список, который останавливается на выбранной строке.",
     gesture: "Прокрутите список до нужного значения",
     usage: "<WheelPicker label=\"UTC\" items={[\"UTC−1\", \"UTC\", \"UTC+1\"]} />",
     references: [
@@ -933,7 +933,7 @@ export const entries = [
     ],
     title: "Scrubber",
     category: "Ввод",
-    description: "Прокрутите шкалу времени",
+    description: "Шкала кадров с текущей позицией.",
     gesture: "Прокрутите шкалу времени",
     usage: "<Scrubber frames={24} />",
     references: [
@@ -969,7 +969,7 @@ export const entries = [
     task: "Ввести тестовый номер карты или подключить платёжное поле Stripe.",
     title: "Card Field",
     category: "Ввод",
-    description: "Попробуйте тестовую карту",
+    description: "Тестовый номер карты или платёжное поле.",
     gesture: "Попробуйте тестовую карту",
     usage: "<CardField mode=\"demo\" />",
     references: [
@@ -1007,7 +1007,7 @@ export const entries = [
     ],
     title: "Parallax Ticket",
     category: "Карточки",
-    description: "Наклоните билет курсором",
+    description: "Билет с наклоном и оборотом.",
     gesture: "Наклоните билет курсором",
     usage: "<ParallaxTicket title=\"Studio Night\" date=\"2027-04-17\" />",
     references: [
@@ -1065,7 +1065,7 @@ export const entries = [
     ],
     title: "Expand Card",
     category: "Карточки",
-    description: "Выберите коллекцию, чтобы развернуть обложку и детали",
+    description: "Коллекция, которая раскрывается в карточку с обложкой.",
     gesture: "Выберите коллекцию, чтобы развернуть обложку и детали",
     usage: "<ExpandCard title=\"Studio\" body=\"Расписание мастерской\" />",
     references: [
@@ -1104,7 +1104,7 @@ export const entries = [
     ],
     title: "Profile Card",
     category: "Карточки",
-    description: "Подпишитесь и посмотрите, как меняются счётчик и кнопки",
+    description: "Карточка профиля с подпиской, счётчиком и сообщением.",
     gesture: "Подпишитесь и посмотрите, как меняются счётчик и кнопки",
     usage: "<ProfileCard name=\"Sam Lee\" role=\"Designer\" />",
     references: [
@@ -1143,7 +1143,7 @@ export const entries = [
     ],
     title: "Notification Stack",
     category: "Карточки",
-    description: "Раскройте стопку или смахните уведомление",
+    description: "Стопка уведомлений с раскрытием и скрытием карточки.",
     gesture: "Раскройте стопку или смахните уведомление",
     usage: "<NotificationStack notifications={[{ id: \"build-24\", title: \"Сборка завершена\", time: \"10:00\" }]} />",
     references: [
@@ -1181,7 +1181,7 @@ export const entries = [
     ],
     title: "Stack Panel",
     category: "Навигация",
-    description: "Откройте проект и смахните вправо, чтобы вернуться",
+    description: "Вложенные панели проекта с возвратом на предыдущий уровень.",
     gesture: "Откройте проект и смахните вправо, чтобы вернуться",
     usage: "<StackPanel title=\"Настройки\" items={[\"API\", \"CLI\"]} renderPanel={name => <p>{name}</p>} />",
     references: [
@@ -1200,7 +1200,7 @@ export const entries = [
     ],
     title: "Weight Wave",
     category: "Текст",
-    description: "Проведите по буквам или нажмите",
+    description: "Надпись, у которой активная буква меняет насыщенность.",
     gesture: "Проведите по буквам или нажмите",
     usage: "<WeightWave text=\"Takt Studio\" />",
     references: [
@@ -1219,7 +1219,7 @@ export const entries = [
     ],
     title: "Goo Morph",
     category: "Текст",
-    description: "Переключите текучую надпись",
+    description: "Кнопка, которая сменяет одно слово из заданного списка.",
     gesture: "Переключите текучую надпись",
     usage: "<GooMorph words={[\"Design\", \"Build\", \"Ship\"]} />",
     references: [
@@ -1238,7 +1238,7 @@ export const entries = [
     ],
     title: "Scramble Text",
     category: "Текст",
-    description: "Расшифруйте строку",
+    description: "Строка, которая остаётся зашифрованной до раскрытия.",
     gesture: "Расшифруйте строку",
     usage: "<ScrambleText text=\"STUDIO\" />",
     references: [
@@ -1277,7 +1277,7 @@ export const entries = [
     ],
     title: "Roll Links",
     category: "Текст",
-    description: "Наведите курсор или сфокусируйте ссылку",
+    description: "Ссылка с двумя строками подписи для наведения и фокуса.",
     gesture: "Наведите курсор или сфокусируйте ссылку",
     usage: "<RollLinks label=\"Документация\" href=\"/docs\" />",
     references: [
@@ -1296,7 +1296,7 @@ export const entries = [
     ],
     title: "Marker Text",
     category: "Текст",
-    description: "Выделите фразу маркером",
+    description: "Фраза с включаемой линией маркера.",
     gesture: "Выделите фразу маркером",
     usage: "<MarkerText text=\"Новая версия\" />",
     references: [
@@ -1315,7 +1315,7 @@ export const entries = [
     ],
     title: "Dynamic Text",
     category: "Текст",
-    description: "Смените слово в заголовке",
+    description: "Заголовок с постоянной частью и сменяемым словом.",
     gesture: "Смените слово в заголовке",
     usage: "<DynamicText prefix=\"Takt\" words={[\"Studio\", \"Motion\"]} />",
     references: [
@@ -1334,7 +1334,7 @@ export const entries = [
     ],
     title: "Typewriter",
     category: "Текст",
-    description: "Запустите набор текста",
+    description: "Текст, который набирается по буквам после запуска.",
     gesture: "Запустите набор текста",
     usage: "<Typewriter text=\"Hello, Takt.\" interval={70} />",
     references: [
@@ -1353,7 +1353,7 @@ export const entries = [
     ],
     title: "Music Toggle",
     category: "Кнопки",
-    description: "Переключите анимацию эквалайзера",
+    description: "Переключатель музыки с эквалайзером и состоянием включения.",
     gesture: "Переключите анимацию эквалайзера",
     usage: "<MusicToggle onChange={enabled => localStorage.setItem(\"music\", String(enabled))} />",
     references: [
@@ -1372,7 +1372,7 @@ export const entries = [
     ],
     title: "Prompt Box",
     category: "AI",
-    description: "Введите запрос и отправьте",
+    description: "Поле запроса с отправкой, отменой и текстом ошибки.",
     gesture: "Введите запрос и отправьте",
     usage: "<PromptBox suggestions={[\"Объясни этот пример\"]} onSend={text => localStorage.setItem(\"last-prompt\", text)} />",
     references: [
@@ -1391,7 +1391,7 @@ export const entries = [
     ],
     title: "Streaming Reply",
     category: "AI",
-    description: "Покажите ответ по частям",
+    description: "Ответ, который появляется по словам и умеет встать на паузу.",
     gesture: "Покажите ответ по частям",
     usage: "<StreamingReply text=\"Черновик ответа готов.\" />",
     references: [
@@ -1410,7 +1410,7 @@ export const entries = [
     ],
     title: "Ghost Suggestion",
     category: "AI",
-    description: "Начните ввод и примите подсказку стрелкой вправо",
+    description: "Поле с серым хвостом подсказки из словаря.",
     gesture: "Начните ввод и примите подсказку стрелкой вправо",
     usage: "<GhostSuggestion options={[\"Amsterdam\", \"Athens\", \"Lisbon\"]} />",
     references: [
@@ -1429,7 +1429,7 @@ export const entries = [
     ],
     title: "Goo Thinking",
     category: "AI",
-    description: "Нажмите на капли, чтобы раскрыть ответ",
+    description: "Капли, которые складываются в готовый ответ.",
     gesture: "Нажмите на капли, чтобы раскрыть ответ",
     usage: "<GooThinking label=\"Анализ\" reply=\"Готово\" />",
     references: [
@@ -1448,7 +1448,7 @@ export const entries = [
     ],
     title: "Assistant Orb",
     category: "AI",
-    description: "Переключайте состояния ассистента",
+    description: "Сфера с шестью состояниями ассистента и реакцией на амплитуду.",
     gesture: "Переключайте состояния ассистента",
     usage: '<AssistantOrb state="thinking" />',
     references: [
@@ -1467,7 +1467,7 @@ export const entries = [
     ],
     title: "Agent Steps",
     category: "AI",
-    description: "Проведите агента по этапам",
+    description: "Список этапов агента со счётчиком и переходом к следующему.",
     gesture: "Проведите агента по этапам",
     usage: "<AgentSteps steps={[\"Прочитать\", \"Проверить\", \"Сохранить\"]} />",
     references: [
@@ -1486,7 +1486,7 @@ export const entries = [
     ],
     title: "Tool Approval",
     category: "AI",
-    description: "Разрешите или отклоните действие",
+    description: "Запрос разрешения на действие с успехом, отказом и ошибкой.",
     gesture: "Разрешите или отклоните действие",
     usage: "<ToolApproval action=\"Запустить сборку\" resource=\"package.json\" onDecision={allowed => console.info({ allowed })} />",
     references: [
@@ -1505,7 +1505,7 @@ export const entries = [
     ],
     title: "Thinking Text",
     category: "AI",
-    description: "Включите текстовый индикатор",
+    description: "Текстовый индикатор обработки, который страница включает и выключает.",
     gesture: "Включите текстовый индикатор",
     usage: "<ThinkingText label=\"Загружаем контекст\" />",
     references: [
@@ -1524,7 +1524,7 @@ export const entries = [
     ],
     title: "Task List",
     category: "AI",
-    description: "Пройдите очередь задач",
+    description: "Очередь задач с несколькими отметками и счётчиком.",
     gesture: "Пройдите очередь задач",
     usage: "<TaskList tasks={[\"Lint\", \"Build\", \"Deploy\"]} />",
     references: [
@@ -1543,7 +1543,7 @@ export const entries = [
     ],
     title: "Voice Input",
     category: "AI",
-    description: "Запишите и прослушайте голосовую заметку",
+    description: "Запись голоса с волной, остановкой и прослушиванием.",
     gesture: "Запишите и прослушайте голосовую заметку",
     usage: "<VoiceInput onRecord={blob => console.info(blob.type, blob.size)} />",
     references: [

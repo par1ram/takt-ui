@@ -2,7 +2,7 @@
   "name": "bell-button",
   "title": "Bell Button",
   "category": "Кнопки",
-  "description": "Переключите оповещения",
+  "description": "Переключатель оповещений с нажатым состоянием.",
   "export": "BellButton",
   "usage": "<BellButton onChange={(enabled) => localStorage.setItem(\"alerts\", String(enabled))} />",
   "useCases": [
@@ -38,7 +38,7 @@
   ],
   "control": "both",
   "locale": "ru",
-  "task": "Переключите оповещения",
+  "task": "Переключатель оповещений с нажатым состоянием.",
   "page": "/ru/components/bell-button",
   "example": "\"use client\";\n\nimport { BellButton } from \"@/components/ui/bell-button\";\n\nexport default function Example() {\n  return <BellButton onChange={(enabled) => localStorage.setItem(\"alerts\", String(enabled))} />;\n}",
   "models": {},

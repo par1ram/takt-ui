@@ -2,7 +2,7 @@
   "name": "voice-input",
   "title": "Voice Input",
   "category": "AI",
-  "description": "Запишите и прослушайте голосовую заметку",
+  "description": "Запись голоса с волной, остановкой и прослушиванием.",
   "export": "VoiceInput",
   "usage": "<VoiceInput onRecord={blob => console.info(blob.type, blob.size)} />",
   "useCases": [
@@ -33,7 +33,7 @@
   ],
   "control": "uncontrolled",
   "locale": "ru",
-  "task": "Запишите и прослушайте голосовую заметку",
+  "task": "Запись голоса с волной, остановкой и прослушиванием.",
   "page": "/ru/components/voice-input",
   "example": "\"use client\";\n\nimport { VoiceInput } from \"@/components/ui/voice-input\";\n\nexport default function Example() {\n  return <VoiceInput onRecord={blob => console.info(blob.type, blob.size)} />;\n}",
   "models": {},

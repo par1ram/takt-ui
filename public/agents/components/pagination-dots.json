@@ -2,7 +2,7 @@
   "name": "pagination-dots",
   "title": "Pagination Dots",
   "category": "Navigation",
-  "description": "Go to another page",
+  "description": "A page indicator with arrows and a current dot.",
   "export": "PaginationDots",
   "usage": "<PaginationDots pages={5} />",
   "useCases": [
@@ -35,11 +35,13 @@
   ],
   "control": "both",
   "locale": "en",
-  "task": "Go to another page",
+  "task": "A page indicator with arrows and a current dot.",
   "page": "/components/pagination-dots",
   "example": "import { PaginationDots } from \"@/components/ui/pagination-dots\";\n\nexport default function Example() {\n  return <PaginationDots pages={5} />;\n}",
   "models": {},
   "behavior": "pages sets the page count. value is the zero-based index owned by the app, so an external swipe moves the dots. Without value the index stays inside. onChange receives the selected index.",
+  "a11y": "The dots are Page N buttons, and the current one has aria-current. Left and right arrows, Home and End change the page. An inactive dot uses the foreground color without transparency so its contrast against the card stays at least 3:1.",
+  "motion": "The active dot changes width. With reduced motion the width changes immediately.",
   "parts": [],
   "related": [],
   "files": [

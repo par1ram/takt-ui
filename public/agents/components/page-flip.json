@@ -34,6 +34,8 @@
   "example": "import { PageFlip } from \"@/components/ui/page-flip\";\n\nexport default function Example() {\n  return <PageFlip pages={[\"Introduction\", \"API\", \"CLI\"]} />;\n}",
   "models": {},
   "behavior": "pages sets the pages in order. The component owns the page number. While a leaf is turning, the queue holds at most one next step.",
+  "a11y": "The button name includes the number, the page title, the visible counter, and the back-cover label. A click turns forward, and the left and right arrows turn either way. The live region announces only the number and the title.",
+  "motion": "The leaf rotates around the spine. With reduced motion the page changes immediately, without animation and without a queue.",
   "parts": [],
   "related": [],
   "files": [

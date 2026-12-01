@@ -2,7 +2,7 @@
   "name": "siri-orb",
   "title": "Assistant Orb",
   "category": "AI",
-  "description": "Переключайте состояния ассистента",
+  "description": "Сфера с шестью состояниями ассистента и реакцией на амплитуду.",
   "export": "AssistantOrb",
   "usage": "<AssistantOrb state=\"thinking\" />",
   "useCases": [
@@ -47,7 +47,7 @@
   ],
   "control": "both",
   "locale": "ru",
-  "task": "Переключайте состояния ассистента",
+  "task": "Сфера с шестью состояниями ассистента и реакцией на амплитуду.",
   "page": "/ru/components/siri-orb",
   "example": "import { AssistantOrb } from \"@/components/ui/siri-orb\";\n\nexport default function Example() {\n  return <AssistantOrb state=\"thinking\" />;\n}",
   "models": {

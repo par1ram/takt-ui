@@ -2,7 +2,7 @@
   "name": "step-progress",
   "title": "Step Progress",
   "category": "Navigation",
-  "description": "Move to the next step",
+  "description": "A step wizard with a current step and a continue button.",
   "export": "StepProgress",
   "usage": "<StepProgress steps={[\"Draft\", \"Review\", \"Done\"]} />",
   "useCases": [
@@ -42,7 +42,7 @@
   ],
   "control": "both",
   "locale": "en",
-  "task": "Move to the next step",
+  "task": "A step wizard with a current step and a continue button.",
   "page": "/components/step-progress",
   "example": "import { StepProgress } from \"@/components/ui/step-progress\";\n\nexport default function Example() {\n  return <StepProgress steps={[\"Draft\", \"Review\", \"Done\"]} />;\n}",
   "models": {},

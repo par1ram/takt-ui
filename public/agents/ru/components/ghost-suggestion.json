@@ -2,7 +2,7 @@
   "name": "ghost-suggestion",
   "title": "Ghost Suggestion",
   "category": "AI",
-  "description": "Начните ввод и примите подсказку стрелкой вправо",
+  "description": "Поле с серым хвостом подсказки из словаря.",
   "export": "GhostSuggestion",
   "usage": "<GhostSuggestion options={[\"Amsterdam\", \"Athens\", \"Lisbon\"]} />",
   "useCases": [
@@ -31,7 +31,7 @@
   ],
   "control": "uncontrolled",
   "locale": "ru",
-  "task": "Начните ввод и примите подсказку стрелкой вправо",
+  "task": "Поле с серым хвостом подсказки из словаря.",
   "page": "/ru/components/ghost-suggestion",
   "example": "import { GhostSuggestion } from \"@/components/ui/ghost-suggestion\";\n\nexport default function Example() {\n  return <GhostSuggestion options={[\"Amsterdam\", \"Athens\", \"Lisbon\"]} />;\n}",
   "models": {},

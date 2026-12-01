@@ -2,7 +2,7 @@
   "name": "checkbox-list",
   "title": "Checkbox List",
   "category": "Inputs",
-  "description": "Check off completed items",
+  "description": "Several independent checks with a count.",
   "export": "CheckboxList",
   "usage": "<CheckboxList items={[\"Lint\", \"Build\", \"Review\"]} />",
   "useCases": [
@@ -40,7 +40,7 @@
   ],
   "control": "both",
   "locale": "en",
-  "task": "Check off completed items",
+  "task": "Several independent checks with a count.",
   "page": "/components/checkbox-list",
   "example": "import { CheckboxList } from \"@/components/ui/checkbox-list\";\n\nexport default function Example() {\n  return <CheckboxList items={[\"Lint\", \"Build\", \"Review\"]} />;\n}",
   "models": {

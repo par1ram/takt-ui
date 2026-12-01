@@ -2,7 +2,7 @@
   "name": "siri-orb",
   "title": "Assistant Orb",
   "category": "AI",
-  "description": "Switch assistant states",
+  "description": "An orb that visualizes six assistant states and responds to audio amplitude.",
   "export": "AssistantOrb",
   "usage": "<AssistantOrb state=\"thinking\" />",
   "useCases": [
@@ -47,7 +47,7 @@
   ],
   "control": "both",
   "locale": "en",
-  "task": "Switch assistant states",
+  "task": "An orb that visualizes six assistant states and responds to audio amplitude.",
   "page": "/components/siri-orb",
   "example": "import { AssistantOrb } from \"@/components/ui/siri-orb\";\n\nexport default function Example() {\n  return <AssistantOrb state=\"thinking\" />;\n}",
   "models": {

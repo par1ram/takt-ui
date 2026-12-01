@@ -2,7 +2,7 @@
   "name": "goo-morph",
   "title": "Goo Morph",
   "category": "Текст",
-  "description": "Переключите текучую надпись",
+  "description": "Кнопка, которая сменяет одно слово из заданного списка.",
   "export": "GooMorph",
   "usage": "<GooMorph words={[\"Design\", \"Build\", \"Ship\"]} />",
   "useCases": [
@@ -29,7 +29,7 @@
   ],
   "control": "uncontrolled",
   "locale": "ru",
-  "task": "Переключите текучую надпись",
+  "task": "Кнопка, которая сменяет одно слово из заданного списка.",
   "page": "/ru/components/goo-morph",
   "example": "import { GooMorph } from \"@/components/ui/goo-morph\";\n\nexport default function Example() {\n  return <GooMorph words={[\"Design\", \"Build\", \"Ship\"]} />;\n}",
   "models": {},

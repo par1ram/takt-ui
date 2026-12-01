@@ -5,7 +5,7 @@ import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { RefreshCw } from "lucide-react";
 
-const defaultWords = ["Привет", "Bonjour", "Hello"];
+const defaultWords = ["Добро пожаловать", "Bonjour", "Hello"];
 
 function wrap(index: number, count: number) {
   if (count === 0) return 0;

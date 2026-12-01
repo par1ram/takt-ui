@@ -2,7 +2,7 @@
   "name": "spring-dropdown",
   "title": "Spring Dropdown",
   "category": "Inputs",
-  "description": "Open the list and choose a status",
+  "description": "A status list that opens from its button.",
   "export": "SpringDropdown",
   "usage": "<SpringDropdown options={[\"PNG\", \"WebP\", \"SVG\"]} />",
   "useCases": [
@@ -46,7 +46,7 @@
   ],
   "control": "both",
   "locale": "en",
-  "task": "Open the list and choose a status",
+  "task": "A status list that opens from its button.",
   "page": "/components/spring-dropdown",
   "example": "import { SpringDropdown } from \"@/components/ui/spring-dropdown\";\n\nexport default function Example() {\n  return <SpringDropdown options={[\"PNG\", \"WebP\", \"SVG\"]} />;\n}",
   "models": {},

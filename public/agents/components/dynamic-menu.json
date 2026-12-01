@@ -2,7 +2,7 @@
   "name": "dynamic-menu",
   "title": "Dynamic Menu",
   "category": "Navigation",
-  "description": "Open the menu and explore a submenu",
+  "description": "A menu with a nested section and a chosen format.",
   "export": "DynamicMenu",
   "usage": "<DynamicMenu formats={[\"PNG\", \"WebP\"]} />",
   "useCases": [
@@ -33,7 +33,7 @@
   ],
   "control": "uncontrolled",
   "locale": "en",
-  "task": "Open the menu and explore a submenu",
+  "task": "A menu with a nested section and a chosen format.",
   "page": "/components/dynamic-menu",
   "example": "import { DynamicMenu } from \"@/components/ui/dynamic-menu\";\n\nexport default function Example() {\n  return <DynamicMenu formats={[\"PNG\", \"WebP\"]} />;\n}",
   "models": {},

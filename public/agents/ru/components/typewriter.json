@@ -2,7 +2,7 @@
   "name": "typewriter",
   "title": "Typewriter",
   "category": "Текст",
-  "description": "Запустите набор текста",
+  "description": "Текст, который набирается по буквам после запуска.",
   "export": "Typewriter",
   "usage": "<Typewriter text=\"Hello, Takt.\" interval={70} />",
   "useCases": [
@@ -36,7 +36,7 @@
   ],
   "control": "uncontrolled",
   "locale": "ru",
-  "task": "Запустите набор текста",
+  "task": "Текст, который набирается по буквам после запуска.",
   "page": "/ru/components/typewriter",
   "example": "import { Typewriter } from \"@/components/ui/typewriter\";\n\nexport default function Example() {\n  return <Typewriter text=\"Hello, Takt.\" interval={70} />;\n}",
   "models": {},

@@ -2,7 +2,7 @@
   "name": "roll-links",
   "title": "Roll Links",
   "category": "Text",
-  "description": "Hover or focus the link",
+  "description": "A link with two label lines for hover and focus.",
   "export": "RollLinks",
   "usage": "<RollLinks label=\"Documentation\" href=\"/docs\" />",
   "useCases": [
@@ -32,7 +32,7 @@
   ],
   "control": "uncontrolled",
   "locale": "en",
-  "task": "Hover or focus the link",
+  "task": "A link with two label lines for hover and focus.",
   "page": "/components/roll-links",
   "example": "import { RollLinks } from \"@/components/ui/roll-links\";\n\nexport default function Example() {\n  return <RollLinks label=\"Documentation\" href=\"/docs\" />;\n}",
   "models": {},

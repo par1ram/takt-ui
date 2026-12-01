@@ -2,7 +2,7 @@
   "name": "morph-popover",
   "title": "Morph Popover",
   "category": "Кнопки",
-  "description": "Оставьте отзыв: кнопка развернётся в форму",
+  "description": "Кнопка, которая разворачивается в форму отзыва.",
   "export": "MorphPopover",
   "usage": "<MorphPopover title=\"Обратная связь\" onSubmit={text => localStorage.setItem(\"feedback\", text)} />",
   "useCases": [
@@ -38,7 +38,7 @@
   ],
   "control": "uncontrolled",
   "locale": "ru",
-  "task": "Оставьте отзыв: кнопка развернётся в форму",
+  "task": "Кнопка, которая разворачивается в форму отзыва.",
   "page": "/ru/components/morph-popover",
   "example": "\"use client\";\n\nimport { MorphPopover } from \"@/components/ui/morph-popover\";\n\nexport default function Example() {\n  return <MorphPopover title=\"Обратная связь\" onSubmit={text => localStorage.setItem(\"feedback\", text)} />;\n}",
   "models": {},

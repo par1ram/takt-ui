@@ -63,7 +63,7 @@
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "ru",
   "task": "Ссылка на конкретный фрагмент урока с возвратом к задаче.",
   "page": "/ru/components/lesson-citation",

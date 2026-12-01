@@ -2,7 +2,7 @@
   "name": "letter-limit",
   "title": "Letter Limit",
   "category": "Inputs",
-  "description": "Type until you reach the character limit",
+  "description": "A note field with a character count and a limit.",
   "export": "LetterLimit",
   "usage": "<LetterLimit label=\"Bio\" limit={160} />",
   "useCases": [
@@ -45,7 +45,7 @@
   ],
   "control": "both",
   "locale": "en",
-  "task": "Type until you reach the character limit",
+  "task": "A note field with a character count and a limit.",
   "page": "/components/letter-limit",
   "example": "import { LetterLimit } from \"@/components/ui/letter-limit\";\n\nexport default function Example() {\n  return <LetterLimit label=\"Bio\" limit={160} />;\n}",
   "models": {},

@@ -2,7 +2,7 @@
   "name": "expand-card",
   "title": "Expand Card",
   "category": "Карточки",
-  "description": "Выберите коллекцию, чтобы развернуть обложку и детали",
+  "description": "Коллекция, которая раскрывается в карточку с обложкой.",
   "export": "ExpandCard",
   "usage": "<ExpandCard title=\"Studio\" body=\"Расписание мастерской\" />",
   "useCases": [
@@ -41,7 +41,7 @@
   ],
   "control": "uncontrolled",
   "locale": "ru",
-  "task": "Выберите коллекцию, чтобы развернуть обложку и детали",
+  "task": "Коллекция, которая раскрывается в карточку с обложкой.",
   "page": "/ru/components/expand-card",
   "example": "import { ExpandCard } from \"@/components/ui/expand-card\";\n\nexport default function Example() {\n  return <ExpandCard title=\"Studio\" body=\"Расписание мастерской\" />;\n}",
   "models": {

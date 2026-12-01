@@ -2,7 +2,7 @@
   "name": "command-palette",
   "title": "Command Palette",
   "category": "Навигация",
-  "description": "Найдите и выполните команду",
+  "description": "Поиск команды и её запуск из диалога.",
   "export": "CommandPalette",
   "usage": "<CommandPalette commands={[\"Печать\"]} onExecute={() => window.print()} />",
   "useCases": [

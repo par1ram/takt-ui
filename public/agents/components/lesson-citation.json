@@ -63,7 +63,7 @@
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "en",
   "task": "Read a cited lesson passage and return to the exercise.",
   "page": "/components/lesson-citation",

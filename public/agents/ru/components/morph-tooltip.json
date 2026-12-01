@@ -2,7 +2,7 @@
   "name": "morph-tooltip",
   "title": "Morph Tooltip",
   "category": "Навигация",
-  "description": "Наведите курсор или переведите фокус",
+  "description": "Кнопки действий появляются из подсказки и запоминают нажатие.",
   "export": "MorphTooltip",
   "usage": "<MorphTooltip label=\"Статья\" onAction={(action) => console.info(action)} />",
   "useCases": [
@@ -41,7 +41,7 @@
   ],
   "control": "uncontrolled",
   "locale": "ru",
-  "task": "Наведите курсор или переведите фокус",
+  "task": "Кнопки действий появляются из подсказки и запоминают нажатие.",
   "page": "/ru/components/morph-tooltip",
   "example": "\"use client\";\n\nimport { MorphTooltip } from \"@/components/ui/morph-tooltip\";\n\nexport default function Example() {\n  return <MorphTooltip label=\"Статья\" onAction={(action) => console.info(action)} />;\n}",
   "models": {

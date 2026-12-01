@@ -53,6 +53,8 @@
   "example": "import { PredictOutput } from \"@/components/ui/predict-output\";\n\nexport default function Example() {\n  return <PredictOutput code=\"2 ** 3\" options={[\"6\", \"8\"]} answer=\"8\" explanation=\"2 × 2 × 2\" />;\n}",
   "models": {},
   "behavior": "Выбор хранит компонент. Смена answer или options сбрасывает выбор и сверку. onAnswer получает выбранную строку в момент сверки. explanation объясняет результат.",
+  "a11y": "Варианты — кнопки с aria-pressed. После сверки фокус переходит на результат. «Ещё раз» очищает выбор.",
+  "motion": "Результат появляется снизу. При reduced motion он показывается сразу.",
   "parts": [],
   "related": [],
   "files": [

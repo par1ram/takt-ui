@@ -2,7 +2,7 @@
   "name": "tab-pill",
   "title": "Tab Pill",
   "category": "Навигация",
-  "description": "Переключите вкладку",
+  "description": "Вкладки с общей подложкой и одной выбранной панелью.",
   "export": "TabPill",
   "usage": "<TabPill options={[\"API\", \"CLI\"]} panels={[\"POST /messages\", \"bun run build\"]} />",
   "useCases": [
@@ -47,7 +47,7 @@
   ],
   "control": "both",
   "locale": "ru",
-  "task": "Переключите вкладку",
+  "task": "Вкладки с общей подложкой и одной выбранной панелью.",
   "page": "/ru/components/tab-pill",
   "example": "import { TabPill } from \"@/components/ui/tab-pill\";\n\nexport default function Example() {\n  return <TabPill options={[\"API\", \"CLI\"]} panels={[\"POST /messages\", \"bun run build\"]} />;\n}",
   "models": {},

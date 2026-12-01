@@ -2,7 +2,7 @@
   "name": "goo-morph",
   "title": "Goo Morph",
   "category": "Text",
-  "description": "Switch the liquid lettering",
+  "description": "A button that cycles one word from a given list.",
   "export": "GooMorph",
   "usage": "<GooMorph words={[\"Design\", \"Build\", \"Ship\"]} />",
   "useCases": [
@@ -29,7 +29,7 @@
   ],
   "control": "uncontrolled",
   "locale": "en",
-  "task": "Switch the liquid lettering",
+  "task": "A button that cycles one word from a given list.",
   "page": "/components/goo-morph",
   "example": "import { GooMorph } from \"@/components/ui/goo-morph\";\n\nexport default function Example() {\n  return <GooMorph words={[\"Design\", \"Build\", \"Ship\"]} />;\n}",
   "models": {},

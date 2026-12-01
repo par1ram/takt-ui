@@ -2,7 +2,7 @@
   "name": "card-field",
   "title": "Card Field",
   "category": "Ввод",
-  "description": "Попробуйте тестовую карту",
+  "description": "Тестовый номер карты или платёжное поле.",
   "export": "CardField",
   "usage": "<CardField mode=\"demo\" />",
   "useCases": [

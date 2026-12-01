@@ -2,7 +2,7 @@
   "name": "stack-panel",
   "title": "Stack Panel",
   "category": "Навигация",
-  "description": "Откройте проект и смахните вправо, чтобы вернуться",
+  "description": "Вложенные панели проекта с возвратом на предыдущий уровень.",
   "export": "StackPanel",
   "usage": "<StackPanel title=\"Настройки\" items={[\"API\", \"CLI\"]} renderPanel={name => <p>{name}</p>} />",
   "useCases": [
@@ -55,7 +55,7 @@
   ],
   "control": "uncontrolled",
   "locale": "ru",
-  "task": "Откройте проект и смахните вправо, чтобы вернуться",
+  "task": "Вложенные панели проекта с возвратом на предыдущий уровень.",
   "page": "/ru/components/stack-panel",
   "example": "\"use client\";\n\nimport { StackPanel } from \"@/components/ui/stack-panel\";\n\nexport default function Example() {\n  return <StackPanel title=\"Настройки\" items={[\"API\", \"CLI\"]} renderPanel={name => <p>{name}</p>} />;\n}",
   "models": {

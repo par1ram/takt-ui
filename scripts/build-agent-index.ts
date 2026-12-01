@@ -10,7 +10,11 @@ const { options } = ts.parseJsonConfigFileContent(config.config, ts.sys, process
 const items = new Map(registry.items.map(item => [item.name, item]));
 const program = ts.createProgram(registry.items.map(item => item.files[0].path), options);
 const checker = program.getTypeChecker();
-const controlProps = new Set(["value", "checked", "state", "index"]);
+const controlProps = new Set([
+  "value", "checked", "state", "index",
+  "pressed", "following", "open", "notifications",
+  "liked", "removed", "active", "phase", "confirmed",
+]);
 
 function expressionText(expression: ts.Expression, depth = 0): string {
   if (ts.isIdentifier(expression) && depth < 4) {
@@ -203,6 +207,8 @@ async function publish() {
         ...component, locale, task: summary.task, page: pages + "/" + entry.slug,
         example: usageExample({ ...entry, usage }), models: api.models,
         behavior: translate(guide.behavior),
+        ...(guide.a11y ? { a11y: translate(guide.a11y) } : {}),
+        ...(guide.motion ? { motion: translate(guide.motion) } : {}),
         ...(guide.example && { registryExample: packages + "/" + entry.slug + "-demo.json" }),
         parts: parts.map(part => part.entry.slug),
         related: (guide.related ?? []).map(slug => root + "/components/" + slug + ".json"),

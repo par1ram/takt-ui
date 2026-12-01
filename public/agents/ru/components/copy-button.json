@@ -2,7 +2,7 @@
   "name": "copy-button",
   "title": "Copy Button",
   "category": "Кнопки",
-  "description": "Скопируйте текст",
+  "description": "Копирование текста с подтверждением и ошибкой буфера.",
   "export": "CopyButton",
   "usage": "<CopyButton text=\"bun run build\" />",
   "useCases": [
@@ -48,7 +48,7 @@
   ],
   "control": "uncontrolled",
   "locale": "ru",
-  "task": "Скопируйте текст",
+  "task": "Копирование текста с подтверждением и ошибкой буфера.",
   "page": "/ru/components/copy-button",
   "example": "import { CopyButton } from \"@/components/ui/copy-button\";\n\nexport default function Example() {\n  return <CopyButton text=\"bun run build\" />;\n}",
   "models": {},

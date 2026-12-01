@@ -2,7 +2,7 @@
   "name": "rubber-dock",
   "title": "Rubber Dock",
   "category": "Navigation",
-  "description": "Move across the icons",
+  "description": "An icon dock that magnifies under the pointer and keeps a selection.",
   "export": "RubberDock",
   "usage": "<RubberDock onSelect={(index) => console.info({ index })} />",
   "useCases": [
@@ -42,7 +42,7 @@
   ],
   "control": "both",
   "locale": "en",
-  "task": "Move across the icons",
+  "task": "An icon dock that magnifies under the pointer and keeps a selection.",
   "page": "/components/rubber-dock",
   "example": "\"use client\";\n\nimport { RubberDock } from \"@/components/ui/rubber-dock\";\n\nexport default function Example() {\n  return <RubberDock onSelect={(index) => console.info({ index })} />;\n}",
   "models": {},

@@ -2,7 +2,7 @@
   "name": "rubber-dock",
   "title": "Rubber Dock",
   "category": "Навигация",
-  "description": "Проведите по иконкам",
+  "description": "Панель иконок с увеличением под курсором и выбранным пунктом.",
   "export": "RubberDock",
   "usage": "<RubberDock onSelect={(index) => console.info({ index })} />",
   "useCases": [
@@ -42,7 +42,7 @@
   ],
   "control": "both",
   "locale": "ru",
-  "task": "Проведите по иконкам",
+  "task": "Панель иконок с увеличением под курсором и выбранным пунктом.",
   "page": "/ru/components/rubber-dock",
   "example": "\"use client\";\n\nimport { RubberDock } from \"@/components/ui/rubber-dock\";\n\nexport default function Example() {\n  return <RubberDock onSelect={(index) => console.info({ index })} />;\n}",
   "models": {},

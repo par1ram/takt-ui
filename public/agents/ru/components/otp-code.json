@@ -2,7 +2,7 @@
   "name": "otp-code",
   "title": "OTP Code",
   "category": "Ввод",
-  "description": "Введите или вставьте цифровой код",
+  "description": "Поле одноразового кода с вводом, вставкой и ошибкой.",
   "export": "OtpCode",
   "usage": "<OtpCode length={6} />",
   "useCases": [
@@ -45,11 +45,13 @@
   ],
   "control": "uncontrolled",
   "locale": "ru",
-  "task": "Введите или вставьте цифровой код",
+  "task": "Поле одноразового кода с вводом, вставкой и ошибкой.",
   "page": "/ru/components/otp-code",
   "example": "import { OtpCode } from \"@/components/ui/otp-code\";\n\nexport default function Example() {\n  return <OtpCode length={6} />;\n}",
   "models": {},
   "behavior": "length задаёт число цифр. Код хранит поле. onComplete один раз получает полную строку и сохраняет начальные нули. disabled блокирует ввод. invalid или текст error показывают ошибку, проверку выполняет приложение.",
+  "a11y": "Одно поле «Одноразовый код». Подсветка каретки обновляется и при вводе, и при выделении. При ошибке у поля aria-invalid, текст error связан с ним и объявляется как alert.",
+  "motion": "Появление цифры — сдвиг и проявление. При reduced motion цифра и рамка меняются без анимации.",
   "parts": [],
   "related": [
     "/agents/ru/components/unlock-face-id.json"

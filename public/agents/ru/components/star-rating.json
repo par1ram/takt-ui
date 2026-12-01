@@ -2,7 +2,7 @@
   "name": "star-rating",
   "title": "Star Rating",
   "category": "Ввод",
-  "description": "Оцените от одной до пяти звёзд",
+  "description": "Оценка от одной до пяти звёзд, которую хранит страница.",
   "export": "StarRating",
   "usage": "<StarRating onChange={stars => localStorage.setItem(\"rating\", String(stars))} />",
   "useCases": [
@@ -37,7 +37,7 @@
   ],
   "control": "both",
   "locale": "ru",
-  "task": "Оцените от одной до пяти звёзд",
+  "task": "Оценка от одной до пяти звёзд, которую хранит страница.",
   "page": "/ru/components/star-rating",
   "example": "\"use client\";\n\nimport { StarRating } from \"@/components/ui/star-rating\";\n\nexport default function Example() {\n  return <StarRating onChange={stars => localStorage.setItem(\"rating\", String(stars))} />;\n}",
   "models": {},

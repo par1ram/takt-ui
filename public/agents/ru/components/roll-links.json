@@ -2,7 +2,7 @@
   "name": "roll-links",
   "title": "Roll Links",
   "category": "Текст",
-  "description": "Наведите курсор или сфокусируйте ссылку",
+  "description": "Ссылка с двумя строками подписи для наведения и фокуса.",
   "export": "RollLinks",
   "usage": "<RollLinks label=\"Документация\" href=\"/docs\" />",
   "useCases": [
@@ -32,7 +32,7 @@
   ],
   "control": "uncontrolled",
   "locale": "ru",
-  "task": "Наведите курсор или сфокусируйте ссылку",
+  "task": "Ссылка с двумя строками подписи для наведения и фокуса.",
   "page": "/ru/components/roll-links",
   "example": "import { RollLinks } from \"@/components/ui/roll-links\";\n\nexport default function Example() {\n  return <RollLinks label=\"Документация\" href=\"/docs\" />;\n}",
   "models": {},

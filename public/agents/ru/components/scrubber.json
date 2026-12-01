@@ -2,7 +2,7 @@
   "name": "scrubber",
   "title": "Scrubber",
   "category": "Ввод",
-  "description": "Прокрутите шкалу времени",
+  "description": "Шкала кадров с текущей позицией.",
   "export": "Scrubber",
   "usage": "<Scrubber frames={24} />",
   "useCases": [
@@ -40,7 +40,7 @@
   ],
   "control": "both",
   "locale": "ru",
-  "task": "Прокрутите шкалу времени",
+  "task": "Шкала кадров с текущей позицией.",
   "page": "/ru/components/scrubber",
   "example": "import { Scrubber } from \"@/components/ui/scrubber\";\n\nexport default function Example() {\n  return <Scrubber frames={24} />;\n}",
   "models": {},
