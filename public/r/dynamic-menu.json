@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "dynamic-menu",
   "title": "Dynamic Menu",
-  "description": "Open the menu and explore a submenu",
+  "description": "A menu with a nested section and a chosen format.",
   "dependencies": [
     "lucide-react"
   ],

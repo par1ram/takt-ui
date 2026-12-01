@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "loading-success",
   "title": "Loading Success",
-  "description": "Start the action and wait for the result",
+  "description": "A button that waits, succeeds, and can run the same action again.",
   "dependencies": [
     "lucide-react"
   ],

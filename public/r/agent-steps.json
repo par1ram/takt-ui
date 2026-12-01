@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "agent-steps",
   "title": "Agent Steps",
-  "description": "Walk through the agent’s steps",
+  "description": "An agent step list with a counter and a way to advance.",
   "dependencies": [
     "lucide-react"
   ],

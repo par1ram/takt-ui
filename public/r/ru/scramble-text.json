@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "scramble-text",
   "title": "Scramble Text",
-  "description": "Расшифруйте строку",
+  "description": "Строка, которая остаётся зашифрованной до раскрытия.",
   "files": [
     {
       "path": "components/motion/scramble-text.tsx",

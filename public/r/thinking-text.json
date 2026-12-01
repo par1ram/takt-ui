@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "thinking-text",
   "title": "Thinking Text",
-  "description": "Start the thinking indicator",
+  "description": "A text processing indicator that the page turns on and off.",
   "files": [
     {
       "path": "components/motion/thinking-text.tsx",

@@ -56,7 +56,7 @@
   ],
   "control": "both",
   "locale": "en",
-  "task": "Enter a test card number or mount a Stripe payment field.",
+  "task": "A test card number or a payment field.",
   "page": "/components/card-field",
   "example": "import { CardField } from \"@/components/ui/card-field\";\n\nexport default function Example() {\n  return <CardField mode=\"demo\" />;\n}",
   "models": {},

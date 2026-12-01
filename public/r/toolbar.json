@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "toolbar",
   "title": "Toolbar",
-  "description": "Toggle text formatting",
+  "description": "Text styles with more than one button pressed at once.",
   "dependencies": [
     "lucide-react"
   ],

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "tag-input",
   "title": "Tag Input",
-  "description": "Type a tag and press Enter",
+  "description": "A tag list that adds on Enter and removes tags.",
   "files": [
     {
       "path": "components/motion/tag-input.tsx",

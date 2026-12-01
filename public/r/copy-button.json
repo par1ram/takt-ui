@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "copy-button",
   "title": "Copy Button",
-  "description": "Copy the text",
+  "description": "Copy text, then show confirmation or a clipboard error.",
   "dependencies": [
     "lucide-react"
   ],

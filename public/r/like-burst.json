@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "like-burst",
   "title": "Like Burst",
-  "description": "Add or remove a like",
+  "description": "A like toggle with a count and a burst.",
   "dependencies": [
     "lucide-react"
   ],

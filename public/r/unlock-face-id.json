@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "unlock-face-id",
   "title": "Unlock Face ID",
-  "description": "Try the scan demo",
+  "description": "A face-scan demonstration with success, error, and cancel.",
   "dependencies": [
     "lucide-react",
     "motion"

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "detent-dial",
   "title": "Detent Dial",
-  "description": "Поверните регулятор стрелками или свайпом",
+  "description": "Круговой регулятор с шагами и значением страницы.",
   "files": [
     {
       "path": "components/motion/detent-dial.tsx",

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "otp-code",
   "title": "OTP Code",
-  "description": "Enter or paste a numeric code",
+  "description": "A one-time code field with typing, paste, and an error.",
   "files": [
     {
       "path": "components/motion/otp-code.tsx",

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "dynamic-text",
   "title": "Dynamic Text",
-  "description": "Change the word in the headline",
+  "description": "A heading with a fixed part and a word that changes.",
   "dependencies": [
     "motion"
   ],

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "bell-button",
   "title": "Bell Button",
-  "description": "Toggle notifications",
+  "description": "A notification toggle that exposes its pressed state.",
   "dependencies": [
     "lucide-react",
     "motion"

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "undo-button",
   "title": "Undo Button",
-  "description": "Удалите запись и верните её",
+  "description": "Удаление записи с возвратом и текстом статуса.",
   "dependencies": [
     "lucide-react"
   ],

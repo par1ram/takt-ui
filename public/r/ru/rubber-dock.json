@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "rubber-dock",
   "title": "Rubber Dock",
-  "description": "Проведите по иконкам",
+  "description": "Панель иконок с увеличением под курсором и выбранным пунктом.",
   "dependencies": [
     "lucide-react"
   ],

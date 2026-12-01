@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "otp-code",
   "title": "OTP Code",
-  "description": "Введите или вставьте цифровой код",
+  "description": "Поле одноразового кода с вводом, вставкой и ошибкой.",
   "files": [
     {
       "path": "components/motion/otp-code.tsx",

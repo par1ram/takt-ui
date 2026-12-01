@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "marker-text",
   "title": "Marker Text",
-  "description": "Highlight the phrase",
+  "description": "A phrase with a marker line that can be turned on.",
   "files": [
     {
       "path": "components/motion/marker-text.tsx",

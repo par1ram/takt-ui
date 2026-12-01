@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "typewriter",
   "title": "Typewriter",
-  "description": "Запустите набор текста",
+  "description": "Текст, который набирается по буквам после запуска.",
   "files": [
     {
       "path": "components/motion/typewriter.tsx",

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "dynamic-menu",
   "title": "Dynamic Menu",
-  "description": "Откройте меню и вложенный раздел",
+  "description": "Меню с вложенным разделом и выбранным форматом.",
   "dependencies": [
     "lucide-react"
   ],

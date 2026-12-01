@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "stack-panel",
   "title": "Stack Panel",
-  "description": "Navigate nested panels with parallax motion and a swipe-back gesture.",
+  "description": "Nested project panels with a way back to the previous level.",
   "dependencies": [
     "lucide-react",
     "motion"

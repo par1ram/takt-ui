@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "parallax-ticket",
   "title": "Parallax Ticket",
-  "description": "Наклоните билет курсором",
+  "description": "Билет с наклоном и оборотом.",
   "dependencies": [
     "lucide-react",
     "motion"

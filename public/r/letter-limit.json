@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "letter-limit",
   "title": "Letter Limit",
-  "description": "Type until you reach the character limit",
+  "description": "A note field with a character count and a limit.",
   "files": [
     {
       "path": "components/motion/letter-limit.tsx",

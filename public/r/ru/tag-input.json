@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "tag-input",
   "title": "Tag Input",
-  "description": "Введите метку и нажмите Enter",
+  "description": "Список меток с добавлением по Enter и удалением.",
   "files": [
     {
       "path": "components/motion/tag-input.tsx",

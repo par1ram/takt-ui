@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "tab-pill",
   "title": "Tab Pill",
-  "description": "Switch tabs",
+  "description": "Tabs that share one highlight and show a single panel.",
   "dependencies": [
     "motion"
   ],

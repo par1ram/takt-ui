@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "star-rating",
   "title": "Star Rating",
-  "description": "Rate from one to five stars",
+  "description": "A one-to-five star rating that the page can own.",
   "dependencies": [
     "lucide-react"
   ],

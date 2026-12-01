@@ -206,7 +206,7 @@
       "name": "morph-tooltip",
       "type": "registry:ui",
       "title": "Morph Tooltip",
-      "description": "Наведите курсор или переведите фокус",
+      "description": "Кнопки действий появляются из подсказки и запоминают нажатие.",
       "dependencies": [
         "lucide-react"
       ],
@@ -240,7 +240,7 @@
       "name": "loading-success",
       "type": "registry:ui",
       "title": "Loading Success",
-      "description": "Запустите действие и дождитесь результата",
+      "description": "Кнопка проходит ожидание, успех и повтор одного действия.",
       "dependencies": [
         "lucide-react"
       ],
@@ -259,7 +259,7 @@
       "name": "copy-button",
       "type": "registry:ui",
       "title": "Copy Button",
-      "description": "Скопируйте текст",
+      "description": "Копирование текста с подтверждением и ошибкой буфера.",
       "dependencies": [
         "lucide-react"
       ],
@@ -278,7 +278,7 @@
       "name": "like-burst",
       "type": "registry:ui",
       "title": "Like Burst",
-      "description": "Поставьте или снимите отметку",
+      "description": "Отметка «нравится» со счётчиком и вспышкой.",
       "dependencies": [
         "lucide-react"
       ],
@@ -339,7 +339,7 @@
       "name": "undo-button",
       "type": "registry:ui",
       "title": "Undo Button",
-      "description": "Удалите запись и верните её",
+      "description": "Удаление записи с возвратом и текстом статуса.",
       "dependencies": [
         "lucide-react"
       ],
@@ -358,7 +358,7 @@
       "name": "bell-button",
       "type": "registry:ui",
       "title": "Bell Button",
-      "description": "Переключите оповещения",
+      "description": "Переключатель оповещений с нажатым состоянием.",
       "dependencies": [
         "lucide-react",
         "motion"
@@ -378,7 +378,7 @@
       "name": "unlock-face-id",
       "type": "registry:ui",
       "title": "Unlock Face ID",
-      "description": "Запустите демонстрацию сканирования",
+      "description": "Демонстрация сканирования лица с успехом, ошибкой и отменой.",
       "dependencies": [
         "lucide-react",
         "motion"
@@ -398,7 +398,7 @@
       "name": "spring-dropdown",
       "type": "registry:ui",
       "title": "Spring Dropdown",
-      "description": "Раскройте список и выберите статус",
+      "description": "Список статусов, который раскрывается из кнопки.",
       "dependencies": [
         "lucide-react"
       ],
@@ -433,7 +433,7 @@
       "name": "tab-pill",
       "type": "registry:ui",
       "title": "Tab Pill",
-      "description": "Переключите вкладку",
+      "description": "Вкладки с общей подложкой и одной выбранной панелью.",
       "dependencies": [
         "motion"
       ],
@@ -448,7 +448,7 @@
       "name": "segmented-control",
       "type": "registry:ui",
       "title": "Segmented Control",
-      "description": "Выберите период",
+      "description": "Переключатель периода, который меняет связанные данные.",
       "dependencies": [
         "motion"
       ],
@@ -486,7 +486,7 @@
       "name": "rubber-dock",
       "type": "registry:ui",
       "title": "Rubber Dock",
-      "description": "Проведите по иконкам",
+      "description": "Панель иконок с увеличением под курсором и выбранным пунктом.",
       "dependencies": [
         "lucide-react"
       ],
@@ -505,7 +505,7 @@
       "name": "dynamic-menu",
       "type": "registry:ui",
       "title": "Dynamic Menu",
-      "description": "Откройте меню и вложенный раздел",
+      "description": "Меню с вложенным разделом и выбранным форматом.",
       "dependencies": [
         "lucide-react"
       ],
@@ -559,7 +559,7 @@
       "name": "command-palette",
       "type": "registry:ui",
       "title": "Command Palette",
-      "description": "Найдите и выполните команду",
+      "description": "Поиск команды и её запуск из диалога.",
       "dependencies": [
         "lucide-react"
       ],
@@ -578,7 +578,7 @@
       "name": "step-progress",
       "type": "registry:ui",
       "title": "Step Progress",
-      "description": "Перейдите к следующему этапу",
+      "description": "Мастер этапов с текущим шагом и кнопкой перехода.",
       "dependencies": [
         "lucide-react"
       ],
@@ -597,7 +597,7 @@
       "name": "toolbar",
       "type": "registry:ui",
       "title": "Toolbar",
-      "description": "Включите стили текста",
+      "description": "Набор стилей текста с несколькими включёнными кнопками.",
       "dependencies": [
         "lucide-react"
       ],
@@ -632,7 +632,7 @@
       "name": "letter-limit",
       "type": "registry:ui",
       "title": "Letter Limit",
-      "description": "Введите текст до лимита",
+      "description": "Поле заметки со счётчиком символов и лимитом.",
       "files": [
         {
           "path": "components/motion/letter-limit.tsx",
@@ -686,7 +686,7 @@
       "name": "otp-code",
       "type": "registry:ui",
       "title": "OTP Code",
-      "description": "Введите или вставьте цифровой код",
+      "description": "Поле одноразового кода с вводом, вставкой и ошибкой.",
       "files": [
         {
           "path": "components/motion/otp-code.tsx",
@@ -698,7 +698,7 @@
       "name": "star-rating",
       "type": "registry:ui",
       "title": "Star Rating",
-      "description": "Оцените от одной до пяти звёзд",
+      "description": "Оценка от одной до пяти звёзд, которую хранит страница.",
       "dependencies": [
         "lucide-react"
       ],
@@ -717,7 +717,7 @@
       "name": "tag-input",
       "type": "registry:ui",
       "title": "Tag Input",
-      "description": "Введите метку и нажмите Enter",
+      "description": "Список меток с добавлением по Enter и удалением.",
       "files": [
         {
           "path": "components/motion/tag-input.tsx",
@@ -733,7 +733,7 @@
       "name": "password-strength",
       "type": "registry:ui",
       "title": "Password Strength",
-      "description": "Проверьте индикатор при вводе",
+      "description": "Поле пароля с локальной оценкой и списком правил.",
       "files": [
         {
           "path": "components/motion/password-strength.tsx",
@@ -749,7 +749,7 @@
       "name": "checkbox-list",
       "type": "registry:ui",
       "title": "Checkbox List",
-      "description": "Отметьте выполненные пункты",
+      "description": "Несколько независимых отметок со счётчиком.",
       "files": [
         {
           "path": "components/motion/checkbox-list.tsx",
@@ -784,7 +784,7 @@
       "name": "detent-dial",
       "type": "registry:ui",
       "title": "Detent Dial",
-      "description": "Поверните регулятор стрелками или свайпом",
+      "description": "Круговой регулятор с шагами и значением страницы.",
       "files": [
         {
           "path": "components/motion/detent-dial.tsx",
@@ -831,7 +831,7 @@
       "name": "scrubber",
       "type": "registry:ui",
       "title": "Scrubber",
-      "description": "Прокрутите шкалу времени",
+      "description": "Шкала кадров с текущей позицией.",
       "files": [
         {
           "path": "components/motion/scrubber.tsx",
@@ -863,7 +863,7 @@
       "name": "card-field",
       "type": "registry:ui",
       "title": "Card Field",
-      "description": "Тестовая карта и форма Stripe для ввода по HTTPS.",
+      "description": "Тестовый номер карты или платёжное поле.",
       "dependencies": [
         "lucide-react",
         "@stripe/react-stripe-js",
@@ -899,7 +899,7 @@
       "name": "parallax-ticket",
       "type": "registry:ui",
       "title": "Parallax Ticket",
-      "description": "Наклоните билет курсором",
+      "description": "Билет с наклоном и оборотом.",
       "dependencies": [
         "lucide-react",
         "motion"
@@ -1020,7 +1020,7 @@
       "name": "profile-card",
       "type": "registry:ui",
       "title": "Profile Card",
-      "description": "Подпишитесь и посмотрите, как меняются счётчик и кнопки",
+      "description": "Карточка профиля с подпиской, счётчиком и сообщением.",
       "files": [
         {
           "path": "components/motion/profile-card.tsx",
@@ -1094,7 +1094,7 @@
       "name": "stack-panel",
       "type": "registry:ui",
       "title": "Stack Panel",
-      "description": "Вложенные панели с параллаксом и жестом возврата.",
+      "description": "Вложенные панели проекта с возвратом на предыдущий уровень.",
       "dependencies": [
         "lucide-react",
         "motion"
@@ -1141,7 +1141,7 @@
       "name": "goo-morph",
       "type": "registry:ui",
       "title": "Goo Morph",
-      "description": "Переключите текучую надпись",
+      "description": "Кнопка, которая сменяет одно слово из заданного списка.",
       "dependencies": [
         "motion"
       ],
@@ -1156,7 +1156,7 @@
       "name": "scramble-text",
       "type": "registry:ui",
       "title": "Scramble Text",
-      "description": "Расшифруйте строку",
+      "description": "Строка, которая остаётся зашифрованной до раскрытия.",
       "files": [
         {
           "path": "components/motion/scramble-text.tsx",
@@ -1188,7 +1188,7 @@
       "name": "roll-links",
       "type": "registry:ui",
       "title": "Roll Links",
-      "description": "Наведите курсор или сфокусируйте ссылку",
+      "description": "Ссылка с двумя строками подписи для наведения и фокуса.",
       "files": [
         {
           "path": "components/motion/roll-links.tsx",
@@ -1200,7 +1200,7 @@
       "name": "marker-text",
       "type": "registry:ui",
       "title": "Marker Text",
-      "description": "Выделите фразу маркером",
+      "description": "Фраза с включаемой линией маркера.",
       "files": [
         {
           "path": "components/motion/marker-text.tsx",
@@ -1212,7 +1212,7 @@
       "name": "dynamic-text",
       "type": "registry:ui",
       "title": "Dynamic Text",
-      "description": "Смените слово в заголовке",
+      "description": "Заголовок с постоянной частью и сменяемым словом.",
       "dependencies": [
         "motion"
       ],
@@ -1227,7 +1227,7 @@
       "name": "typewriter",
       "type": "registry:ui",
       "title": "Typewriter",
-      "description": "Запустите набор текста",
+      "description": "Текст, который набирается по буквам после запуска.",
       "files": [
         {
           "path": "components/motion/typewriter.tsx",
@@ -1274,7 +1274,7 @@
       "name": "streaming-reply",
       "type": "registry:ui",
       "title": "Streaming Reply",
-      "description": "Покажите ответ по частям",
+      "description": "Ответ, который появляется по словам и умеет встать на паузу.",
       "dependencies": [
         "motion"
       ],
@@ -1341,7 +1341,7 @@
       "name": "agent-steps",
       "type": "registry:ui",
       "title": "Agent Steps",
-      "description": "Проведите агента по этапам",
+      "description": "Список этапов агента со счётчиком и переходом к следующему.",
       "dependencies": [
         "lucide-react"
       ],
@@ -1360,7 +1360,7 @@
       "name": "tool-approval",
       "type": "registry:ui",
       "title": "Tool Approval",
-      "description": "Разрешите или отклоните действие",
+      "description": "Запрос разрешения на действие с успехом, отказом и ошибкой.",
       "dependencies": [
         "lucide-react"
       ],
@@ -1383,7 +1383,7 @@
       "name": "thinking-text",
       "type": "registry:ui",
       "title": "Thinking Text",
-      "description": "Включите текстовый индикатор",
+      "description": "Текстовый индикатор обработки, который страница включает и выключает.",
       "files": [
         {
           "path": "components/motion/thinking-text.tsx",
@@ -1399,7 +1399,7 @@
       "name": "task-list",
       "type": "registry:ui",
       "title": "Task List",
-      "description": "Пройдите очередь задач",
+      "description": "Очередь задач с несколькими отметками и счётчиком.",
       "dependencies": [
         "lucide-react"
       ],

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "rubber-dock",
   "title": "Rubber Dock",
-  "description": "Move across the icons",
+  "description": "An icon dock that magnifies under the pointer and keeps a selection.",
   "dependencies": [
     "lucide-react"
   ],

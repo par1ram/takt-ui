@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "spring-dropdown",
   "title": "Spring Dropdown",
-  "description": "Open the list and choose a status",
+  "description": "A status list that opens from its button.",
   "dependencies": [
     "lucide-react"
   ],

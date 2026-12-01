@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "profile-card",
   "title": "Profile Card",
-  "description": "Follow the profile to see the count and actions change",
+  "description": "A profile card with a follow state, a counter, and a message.",
   "dependencies": [
     "lucide-react",
     "motion"

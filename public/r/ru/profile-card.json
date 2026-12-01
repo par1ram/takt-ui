@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "profile-card",
   "title": "Profile Card",
-  "description": "Подпишитесь и посмотрите, как меняются счётчик и кнопки",
+  "description": "Карточка профиля с подпиской, счётчиком и сообщением.",
   "dependencies": [
     "lucide-react",
     "motion"

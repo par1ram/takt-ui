@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "bell-button",
   "title": "Bell Button",
-  "description": "Переключите оповещения",
+  "description": "Переключатель оповещений с нажатым состоянием.",
   "dependencies": [
     "lucide-react",
     "motion"

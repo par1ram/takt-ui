@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "tab-pill",
   "title": "Tab Pill",
-  "description": "Переключите вкладку",
+  "description": "Вкладки с общей подложкой и одной выбранной панелью.",
   "dependencies": [
     "motion"
   ],

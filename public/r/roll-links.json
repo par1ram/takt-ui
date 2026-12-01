@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "roll-links",
   "title": "Roll Links",
-  "description": "Hover or focus the link",
+  "description": "A link with two label lines for hover and focus.",
   "files": [
     {
       "path": "components/motion/roll-links.tsx",

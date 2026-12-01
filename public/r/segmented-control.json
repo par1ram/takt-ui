@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "segmented-control",
   "title": "Segmented Control",
-  "description": "Choose a period",
+  "description": "A period switch that changes the data tied to it.",
   "dependencies": [
     "motion"
   ],

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "unlock-face-id",
   "title": "Unlock Face ID",
-  "description": "Запустите демонстрацию сканирования",
+  "description": "Демонстрация сканирования лица с успехом, ошибкой и отменой.",
   "dependencies": [
     "lucide-react",
     "motion"

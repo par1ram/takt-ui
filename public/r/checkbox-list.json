@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "checkbox-list",
   "title": "Checkbox List",
-  "description": "Check off completed items",
+  "description": "Several independent checks with a count.",
   "files": [
     {
       "path": "components/motion/checkbox-list.tsx",

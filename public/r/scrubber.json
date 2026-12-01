@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "scrubber",
   "title": "Scrubber",
-  "description": "Scrub the timeline",
+  "description": "A frame scale with a current position.",
   "files": [
     {
       "path": "components/motion/scrubber.tsx",

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "streaming-reply",
   "title": "Streaming Reply",
-  "description": "Reveal the reply in chunks",
+  "description": "A reply that appears word by word and can pause.",
   "dependencies": [
     "motion"
   ],

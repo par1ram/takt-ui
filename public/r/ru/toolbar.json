@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "toolbar",
   "title": "Toolbar",
-  "description": "Включите стили текста",
+  "description": "Набор стилей текста с несколькими включёнными кнопками.",
   "dependencies": [
     "lucide-react"
   ],

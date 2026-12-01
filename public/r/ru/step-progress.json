@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "step-progress",
   "title": "Step Progress",
-  "description": "Перейдите к следующему этапу",
+  "description": "Мастер этапов с текущим шагом и кнопкой перехода.",
   "dependencies": [
     "lucide-react"
   ],

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "scrubber",
   "title": "Scrubber",
-  "description": "Прокрутите шкалу времени",
+  "description": "Шкала кадров с текущей позицией.",
   "files": [
     {
       "path": "components/motion/scrubber.tsx",

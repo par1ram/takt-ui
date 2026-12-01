@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "morph-tooltip",
   "title": "Morph Tooltip",
-  "description": "Hover or focus with the keyboard",
+  "description": "Action buttons grow out of the tooltip and remember what was pressed.",
   "dependencies": [
     "lucide-react"
   ],

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "parallax-ticket",
   "title": "Parallax Ticket",
-  "description": "Move the pointer to tilt the ticket",
+  "description": "A ticket that tilts and turns over.",
   "dependencies": [
     "lucide-react",
     "motion"

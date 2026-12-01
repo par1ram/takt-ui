@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "detent-dial",
   "title": "Detent Dial",
-  "description": "Turn the dial with the arrow keys or a swipe",
+  "description": "A circular dial with steps and a value the page can set.",
   "files": [
     {
       "path": "components/motion/detent-dial.tsx",

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "dynamic-text",
   "title": "Dynamic Text",
-  "description": "Смените слово в заголовке",
+  "description": "Заголовок с постоянной частью и сменяемым словом.",
   "dependencies": [
     "motion"
   ],
