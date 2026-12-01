@@ -1,6 +1,6 @@
 "use client";
 import { cn } from "@/lib/utils";
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { ArrowRight, Check, Search, X } from "lucide-react";
 import { panel } from "@/lib/takt-surface";
 
@@ -25,6 +25,7 @@ function phaseMessage(phase: Phase) {
 
 export function SpringyInput({
   className,
+  label = "Поиск",
   placeholder = "Поиск по проекту",
   value,
   defaultValue = "",
@@ -32,12 +33,14 @@ export function SpringyInput({
   onSubmit,
 }: {
   className?: string;
+  label?: string;
   placeholder?: string;
   value?: string;
   defaultValue?: string;
   onChange?: (text: string) => void;
   onSubmit?: (query: string) => void | Promise<void>;
 }) {
+  const fieldId = useId();
   const [internal, setInternal] = useState(defaultValue);
   const [phase, setPhase] = useState<Phase>("idle");
   const text = value ?? internal;
@@ -79,14 +82,17 @@ export function SpringyInput({
         void submit();
       }}
     >
+      <label htmlFor={fieldId} className="w-full text-xs font-medium">
+        {label}
+      </label>
       <span className="shrink-0 text-muted-foreground motion-safe:animate-in motion-safe:zoom-in-90">
         <Search size={17} />
       </span>
       <input
         ref={input}
+        id={fieldId}
         type="search"
         className="h-8 min-w-0 flex-1 bg-transparent text-sm focus:outline-none! [&::-webkit-search-cancel-button]:hidden"
-        aria-label={placeholder}
         placeholder={placeholder}
         value={text}
         readOnly={waiting}

@@ -20,6 +20,11 @@
         "type": "string | undefined",
         "required": false
       },
+      "label": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Поиск\""
+      },
       "placeholder": {
         "type": "string | undefined",
         "required": false,
@@ -51,7 +56,7 @@
   "example": "\"use client\";\n\nimport { SpringyInput } from \"@/components/ui/springy-input\";\n\nexport default function Example() {\n  return <SpringyInput placeholder=\"Поиск по проекту\" onSubmit={query => location.assign(\"/search?q=\" + encodeURIComponent(query))} />;\n}",
   "models": {},
   "behavior": "onChange вызывается при редактировании. Для запуска поиска передайте onSubmit, который получает запрос с удалёнными крайними пробелами.",
-  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: role=\"status\", role=\"alert\".",
+  "a11y": "Видимая подпись «Поиск» называет поле. Подсказка в placeholder остаётся примером и не заменяет подпись.",
   "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [

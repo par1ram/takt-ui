@@ -1368,5 +1368,8 @@
   "label задаёт подпись ожидания, reply — текст ответа. Имя кнопки в ответе совпадает с видимой подписью и текстом ответа.": "label sets the waiting caption and reply sets the answer. The button name of the answer matches the visible caption and the answer text.",
   "Запись запрашивает разрешение на микрофон. value передаёт уже сохранённую запись. После остановки onRecord получает Blob, а без value запись остаётся в компоненте.": "Recording asks for microphone permission. value passes a recording that is already saved. After stopping, onRecord receives the Blob, and without value the recording stays in the component.",
   "duration задаёт длительность удержания в миллисекундах. onPublish вызывается по завершении удержания. После успеха на кнопке виден текст «Опубликовано».": "duration sets the hold length in milliseconds. onPublish runs when the hold finishes. After success the button shows the text “Published”.",
-  "Вариантов нет": "No choices"
+  "Вариантов нет": "No choices",
+  "Видимая подпись «Текст отзыва» называет поле. Клик снаружи закрывает панель и возвращает фокус на кнопку. С клавиатуры: Enter, Escape.": "The visible label “Review text” names the field. A click outside closes the panel and returns focus to the button. Keyboard: Enter, Escape.",
+  "Видимая подпись «Поиск» называет поле. Подсказка в placeholder остаётся примером и не заменяет подпись.": "The visible label “Search” names the field. The placeholder stays an example and does not replace the label.",
+  "Видимая подпись «Запрос» называет поле. Отмена возвращает фокус в это поле. С клавиатуры: Enter.": "The visible label “Prompt” names the field. Cancel returns focus to that field. Keyboard: Enter."
 }

@@ -43,7 +43,7 @@
   "example": "\"use client\";\n\nimport { MorphPopover } from \"@/components/ui/morph-popover\";\n\nexport default function Example() {\n  return <MorphPopover title=\"Обратная связь\" onSubmit={text => localStorage.setItem(\"feedback\", text)} />;\n}",
   "models": {},
   "behavior": "onSubmit получает текст и может вернуть Promise. При ошибке отправки отклоните Promise, чтобы форма показала состояние повтора.",
-  "a11y": "С клавиатуры: Enter, Escape. В разметке: aria-expanded, role=\"status\", role=\"alert\".",
+  "a11y": "Видимая подпись «Текст отзыва» называет поле. Клик снаружи закрывает панель и возвращает фокус на кнопку. С клавиатуры: Enter, Escape.",
   "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [],

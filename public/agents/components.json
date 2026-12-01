@@ -1711,6 +1711,11 @@
             "type": "string | undefined",
             "required": false
           },
+          "label": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"Search\""
+          },
           "placeholder": {
             "type": "string | undefined",
             "required": false,

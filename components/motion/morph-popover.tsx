@@ -3,7 +3,7 @@
 // Full license text: https://github.com/par1ram/takt-ui/blob/main/THIRD_PARTY_NOTICES.md
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import {
   ArrowUp,
   Check,
@@ -63,6 +63,7 @@ export function MorphPopover({
   const [phase, setPhase] = useState<Phase>("idle"),
     [text, setText] = useState(""),
     [error, setError] = useState(false);
+  const fieldId = useId();
   const root = useRef<HTMLDivElement>(null),
     trigger = useRef<HTMLButtonElement>(null),
     field = useRef<HTMLTextAreaElement>(null),
@@ -102,7 +103,7 @@ export function MorphPopover({
         e.target instanceof Node &&
         !root.current?.contains(e.target)
       )
-        collapse(false);
+        collapse(true);
     }
     document.addEventListener("pointerdown", outside);
     return () => document.removeEventListener("pointerdown", outside);
@@ -217,9 +218,12 @@ export function MorphPopover({
               }}
               aria-busy={phase === "sending"}
             >
+              <label htmlFor={fieldId} className="mb-1 block text-xs font-medium">
+                Текст отзыва
+              </label>
               <textarea
                 ref={field}
-                aria-label="Текст отзыва"
+                id={fieldId}
                 placeholder="Что можно улучшить?"
                 value={text}
                 onChange={(e) => setText(e.target.value)}

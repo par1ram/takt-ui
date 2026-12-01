@@ -7,6 +7,14 @@ import { SpringyInput } from "../../components/motion/springy-input";
 
 afterEach(cleanup);
 
+test("the visible label names the field, and the placeholder stays a hint", () => {
+  render(<SpringyInput />);
+  const input = screen.getByRole("searchbox", { name: "Поиск" });
+  expect(input.getAttribute("placeholder")).toBe("Поиск по проекту");
+  expect(input.getAttribute("aria-label")).toBeNull();
+  expect(screen.getByText("Поиск")).toBeTruthy();
+});
+
 test("submission waits for onSubmit before announcing success", async () => {
   const gate = Promise.withResolvers();
   const submit = mock(() => gate.promise);
