@@ -1,5 +1,11 @@
 import "@happy-dom/global-registrator/register";
 import { afterEach, expect, mock, test } from "bun:test";
+const animate = Element.prototype.animate;
+Element.prototype.animate = function settledAnimate(...args) {
+  const animation = animate.apply(this, args);
+  animation.finished?.catch(() => {});
+  return animation;
+};
 const { cleanup, fireEvent, render, screen } = await import(
   "@testing-library/react/pure"
 );
