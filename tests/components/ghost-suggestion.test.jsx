@@ -1,5 +1,5 @@
 import "@happy-dom/global-registrator/register";
-import { afterEach, expect, test } from "bun:test";
+import { afterEach, expect, mock, test } from "bun:test";
 const { cleanup, fireEvent, render, screen } = await import("@testing-library/react/pure");
 import { GhostSuggestion } from "../../components/motion/ghost-suggestion";
 
@@ -15,4 +15,16 @@ test("the match is named accessibly and a scrolled caret keeps the tail", () => 
   input.setSelectionRange(input.value.length, input.value.length);
   fireEvent.select(input);
   expect(input.closest("label").textContent).toContain("рать каталог");
+});
+
+test("a controlled draft stays with the parent", () => {
+  const changed = mock();
+  const view = render(<GhostSuggestion value="Соб" onChange={changed} />);
+  const input = screen.getByRole("textbox");
+  expect(input.value).toBe("Соб");
+  fireEvent.change(input, { target: { value: "Собра" } });
+  expect(changed.mock.calls).toEqual([["Собра"]]);
+  expect(input.value).toBe("Соб");
+  view.rerender(<GhostSuggestion value="Собрать каталог" onChange={changed} />);
+  expect(input.value).toBe("Собрать каталог");
 });

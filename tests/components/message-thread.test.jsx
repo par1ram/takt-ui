@@ -33,6 +33,21 @@ test("a controlled reply that never lands is not announced as sent", async () =>
   expect(screen.getByRole("log", { name: "Ответы" })).toBeTruthy();
 });
 
+test("a new parent clears the local reply and the sent status", async () => {
+  const view = render(<MessageThread parent={parent} />);
+  await send("Локально");
+  expect(screen.getByText("Локально")).toBeTruthy();
+  expect(screen.getByText("Отправлено")).toBeTruthy();
+  view.rerender(
+    <MessageThread
+      parent={{ ...parent, id: "next", text: "Другая ветка" }}
+    />,
+  );
+  expect(screen.queryByText("Локально")).toBeNull();
+  expect(screen.queryByText("Отправлено")).toBeNull();
+  expect(screen.getByText("Другая ветка")).toBeTruthy();
+});
+
 test("a reply that lands is announced and uses the author prop", async () => {
   const self = { author: "Аня", initials: "АН" };
   function Host() {

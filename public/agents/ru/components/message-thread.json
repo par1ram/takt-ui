@@ -63,7 +63,7 @@
   "models": {
     "ChatPost": "type ChatPost = {\n  id: string;\n  author: string;\n  initials: string;\n  time: string;\n  text: string;\n  code?: string;\n  resource?: { title: string; detail: string; href: string };\n};"
   },
-  "behavior": "Передайте parent и replies из приложения. При управляемом списке добавляйте ответ в источник данных после onReply. Пара draft и onDraftChange сохраняет черновик при переключении веток.",
+  "behavior": "Передайте parent и replies из приложения. При управляемом списке добавляйте ответ в источник данных после onReply. Смена parent.id сбрасывает локальные ответы и статус отправки. Пара draft и onDraftChange сохраняет черновик при переключении веток.",
   "a11y": "Отдельного обработчика клавиш в компоненте нет.",
   "motion": "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
   "parts": [

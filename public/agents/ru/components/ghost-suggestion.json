@@ -23,19 +23,28 @@
         "required": false,
         "default": "[\"Собрать каталог\", \"Создать макет\", \"Открыть файл\"]"
       },
+      "value": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"\""
+      },
       "onChange": {
         "type": "((value: string) => void) | undefined",
         "required": false
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "ru",
   "task": "Поле с серым хвостом подсказки из словаря.",
   "page": "/ru/components/ghost-suggestion",
   "example": "import { GhostSuggestion } from \"@/components/ui/ghost-suggestion\";\n\nexport default function Example() {\n  return <GhostSuggestion options={[\"Amsterdam\", \"Athens\", \"Lisbon\"]} />;\n}",
   "models": {},
-  "behavior": "Передайте словарь автодополнения в options. onChange сообщает текст поля при вводе или принятии подсказки.",
+  "behavior": "Передайте словарь автодополнения в options. value и onChange держат текст поля при вводе или принятии подсказки.",
   "a11y": "С клавиатуры: ArrowRight, Escape, Tab.",
   "motion": "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
   "parts": [],

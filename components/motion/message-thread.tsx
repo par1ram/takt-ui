@@ -64,7 +64,12 @@ export function MessageThread({
   onReply?: (text: string) => void | Promise<void>;
   self?: { author: string; initials: string };
 }) {
+  const [scope, setScope] = useState(parent.id);
   const [local, setLocal] = useState([studioReply]);
+  if (scope !== parent.id) {
+    setScope(parent.id);
+    setLocal([studioReply]);
+  }
   const items = replies ?? local;
   const itemsRef = useRef(items);
   const list = useRef<HTMLDivElement>(null);
@@ -120,6 +125,7 @@ export function MessageThread({
       </div>
       <div className="p-2 pt-0">
         <ChatComposer
+          key={parent.id}
           pending={pending}
           value={draft}
           onChange={onDraftChange}

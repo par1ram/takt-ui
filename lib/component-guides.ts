@@ -41,7 +41,7 @@ export default function TeamMessage() {
     related: ["message-reactions", "message-thread"],
   },
   "message-thread": {
-    behavior: "Передайте parent и replies из приложения. При управляемом списке добавляйте ответ в источник данных после onReply. Пара draft и onDraftChange сохраняет черновик при переключении веток.",
+    behavior: "Передайте parent и replies из приложения. При управляемом списке добавляйте ответ в источник данных после onReply. Смена parent.id сбрасывает локальные ответы и статус отправки. Пара draft и onDraftChange сохраняет черновик при переключении веток.",
     a11y: "Отдельного обработчика клавиш в компоненте нет.",
     motion: "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
     related: ["chat-post", "chat-composer", "course-messenger"],
@@ -376,7 +376,7 @@ export default function TeamMessage() {
     motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "expand-card": {
-    behavior: "Для одной карточки передайте title, body и cover. Для нескольких используйте items с содержимым каждой карточки.",
+    behavior: "Для одной карточки передайте title, body и cover. Для нескольких используйте items. open и onOpenChange держат номер открытой карточки, null закрывает все. Пустой список объявляет «Карточек нет».",
     a11y: "С клавиатуры: Escape. В разметке: aria-expanded.",
     motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
@@ -469,7 +469,7 @@ export default function TeamMessage() {
     motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "ghost-suggestion": {
-    behavior: "Передайте словарь автодополнения в options. onChange сообщает текст поля при вводе или принятии подсказки.",
+    behavior: "Передайте словарь автодополнения в options. value и onChange держат текст поля при вводе или принятии подсказки.",
     a11y: "С клавиатуры: ArrowRight, Escape, Tab.",
     motion: "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
   },
@@ -542,7 +542,7 @@ export default function TeamMessage() {
     related: ["code-exercise", "test-results", "ask-tutor"],
   },
   "test-results": {
-    behavior: "Каждая запись results содержит input, expected и actual. onAsk получает выбранный тест и кнопку, к которой можно вернуть фокус.",
+    behavior: "Каждая запись results содержит input, expected и actual. value и onChange держат выбранный ряд. Новый results сбрасывает локальный выбор. onAsk получает выбранный тест и кнопку, к которой можно вернуть фокус.",
     a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
     motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["code-exercise", "run-console", "ask-tutor"],
@@ -565,7 +565,7 @@ export default function TeamMessage() {
     motion: "Результат появляется снизу. При reduced motion он показывается сразу.",
   },
   "execution-trace": {
-    behavior: "code содержит строки программы. В каждом шаге line нумеруется с единицы, а variables задаёт значения для этого шага.",
+    behavior: "code содержит строки программы. В каждом шаге line нумеруется с единицы, а variables задаёт значения для этого шага. step и onStep держат номер шага. Новая трасса сбрасывает локальный шаг. Пустой steps объявляет «Шагов нет».",
     a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-current, aria-live.",
     motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },

@@ -21,6 +21,14 @@
         "required": false,
         "default": "[\n  { input: \"UI-7\", expected: true, actual: true },\n  { input: \"UI-42\", expected: true, actual: false },\n  { input: \"UI-X\", expected: false, actual: false },\n]"
       },
+      "value": {
+        "type": "number | null | undefined",
+        "required": false
+      },
+      "onChange": {
+        "type": "((index: number) => void) | undefined",
+        "required": false
+      },
       "onAsk": {
         "type": "((result: ExerciseCase, trigger: HTMLButtonElement) => void) | undefined",
         "required": false
@@ -31,7 +39,7 @@
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "ru",
   "task": "Сравнение ожидаемого и полученного результата на конкретном входе.",
   "page": "/ru/components/test-results",
@@ -39,7 +47,7 @@
   "models": {
     "ExerciseCase": "type ExerciseCase = {\n  input: string;\n  expected: boolean;\n  actual: boolean;\n};"
   },
-  "behavior": "Каждая запись results содержит input, expected и actual. onAsk получает выбранный тест и кнопку, к которой можно вернуть фокус.",
+  "behavior": "Каждая запись results содержит input, expected и actual. value и onChange держат выбранный ряд. Новый results сбрасывает локальный выбор. onAsk получает выбранный тест и кнопку, к которой можно вернуть фокус.",
   "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
   "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],

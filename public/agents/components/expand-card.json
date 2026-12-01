@@ -36,10 +36,18 @@
       "items": {
         "type": "readonly ExpandCardItem[] | undefined",
         "required": false
+      },
+      "open": {
+        "type": "number | null | undefined",
+        "required": false
+      },
+      "onOpenChange": {
+        "type": "((index: number | null) => void) | undefined",
+        "required": false
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "en",
   "task": "A collection row that opens into a card with a cover.",
   "page": "/components/expand-card",
@@ -47,7 +55,7 @@
   "models": {
     "ExpandCardItem": "type ExpandCardItem = {\n  title: string;\n  cover: string;\n  body: string;\n  subtitle?: string;\n};"
   },
-  "behavior": "For one card pass title, body and cover. For a collection use items with content for each card.",
+  "behavior": "For one card pass title, body and cover. For several, use items. open and onOpenChange hold the open card index, and null closes them all. An empty list announces “No cards”.",
   "a11y": "Keyboard: Escape. Markup: aria-expanded.",
   "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],

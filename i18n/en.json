@@ -1344,5 +1344,11 @@
   "pages задаёт страницы по порядку. index и onIndexChange отдают номер наружу. Пока лист переворачивается, очередь держит не больше одного следующего шага. Пустой список объявляет «Страниц нет».": "pages sets the pages in order. index and onIndexChange expose the page number. While a leaf is turning, the queue holds at most one further step. An empty list announces “No pages”.",
   "Шагов нет": "No steps",
   "Страниц нет": "No pages",
-  "Не удалось подтвердить": "Confirmation failed"
+  "Не удалось подтвердить": "Confirmation failed",
+  "Передайте parent и replies из приложения. При управляемом списке добавляйте ответ в источник данных после onReply. Смена parent.id сбрасывает локальные ответы и статус отправки. Пара draft и onDraftChange сохраняет черновик при переключении веток.": "Pass parent and replies from the app. With a controlled list, add the reply to your data after onReply. A new parent.id clears local replies and the sent status. draft and onDraftChange keep the draft when the branch changes.",
+  "Для одной карточки передайте title, body и cover. Для нескольких используйте items. open и onOpenChange держат номер открытой карточки, null закрывает все. Пустой список объявляет «Карточек нет».": "For one card pass title, body and cover. For several, use items. open and onOpenChange hold the open card index, and null closes them all. An empty list announces “No cards”.",
+  "Передайте словарь автодополнения в options. value и onChange держат текст поля при вводе или принятии подсказки.": "Pass the suggestion dictionary in options. value and onChange hold the field text while typing or accepting a suggestion.",
+  "Каждая запись results содержит input, expected и actual. value и onChange держат выбранный ряд. Новый results сбрасывает локальный выбор. onAsk получает выбранный тест и кнопку, к которой можно вернуть фокус.": "Each results entry has input, expected and actual. value and onChange hold the selected row. A new results list clears the local choice. onAsk receives the selected test and the button that should regain focus.",
+  "code содержит строки программы. В каждом шаге line нумеруется с единицы, а variables задаёт значения для этого шага. step и onStep держат номер шага. Новая трасса сбрасывает локальный шаг. Пустой steps объявляет «Шагов нет».": "code holds the program lines. Each step's line is numbered from one, and variables holds the values for that step. step and onStep hold the step number. A new trace resets the local step. Empty steps announce “No steps”.",
+  "Карточек нет": "No cards"
 }

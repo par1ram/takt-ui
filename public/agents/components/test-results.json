@@ -21,6 +21,14 @@
         "required": false,
         "default": "[\n  { input: \"UI-7\", expected: true, actual: true },\n  { input: \"UI-42\", expected: true, actual: false },\n  { input: \"UI-X\", expected: false, actual: false },\n]"
       },
+      "value": {
+        "type": "number | null | undefined",
+        "required": false
+      },
+      "onChange": {
+        "type": "((index: number) => void) | undefined",
+        "required": false
+      },
       "onAsk": {
         "type": "((result: ExerciseCase, trigger: HTMLButtonElement) => void) | undefined",
         "required": false
@@ -31,7 +39,7 @@
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "en",
   "task": "Inspect the input, expected value and actual result of each test.",
   "page": "/components/test-results",
@@ -39,7 +47,7 @@
   "models": {
     "ExerciseCase": "type ExerciseCase = {\n  input: string;\n  expected: boolean;\n  actual: boolean;\n};"
   },
-  "behavior": "Each results entry contains input, expected and actual. onAsk receives the selected case and the button to which focus can return.",
+  "behavior": "Each results entry has input, expected and actual. value and onChange hold the selected row. A new results list clears the local choice. onAsk receives the selected test and the button that should regain focus.",
   "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-pressed.",
   "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],

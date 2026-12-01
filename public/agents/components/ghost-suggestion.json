@@ -23,19 +23,28 @@
         "required": false,
         "default": "[\"Build a catalog\", \"Create a layout\", \"Open a file\"]"
       },
+      "value": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"\""
+      },
       "onChange": {
         "type": "((value: string) => void) | undefined",
         "required": false
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "en",
   "task": "A field with a grey suggestion tail from a word list.",
   "page": "/components/ghost-suggestion",
   "example": "import { GhostSuggestion } from \"@/components/ui/ghost-suggestion\";\n\nexport default function Example() {\n  return <GhostSuggestion options={[\"Amsterdam\", \"Athens\", \"Lisbon\"]} />;\n}",
   "models": {},
-  "behavior": "Pass completion candidates in options. onChange reports the field text after typing or accepting a suggestion.",
+  "behavior": "Pass the suggestion dictionary in options. value and onChange hold the field text while typing or accepting a suggestion.",
   "a11y": "Keyboard: Right, Escape, Tab.",
   "motion": "The component does not read prefers-reduced-motion, and the gesture still runs when that setting is on.",
   "parts": [],

@@ -30,25 +30,41 @@ const frames: Frame[] = [
 export function ExecutionTrace({
   code = lines,
   steps = frames,
+  step,
   className,
   onStep,
 }: {
   code?: string[];
   steps?: Frame[];
+  step?: number;
   className?: string;
   onStep?: (step: number) => void;
 }) {
+  const traceKey = steps
+    .map((frame) => frame.line + ":" + JSON.stringify(frame.variables))
+    .join("|");
+  const [seen, setSeen] = useState(traceKey);
   const [position, setPosition] = useState(0);
+  if (seen !== traceKey) {
+    setSeen(traceKey);
+    setPosition(0);
+  }
   const index = steps.length
-    ? Math.min(Math.max(0, position), steps.length - 1)
+    ? Math.min(Math.max(0, step ?? position), steps.length - 1)
     : 0;
   const frame = steps[index];
-  if (!frame) return null;
+  if (!frame) {
+    return (
+      <section className={cn(panel, "w-72 max-w-full text-sm text-muted-foreground", className)} role="status">
+        Шагов нет
+      </section>
+    );
+  }
   const line = clampLine(frame.line, code.length);
   function go(next: number) {
     if (!steps.length) return;
     const clamped = Math.min(steps.length - 1, Math.max(0, next));
-    setPosition(clamped);
+    if (step === undefined) setPosition(clamped);
     onStep?.(clamped);
   }
   return (

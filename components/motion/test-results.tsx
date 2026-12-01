@@ -31,17 +31,30 @@ function verdict(value: boolean) {
 
 export function TestResults({
   results = sample,
+  value,
+  onChange,
   onAsk,
   className,
 }: {
   results?: ExerciseCase[];
+  value?: number | null;
+  onChange?: (index: number) => void;
   onAsk?: (result: ExerciseCase, trigger: HTMLButtonElement) => void;
   className?: string;
 }) {
+  const resultsKey = results
+    .map((row) => row.input + ":" + row.expected + ":" + row.actual)
+    .join("|");
+  const [seen, setSeen] = useState(resultsKey);
   const [choice, setChoice] = useState<number | null>(null);
+  if (seen !== resultsKey) {
+    setSeen(resultsKey);
+    setChoice(null);
+  }
   const failed = results.findIndex((row) => row.actual !== row.expected);
+  const selected = value !== undefined ? value : choice;
   const index =
-    choice !== null && results[choice] ? choice : Math.max(0, failed);
+    selected !== null && results[selected] ? selected : Math.max(0, failed);
   const row = results[index];
   return (
     <section className={cn(panel, "grid w-72 max-w-full gap-3", className)}>
@@ -62,7 +75,10 @@ export function TestResults({
               type="button"
               aria-pressed={i === index}
               aria-label={String(i + 1).padStart(2, "0") + " · " + test.input + (ok ? " · пройден" : " · ошибка")}
-              onClick={() => setChoice(i)}
+              onClick={() => {
+                if (value === undefined) setChoice(i);
+                onChange?.(i);
+              }}
               className="flex min-h-9 items-center gap-1 rounded-md border px-2 font-mono text-xs aria-pressed:border-primary aria-pressed:bg-primary/10 motion-safe:transition-colors"
             >
               <Icon size={13} />
@@ -87,7 +103,7 @@ export function TestResults({
               <dd className="font-mono">{verdict(row.actual)}</dd>
             </div>
           </dl>
-          {onAsk && row.actual !== row.expected && (
+          {onAsk && row.actual !== row.expected ? (
             <button
               type="button"
               className={secondary}
@@ -96,7 +112,7 @@ export function TestResults({
               <MessageCircleQuestion size={14} />
               Разобрать тест
             </button>
-          )}
+          ) : null}
         </div>
       ) : (
         <p className="text-muted-foreground">Проверок пока нет</p>
