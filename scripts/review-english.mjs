@@ -27,9 +27,12 @@ export async function reviewEnglish(browser, origin, items) {
       for (const option of await options.all()) {
         await option.click();
         const { left, right, padding } = await option.evaluate((button) => {
-          const label = button.querySelector("span:last-child").getBoundingClientRect();
-          const pill = button.querySelector('[aria-hidden="true"]').getBoundingClientRect();
-          return { left: label.left - pill.left, right: pill.right - label.right,
+          const label = button.querySelector("span");
+          const pill = button.parentElement?.querySelector('[aria-hidden="true"]');
+          if (!label || !pill) throw new Error("Selection indicator is missing");
+          const labelBox = label.getBoundingClientRect();
+          const pillBox = pill.getBoundingClientRect();
+          return { left: labelBox.left - pillBox.left, right: pillBox.right - labelBox.right,
             padding: parseFloat(getComputedStyle(button).paddingInlineStart) };
         });
         assert.ok(Math.abs(left - padding) < 1 && Math.abs(right - padding) < 1,
@@ -38,7 +41,7 @@ export async function reviewEnglish(browser, origin, items) {
     }
 
     await search.fill("Receipt Printer");
-    const printer = page.getByRole("region", { name: "Receipt printer" });
+    const printer = page.locator(".stage-receipt-printer").getByRole("region", { name: "Takt" });
     await printer.getByRole("button", { name: /Pay.*24\.00/ }).click();
     await printer.getByText("Order paid").waitFor();
     const materials = () => printer.evaluate((el) => {

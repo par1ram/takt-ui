@@ -127,7 +127,7 @@ const scenarios = {
     await input.fill("Проверить доску");
     await input.press("Enter");
     const issue = s.locator("[data-issue]").filter({hasText:"Проверить доску"});
-    await issue.getByRole("button").click();
+    await issue.getByRole("button", { name: /^Статус/ }).click();
     await page.getByRole("menuitemradio",{name:"В работе",exact:true}).click();
     await s.getByRole("region",{name:"В работе",exact:true}).getByText("Проверить доску").waitFor();
     await button(s,"Добавить задачу").click();
@@ -169,6 +169,15 @@ const scenarios = {
       const marker = () => chart.querySelector('circle[r="4"]');
       const path = () => chart.querySelector(".recharts-area-curve");
       const frame = () => new Promise(resolve => requestAnimationFrame(resolve));
+      // The dot is positioned with a transform, so cx/cy stay at the origin.
+      const placed = (dot) => {
+        const svg = dot.ownerSVGElement;
+        const bounds = dot.getBoundingClientRect();
+        const point = svg.createSVGPoint();
+        point.x = bounds.left + bounds.width / 2;
+        point.y = bounds.top + bounds.height / 2;
+        return point.matrixTransform(svg.getScreenCTM().inverse());
+      };
       // Finish the percentile morph before testing a sample change on the settled curve.
       const deadline = performance.now() + 4000;
       let settledFrames = 0;
@@ -177,24 +186,25 @@ const scenarios = {
         const dot = marker();
         const curve = path();
         const end = curve.getPointAtLength(curve.getTotalLength());
-        const distance = Math.hypot(end.x - Number(dot.getAttribute("cx")), end.y - Number(dot.getAttribute("cy")));
+        const point = placed(dot);
+        const distance = Math.hypot(end.x - point.x, end.y - point.y);
         const visible = getComputedStyle(dot.parentElement.parentElement).opacity === "1";
         settledFrames = visible && distance < 1 ? settledFrames + 1 : 0;
         if (performance.now() > deadline) throw new Error("Percentile curve did not settle at the selected sample");
       }
       const positions = new Set();
       let followsCurve = true;
-      const start = Number(marker().getAttribute("cx"));
+      const start = placed(marker()).x;
       control.click();
       const departure = performance.now();
       while (performance.now() - departure < 650) {
         await frame();
         const dot = marker();
-        const point = new DOMPoint(Number(dot.getAttribute("cx")), Number(dot.getAttribute("cy")));
+        const point = placed(dot);
         positions.add(Math.round(point.x * 100));
         followsCurve &&= path().isPointInStroke(point) && getComputedStyle(dot.parentElement.parentElement).opacity === "1";
       }
-      return { followsCurve, steps: positions.size, moved: Number(marker().getAttribute("cx")) < start,
+      return { followsCurve, steps: positions.size, moved: placed(marker()).x < start,
         reduced: matchMedia("(prefers-reduced-motion: reduce)").matches };
     });
     assert(travel.moved && travel.followsCurve, "Visible marker follows the chart stroke");
@@ -312,7 +322,7 @@ const scenarios = {
     assert.doesNotMatch(await s.locator("dl").innerText(),/нет/);
   },
   "ask-tutor": async s => {
-    await s.getByRole("button",{name:/Убрать источник.*pattern/}).click();
+    await s.getByRole("button", { name: "pattern.regex", exact: true }).click();
     await button(s,"Как работает повторение?").click();
     await button(s,"Отправить").click();
     await s.getByRole("button",{name:/Повторения в шаблоне/}).waitFor();
@@ -667,6 +677,9 @@ const scenarios = {
     await i.fill("Новый");
     await i.press("Enter");
     assert.equal(await button(s, "Удалить Новый").count(), 1);
+    await contains(s, "уже есть");
+    assert.equal(await i.inputValue(), "Новый");
+    await i.fill("");
     await i.press("Backspace");
     await button(s, "Удалить Новый").waitFor({ state: "detached" });
   },
@@ -691,7 +704,14 @@ const scenarios = {
   scrubber: range,
   "exposure-slider": async (s) => {
     await range(s);
-    await pressed(button(s, "Сравнить с оригиналом"));
+    // The visible label is the accessible name, so it changes with the comparison.
+    let compare = button(s, "Сравнить с оригиналом");
+    assert.equal(await compare.getAttribute("aria-pressed"), "false");
+    await compare.press("Space");
+    compare = button(s, "До / После");
+    assert.equal(await compare.getAttribute("aria-pressed"), "true");
+    await compare.press("Enter");
+    assert.equal(await button(s, "Сравнить с оригиналом").getAttribute("aria-pressed"), "false");
     await button(s, "Сбросить экспозицию").click();
     assert(await button(s, "Сбросить экспозицию").isDisabled());
   },

@@ -10,7 +10,9 @@
     "В медиатеке сотрудник открывает карточку с уже заданными ключевыми словами и дополняет их для будущего поиска."
   ],
   "registryItem": "/r/ru/tag-input.json",
-  "dependencies": [],
+  "dependencies": [
+    "lucide-react"
+  ],
   "registryDependencies": [],
   "props": [
     {

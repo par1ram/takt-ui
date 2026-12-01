@@ -718,6 +718,9 @@
       "type": "registry:ui",
       "title": "Tag Input",
       "description": "Список меток с добавлением по Enter и удалением.",
+      "dependencies": [
+        "lucide-react"
+      ],
       "files": [
         {
           "path": "components/motion/tag-input.tsx",
