@@ -110,6 +110,7 @@ export function PullRefresh({
       className={cn(panel + " group grid w-64 max-w-full gap-2", className)}
       onPointerDown={(e) => {
         if (!e.isPrimary || e.button !== 0) return;
+        if (e.target instanceof Element && e.target.closest("button")) return;
         grip.current = { id: e.pointerId, y: e.clientY };
         e.currentTarget.setAttribute("data-pulling", "");
         suppress.current = false;

@@ -75,7 +75,7 @@ export async function reviewHost(browser, origin) {
       if (component === "TabPill")
         await page.getByRole("tab", { name: "C" }).click();
       else if (component === "StepProgress") await btn("03 C").click();
-      else await btn(/^Следующая страница/).press("ArrowLeft");
+      else await btn("Страница 1 из 3, A").press("ArrowLeft");
       await render(component, { [prop]: ["Один"] });
       if (component === "TabPill")
         assert.equal(
@@ -85,7 +85,13 @@ export async function reviewHost(browser, origin) {
       else if (component === "StepProgress") {
         assert.equal(await btn("01 Один").getAttribute("aria-current"), "step");
         assert.match(await page.getByRole("status").textContent(), /01.*01.*Один/s);
-      } else assert((await page.locator("main").innerText()).includes("1 / 1"));
+      } else {
+        assert.equal(
+          await page.getByRole("status").textContent(),
+          "Страница 1 из 1, Один",
+        );
+        assert.match(await page.locator("main").textContent(), /1 \/ 1/);
+      }
       await render(component, { [prop]: [] });
       assert.equal(await page.locator("main button").count(), 0);
     }
@@ -123,9 +129,13 @@ export async function reviewHost(browser, origin) {
     await btn("Отправить").click();
     await page.evaluate(() => window.fixture.resolve());
     await page.getByText("Спасибо за отзыв").waitFor();
-    assert.deepEqual(await page.evaluate(() => window.fixture.calls.at(-1)), [
-      "Текст отзыва",
-    ]);
+    assert.deepEqual(
+      await page.evaluate(() => {
+        const call = window.fixture.calls.at(-1);
+        return [call[0], call[1] instanceof AbortSignal, call.length];
+      }),
+      ["Текст отзыва", true, 2],
+    );
     await render("OtpCode", { length: 6 });
     await page.getByRole("textbox").fill("123456");
     await render("OtpCode", { length: 3 });
@@ -147,7 +157,9 @@ export async function reviewHost(browser, origin) {
         await page.getByRole("textbox").fill("Первый запрос");
       const before = await page.evaluate(() => window.fixture.calls.length);
       await btn(action).click();
-      assert((await page.locator("button:disabled").count()) > 0);
+      if (component === "PromptBox")
+        await page.getByRole("button", { name: "Отмена" }).waitFor();
+      else await page.locator("button:disabled").first().waitFor();
       await page.evaluate(() => window.fixture.reject(new Error("test")));
       await page.getByText(error, { exact: false }).first().waitFor();
       await btn(component === "LoadingSuccess" ? "Повторить" : action).click();
@@ -190,8 +202,19 @@ export async function reviewHost(browser, origin) {
     await btn("Напечатать ещё раз").click();
     await btn("Напечатать ещё раз").waitFor();
     assert.deepEqual(
-      await page.evaluate((n) => window.fixture.calls.slice(n), beforePayment),
-      [[order], [order]],
+      await page.evaluate(
+        (n) =>
+          window.fixture.calls.slice(n).map((call) => [
+            call[0],
+            call[1] instanceof AbortSignal,
+            call.length,
+          ]),
+        beforePayment,
+      ),
+      [
+        [order, true, 2],
+        [order, true, 2],
+      ],
     );
     await render(
       "ReceiptPrinter",
