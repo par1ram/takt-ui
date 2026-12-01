@@ -63,7 +63,9 @@ function parameterDefaults(symbol: ts.Symbol) {
   return found;
 }
 
-function controlMode(variants: Record<string, { required: boolean }>[]) {
+function controlMode(
+  variants: Record<string, { required: boolean }>[],
+): "uncontrolled" | "controlled" | "both" {
   let present = false;
   let alwaysRequired = variants.length > 0;
   for (const variant of variants) {
@@ -75,8 +77,8 @@ function controlMode(variants: Record<string, { required: boolean }>[]) {
     present = true;
     if (controls.some(name => !variant[name].required)) alwaysRequired = false;
   }
-  if (!present) return "uncontrolled" as const;
-  return (alwaysRequired ? "controlled" : "both") as const;
+  if (!present) return "uncontrolled";
+  return alwaysRequired ? "controlled" : "both";
 }
 
 function localizedDefault(text: string, locale: "en" | "ru") {
@@ -218,4 +220,4 @@ async function publish() {
   console.log("Generated agent guides and search indexes for " + catalog.length + " components in both languages.");
 }
 
-if (import.meta.main) await publish();
+await publish();

@@ -47,7 +47,7 @@ export function SidebarCollapse({
   sections?: readonly SidebarSection[];
   onSelect?: (index: number) => void;
 }) {
-  const resolved =
+  const resolved: readonly SidebarSection[] =
     sections ??
     (items
       ? items.map((label) => ({ label, items: [] as readonly string[] }))

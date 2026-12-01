@@ -47,7 +47,7 @@ export function ExpandCard({
   body?: string;
   items?: readonly ExpandCardItem[];
 }) {
-  const single =
+  const single: ExpandCardItem | null =
     title !== undefined || cover !== undefined || body !== undefined
       ? {
           title: title ?? collection[0].title,
