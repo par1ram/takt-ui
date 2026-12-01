@@ -20,10 +20,11 @@ test("three steps read as 01 of 03, and a saved index can be restored", () => {
   expect(screen.getByRole("button", { name: "03 Готово" }).getAttribute("aria-current")).toBe("step");
 });
 
-test("defaultValue opens a saved step, and an empty list renders nothing", () => {
+test("defaultValue opens a saved step, and an empty list announces itself", () => {
   const view = render(<StepProgress defaultValue={1} />);
   expect(screen.getByRole("status").textContent).toContain("Шаг 02 из 03");
   expect(screen.getByRole("button", { name: "02 Оформление" }).getAttribute("aria-current")).toBe("step");
   view.rerender(<StepProgress steps={[]} />);
-  expect(screen.queryByRole("status")).toBeNull();
+  expect(screen.getByRole("status").textContent).toBe("Шагов нет");
+  expect(screen.queryByRole("button")).toBeNull();
 });

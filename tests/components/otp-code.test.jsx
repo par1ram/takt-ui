@@ -1,5 +1,5 @@
 import "@happy-dom/global-registrator/register";
-import { afterEach, expect, test } from "bun:test";
+import { afterEach, expect, mock, test } from "bun:test";
 const { cleanup, fireEvent, render, screen } = await import("@testing-library/react/pure");
 import { OtpCode } from "../../components/motion/otp-code";
 
@@ -15,6 +15,19 @@ test("disabled blocks the field and an error is announced", () => {
   view.rerender(<OtpCode invalid />);
   expect(screen.getByRole("textbox").getAttribute("aria-invalid")).toBe("true");
   expect(screen.queryByRole("alert")).toBeNull();
+});
+
+test("a controlled code stays with the parent, and green waits for verified", () => {
+  const changed = mock();
+  const view = render(<OtpCode value="12" onChange={changed} />);
+  const input = screen.getByRole("textbox", { name: "Одноразовый код" });
+  fireEvent.change(input, { target: { value: "1234", selectionStart: 4, selectionEnd: 4 } });
+  expect(changed.mock.calls).toEqual([["1234"]]);
+  expect(input.value).toBe("12");
+  expect(document.querySelector("[data-cell]").className).not.toContain("emerald");
+  view.rerender(<OtpCode value="1234" verified />);
+  expect(input.value).toBe("1234");
+  expect(document.querySelector("[data-cell]").className).toContain("emerald");
 });
 
 test("the caret moves from the change event, not only from selection", () => {

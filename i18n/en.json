@@ -1336,5 +1336,13 @@
   "При переданном reactions список управляется приложением. onToggle получает emoji, а экспорт toggleReaction вычисляет новый массив для обновления состояния. Пустой список объявляет «Реакций нет».": "When reactions is passed, the app owns the list. onToggle receives the emoji, and the exported toggleReaction computes the next array. An empty list announces “No reactions”.",
   "Колода пуста": "The deck is empty",
   "Не удалось сохранить подпись": "The signature could not be saved",
-  "Реакций нет": "No reactions"
+  "Реакций нет": "No reactions",
+  "onConfirm может вернуть Promise. Подтверждение появляется после resolve. Отклонённый Promise возвращает бегунок и показывает ошибку.": "onConfirm may return a Promise. Confirmation appears after it resolves. A rejected Promise returns the thumb and shows an error.",
+  "Порядок steps определяет последовательность. onChange сообщает индекс шага, который можно связать с содержимым формы. Пустой список объявляет «Шагов нет».": "The order of steps is the sequence. onChange reports the step index to connect with the form. An empty list announces “No steps”.",
+  "length задаёт число цифр. value и onChange хранят код, onComplete один раз получает полную строку и сохраняет начальные нули. Зелёная рамка только при verified. disabled блокирует ввод. invalid или текст error показывают ошибку, проверку выполняет приложение.": "length sets the number of digits. value and onChange hold the code, and onComplete receives the full string once, keeping leading zeros. The green border appears only when verified. disabled blocks input. invalid or an error string shows the failure, and the app performs the check.",
+  "value и onChange хранят оценку от 0 до 5. Повторный выбор той же звезды возвращает 0. Число вне диапазона показывается как 0 или 5.": "value and onChange hold a rating from 0 to 5. Choosing the same star again returns 0. A number outside the range is shown as 0 or 5.",
+  "pages задаёт страницы по порядку. index и onIndexChange отдают номер наружу. Пока лист переворачивается, очередь держит не больше одного следующего шага. Пустой список объявляет «Страниц нет».": "pages sets the pages in order. index and onIndexChange expose the page number. While a leaf is turning, the queue holds at most one further step. An empty list announces “No pages”.",
+  "Шагов нет": "No steps",
+  "Страниц нет": "No pages",
+  "Не удалось подтвердить": "Confirmation failed"
 }

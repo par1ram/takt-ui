@@ -66,9 +66,13 @@ function Sheet({
 export function PageFlip({
   className,
   pages = ["Форма", "Ритм", "Воздух"],
+  index: indexProp,
+  onIndexChange,
 }: {
   className?: string;
   pages?: string[];
+  index?: number;
+  onIndexChange?: (index: number) => void;
 }) {
   const [state, setState] = useState<FlipState>({
     index: 0,
@@ -78,10 +82,31 @@ export function PageFlip({
     turning: false,
     queued: 0,
   });
+  const [trackedIndex, setTrackedIndex] = useState(indexProp);
   const reduced = useReducedMotion() === true;
   const total = pages.length;
-  if (!total) return null;
-  const idx = Math.min(state.index, total - 1);
+  if (indexProp !== undefined && trackedIndex !== indexProp) {
+    setTrackedIndex(indexProp);
+    setState((current) =>
+      current.index === indexProp && !current.turning
+        ? current
+        : {
+            ...current,
+            index: indexProp,
+            previous: current.index,
+            turning: false,
+            queued: 0,
+          },
+    );
+  }
+  if (!total) {
+    return (
+      <span role="status" className={cn("text-sm text-muted-foreground", className)}>
+        Страниц нет
+      </span>
+    );
+  }
+  const idx = Math.min(total - 1, Math.max(0, indexProp ?? state.index));
   const prev = Math.min(state.previous, total - 1);
   const forward = state.direction > 0;
   const moving = state.turning && !reduced;
@@ -101,6 +126,7 @@ export function PageFlip({
   }
   function turn(direction: number) {
     if (total < 2 || (direction !== 1 && direction !== -1)) return;
+    let committed: number | null = null;
     setState((current) => {
       if (current.turning && !reduced) {
         const queued = Math.max(
@@ -110,8 +136,11 @@ export function PageFlip({
         if (queued === current.queued) return current;
         return { ...current, queued };
       }
-      return nextSheet(current, direction, 0);
+      const next = nextSheet(current, direction, 0);
+      committed = next.index;
+      return next;
     });
+    if (committed !== null) onIndexChange?.(committed);
   }
   function finish(revision: number) {
     setState((current) => {

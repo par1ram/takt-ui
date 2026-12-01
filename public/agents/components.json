@@ -881,7 +881,7 @@
             "default": "false"
           },
           "onConfirm": {
-            "type": "(() => void) | undefined",
+            "type": "(() => void | Promise<void>) | undefined",
             "required": false
           },
           "onReset": {
@@ -1696,8 +1696,21 @@
             "required": false,
             "default": "false"
           },
+          "verified": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
+          },
           "error": {
             "type": "string | undefined",
+            "required": false
+          },
+          "value": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "onChange": {
+            "type": "((code: string) => void) | undefined",
             "required": false
           },
           "onComplete": {
@@ -1706,7 +1719,7 @@
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "star-rating",
@@ -2617,10 +2630,18 @@
             "type": "string[] | undefined",
             "required": false,
             "default": "[\"Form\", \"Rhythm\", \"Space\"]"
+          },
+          "index": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onIndexChange": {
+            "type": "((index: number) => void) | undefined",
+            "required": false
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "stack-panel",

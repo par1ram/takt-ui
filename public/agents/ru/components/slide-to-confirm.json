@@ -31,7 +31,7 @@
         "default": "false"
       },
       "onConfirm": {
-        "type": "(() => void) | undefined",
+        "type": "(() => void | Promise<void>) | undefined",
         "required": false
       },
       "onReset": {
@@ -46,7 +46,7 @@
   "page": "/ru/components/slide-to-confirm",
   "example": "\"use client\";\n\nimport { SlideToConfirm } from \"@/components/ui/slide-to-confirm\";\n\nexport default function Example() {\n  return <SlideToConfirm onConfirm={() => window.print()} />;\n}",
   "models": {},
-  "behavior": "Передайте подтверждаемое действие в onConfirm. Компонент управляет прогрессом жеста и вызовом после подтверждения.",
+  "behavior": "onConfirm может вернуть Promise. Подтверждение появляется после resolve. Отклонённый Promise возвращает бегунок и показывает ошибку.",
   "a11y": "С клавиатуры: Escape. В разметке: role=\"status\".",
   "motion": "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
   "parts": [],

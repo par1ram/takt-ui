@@ -24,16 +24,24 @@
         "type": "string[] | undefined",
         "required": false,
         "default": "[\"Форма\", \"Ритм\", \"Воздух\"]"
+      },
+      "index": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "onIndexChange": {
+        "type": "((index: number) => void) | undefined",
+        "required": false
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "ru",
   "task": "Лист с двумя сторонами переворачивается вокруг корешка.",
   "page": "/ru/components/page-flip",
   "example": "import { PageFlip } from \"@/components/ui/page-flip\";\n\nexport default function Example() {\n  return <PageFlip pages={[\"Введение\", \"API\", \"CLI\"]} />;\n}",
   "models": {},
-  "behavior": "pages задаёт страницы по порядку. Номер хранит компонент. Пока лист переворачивается, очередь держит не больше одного следующего шага.",
+  "behavior": "pages задаёт страницы по порядку. index и onIndexChange отдают номер наружу. Пока лист переворачивается, очередь держит не больше одного следующего шага. Пустой список объявляет «Страниц нет».",
   "a11y": "Имя кнопки включает номер, название страницы, видимый счётчик и надпись оборота. Клик листает вперёд, стрелки влево и вправо — в обе стороны. Живая область объявляет только номер и название.",
   "motion": "Лист поворачивается вокруг корешка. При reduced motion страница сменяется сразу, без анимации и без очереди.",
   "parts": [],

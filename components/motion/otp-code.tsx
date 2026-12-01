@@ -13,25 +13,32 @@ export function OtpCode({
   length: requestedLength = 4,
   disabled = false,
   invalid = false,
+  verified = false,
   error,
+  value,
+  onChange,
   onComplete,
 }: {
   className?: string;
   length?: number;
   disabled?: boolean;
   invalid?: boolean;
+  verified?: boolean;
   error?: string;
+  value?: string;
+  onChange?: (code: string) => void;
   onComplete?: (code: string) => void;
 }) {
   const length = Number.isFinite(requestedLength)
     ? Math.max(0, Math.floor(requestedLength))
     : 0;
-  const [raw, setCode] = useState("");
+  const [internal, setCode] = useState("");
+  const raw = value ?? internal;
   const [focused, setFocused] = useState(false);
   const [caret, setCaret] = useState(0);
   const field = useRef<HTMLInputElement>(null);
   const errorId = useId();
-  const code = raw.slice(0, length);
+  const code = raw.replace(/\D/g, "").slice(0, length);
   const showError = invalid || Boolean(error);
   useLayoutEffect(() => {
     const node = field.current;
@@ -62,7 +69,7 @@ export function OtpCode({
                 ? "border-destructive"
                 : focused && i === active
                   ? "border-foreground ring-1 ring-foreground/25"
-                  : code.length === length
+                  : verified
                     ? "border-emerald-600/60"
                     : "")
             }
@@ -106,7 +113,8 @@ export function OtpCode({
           const entry = node.value;
           const next = entry.replace(/\D/g, "").slice(0, length);
           setCaret(caretFrom(entry, node.selectionStart ?? entry.length, next.length));
-          setCode(next);
+          if (value === undefined) setCode(next);
+          onChange?.(next);
           if (next.length === length && next !== code) onComplete?.(next);
         }}
       />

@@ -53,7 +53,13 @@ export function StepProgress({
     onChange?.(index);
   }
 
-  if (!steps.length) return null;
+  if (!steps.length) {
+    return (
+      <div className={cn(panel, "px-5 py-4 text-sm text-muted-foreground", className)} role="status">
+        Шагов нет
+      </div>
+    );
+  }
   return (
     <div className={cn(panel, "w-full max-w-72 min-w-0 overflow-hidden rounded-[1.35rem] p-0", className)}>
       <div className="flex items-center justify-between gap-3 px-5 pt-5 pb-4">

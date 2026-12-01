@@ -1,6 +1,6 @@
 import "@happy-dom/global-registrator/register";
 import { afterEach, expect, mock, test } from "bun:test";
-const { cleanup, fireEvent, render, screen } = await import(
+const { act, cleanup, fireEvent, render, screen } = await import(
   "@testing-library/react/pure"
 );
 import { SlideToConfirm } from "../../components/motion/slide-to-confirm";
@@ -25,4 +25,34 @@ test("a disabled slider ignores the keyboard and an enabled reset reports itself
   fireEvent.click(screen.getByRole("button", { name: "Сбросить подтверждение" }));
   expect(reset).toHaveBeenCalledTimes(1);
   expect(enabled.value).toBe("0");
+});
+
+test("confirmation waits for the promise and a rejection returns the thumb", async () => {
+  let finish = () => {};
+  const confirm = mock(
+    () =>
+      new Promise((resolve) => {
+        finish = resolve;
+      }),
+  );
+  const view = render(<SlideToConfirm onConfirm={confirm} />);
+  const slider = screen.getByRole("slider");
+  fireEvent.change(slider, { target: { value: "100" } });
+  expect(confirm).toHaveBeenCalledTimes(1);
+  expect(screen.queryByRole("button", { name: "Сбросить подтверждение" })).toBeNull();
+  await act(async () => {
+    finish();
+  });
+  expect(screen.getByRole("button", { name: "Сбросить подтверждение" })).toBeTruthy();
+  view.unmount();
+  const rejected = mock(async () => {
+    throw new Error("offline");
+  });
+  render(<SlideToConfirm onConfirm={rejected} />);
+  await act(async () => {
+    fireEvent.change(screen.getByRole("slider"), { target: { value: "100" } });
+  });
+  expect(screen.queryByRole("button", { name: "Сбросить подтверждение" })).toBeNull();
+  expect(screen.getByRole("alert").textContent).toBe("Не удалось подтвердить");
+  expect(screen.getByRole("slider").value).toBe("0");
 });

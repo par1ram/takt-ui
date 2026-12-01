@@ -16,15 +16,17 @@ export function SlideToConfirm({
   className?: string;
   label?: string;
   disabled?: boolean;
-  onConfirm?: () => void;
+  onConfirm?: () => void | Promise<void>;
   onReset?: () => void;
 }) {
   const { root, focusAfterRender } = useActionFocus<HTMLDivElement>();
   const [progress, setProgress] = useState(0);
+  const [failed, setFailed] = useState(false);
   const done = progress === 100;
   const range = useRef<HTMLInputElement>(null);
   const thumb = useRef<HTMLElement>(null);
   const confirmed = useRef(false);
+  const pending = useRef(false);
   const drag = useRef<{
     id: number;
     startX: number;
@@ -50,18 +52,34 @@ export function SlideToConfirm({
     };
   }, []);
 
-  function confirm() {
-    if (disabled || confirmed.current) return;
+  function finish() {
+    pending.current = false;
     confirmed.current = true;
-    drag.current = null;
+    setFailed(false);
     focusAfterRender("button");
     setProgress(100);
-    onConfirm?.();
+  }
+  function fail() {
+    pending.current = false;
+    confirmed.current = false;
+    setProgress(0);
+    setFailed(true);
+  }
+  function confirm() {
+    if (disabled || confirmed.current || pending.current) return;
+    pending.current = true;
+    drag.current = null;
+    const result = onConfirm?.();
+    if (result && typeof result.then === "function") {
+      void result.then(finish, fail);
+      return;
+    }
+    finish();
   }
 
   function advance(event: PointerEvent<HTMLDivElement>) {
     const grip = drag.current;
-    if (disabled || !grip || grip.id !== event.pointerId) return;
+    if (disabled || pending.current || !grip || grip.id !== event.pointerId) return;
     const dx = event.clientX - grip.startX;
     if (!grip.moving) {
       if (dx < 5 || dx < Math.abs(event.clientY - grip.startY)) return;
@@ -157,7 +175,7 @@ export function SlideToConfirm({
             if (event.key === "Escape") cancelDrag();
           }}
           onChange={(e) => {
-            if (disabled || drag.current) return;
+            if (disabled || drag.current || pending.current) return;
             const value = Number(e.target.value);
             if (value === 100) confirm();
             else setProgress(value);
@@ -173,6 +191,7 @@ export function SlideToConfirm({
           onClick={() => {
             if (disabled) return;
             confirmed.current = false;
+            setFailed(false);
             focusAfterRender("input");
             setProgress(0);
             onReset?.();
@@ -181,6 +200,11 @@ export function SlideToConfirm({
           <RotateCcw size={14} />
         </button>
       )}
+      {failed ? (
+        <p role="alert" className="mt-2 text-center text-xs text-destructive">
+          Не удалось подтвердить
+        </p>
+      ) : null}
     </div>
   );
 }

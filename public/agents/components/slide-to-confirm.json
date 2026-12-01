@@ -31,7 +31,7 @@
         "default": "false"
       },
       "onConfirm": {
-        "type": "(() => void) | undefined",
+        "type": "(() => void | Promise<void>) | undefined",
         "required": false
       },
       "onReset": {
@@ -46,7 +46,7 @@
   "page": "/components/slide-to-confirm",
   "example": "\"use client\";\n\nimport { SlideToConfirm } from \"@/components/ui/slide-to-confirm\";\n\nexport default function Example() {\n  return <SlideToConfirm onConfirm={() => window.print()} />;\n}",
   "models": {},
-  "behavior": "Supply the action in onConfirm. The component owns gesture progress and invokes the handler on confirmation.",
+  "behavior": "onConfirm may return a Promise. Confirmation appears after it resolves. A rejected Promise returns the thumb and shows an error.",
   "a11y": "Keyboard: Escape. Markup: status.",
   "motion": "The component does not read prefers-reduced-motion, and the gesture still runs when that setting is on.",
   "parts": [],

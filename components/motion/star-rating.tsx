@@ -19,9 +19,11 @@ export function StarRating({
   const [internal, setInternal] = useState(defaultValue);
   const [hover, setHover] = useState(0);
   const rating = value ?? internal;
+  const shown = Math.min(5, Math.max(0, Number.isFinite(rating) ? rating : 0));
   function choose(next: number) {
-    if (value === undefined) setInternal(next);
-    onChange?.(next);
+    const resolved = shown === next ? 0 : next;
+    if (value === undefined) setInternal(resolved);
+    onChange?.(resolved);
   }
   return (
     <div
@@ -38,7 +40,7 @@ export function StarRating({
           type="button"
           key={i}
           aria-label={i + " из 5"}
-          aria-pressed={rating === i}
+          aria-pressed={shown === i}
           onFocus={() => setHover(i)}
           onBlur={() => setHover(0)}
           onPointerEnter={() => setHover(i)}
@@ -46,19 +48,19 @@ export function StarRating({
           className="grid size-8 place-items-center rounded-lg hover:bg-muted motion-safe:transition-colors"
         >
           <Star
-            key={rating === i ? "rated" : "idle"}
+            key={shown === i ? "rated" : "idle"}
             className={
-              rating === i
+              shown === i
                 ? "motion-safe:animate-in motion-safe:zoom-in-50 text-primary"
                 : ""
             }
             size={21}
-            fill={i <= (hover || rating) ? "currentColor" : "none"}
+            fill={i <= (hover || shown) ? "currentColor" : "none"}
           />
         </button>
       ))}
       <output className="ml-1 min-w-8 pl-1 font-mono text-xs tabular-nums">
-        {hover || rating}/5
+        {hover || shown}/5
       </output>
     </div>
   );

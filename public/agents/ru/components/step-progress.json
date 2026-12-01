@@ -46,7 +46,7 @@
   "page": "/ru/components/step-progress",
   "example": "import { StepProgress } from \"@/components/ui/step-progress\";\n\nexport default function Example() {\n  return <StepProgress steps={[\"Черновик\", \"Проверка\", \"Готово\"]} />;\n}",
   "models": {},
-  "behavior": "Порядок steps определяет последовательность. onChange сообщает индекс шага, который можно связать с содержимым формы.",
+  "behavior": "Порядок steps определяет последовательность. onChange сообщает индекс шага, который можно связать с содержимым формы. Пустой список объявляет «Шагов нет».",
   "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-current, role=\"status\".",
   "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
