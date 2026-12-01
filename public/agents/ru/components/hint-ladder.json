@@ -45,6 +45,31 @@
       "className": {
         "type": "string | undefined",
         "required": false
+      },
+      "title": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Подсказки\""
+      },
+      "emptyLabel": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Нет подсказок\""
+      },
+      "revealLabel": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Открыть подсказку\""
+      },
+      "moreLabel": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Ещё подсказка\""
+      },
+      "hideLabel": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Скрыть подсказки\""
       }
     }
   ],

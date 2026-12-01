@@ -217,7 +217,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "morph-tooltip",
       "title": "Morph Tooltip",
-      "description": "Наведите курсор или переведите фокус",
+      "description": "Кнопки действий появляются из подсказки и запоминают нажатие.",
       "dependencies": [
         "lucide-react"
       ],
@@ -253,7 +253,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "loading-success",
       "title": "Loading Success",
-      "description": "Запустите действие и дождитесь результата",
+      "description": "Кнопка проходит ожидание, успех и повтор одного действия.",
       "dependencies": [
         "lucide-react"
       ],
@@ -273,7 +273,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "copy-button",
       "title": "Copy Button",
-      "description": "Скопируйте текст",
+      "description": "Копирование текста с подтверждением и ошибкой буфера.",
       "dependencies": [
         "lucide-react"
       ],
@@ -293,7 +293,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "like-burst",
       "title": "Like Burst",
-      "description": "Поставьте или снимите отметку",
+      "description": "Отметка «нравится» со счётчиком и вспышкой.",
       "dependencies": [
         "lucide-react"
       ],
@@ -357,7 +357,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "undo-button",
       "title": "Undo Button",
-      "description": "Удалите запись и верните её",
+      "description": "Удаление записи с возвратом и текстом статуса.",
       "dependencies": [
         "lucide-react"
       ],
@@ -377,7 +377,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "bell-button",
       "title": "Bell Button",
-      "description": "Переключите оповещения",
+      "description": "Переключатель оповещений с нажатым состоянием.",
       "dependencies": [
         "lucide-react",
         "motion"
@@ -398,7 +398,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "unlock-face-id",
       "title": "Unlock Face ID",
-      "description": "Запустите демонстрацию сканирования",
+      "description": "Демонстрация сканирования лица с успехом, ошибкой и отменой.",
       "dependencies": [
         "lucide-react",
         "motion"
@@ -419,7 +419,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "spring-dropdown",
       "title": "Spring Dropdown",
-      "description": "Раскройте список и выберите статус",
+      "description": "Список статусов, который раскрывается из кнопки.",
       "dependencies": [
         "lucide-react"
       ],
@@ -456,7 +456,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "tab-pill",
       "title": "Tab Pill",
-      "description": "Переключите вкладку",
+      "description": "Вкладки с общей подложкой и одной выбранной панелью.",
       "dependencies": [
         "motion"
       ],
@@ -472,7 +472,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "segmented-control",
       "title": "Segmented Control",
-      "description": "Выберите период",
+      "description": "Переключатель периода, который меняет связанные данные.",
       "dependencies": [
         "motion"
       ],
@@ -512,7 +512,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "rubber-dock",
       "title": "Rubber Dock",
-      "description": "Проведите по иконкам",
+      "description": "Панель иконок с увеличением под курсором и выбранным пунктом.",
       "dependencies": [
         "lucide-react"
       ],
@@ -532,7 +532,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "dynamic-menu",
       "title": "Dynamic Menu",
-      "description": "Откройте меню и вложенный раздел",
+      "description": "Меню с вложенным разделом и выбранным форматом.",
       "dependencies": [
         "lucide-react"
       ],
@@ -609,7 +609,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "step-progress",
       "title": "Step Progress",
-      "description": "Перейдите к следующему этапу",
+      "description": "Мастер этапов с текущим шагом и кнопкой перехода.",
       "dependencies": [
         "lucide-react"
       ],
@@ -629,7 +629,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "toolbar",
       "title": "Toolbar",
-      "description": "Включите стили текста",
+      "description": "Набор стилей текста с несколькими включёнными кнопками.",
       "dependencies": [
         "lucide-react"
       ],
@@ -666,7 +666,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "letter-limit",
       "title": "Letter Limit",
-      "description": "Введите текст до лимита",
+      "description": "Поле заметки со счётчиком символов и лимитом.",
       "files": [
         {
           "path": "components/motion/letter-limit.tsx",
@@ -723,7 +723,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "otp-code",
       "title": "OTP Code",
-      "description": "Введите или вставьте цифровой код",
+      "description": "Поле одноразового кода с вводом, вставкой и ошибкой.",
       "files": [
         {
           "path": "components/motion/otp-code.tsx",
@@ -736,7 +736,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "star-rating",
       "title": "Star Rating",
-      "description": "Оцените от одной до пяти звёзд",
+      "description": "Оценка от одной до пяти звёзд, которую хранит страница.",
       "dependencies": [
         "lucide-react"
       ],
@@ -756,7 +756,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "tag-input",
       "title": "Tag Input",
-      "description": "Введите метку и нажмите Enter",
+      "description": "Список меток с добавлением по Enter и удалением.",
       "files": [
         {
           "path": "components/motion/tag-input.tsx",
@@ -773,7 +773,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "password-strength",
       "title": "Password Strength",
-      "description": "Проверьте индикатор при вводе",
+      "description": "Поле пароля с локальной оценкой и списком правил.",
       "files": [
         {
           "path": "components/motion/password-strength.tsx",
@@ -790,7 +790,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "checkbox-list",
       "title": "Checkbox List",
-      "description": "Отметьте выполненные пункты",
+      "description": "Несколько независимых отметок со счётчиком.",
       "files": [
         {
           "path": "components/motion/checkbox-list.tsx",
@@ -827,7 +827,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "detent-dial",
       "title": "Detent Dial",
-      "description": "Поверните регулятор стрелками или свайпом",
+      "description": "Круговой регулятор с шагами и значением страницы.",
       "files": [
         {
           "path": "components/motion/detent-dial.tsx",
@@ -877,7 +877,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "scrubber",
       "title": "Scrubber",
-      "description": "Прокрутите шкалу времени",
+      "description": "Шкала кадров с текущей позицией.",
       "files": [
         {
           "path": "components/motion/scrubber.tsx",
@@ -911,7 +911,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "card-field",
       "title": "Card Field",
-      "description": "Ввести тестовый номер карты или подключить платёжное поле Stripe.",
+      "description": "Тестовый номер карты или платёжное поле.",
       "dependencies": [
         "lucide-react",
         "@stripe/react-stripe-js",
@@ -949,7 +949,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "parallax-ticket",
       "title": "Parallax Ticket",
-      "description": "Наклоните билет курсором",
+      "description": "Билет с наклоном и оборотом.",
       "dependencies": [
         "lucide-react",
         "motion"
@@ -1076,7 +1076,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "profile-card",
       "title": "Profile Card",
-      "description": "Подпишитесь и посмотрите, как меняются счётчик и кнопки",
+      "description": "Карточка профиля с подпиской, счётчиком и сообщением.",
       "dependencies": [
         "lucide-react",
         "motion"
@@ -1154,7 +1154,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "stack-panel",
       "title": "Stack Panel",
-      "description": "Вложенные панели с параллаксом и жестом возврата.",
+      "description": "Вложенные панели проекта с возвратом на предыдущий уровень.",
       "dependencies": [
         "lucide-react",
         "motion"
@@ -1204,7 +1204,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "goo-morph",
       "title": "Goo Morph",
-      "description": "Переключите текучую надпись",
+      "description": "Кнопка, которая сменяет одно слово из заданного списка.",
       "dependencies": [
         "motion"
       ],
@@ -1220,7 +1220,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "scramble-text",
       "title": "Scramble Text",
-      "description": "Расшифруйте строку",
+      "description": "Строка, которая остаётся зашифрованной до раскрытия.",
       "files": [
         {
           "path": "components/motion/scramble-text.tsx",
@@ -1254,7 +1254,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "roll-links",
       "title": "Roll Links",
-      "description": "Наведите курсор или сфокусируйте ссылку",
+      "description": "Ссылка с двумя строками подписи для наведения и фокуса.",
       "files": [
         {
           "path": "components/motion/roll-links.tsx",
@@ -1267,7 +1267,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "marker-text",
       "title": "Marker Text",
-      "description": "Выделите фразу маркером",
+      "description": "Фраза с включаемой линией маркера.",
       "files": [
         {
           "path": "components/motion/marker-text.tsx",
@@ -1280,7 +1280,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "dynamic-text",
       "title": "Dynamic Text",
-      "description": "Смените слово в заголовке",
+      "description": "Заголовок с постоянной частью и сменяемым словом.",
       "dependencies": [
         "motion"
       ],
@@ -1296,7 +1296,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "typewriter",
       "title": "Typewriter",
-      "description": "Запустите набор текста",
+      "description": "Текст, который набирается по буквам после запуска.",
       "files": [
         {
           "path": "components/motion/typewriter.tsx",
@@ -1346,7 +1346,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "streaming-reply",
       "title": "Streaming Reply",
-      "description": "Покажите ответ по частям",
+      "description": "Ответ, который появляется по словам и умеет встать на паузу.",
       "dependencies": [
         "motion"
       ],
@@ -1417,7 +1417,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "agent-steps",
       "title": "Agent Steps",
-      "description": "Проведите агента по этапам",
+      "description": "Список этапов агента со счётчиком и переходом к следующему.",
       "dependencies": [
         "lucide-react"
       ],
@@ -1437,7 +1437,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "tool-approval",
       "title": "Tool Approval",
-      "description": "Разрешите или отклоните действие",
+      "description": "Запрос разрешения на действие с успехом, отказом и ошибкой.",
       "dependencies": [
         "lucide-react"
       ],
@@ -1461,7 +1461,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "thinking-text",
       "title": "Thinking Text",
-      "description": "Включите текстовый индикатор",
+      "description": "Текстовый индикатор обработки, который страница включает и выключает.",
       "files": [
         {
           "path": "components/motion/thinking-text.tsx",
@@ -1478,7 +1478,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "task-list",
       "title": "Task List",
-      "description": "Пройдите очередь задач",
+      "description": "Очередь задач с несколькими отметками и счётчиком.",
       "dependencies": [
         "lucide-react"
       ],

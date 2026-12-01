@@ -26,15 +26,22 @@ export function ChatPostBody({
   children?: ReactNode;
   className?: string;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotion() === true;
+  const bare =
+    post.text.trim() === "" && !post.code && !post.resource;
   return (
     <motion.article
+      tabIndex={bare ? 0 : undefined}
       initial={reduce ? false : { y: 4 }}
       animate={{ y: 0 }}
       transition={{ duration: reduce ? 0 : 0.2 }}
-      className={cn("flex min-w-0 items-start gap-2.5 text-left", className)}
+      className={cn(
+        "flex min-w-0 items-start gap-2.5 text-left",
+        bare ? "outline-none" : undefined,
+        className,
+      )}
     >
-      <Avatar aria-hidden className="size-8 shrink-0 rounded-xl">
+      <Avatar className="size-8 shrink-0 rounded-xl">
         <AvatarFallback className="rounded-xl bg-primary/10 font-mono text-[11px] font-bold text-primary">
           {post.initials}
         </AvatarFallback>
@@ -46,9 +53,11 @@ export function ChatPostBody({
             {post.time}
           </span>
         </header>
-        <p className="mt-0.5 whitespace-pre-wrap text-sm leading-relaxed wrap-anywhere">
-          {post.text}
-        </p>
+        {post.text.trim() ? (
+          <p className="mt-0.5 whitespace-pre-wrap text-sm leading-relaxed wrap-anywhere">
+            {post.text}
+          </p>
+        ) : null}
         {post.resource ? (
           <a
             href={post.resource.href}

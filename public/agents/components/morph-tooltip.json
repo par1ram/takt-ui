@@ -29,6 +29,14 @@
         "type": "readonly MorphAction[] | undefined",
         "required": false
       },
+      "pressed": {
+        "type": "readonly string[] | undefined",
+        "required": false
+      },
+      "onPressedChange": {
+        "type": "((pressed: string[]) => void) | undefined",
+        "required": false
+      },
       "onClick": {
         "type": "(() => void) | undefined",
         "required": false
@@ -39,7 +47,7 @@
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "en",
   "task": "Action buttons grow out of the tooltip and remember what was pressed.",
   "page": "/components/morph-tooltip",

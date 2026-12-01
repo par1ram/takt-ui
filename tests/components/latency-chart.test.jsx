@@ -3,7 +3,25 @@ import { afterEach, beforeEach, expect, mock, test } from "bun:test";
 const { cleanup, fireEvent, render, screen } = await import(
   "@testing-library/react/pure"
 );
+import { hasReducedMotionListener, prefersReducedMotion } from "motion-dom";
 import { LatencyChart } from "../../components/motion/latency-chart";
+
+function preferReduced(reduced) {
+  prefersReducedMotion.current = reduced;
+  if (hasReducedMotionListener.current) return;
+  window.matchMedia = () => ({
+    matches: reduced,
+    media: "(prefers-reduced-motion: reduce)",
+    addEventListener() {},
+    removeEventListener() {},
+    addListener() {},
+    removeListener() {},
+    onchange: null,
+    dispatchEvent() {
+      return false;
+    },
+  });
+}
 
 const originalRect = Element.prototype.getBoundingClientRect;
 beforeEach(() => {
@@ -84,6 +102,58 @@ test("the selected index is reported and a controlled index waits for the host",
     <LatencyChart samples={pair} index={0} onIndexChange={changed} />,
   );
   expect(document.querySelector("output")?.textContent).toContain("2");
+});
+
+test("the series is controlled, a new sample list selects the latest point, and an error is its own string", () => {
+  const seriesChanged = mock();
+  const view = render(
+    <LatencyChart samples={pair} series="p95" onSeriesChange={seriesChanged} />,
+  );
+  const output = () => document.querySelector("output");
+  expect(output()?.getAttribute("aria-label")).toContain("Время ответа");
+  expect(output()?.getAttribute("aria-label")).toContain("p95");
+  expect(output()?.getAttribute("aria-label")).toContain("4");
+  expect(output()?.textContent).toContain("4");
+  fireEvent.click(screen.getByRole("button", { name: "p50" }));
+  expect(seriesChanged.mock.calls).toEqual([["p50"]]);
+  expect(output()?.textContent).toContain("4");
+  view.rerender(
+    <LatencyChart samples={pair} series="p50" onSeriesChange={seriesChanged} />,
+  );
+  expect(output()?.textContent).toContain("3");
+  expect(output()?.getAttribute("aria-label")).toContain("p50");
+
+  view.rerender(<LatencyChart samples={pair} />);
+  fireEvent.click(screen.getByRole("button", { name: "Предыдущий замер" }));
+  expect(output()?.textContent).toContain("2");
+  view.rerender(
+    <LatencyChart
+      samples={[
+        { label: "11:00", p50: 8, p95: 9 },
+        { label: "11:05", p50: 6, p95: 7 },
+      ]}
+    />,
+  );
+  expect(output()?.textContent).toContain("7");
+
+  view.rerender(<LatencyChart samples={pair} error="Сеть недоступна" />);
+  const alert = screen.getByRole("alert");
+  expect(alert.textContent).toContain("Сеть недоступна");
+  expect(alert.tabIndex).toBe(0);
+  expect(document.querySelector("output")).toBeNull();
+  expect(screen.queryByText("Пока нет измерений")).toBeNull();
+});
+
+test("reduced motion still changes the selected sample from the buttons", () => {
+  preferReduced(true);
+  render(<LatencyChart samples={pair} />);
+  fireEvent.click(screen.getByRole("button", { name: "Предыдущий замер" }));
+  expect(document.querySelector("output")?.textContent).toContain("2");
+  const group = screen.getByRole("group", { name: "Перцентиль" });
+  const pill = group.querySelector("span[style*='translateX']");
+  expect(pill?.getAttribute("style")).toContain("translateX");
+  expect(pill?.getAttribute("style")).not.toContain("layout");
+  preferReduced(false);
 });
 
 test("the area gradient id used in url(#) has no colons", () => {

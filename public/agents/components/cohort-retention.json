@@ -39,6 +39,14 @@
         "required": false,
         "default": "\"en-US\""
       },
+      "value": {
+        "type": "{ id: string; period: number; } | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "{ id: string; period: number; } | undefined",
+        "required": false
+      },
       "onSelect": {
         "type": "((id: string, period: number) => void) | undefined",
         "required": false
@@ -49,7 +57,7 @@
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "en",
   "task": "Show returning participants by cohort and period.",
   "page": "/components/cohort-retention",
@@ -59,7 +67,7 @@
   },
   "behavior": "size is the cohort size. retained contains the number returning in each period. Use null for future or unobserved periods.",
   "a11y": "Keyboard: Left, Right, Up, Down, Home, End. Markup: aria-pressed.",
-  "motion": "The highlight moves with layoutId. With prefers-reduced-motion the transition is removed and the action still runs.",
+  "motion": "The highlight moves with a transform and does not move layout. With prefers-reduced-motion the transition is removed and the action still runs.",
   "parts": [],
   "related": [
     "/agents/components/conversion-funnel.json",

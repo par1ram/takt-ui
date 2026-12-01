@@ -3,7 +3,25 @@ import { afterEach, expect, mock, test } from "bun:test";
 const { cleanup, fireEvent, render, screen } = await import(
   "@testing-library/react/pure"
 );
+import { hasReducedMotionListener, prefersReducedMotion } from "motion-dom";
 import { LessonCitation } from "../../components/motion/lesson-citation";
+
+function preferReduced(reduced) {
+  prefersReducedMotion.current = reduced;
+  if (hasReducedMotionListener.current) return;
+  window.matchMedia = () => ({
+    matches: reduced,
+    media: "(prefers-reduced-motion: reduce)",
+    addEventListener() {},
+    removeEventListener() {},
+    addListener() {},
+    removeListener() {},
+    onchange: null,
+    dispatchEvent() {
+      return false;
+    },
+  });
+}
 
 afterEach(cleanup);
 
@@ -43,4 +61,27 @@ test("a controlled citation reports open changes and stays closed until the host
   expect(changed.mock.calls[1]).toEqual([false]);
   expect(returned).toHaveBeenCalledTimes(1);
   expect(screen.getByRole("blockquote")).toBeTruthy();
+});
+
+test("return restores focus on the title, and a blank excerpt stays focusable", () => {
+  preferReduced(true);
+  const view = render(<LessonCitation title="React" excerpt="Абзац" returnLabel="Повторить" />);
+  const opener = screen.getByRole("button", { name: /React/ });
+  fireEvent.click(opener);
+  expect(screen.getByRole("blockquote").textContent).toContain("Абзац");
+  expect(document.activeElement).toBe(screen.getByRole("blockquote"));
+  fireEvent.click(screen.getByRole("button", { name: "Повторить" }));
+  expect(document.activeElement).toBe(opener);
+  expect(screen.queryByRole("blockquote")).toBeNull();
+
+  view.rerender(<LessonCitation title="React" excerpt="   " open />);
+  const blank = screen.getByRole("status");
+  expect(blank.textContent).toContain("Нет данных");
+  expect(screen.queryByRole("blockquote")).toBeNull();
+
+  view.rerender(<LessonCitation title="" locator="" excerpt="" />);
+  const empty = screen.getByRole("status");
+  expect(empty.textContent).toContain("Нет данных");
+  expect(empty.tabIndex).toBe(0);
+  preferReduced(false);
 });

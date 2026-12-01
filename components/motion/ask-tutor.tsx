@@ -63,25 +63,37 @@ export function AskTutor({
   const contextKey = context.join("\0");
   const [scope, setScope] = useState(contextKey);
   const [removed, setRemoved] = useState<string[]>([]);
-  const [answer, setAnswer] = useState<TutorAnswer | null>(null);
-  if (scope !== contextKey) {
+  const [stored, setStored] = useState<{ key: string; value: TutorAnswer } | null>(
+    null,
+  );
+  const switching = scope !== contextKey;
+  if (switching) {
     setScope(contextKey);
     setRemoved([]);
+    setStored(null);
   }
-  const attached = context.filter((value) => !removed.includes(value));
+  const answer =
+    switching || stored?.key !== contextKey ? null : stored.value;
+  const attached = context.filter((source) => !removed.includes(source));
   async function ask(question: string, signal: AbortSignal) {
-    setAnswer(null);
-    const result = onAsk
-      ? await onAsk(question, attached, signal)
-      : demoAnswer(question, attached);
-    if (signal.aborted) return;
-    setAnswer(visibleAnswer(result));
+    setStored(null);
+    const askedKey = contextKey;
+    try {
+      const result = onAsk
+        ? await onAsk(question, attached, signal)
+        : demoAnswer(question, attached);
+      if (signal.aborted) return;
+      setStored({ key: askedKey, value: visibleAnswer(result) });
+    } catch (error) {
+      if (signal.aborted) return;
+      throw error;
+    }
   }
   return (
     <section className={cn(panel, "grid w-80 max-w-full gap-3", className)}>
       <div className="flex justify-between gap-2">
         <strong>Спросить по уроку</strong>
-        {!onAsk ? <small className="text-muted-foreground">Демоответ</small> : null}
+        {onAsk ? null : <small className="text-muted-foreground">Демоответ</small>}
       </div>
       <div className="flex flex-wrap gap-1">
         {context.map((source) => {
@@ -97,9 +109,6 @@ export function AskTutor({
                     ? prev.filter((item) => item !== source)
                     : [...prev, source],
                 )
-              }
-              aria-label={
-                (hidden ? "Вернуть источник " : "Убрать источник ") + source
               }
               className={
                 "inline-flex max-w-full min-h-7 items-center gap-1 rounded-md border px-1.5 font-mono text-[10px]" +

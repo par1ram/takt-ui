@@ -1,6 +1,6 @@
 "use client";
 import { cn } from "@/lib/utils";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   House,
   Folder,
@@ -36,11 +36,30 @@ export function RubberDock({
   defaultIndex?: number;
   onSelect?: (index: number) => void;
 }) {
-  const [internal, setInternal] = useState(defaultIndex);
+  const itemsKey = items.map((item) => item.label).join("\0");
+  const [seen, setSeen] = useState(itemsKey);
+  const [internal, setInternal] = useState(() =>
+    clampIndex(defaultIndex, items.length),
+  );
   const [preview, setPreview] = useState<number | null>(null);
+  if (seen !== itemsKey) {
+    setSeen(itemsKey);
+    setPreview(null);
+  }
   const pointer = useRef<number | null>(null);
   const rail = useRef<HTMLDivElement>(null);
+  const buttons = useRef<Array<HTMLButtonElement | null>>([]);
   const count = items.length;
+  const selected = clampIndex(value ?? internal, count);
+  if (value === undefined && count > 0 && internal !== selected) {
+    setInternal(selected);
+  }
+  const hadItems = useRef(count > 0);
+  useEffect(() => {
+    const lost = hadItems.current && count === 0;
+    hadItems.current = count > 0;
+    if (lost) rail.current?.focus();
+  }, [count]);
   function slot(x: number) {
     const rect = rail.current?.getBoundingClientRect();
     if (!rect || rect.width <= 0 || count === 0) return 0;
@@ -54,8 +73,28 @@ export function RubberDock({
     if (value === undefined) setInternal(next);
     onSelect?.(next);
   }
-  if (count === 0) return null;
-  const selected = clampIndex(value ?? internal, count);
+  function movePreview(next: number) {
+    setPreview((currentPreview) =>
+      currentPreview === next ? currentPreview : next,
+    );
+  }
+  if (count === 0) {
+    return (
+      <div className={cn("grid justify-items-center gap-2", className)}>
+        <div
+          ref={rail}
+          tabIndex={0}
+          role="group"
+          aria-label="Нет пунктов"
+          className="rounded-2xl border border-foreground/10 bg-card px-3 py-2 text-card-foreground shadow-sm"
+        >
+          <output className="text-xs font-medium text-muted-foreground">
+            Нет пунктов
+          </output>
+        </div>
+      </div>
+    );
+  }
   const shown = preview === null ? selected : clampIndex(preview, count);
   const current = items[shown];
   return (
@@ -69,10 +108,7 @@ export function RubberDock({
           onPointerDown={(e) => {
             if (e.button !== 0 || !e.isPrimary) return;
             pointer.current = e.pointerId;
-            const next = slot(e.clientX);
-            setPreview((currentPreview) =>
-              currentPreview === next ? currentPreview : next,
-            );
+            movePreview(slot(e.clientX));
           }}
           onPointerMove={(e) => {
             if (pointer.current !== e.pointerId) return;
@@ -81,10 +117,7 @@ export function RubberDock({
             } catch {
               // Pointer capture is unavailable in some test environments.
             }
-            const next = slot(e.clientX);
-            setPreview((currentPreview) =>
-              currentPreview === next ? currentPreview : next,
-            );
+            movePreview(slot(e.clientX));
           }}
           onPointerUp={(e) => {
             if (pointer.current !== e.pointerId) return;
@@ -111,11 +144,31 @@ export function RubberDock({
           {items.map(({ label, icon: Icon }, i) => (
             <button
               key={label + ":" + i}
+              ref={(node) => {
+                buttons.current[i] = node;
+              }}
               type="button"
               aria-label={label}
               aria-pressed={selected === i}
               onClick={(e) => {
                 if (e.detail === 0) apply(i);
+              }}
+              onKeyDown={(event) => {
+                const next =
+                  event.key === "ArrowRight"
+                    ? i + 1
+                    : event.key === "ArrowLeft"
+                      ? i - 1
+                      : event.key === "Home"
+                        ? 0
+                        : event.key === "End"
+                          ? count - 1
+                          : null;
+                if (next === null) return;
+                event.preventDefault();
+                const index = clampIndex(next, count);
+                apply(index);
+                buttons.current[index]?.focus();
               }}
               className={
                 "relative grid size-11 place-items-center rounded-2xl " +
@@ -124,13 +177,13 @@ export function RubberDock({
                   : "text-muted-foreground")
               }
             >
-              <Icon size={18} />
+              <Icon aria-hidden size={18} />
             </button>
           ))}
         </div>
       </div>
       <output className="text-xs font-medium text-muted-foreground">
-        {current ? current.label : ""}
+        {current ? current.label : "Нет пунктов"}
       </output>
     </div>
   );

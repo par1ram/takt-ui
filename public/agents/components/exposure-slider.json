@@ -47,6 +47,14 @@
       "value": {
         "type": "number | undefined",
         "required": false
+      },
+      "comparing": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "onCompareChange": {
+        "type": "((comparing: boolean) => void) | undefined",
+        "required": false
       }
     }
   ],

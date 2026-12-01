@@ -29,6 +29,19 @@
         "type": "string | undefined",
         "required": false,
         "default": "glassCover"
+      },
+      "zoomed": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "defaultZoomed": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
+      },
+      "onZoomedChange": {
+        "type": "((zoomed: boolean) => void) | undefined",
+        "required": false
       }
     }
   ],

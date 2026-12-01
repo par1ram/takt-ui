@@ -33,6 +33,15 @@
         "type": "Notice[] | undefined",
         "required": false,
         "default": "[\n  {\n    title: \"Mira\",\n    body: \"Left a comment\",\n    time: \"now\",\n    icon: <MessageCircle size={16} />,\n  },\n  {\n    title: \"Calendar\",\n    body: \"Design review\",\n    time: \"5 min\",\n    icon: <CalendarDays size={16} />,\n  },\n]"
+      },
+      "active": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "defaultActive": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
       }
     }
   ],

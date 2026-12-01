@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import {
   Check,
   CreditCard,
@@ -32,16 +32,16 @@ type PrintedReceipt = {
 type Phase = "idle" | "processing" | "printing" | "complete" | "error";
 type Failure = "none" | "rejected" | "cancelled";
 
-function formatAmount(order: ReceiptOrder) {
+function formatAmount(order: ReceiptOrder, locale: string) {
   const amount = Number.isFinite(order.amount) ? order.amount : 0;
   const code = order.currency;
   try {
-    return new Intl.NumberFormat("ru-RU", {
+    return new Intl.NumberFormat(locale, {
       style: "currency",
       currency: code,
     }).format(amount);
   } catch {
-    return amount.toLocaleString("ru-RU") + (code ? " " + code : "");
+    return amount.toLocaleString(locale) + (code ? " " + code : "");
   }
 }
 
@@ -121,6 +121,7 @@ function failureText(failure: Failure): string | null {
 type PrinterProps = {
   className?: string;
   merchant?: string;
+  locale?: string;
   order?: ReceiptOrder;
   /** Resolve after confirmation. amount is in major currency units. */
   onPay?: (order: ReceiptOrder, signal: AbortSignal) => Promise<PaymentReceipt>;
@@ -143,6 +144,7 @@ export function ReceiptPrinter(props: PrinterProps) {
 function PrinterView({
   className,
   merchant = "Takt",
+  locale = "ru-RU",
   order = sample,
   onPay,
 }: PrinterProps) {
@@ -154,8 +156,9 @@ function PrinterView({
   const flight = useRef(0);
   const abort = useRef<AbortController | null>(null);
   const demo = !onPay;
-  const reduced = useReducedMotion();
-  const total = formatAmount(order);
+  const reduced = useReducedMotion() === true;
+  const titleId = useId();
+  const total = formatAmount(order, locale);
   // The demo simulates processing. Live checkout waits for the merchant's confirmation.
   useEffect(() => {
     if (phase !== "processing" || !receipt) return;
@@ -217,7 +220,7 @@ function PrinterView({
   const alert = failureText(failure);
   return (
     <section
-      aria-label="Принтер чеков"
+      aria-labelledby={titleId}
       className={cn(
         "relative isolate h-[274px] w-[254px] max-w-full",
         className,
@@ -225,7 +228,10 @@ function PrinterView({
     >
       <div className="relative z-10 rounded-[19px] border border-[#bcbfbb] bg-[linear-gradient(158deg,#e4e5e1,#c4c7c2)] px-3 pb-2 pt-2.5 text-[#1a1d1a] shadow-[inset_0_1px_0_#fff,0_4px_12px_#0002] dark:border-zinc-700 dark:bg-[linear-gradient(158deg,#393b3b,#222425)] dark:text-zinc-100 dark:shadow-[inset_0_1px_0_#ffffff18,0_4px_12px_#0006]">
         <div className="mb-2 flex h-5 items-center justify-between gap-2">
-          <span className="flex min-w-0 items-center gap-1.5 truncate text-[12px] font-bold">
+          <span
+            id={titleId}
+            className="flex min-w-0 items-center gap-1.5 truncate text-[12px] font-bold"
+          >
             <Printer className="shrink-0" size={15} />
             {receipt?.merchant ?? merchant}
           </span>
@@ -238,7 +244,6 @@ function PrinterView({
             {phase === "processing" ? (
               <button
                 type="button"
-                aria-label="Отмена"
                 onClick={cancel}
                 className="rounded-full bg-white/70 px-2 py-0.5 text-[10px] font-medium dark:bg-white/10"
               >
@@ -248,18 +253,17 @@ function PrinterView({
             {phase === "complete" ? (
               <button
                 type="button"
-                aria-label="Напечатать ещё раз"
                 onClick={pay}
-                className="grid size-6 place-items-center rounded-full bg-white/70 dark:bg-white/10"
+                className="relative grid size-6 place-items-center rounded-full bg-white/70 dark:bg-white/10"
               >
-                <RotateCcw size={12} />
+                <RotateCcw aria-hidden size={12} />
+                <span className="sr-only">Напечатать ещё раз</span>
               </button>
             ) : null}
           </span>
         </div>
         <button
           type="button"
-          aria-label={status}
           disabled={phaseLocked(phase)}
           onClick={pay}
           className="flex min-h-9 w-full items-center justify-center gap-2 rounded-[9px] bg-[#fafbf8] px-2 text-[12px] font-medium shadow-[inset_0_0_0_1px_#ffffffb0] dark:bg-zinc-800 dark:shadow-[inset_0_0_0_1px_#ffffff25]"

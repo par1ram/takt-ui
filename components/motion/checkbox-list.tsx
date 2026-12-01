@@ -2,7 +2,7 @@
 import { cn } from "@/lib/utils";
 import { panel as surfacePanel } from "@/lib/takt-surface";
 
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 
 export type CheckboxItem = {
   id: string;
@@ -33,7 +33,7 @@ function toRows(items: Array<string | CheckboxItem>): Row[] {
 export function CheckboxList({
   className,
   items = defaultItems,
-  value,
+  value: valueProp,
   defaultValue = [],
   onChange,
 }: {
@@ -43,24 +43,56 @@ export function CheckboxList({
   defaultValue?: string[];
   onChange?: (items: string[]) => void;
 }) {
-  const [internal, setInternal] = useState<string[]>(defaultValue);
   const rows = toRows(items);
+  const itemsKey = rows.map((row) => row.key + "\0" + row.label).join("\n");
+  const [seen, setSeen] = useState(itemsKey);
+  const [internal, setInternal] = useState<string[]>(defaultValue);
+  const root = useRef<HTMLFieldSetElement>(null);
+  const empty = useRef<HTMLParagraphElement>(null);
+  const inside = useRef(false);
+  if (seen !== itemsKey) {
+    setSeen(itemsKey);
+    setInternal(defaultValue);
+  }
   const known = new Set(rows.map((row) => row.value));
-  const selected = (value ?? internal).filter((entry) => known.has(entry));
+  const value = (valueProp ?? internal).filter((entry) => known.has(entry));
+  useLayoutEffect(() => {
+    if (rows.length !== 0 || !inside.current) return;
+    empty.current?.focus();
+  }, [rows.length]);
   function commit(next: string[]) {
-    if (value === undefined) setInternal(next);
+    if (valueProp === undefined) setInternal(next);
     onChange?.(next);
   }
   return (
-    <fieldset className={cn(surfacePanel + " grid min-w-44 gap-2", className)}>
+    <fieldset
+      ref={root}
+      className={cn(surfacePanel + " grid min-w-44 gap-2", className)}
+      onFocusCapture={() => {
+        inside.current = true;
+      }}
+      onBlurCapture={(event) => {
+        const next = event.relatedTarget;
+        if (next instanceof Node && event.currentTarget.contains(next)) return;
+        if (rows.length === 0) return;
+        inside.current = false;
+      }}
+    >
       <legend className="rounded-full border bg-card px-2 font-mono text-[10px] tabular-nums">
-        {selected.length} / {items.length}
+        {value.length} / {items.length}
       </legend>
       {rows.length === 0 ? (
-        <p className="px-1.5 text-sm text-muted-foreground">Нет пунктов</p>
+        <p
+          ref={empty}
+          tabIndex={0}
+          role="status"
+          className="px-1.5 text-sm text-muted-foreground outline-none"
+        >
+          Нет пунктов
+        </p>
       ) : (
         rows.map((row) => {
-          const checked = selected.includes(row.value);
+          const checked = value.includes(row.value);
           return (
             <label
               key={row.key}
@@ -72,10 +104,10 @@ export function CheckboxList({
                 checked={checked}
                 onChange={(event) => {
                   const next = event.target.checked
-                    ? selected.includes(row.value)
-                      ? selected
-                      : [...selected, row.value]
-                    : selected.filter((entry) => entry !== row.value);
+                    ? value.includes(row.value)
+                      ? value
+                      : [...value, row.value]
+                    : value.filter((entry) => entry !== row.value);
                   commit(next);
                 }}
               />

@@ -46,12 +46,29 @@
         "required": false,
         "default": "false"
       },
+      "error": {
+        "type": "string | undefined",
+        "required": false
+      },
       "index": {
         "type": "number | undefined",
         "required": false
       },
       "onIndexChange": {
         "type": "((index: number) => void) | undefined",
+        "required": false
+      },
+      "series": {
+        "type": "LatencySeries | undefined",
+        "required": false
+      },
+      "defaultSeries": {
+        "type": "LatencySeries | undefined",
+        "required": false,
+        "default": "\"p95\""
+      },
+      "onSeriesChange": {
+        "type": "((series: LatencySeries) => void) | undefined",
         "required": false
       }
     }
@@ -62,11 +79,12 @@
   "page": "/components/latency-chart",
   "example": "import { LatencyChart } from \"@/components/ui/latency-chart\";\n\nexport default function Example() {\n  return <LatencyChart title=\"API latency\" unit=\"ms\" samples={[{ label: \"10:00\", p50: 18, p95: 42 }, { label: \"10:05\", p50: 20, p95: null }]} />;\n}",
   "models": {
-    "LatencySample": "type LatencySample = {\n  label: string;\n  p50: number | null;\n  p95: number | null;\n};"
+    "LatencySample": "type LatencySample = {\n  label: string;\n  p50: number | null;\n  p95: number | null;\n};",
+    "LatencySeries": "type LatencySeries = \"p50\" | \"p95\";"
   },
   "behavior": "Pass samples in chronological order. A null value means no observation and zero is a measured value.",
   "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-pressed, status.",
-  "motion": "The highlight moves with layoutId. With prefers-reduced-motion the transition is removed and the action still runs.",
+  "motion": "The highlight moves with a transform and does not move layout. With prefers-reduced-motion the transition is removed and the action still runs.",
   "parts": [],
   "related": [
     "/agents/components/conversion-funnel.json",

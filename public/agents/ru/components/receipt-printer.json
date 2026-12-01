@@ -26,6 +26,10 @@
         "required": false,
         "default": "\"Takt\""
       },
+      "locale": {
+        "type": "string | undefined",
+        "required": false
+      },
       "order": {
         "type": "ReceiptOrder | undefined",
         "required": false,

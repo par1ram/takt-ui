@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "goo-morph",
   "title": "Goo Morph",
-  "description": "Переключите текучую надпись",
+  "description": "Кнопка, которая сменяет одно слово из заданного списка.",
   "dependencies": [
     "motion"
   ],

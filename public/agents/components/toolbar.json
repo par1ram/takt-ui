@@ -29,6 +29,11 @@
         "type": "readonly string[] | undefined",
         "required": false
       },
+      "defaultValue": {
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "default": "[]"
+      },
       "onChange": {
         "type": "((styles: string[]) => void) | undefined",
         "required": false

@@ -1,13 +1,13 @@
 "use client";
 
-import { memo, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Check, ChevronDown, MessageCircle, UserPlus } from "lucide-react";
 import { teamPortraits } from "@/lib/takt-art-team";
 import { panel, secondary } from "@/lib/takt-surface";
 import { cn } from "@/lib/utils";
 
-const countFormat = new Intl.NumberFormat("ru-RU");
+const countFormats = new Map<string, Intl.NumberFormat>();
 const followSpring = { type: "spring", stiffness: 300, damping: 22 } as const;
 const instant = { duration: 0 } as const;
 const portraitEase = { duration: 0.4 } as const;
@@ -18,8 +18,13 @@ const settled = { y: 0, opacity: 1 };
 
 type DraftStatus = "idle" | "sending" | "sent" | "error";
 
-function formatCount(value: number) {
-  return countFormat.format(value);
+function formatCount(value: number, locale: string) {
+  let format = countFormats.get(locale);
+  if (!format) {
+    format = new Intl.NumberFormat(locale);
+    countFormats.set(locale, format);
+  }
+  return format.format(value);
 }
 
 function draftStatusText(status: DraftStatus) {
@@ -43,10 +48,12 @@ const CountRoll = memo(function CountRoll({
   idle,
   active,
   following,
+  reduced,
 }: {
   idle: string;
   active: string;
   following: boolean;
+  reduced: boolean;
 }) {
   const shown = following ? active : idle;
   if (idle.length !== active.length) {
@@ -64,12 +71,16 @@ const CountRoll = memo(function CountRoll({
               <motion.span
                 initial={false}
                 animate={{ y: following ? "-50%" : "0%" }}
-                transition={{
-                  type: "spring",
-                  stiffness: 260,
-                  damping: 22,
-                  delay: (idle.length - 1 - index) * 0.06,
-                }}
+                transition={
+                  reduced
+                    ? instant
+                    : {
+                        type: "spring",
+                        stiffness: 260,
+                        damping: 22,
+                        delay: (idle.length - 1 - index) * 0.06,
+                      }
+                }
                 className="grid"
               >
                 <span>{digit}</span>
@@ -89,8 +100,11 @@ export function ProfileCard({
   role = "Дизайнер",
   avatar,
   followers = 12489,
+  locale = "ru-RU",
   following,
   defaultFollowing = false,
+  draft: draftProp,
+  onDraftChange,
   onFollow,
   onMessage,
 }: {
@@ -99,52 +113,114 @@ export function ProfileCard({
   role?: string;
   avatar?: string;
   followers?: number;
+  locale?: string;
   following?: boolean;
   defaultFollowing?: boolean;
+  draft?: string;
+  onDraftChange?: (value: string) => void;
   onFollow?: (value: boolean) => void;
-  onMessage?: (name: string, text: string) => void | Promise<void>;
+  onMessage?: (
+    name: string,
+    text: string,
+    signal: AbortSignal,
+  ) => void | Promise<void>;
 }) {
   const [open, setOpen] = useState(true);
   const [localFollowing, setLocalFollowing] = useState(defaultFollowing);
   const [writing, setWriting] = useState(false);
-  const [draft, setDraft] = useState("");
+  const [internalDraft, setInternalDraft] = useState("");
   const [status, setStatus] = useState<DraftStatus>("idle");
   const sending = useRef(false);
+  const abortRef = useRef<AbortController | null>(null);
+  const root = useRef<HTMLElement>(null);
+  const followButton = useRef<HTMLButtonElement>(null);
   const reduced = useReducedMotion() === true;
   const isFollowing = following ?? localFollowing;
+  const draft = draftProp ?? internalDraft;
+  const [seenPerson, setSeenPerson] = useState(name);
+  const [seenFollow, setSeenFollow] = useState(isFollowing);
+  if (seenPerson !== name) {
+    setSeenPerson(name);
+    setInternalDraft("");
+    setWriting(false);
+    setStatus("idle");
+  }
+  if (seenFollow !== isFollowing) {
+    setSeenFollow(isFollowing);
+    if (!isFollowing) {
+      setWriting(false);
+      setStatus("idle");
+    }
+  }
+  const wasFollowing = useRef(isFollowing);
+  const seenName = useRef(name);
+  useEffect(() => {
+    const lostFollow = wasFollowing.current && !isFollowing;
+    wasFollowing.current = isFollowing;
+    if (!lostFollow) return;
+    abortRef.current?.abort();
+    sending.current = false;
+    const active = document.activeElement;
+    const inside =
+      active instanceof Node && root.current?.contains(active) === true;
+    const dropped =
+      active === null ||
+      active === document.body ||
+      active === document.documentElement ||
+      (active instanceof Node && active.isConnected === false);
+    if (dropped || inside) followButton.current?.focus();
+  }, [isFollowing]);
+  useEffect(() => {
+    if (seenName.current === name) return;
+    seenName.current = name;
+    abortRef.current?.abort();
+    sending.current = false;
+  }, [name]);
+  useEffect(() => () => abortRef.current?.abort(), []);
   const base = Number.isFinite(followers) ? Math.max(0, Math.trunc(followers)) : 0;
-  const idle = formatCount(base);
-  const active = formatCount(base + 1);
+  const idle = formatCount(base, locale);
+  const active = formatCount(base + 1, locale);
   const shown = isFollowing ? active : idle;
   const portrait = avatar || teamPortraits[0];
   const labelMotion = reduced ? instant : followSpring;
 
+  function updateDraft(next: string) {
+    if (draftProp === undefined) setInternalDraft(next);
+    onDraftChange?.(next);
+  }
+
   function toggleFollow() {
     const next = !isFollowing;
     if (following === undefined) setLocalFollowing(next);
-    setWriting(false);
-    setStatus("idle");
     onFollow?.(next);
   }
 
   async function send() {
     const text = draft.trim();
     if (!text || sending.current) return;
+    const controller = new AbortController();
+    abortRef.current?.abort();
+    abortRef.current = controller;
     sending.current = true;
     setStatus("sending");
     try {
-      await onMessage?.(name, text);
-      setDraft("");
+      await onMessage?.(name, text, controller.signal);
+      if (controller.signal.aborted) return;
+      updateDraft("");
       setStatus("sent");
     } catch {
+      if (controller.signal.aborted) return;
       setStatus("error");
     } finally {
-      sending.current = false;
+      if (abortRef.current === controller) {
+        abortRef.current = null;
+        sending.current = false;
+      }
     }
   }
 
   return (
-    <section className={cn(panel, "w-[292px] max-w-full", className)}>
+    <section ref={root} className={cn(panel, "w-[292px] max-w-full", className)}>
       <button
         type="button"
         aria-expanded={open}
@@ -169,9 +245,10 @@ export function ProfileCard({
           <span className="truncate text-xs text-muted-foreground">{role}</span>
         </span>
         <span
+          aria-hidden
           className={cn(
             "text-muted-foreground motion-safe:transition-transform",
-            open && "rotate-180",
+            open ? "rotate-180" : "",
           )}
         >
           <ChevronDown size={15} />
@@ -187,11 +264,12 @@ export function ProfileCard({
               aria-hidden
               className="inline-flex text-sm leading-5 font-semibold text-foreground"
             >
-              {reduced ? (
-                <span className="tabular-nums">{shown}</span>
-              ) : (
-                <CountRoll idle={idle} active={active} following={isFollowing} />
-              )}
+              <CountRoll
+                idle={idle}
+                active={active}
+                following={isFollowing}
+                reduced={reduced}
+              />
             </strong>
             <span aria-hidden>подписчиков</span>
           </p>
@@ -202,9 +280,9 @@ export function ProfileCard({
             )}
           >
             <button
+              ref={followButton}
               type="button"
               aria-pressed={isFollowing}
-              aria-label={isFollowing ? "Вы подписаны" : "Подписаться"}
               onClick={toggleFollow}
               className={cn(
                 "flex h-full w-full items-center justify-center overflow-hidden rounded-full text-xs font-semibold",
@@ -252,7 +330,7 @@ export function ProfileCard({
                   value={draft}
                   disabled={status === "sending"}
                   onChange={(event) => {
-                    setDraft(event.target.value);
+                    updateDraft(event.target.value);
                     if (status === "error" || status === "sent") setStatus("idle");
                   }}
                   className="h-9 rounded-lg border bg-transparent px-2.5 text-sm text-foreground"

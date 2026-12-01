@@ -1,8 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowDownWideNarrow, ArrowUpNarrowWide, Table2 } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
 import { Card } from "@/components/ui/card";
 import { IssueProperty } from "./issue-property-menu";
 import { cn } from "@/lib/utils";
@@ -12,15 +11,57 @@ import {
   type TrackerProps,
 } from "./tracker-issues";
 
+type SortOrder = "ascending" | "descending";
+
+function nextOrder(order: SortOrder): SortOrder {
+  switch (order) {
+    case "descending":
+      return "ascending";
+    case "ascending":
+      return "descending";
+    default: {
+      const unexpected: never = order;
+      return unexpected;
+    }
+  }
+}
+
 export function IssueTable({
   title = "Реестр задач",
   className,
+  sortOrder,
+  defaultSortOrder = "descending",
+  onSortOrderChange,
   ...props
-}: TrackerProps & { title?: string }) {
+}: TrackerProps & {
+  title?: string;
+  sortOrder?: SortOrder;
+  defaultSortOrder?: SortOrder;
+  onSortOrderChange?: (order: SortOrder) => void;
+}) {
   const { rows, update } = useTrackerIssues(props);
-  const [order, setOrder] = useState<"descending" | "ascending">("descending");
+  const [internalOrder, setInternalOrder] = useState<SortOrder>(defaultSortOrder);
+  const order = sortOrder ?? internalOrder;
   const [edit, setEdit] = useState<{ id: string; text: string } | null>(null);
-  const reduce = useReducedMotion();
+  const rowKey = rows.map((row) => row.id).join("\0");
+  const [seenRows, setSeenRows] = useState(rowKey);
+  let draft = edit;
+  if (seenRows !== rowKey) {
+    setSeenRows(rowKey);
+    if (edit && !rows.some((row) => row.id === edit.id)) {
+      draft = null;
+      setEdit(null);
+    }
+  }
+  const emptyRef = useRef<HTMLParagraphElement>(null);
+  const hadRows = useRef(false);
+  const cancelEdit = useRef(false);
+  useEffect(() => {
+    if (rows.length === 0 && hadRows.current) {
+      emptyRef.current?.focus({ preventScroll: true });
+    }
+    hadRows.current = rows.length > 0;
+  }, [rows.length]);
   const ordered = [...rows].sort(
     (a, b) =>
       (issuePriorities.indexOf(a.priority) -
@@ -29,15 +70,21 @@ export function IssueTable({
   );
   const SortIcon =
     order === "descending" ? ArrowDownWideNarrow : ArrowUpNarrowWide;
+  function toggleOrder() {
+    const next = nextOrder(order);
+    if (sortOrder === undefined) setInternalOrder(next);
+    onSortOrderChange?.(next);
+  }
   function finish(
     id: string,
     value: string,
     restoreFocus: boolean,
     input: HTMLInputElement,
+    commit: boolean,
   ) {
     const cell = input.closest("td");
     const text = value.trim();
-    if (text && rows.find((row) => row.id === id)?.title !== text)
+    if (commit && text && rows.find((row) => row.id === id)?.title !== text)
       update(id, { title: text });
     setEdit(null);
     if (restoreFocus)
@@ -48,7 +95,7 @@ export function IssueTable({
   return (
     <Card className={cn("w-full min-w-0 gap-0 p-0 text-left", className)}>
       <header className="flex items-center gap-2 border-b px-3 py-3">
-        <Table2 size={16} />
+        <Table2 aria-hidden size={16} />
         <h3 className="flex-1 text-sm font-semibold">{title}</h3>
         <span className="font-mono text-xs text-muted-foreground">
           {rows.length}
@@ -72,69 +119,67 @@ export function IssueTable({
                 <button
                   type="button"
                   title="Сортировать по приоритету"
-                  onClick={() =>
-                    setOrder((current) =>
-                      current === "descending" ? "ascending" : "descending",
-                    )
-                  }
+                  onClick={toggleOrder}
                   className="inline-flex items-center gap-0.5 rounded py-2"
                 >
                   Приоритет
-                  <SortIcon size={11} />
+                  <SortIcon aria-hidden size={11} />
                 </button>
               </th>
             </tr>
           </thead>
           <tbody>
             {ordered.map((issue) => (
-              <motion.tr
-                layout={reduce ? false : "position"}
-                transition={{ type: "spring", stiffness: 365, damping: 34 }}
-                key={issue.id}
-                className="border-t hover:bg-muted/35"
-              >
+              <tr key={issue.id} className="border-t hover:bg-muted/35">
                 <td className="px-2 py-2 align-middle">
                   <span className="block font-mono text-[9px] text-muted-foreground">
                     {issue.id}
                   </span>
-                  {edit?.id === issue.id ? (
+                  {draft?.id === issue.id ? (
                     <input
                       autoFocus
-                      aria-label="Название задачи"
+                      aria-label="Задача"
                       className="w-full min-w-0 rounded border bg-background p-1 text-xs"
-                      value={edit.text}
+                      value={draft.text}
                       onFocus={(event) => event.currentTarget.select()}
                       onChange={(e) =>
                         setEdit({ id: issue.id, text: e.target.value })
                       }
-                      onBlur={(e) =>
+                      onBlur={(e) => {
+                        if (cancelEdit.current || !e.currentTarget.isConnected) {
+                          cancelEdit.current = false;
+                          return;
+                        }
                         finish(
                           issue.id,
                           e.currentTarget.value,
                           false,
                           e.currentTarget,
-                        )
-                      }
+                          true,
+                        );
+                      }}
                       onKeyDown={(e) => {
                         if (e.nativeEvent.isComposing) return;
-                        if (e.key === "Enter" || e.key === "Escape") {
-                          e.preventDefault();
-                          finish(
-                            issue.id,
-                            e.key === "Enter" ? e.currentTarget.value : "",
-                            true,
-                            e.currentTarget,
-                          );
-                        }
+                        if (e.key !== "Enter" && e.key !== "Escape") return;
+                        e.preventDefault();
+                        cancelEdit.current = true;
+                        finish(
+                          issue.id,
+                          e.key === "Enter" ? e.currentTarget.value : "",
+                          true,
+                          e.currentTarget,
+                          e.key === "Enter",
+                        );
                       }}
                     />
                   ) : (
                     <button
                       type="button"
                       aria-label={"Переименовать " + issue.title}
-                      onClick={() =>
-                        setEdit({ id: issue.id, text: issue.title })
-                      }
+                      onClick={() => {
+                        cancelEdit.current = false;
+                        setEdit({ id: issue.id, text: issue.title });
+                      }}
                       className="block min-h-6 max-w-full rounded text-left text-xs leading-tight font-medium wrap-anywhere"
                     >
                       {issue.title}
@@ -155,15 +200,20 @@ export function IssueTable({
                     onChange={(priority) => update(issue.id, { priority })}
                   />
                 </td>
-              </motion.tr>
+              </tr>
             ))}
           </tbody>
         </table>
-        {rows.length === 0 && (
-          <p className="p-5 text-center text-xs text-muted-foreground">
+        {rows.length === 0 ? (
+          <p
+            ref={emptyRef}
+            tabIndex={0}
+            role="status"
+            className="p-5 text-center text-xs text-muted-foreground outline-none"
+          >
             Пока нет задач
           </p>
-        )}
+        ) : null}
       </div>
     </Card>
   );

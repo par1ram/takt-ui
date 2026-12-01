@@ -37,6 +37,7 @@ export async function reviewHost(browser, origin) {
         [name, props, callback],
       );
     const btn = (name) => page.getByRole("button", { name, exact: true });
+    const labeled = (text) => page.locator("button").filter({ hasText: text });
     await render("SharedTracker", { initial: [
       {id:"A",title:"Прототип",priority:"high",status:"backlog",points:3},
       {id:"B",title:"Другая задача",priority:"low",status:"done",points:5,cycleId:"older"},
@@ -49,7 +50,7 @@ export async function reviewHost(browser, origin) {
     await table.getByRole("textbox").fill("Готовый прототип");
     await table.getByRole("textbox").press("Enter");
     await board.getByText("Готовый прототип").waitFor();
-    const scope = page.getByRole("group",{name:"Состав цикла"});
+    const scope = page.getByRole("group",{name:"План цикла"});
     assert.equal(await scope.getByRole("button").count(),1);
     await scope.getByRole("button",{name:"A · Готовый прототип"}).click();
     await page.getByText("План заполнен",{exact:true}).waitFor();
@@ -77,7 +78,7 @@ export async function reviewHost(browser, origin) {
       else if (component === "StepProgress") await btn("03 C").click();
       else
         await page
-          .getByRole("button", { name: /Страница 1 из 3, A/ })
+          .getByRole("button", { name: "TAKT 1 / 3 A" })
           .press("ArrowLeft");
       await render(component, { [prop]: ["Один"] });
       if (component === "TabPill")
@@ -100,15 +101,18 @@ export async function reviewHost(browser, origin) {
     }
     await render("UnlockFaceId", { status: "error" }, "onScan");
     const calls = await page.evaluate(() => window.fixture.calls.length);
-    await btn("Face ID Повторить сканирование").click();
+    await page.getByText("Повторить сканирование", { exact: true }).waitFor();
+    await btn("Face ID").click();
     assert.equal(
       await page.evaluate(() => window.fixture.calls.length),
       calls + 1,
     );
     await render("UnlockFaceId", { status: "scanning" });
-    assert(await btn("Face ID Сканирование…").isDisabled());
+    await page.getByText("Сканирование…", { exact: true }).waitFor();
+    assert(await btn("Face ID").isDisabled());
     await render("UnlockFaceId", { status: "success" });
-    assert(await btn("Face ID Доступ открыт").isDisabled());
+    await page.getByText("Доступ открыт", { exact: true }).first().waitFor();
+    assert(await btn("Face ID").isDisabled());
     await render("TaskList", { tasks: ["A", "B"] });
     await btn("B").click();
     await render("TaskList", { tasks: ["A"] });
@@ -142,7 +146,7 @@ export async function reviewHost(browser, origin) {
     await render("OtpCode", { length: 6 });
     await page.getByRole("textbox").fill("123456");
     await render("OtpCode", { length: 3 });
-    assert.equal(await page.getByRole("textbox").inputValue(), "123");
+    assert.equal(await page.getByRole("textbox").inputValue(), "");
     await render("LetterLimit", { limit: 2 });
     const field = page.getByRole("textbox");
     await field.fill("e\u0301👩‍🎨x");
@@ -193,12 +197,12 @@ export async function reviewHost(browser, origin) {
       () => window.fixture.calls.length,
     );
     await render("ReceiptPrinter", { order, merchant: "Studio" }, "onPay");
-    await page.getByRole("button", { name: /^Оплатить/ }).click();
-    assert(await btn("Обрабатываем заказ").isDisabled());
+    await labeled(/^Оплатить/).click();
+    assert(await labeled("Обрабатываем заказ").isDisabled());
     await page.evaluate(() => window.fixture.reject(new Error("declined")));
     await page.getByRole("alert").waitFor();
     assert.equal(await page.getByText("Итого", { exact: true }).count(), 0);
-    await btn("Повторить оплату").click();
+    await labeled("Повторить оплату").click();
     await page.evaluate(() => window.fixture.resolve({ orderId: "ST-7" }));
     await btn("Напечатать ещё раз").waitFor();
     await page.getByText("Заказ № ST-7").waitFor();
@@ -224,7 +228,7 @@ export async function reviewHost(browser, origin) {
       { order: { ...order, id: "checkout-8" } },
       "onPay",
     );
-    assert(await page.getByRole("button", { name: /^Оплатить/ }).isEnabled());
+    assert(await labeled(/^Оплатить/).isEnabled());
 
     await render("VoiceInput", {});
     await btn("Записать голос").click();

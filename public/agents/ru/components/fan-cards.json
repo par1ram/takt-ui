@@ -24,10 +24,31 @@
         "type": "string[] | undefined",
         "required": false,
         "default": "[\"♣\", \"♢\", \"♤\"]"
+      },
+      "open": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "defaultOpen": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
+      },
+      "raised": {
+        "type": "number | null | undefined",
+        "required": false
+      },
+      "onOpenChange": {
+        "type": "((open: boolean) => void) | undefined",
+        "required": false
+      },
+      "onRaisedChange": {
+        "type": "((index: number | null) => void) | undefined",
+        "required": false
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "ru",
   "task": "Колода раскрывается веером и мягко приподнимает карту под указателем.",
   "page": "/ru/components/fan-cards",

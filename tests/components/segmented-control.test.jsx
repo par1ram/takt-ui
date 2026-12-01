@@ -43,3 +43,37 @@ test("a controlled segment waits for value", () => {
   );
   expect(screen.getByRole("button", { name: "День" }).getAttribute("aria-pressed")).toBe("true");
 });
+
+test("an empty list stays focusable and a removed option resets the choice", () => {
+  const view = render(<SegmentedControl label="Период" options={["День"]} />);
+  const day = screen.getByRole("button", { name: "День" });
+  day.focus();
+  const pill = document.querySelector("[data-indicator]");
+  expect(pill.style.transform).toContain("translate");
+  expect(pill.className).toContain("transition-transform");
+  expect(pill.className).not.toContain("transition-all");
+  view.rerender(<SegmentedControl label="Период" options={[]} />);
+  const status = screen.getByRole("status");
+  expect(status.textContent).toBe("Вариантов нет");
+  expect(document.activeElement).toBe(status);
+  expect(screen.getByRole("group", { name: "Период" })).toBeTruthy();
+  view.rerender(
+    <SegmentedControl label="Период" options={["Неделя"]} defaultValue="Неделя" />,
+  );
+  expect(screen.getByRole("button", { name: "Неделя" }).getAttribute("aria-pressed")).toBe("true");
+});
+
+test("disabled segments do not change the pressed option", () => {
+  const change = mock();
+  render(
+    <SegmentedControl
+      label="Период"
+      options={["День", "Неделя"]}
+      disabled
+      onChange={change}
+    />,
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Неделя" }));
+  expect(change).not.toHaveBeenCalled();
+  expect(screen.getByRole("button", { name: "День" }).getAttribute("aria-pressed")).toBe("true");
+});

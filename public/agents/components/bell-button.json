@@ -31,7 +31,7 @@
         "default": "false"
       },
       "onChange": {
-        "type": "((on: boolean) => void) | undefined",
+        "type": "((on: boolean) => void | Promise<void>) | undefined",
         "required": false
       }
     }
@@ -42,7 +42,7 @@
   "page": "/components/bell-button",
   "example": "\"use client\";\n\nimport { BellButton } from \"@/components/ui/bell-button\";\n\nexport default function Example() {\n  return <BellButton onChange={(enabled) => localStorage.setItem(\"alerts\", String(enabled))} />;\n}",
   "models": {},
-  "behavior": "onChange supplies the new subscription flag. The app handles persistence between sessions.",
+  "behavior": "value and defaultValue hold whether alerts are on. onChange receives the next boolean subscription state. The application saves the setting between sessions.",
   "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-pressed.",
   "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],

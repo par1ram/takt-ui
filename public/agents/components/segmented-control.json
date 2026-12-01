@@ -38,6 +38,11 @@
         "required": false,
         "default": "\"Period\""
       },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
+      },
       "onChange": {
         "type": "((index: number) => void) | undefined",
         "required": false
@@ -52,7 +57,7 @@
   "models": {},
   "behavior": "Supply options in order. Use the index reported by onChange to switch the application dataset or mode.",
   "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-pressed.",
-  "motion": "The highlight moves with layoutId. With prefers-reduced-motion the transition is removed and the action still runs.",
+  "motion": "The highlight moves with a transform and does not move layout. With prefers-reduced-motion the transition is removed and the action still runs.",
   "parts": [],
   "related": [
     "/agents/components/swipe-tabs.json",

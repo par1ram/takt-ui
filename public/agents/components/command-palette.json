@@ -25,13 +25,26 @@
         "required": false,
         "default": "[\"New project\", \"Find file\", \"Settings\"]"
       },
+      "value": {
+        "type": "string | null | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "string | null | undefined",
+        "required": false,
+        "default": "null"
+      },
+      "onValueChange": {
+        "type": "((id: string) => void) | undefined",
+        "required": false
+      },
       "onExecute": {
         "type": "((command: string) => void) | undefined",
         "required": false
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "en",
   "task": "Find and execute an action from a known list of commands.",
   "page": "/components/command-palette",

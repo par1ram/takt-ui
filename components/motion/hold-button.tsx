@@ -54,12 +54,14 @@ export function HoldButton({
   onConfirm,
   duration = 800,
   resetAfter = 1400,
+  disabled = false,
 }: {
   className?: string;
   label?: string;
   onConfirm?: () => void | Promise<void>;
   duration?: number;
   resetAfter?: number;
+  disabled?: boolean;
 }) {
   const [phase, setPhase] = useState<Phase>("idle");
   const state = useRef(phase);
@@ -70,23 +72,22 @@ export function HoldButton({
   const progressNode = useRef<HTMLSpanElement>(null);
   const confirmRef = useRef(onConfirm);
   const resetRef = useRef(resetAfter);
+  const disabledRef = useRef(disabled);
   const reducedMotion = useReducedMotion() === true;
   const holdMs = Number.isFinite(duration) ? Math.max(0, duration) : 800;
   useEffect(() => {
     confirmRef.current = onConfirm;
     resetRef.current = resetAfter;
+    disabledRef.current = disabled;
   });
 
   function paint(ratio: number | null) {
     const node = progressNode.current;
     if (!node) return;
-    if (ratio === null) {
-      node.textContent = "";
-      node.setAttribute("aria-valuenow", "0");
-      node.setAttribute("aria-valuetext", "0%");
-      return;
-    }
-    const percent = Math.max(0, Math.min(100, Math.round(ratio * 100)));
+    const percent =
+      ratio === null
+        ? 0
+        : Math.max(0, Math.min(100, Math.round(ratio * 100)));
     node.textContent = percent + "%";
     node.setAttribute("aria-valuenow", String(percent));
     node.setAttribute("aria-valuetext", percent + "%");
@@ -156,13 +157,14 @@ export function HoldButton({
     } catch {
       if (attempt.current !== id || state.current !== "pending") return;
       change("error");
-      timer.current = setTimeout(() => {
-        if (attempt.current !== id) return;
-        change("idle");
-      }, Math.max(0, resetRef.current));
     }
   }
   function start() {
+    if (disabledRef.current) return;
+    if (state.current === "error") {
+      change("idle");
+      return;
+    }
     if (state.current !== "idle") return;
     const id = attempt.current;
     started.current = performance.now();
@@ -189,6 +191,14 @@ export function HoldButton({
     stopTick();
     change("idle");
   }
+  useEffect(() => {
+    if (!disabled || state.current !== "holding") return;
+    attempt.current += 1;
+    clearTimer();
+    stopTick();
+    state.current = "idle";
+    setPhase("idle");
+  }, [disabled]);
   const covered =
     phase === "pending" ||
     phase === "done" ||
@@ -197,6 +207,7 @@ export function HoldButton({
     <button
       type="button"
       aria-label={accessibleName(phase, label)}
+      disabled={disabled || phase === "pending"}
       className={cn(
         "relative inline-flex h-12 min-w-44 cursor-pointer touch-none items-center justify-center gap-2.5 overflow-hidden rounded-full border border-foreground/15 bg-card px-5 text-sm font-semibold text-card-foreground shadow-sm select-none",
         className,
@@ -241,13 +252,14 @@ export function HoldButton({
       <span
         ref={progressNode}
         role="progressbar"
-        aria-label="Прогресс"
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={0}
         aria-valuetext="0%"
         className="relative z-10 min-w-8 text-right font-mono text-[10px] font-normal tabular-nums"
-      />
+      >
+        0%
+      </span>
       <span
         aria-hidden
         data-fill={covered ? "full" : "empty"}

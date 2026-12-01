@@ -18,7 +18,13 @@ export function MarkerText({
   onPressedChange?: (pressed: boolean) => void;
 }) {
   const [uncontrolled, setUncontrolled] = useState(false);
-  const on = pressed ?? uncontrolled;
+  const [seen, setSeen] = useState(text);
+  const textChanged = seen !== text;
+  if (textChanged) {
+    setSeen(text);
+    setUncontrolled(false);
+  }
+  const on = textChanged && pressed === undefined ? false : (pressed ?? uncontrolled);
   function toggle() {
     const next = !on;
     if (pressed === undefined) setUncontrolled(next);

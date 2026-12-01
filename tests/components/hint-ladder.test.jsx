@@ -37,6 +37,46 @@ test("defaultCount reveals that many hints and hide reports the reset", () => {
   expect(screen.queryByRole("listitem")).toBeNull();
 });
 
+test("the section name is the visible heading and an empty list stays focusable", () => {
+  render(<HintLadder items={[]} />);
+  const section = screen.getByRole("region", { name: "Подсказки" });
+  expect(section.tabIndex).toBe(0);
+  expect(screen.getByText("Нет подсказок")).toBeTruthy();
+  section.focus();
+  expect(document.activeElement).toBe(section);
+  expect(screen.queryByRole("button")).toBeNull();
+});
+
+test("a new hint list clears the open count", () => {
+  const view = render(<HintLadder items={["Первая"]} defaultCount={1} />);
+  expect(screen.getByRole("listitem").textContent).toContain("Первая");
+  view.rerender(<HintLadder items={["Другая"]} />);
+  expect(screen.queryByRole("listitem")).toBeNull();
+  expect(screen.getByRole("button", { name: "Открыть подсказку" })).toBeTruthy();
+});
+
+test("reduced motion still reveals the next hint", () => {
+  const original = window.matchMedia;
+  window.matchMedia = () => ({
+    matches: true,
+    media: "(prefers-reduced-motion: reduce)",
+    addEventListener() {},
+    removeEventListener() {},
+    addListener() {},
+    removeListener() {},
+    onchange: null,
+    dispatchEvent() {
+      return false;
+    },
+  });
+  render(<HintLadder items={["Первая"]} />);
+  fireEvent.click(screen.getByRole("button", { name: "Открыть подсказку" }));
+  const item = screen.getByRole("listitem");
+  expect(item.textContent).toContain("Первая");
+  expect(item.className).toContain("motion-safe:animate-in");
+  window.matchMedia = original;
+});
+
 test("a controlled count waits for the host before revealing the next hint", () => {
   const changed = mock();
   const view = render(

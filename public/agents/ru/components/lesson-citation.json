@@ -40,6 +40,11 @@
         "required": false,
         "default": "\"Открыть урок\""
       },
+      "returnLabel": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Вернуться\""
+      },
       "open": {
         "type": "boolean | undefined",
         "required": false

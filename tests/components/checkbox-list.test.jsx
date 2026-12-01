@@ -48,7 +48,24 @@ test("defaultValue restores a saved checklist and string items still report thei
 
 test("an empty checklist has no checkboxes", () => {
   render(<CheckboxList items={[]} />);
-  expect(screen.getByText("Нет пунктов")).toBeTruthy();
+  const status = screen.getByText("Нет пунктов");
+  expect(status.getAttribute("role")).toBe("status");
+  expect(status.tabIndex).toBe(0);
   expect(screen.queryByRole("checkbox")).toBeNull();
   expect(screen.getByText("0 / 0")).toBeTruthy();
+});
+
+test("a new item list drops the previous uncontrolled selection and keeps focus", () => {
+  const view = render(
+    <CheckboxList items={["Макет", "Прототип"]} defaultValue={["Макет"]} />,
+  );
+  const first = screen.getByRole("checkbox", { name: "Макет" });
+  expect(first.checked).toBe(true);
+  first.focus();
+  view.rerender(<CheckboxList items={[]} defaultValue={[]} />);
+  const status = screen.getByText("Нет пунктов");
+  expect(status.getAttribute("role")).toBe("status");
+  expect(document.activeElement).toBe(status);
+  view.rerender(<CheckboxList items={["Проверка"]} defaultValue={[]} />);
+  expect(screen.getByRole("checkbox", { name: "Проверка" }).checked).toBe(false);
 });

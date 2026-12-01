@@ -73,7 +73,7 @@ test("OTP keeps leading zeroes, filters mixed input and reports a complete code 
   fireEvent.change(input, { target: { value: "00123" } });
   expect(complete.mock.calls).toEqual([["0012"]]);
   view.rerender(<OtpCode length={0} onComplete={complete} />);
-  expect(screen.queryByRole("textbox")).toBeNull();
+  expect(screen.getByRole("textbox", { name: "Одноразовый код" }).value).toBe("");
 });
 
 test("tag edits trim, deduplicate without changing case and remove by accessible name", () => {

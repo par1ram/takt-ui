@@ -35,7 +35,7 @@
         "default": "0"
       },
       "onStep": {
-        "type": "((step: number) => void) | undefined",
+        "type": "((step: number) => void | Promise<void>) | undefined",
         "required": false
       }
     }

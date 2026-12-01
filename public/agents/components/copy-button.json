@@ -40,6 +40,11 @@
         "required": false,
         "default": "\"Copy unavailable\""
       },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
+      },
       "onCopy": {
         "type": "((text: string) => void | Promise<void>) | undefined",
         "required": false

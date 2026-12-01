@@ -26,13 +26,26 @@
         "required": false,
         "default": "[\n  { label: \"Photo\", icon: Picture },\n  { label: \"Audio\", icon: Music2 },\n  { label: \"Text\", icon: Type },\n]"
       },
+      "open": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "defaultOpen": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
+      },
+      "onOpenChange": {
+        "type": "((open: boolean) => void) | undefined",
+        "required": false
+      },
       "onSelect": {
-        "type": "((label: string) => void) | undefined",
+        "type": "((label: string) => void | Promise<void>) | undefined",
         "required": false
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "en",
   "task": "Actions fan out around the menu button.",
   "page": "/components/bloom-menu",

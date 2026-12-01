@@ -45,11 +45,15 @@ export function PasswordStrength({
   className,
   value,
   defaultValue = "",
+  disabled = false,
+  error,
   onChange,
 }: {
   className?: string;
   value?: string;
   defaultValue?: string;
+  disabled?: boolean;
+  error?: string;
   onChange?: (value: string, score: number) => void;
 }) {
   const [internal, setInternal] = useState(defaultValue);
@@ -57,6 +61,12 @@ export function PasswordStrength({
   const text = value ?? internal;
   const { score, rules } = assessPassword(text);
   const pending = rules.filter((rule) => !rule.met);
+  const rejected = Boolean(error);
+  const hintText = rejected
+    ? error
+    : score === rules.length
+      ? "Все критерии выполнены"
+      : (text ? "Осталось: " : "") + pending.map((rule) => rule.label).join(" · ");
   return (
     <label
       className={cn(surfacePanel + " grid w-60 max-w-full gap-2.5", className)}
@@ -66,36 +76,47 @@ export function PasswordStrength({
         className={surfaceField}
         aria-label="Пароль"
         aria-describedby={hint}
+        aria-invalid={rejected || undefined}
+        disabled={disabled}
         type="password"
         autoComplete="new-password"
         value={text}
         onChange={(event) => {
+          if (disabled) return;
           const next = event.target.value;
           if (value === undefined) setInternal(next);
           const assessment = assessPassword(next);
           onChange?.(next, assessment.score);
         }}
       />
-      <span className="flex gap-1">
+      <span
+        role="meter"
+        aria-valuemin={0}
+        aria-valuemax={rules.length}
+        aria-valuenow={rejected ? 0 : score}
+        aria-labelledby={hint}
+        className="flex gap-1"
+      >
         {rules.map((rule) => (
           <i
-            title={rule.label}
             key={rule.id}
+            aria-hidden
             className={
-              "h-1 flex-1 rounded motion-safe:transition-colors " +
-              (rule.met ? "bg-emerald-600 dark:bg-emerald-400" : "bg-muted")
+              "h-1 flex-1 rounded motion-safe:transition-colors motion-reduce:transition-none " +
+              (!rejected && rule.met
+                ? "bg-emerald-600 dark:bg-emerald-400"
+                : "bg-muted")
             }
           />
         ))}
       </span>
       <small
         id={hint}
-        aria-live="polite"
+        role={rejected ? "alert" : undefined}
+        aria-live={rejected ? undefined : "polite"}
         className="min-h-8 text-xs leading-4 text-muted-foreground"
       >
-        {score === rules.length
-          ? "Все критерии выполнены"
-          : (text ? "Осталось: " : "") + pending.map((rule) => rule.label).join(" · ")}
+        {hintText}
       </small>
     </label>
   );

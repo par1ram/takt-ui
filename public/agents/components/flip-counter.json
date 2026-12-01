@@ -39,6 +39,11 @@
         "required": false,
         "default": "99"
       },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
+      },
       "onValueChange": {
         "type": "((value: number) => void) | undefined",
         "required": false

@@ -40,6 +40,11 @@
         "required": false,
         "default": "12489"
       },
+      "locale": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"ru-RU\""
+      },
       "following": {
         "type": "boolean | undefined",
         "required": false
@@ -49,12 +54,20 @@
         "required": false,
         "default": "false"
       },
+      "draft": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "onDraftChange": {
+        "type": "((value: string) => void) | undefined",
+        "required": false
+      },
       "onFollow": {
         "type": "((value: boolean) => void) | undefined",
         "required": false
       },
       "onMessage": {
-        "type": "((name: string, text: string) => void | Promise<void>) | undefined",
+        "type": "((name: string, text: string, signal: AbortSignal) => void | Promise<void>) | undefined",
         "required": false
       }
     }

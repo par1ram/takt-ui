@@ -33,9 +33,16 @@ export function OtpCode({
     ? Math.max(0, Math.floor(requestedLength))
     : 0;
   const [internal, setCode] = useState("");
-  const raw = value ?? internal;
+  const [seenLength, setSeenLength] = useState(length);
   const [focused, setFocused] = useState(false);
   const [caret, setCaret] = useState(0);
+  const lengthChanged = seenLength !== length;
+  if (lengthChanged) {
+    setSeenLength(length);
+    setCode("");
+    setCaret(0);
+  }
+  const raw = lengthChanged && value === undefined ? "" : (value ?? internal);
   const field = useRef<HTMLInputElement>(null);
   const errorId = useId();
   const code = raw.replace(/\D/g, "").slice(0, length);
@@ -48,8 +55,7 @@ export function OtpCode({
       node.setSelectionRange(point, point);
     }
   }, [caret, code]);
-  if (!length) return null;
-  const active = Math.min(caret, length - 1);
+  const active = length > 0 ? Math.min(caret, length - 1) : 0;
   return (
     <label
       className={cn(
@@ -57,6 +63,9 @@ export function OtpCode({
         className,
       )}
     >
+      <span className="mb-1 block text-xs font-medium text-muted-foreground">
+        Одноразовый код
+      </span>
       <span className="flex gap-1.5" aria-hidden>
         {Array.from({ length }, (_, i) => (
           <span
@@ -115,7 +124,7 @@ export function OtpCode({
           setCaret(caretFrom(entry, node.selectionStart ?? entry.length, next.length));
           if (value === undefined) setCode(next);
           onChange?.(next);
-          if (next.length === length && next !== code) onComplete?.(next);
+          if (length > 0 && next.length === length && next !== code) onComplete?.(next);
         }}
       />
       {error ? (

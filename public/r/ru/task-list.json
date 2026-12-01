@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "task-list",
   "title": "Task List",
-  "description": "Пройдите очередь задач",
+  "description": "Очередь задач с несколькими отметками и счётчиком.",
   "dependencies": [
     "lucide-react"
   ],

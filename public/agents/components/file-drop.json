@@ -21,7 +21,7 @@
         "required": false
       },
       "onFiles": {
-        "type": "((files: File[]) => void) | undefined",
+        "type": "((files: File[]) => void | Promise<void>) | undefined",
         "required": false
       },
       "files": {
@@ -31,6 +31,11 @@
       "accept": {
         "type": "string | undefined",
         "required": false
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
       }
     }
   ],

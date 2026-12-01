@@ -34,7 +34,7 @@ function arm(input) {
 test("dial accepts value and defaultValue without adopting a drag the owner ignores", () => {
   const changed = mock();
   const view = render(<DetentDial label="Яркость" value={2} onChange={changed} />);
-  const slider = screen.getByRole("slider", { name: "Яркость" });
+  const slider = screen.getByRole("slider", { name: /Яркость/ });
   fireEvent.change(slider, { target: { value: "7" } });
   expect(changed.mock.calls).toEqual([[7]]);
   expect(slider.value).toBe("2");
@@ -42,7 +42,7 @@ test("dial accepts value and defaultValue without adopting a drag the owner igno
   expect(slider.value).toBe("7");
   cleanup();
   render(<DetentDial label="Яркость" defaultValue={1} />);
-  const local = screen.getByRole("slider", { name: "Яркость" });
+  const local = screen.getByRole("slider", { name: /Яркость/ });
   fireEvent.change(local, { target: { value: "3" } });
   expect(local.value).toBe("3");
 });
@@ -55,7 +55,7 @@ test("passing through the center does not skip detents, and the drag angle stays
       <DetentDial label="Уровень" onChange={changed} />
     </Profiler>,
   );
-  const slider = screen.getByRole("slider", { name: "Уровень" });
+  const slider = screen.getByRole("slider", { name: /Уровень/ });
   arm(slider);
   const arrow = view.container.querySelector(".inset-1\\.5");
   const mounted = commits;
@@ -72,4 +72,18 @@ test("passing through the center does not skip detents, and the drag angle stays
   fireEvent.pointerUp(slider, point(start + 60));
   expect(arrow.style.transitionProperty).toBe("");
   expect(slider.value).toBe("4");
+});
+
+test("a non-finite value stays on the scale and a disabled dial ignores input", () => {
+  const changed = mock();
+  const view = render(<DetentDial label="Уровень" value={Number.NaN} onChange={changed} />);
+  const slider = screen.getByRole("slider", { name: /Уровень/ });
+  expect(slider.value).toBe("0");
+  expect(slider.textContent ?? "").not.toContain("NaN");
+  expect(screen.queryByText("NaN")).toBeNull();
+  view.rerender(<DetentDial label="Уровень" value={3} disabled onChange={changed} />);
+  const locked = screen.getByRole("slider", { name: /Уровень/ });
+  fireEvent.change(locked, { target: { value: "8" } });
+  expect(changed).not.toHaveBeenCalled();
+  expect(locked.value).toBe("3");
 });

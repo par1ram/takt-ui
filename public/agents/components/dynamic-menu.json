@@ -25,18 +25,32 @@
         "required": false,
         "default": "[\"PDF\", \"SVG\"]"
       },
+      "value": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "view": {
+        "type": "MenuView | undefined",
+        "required": false
+      },
       "onChoose": {
         "type": "((format: string) => void) | undefined",
+        "required": false
+      },
+      "onViewChange": {
+        "type": "((view: MenuView) => void) | undefined",
         "required": false
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "en",
   "task": "A menu with a nested section and a chosen format.",
   "page": "/components/dynamic-menu",
   "example": "import { DynamicMenu } from \"@/components/ui/dynamic-menu\";\n\nexport default function Example() {\n  return <DynamicMenu formats={[\"PNG\", \"WebP\"]} />;\n}",
-  "models": {},
+  "models": {
+    "MenuView": "type MenuView = \"closed\" | \"root\" | \"more\";"
+  },
   "behavior": "Supply format names in formats and connect export through onChoose, which receives the chosen format.",
   "a11y": "Keyboard: Escape. Markup: aria-expanded.",
   "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",

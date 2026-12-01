@@ -20,6 +20,26 @@ test("dragging to zero remembers the last positive level", () => {
   expect(changed.mock.calls).toEqual([[25], [0], [25]]);
 });
 
+test("the host level is restored after mute and the track uses scale", () => {
+  const changed = mock();
+  const view = render(<WaveSlider value={40} onValueChange={changed} />);
+  const slider = screen.getByRole("slider", { name: "Громкость" });
+  const output = document.querySelector("output");
+  expect(slider.getAttribute("aria-label")).toBeNull();
+  expect(slider.getAttribute("aria-describedby")).toBe(output.id);
+  expect(screen.getByRole("button", { name: "Выключить звук" }).getAttribute("aria-label")).toBeNull();
+  const fill = slider.parentElement.querySelector("i");
+  expect(fill.style.transform).toContain("scaleX");
+  expect(fill.style.width).toBe("");
+  expect(fill.style.left).toBe("");
+  view.rerender(<WaveSlider value={80} onValueChange={changed} />);
+  view.rerender(<WaveSlider value={0} onValueChange={changed} />);
+  fireEvent.click(screen.getByRole("button", { name: "Включить звук" }));
+  expect(changed.mock.calls).toEqual([[80]]);
+  view.rerender(<WaveSlider value={Number.NaN} onValueChange={changed} />);
+  expect(screen.getByRole("slider", { name: "Громкость" }).value).toBe("0");
+});
+
 test("a controlled slider reports the next level and keeps value", () => {
   const changed = mock();
   const view = render(<WaveSlider value={40} onValueChange={changed} />);

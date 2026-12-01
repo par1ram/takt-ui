@@ -18,12 +18,12 @@ async function send(text) {
 test("an empty citation is not rendered and a removed source can come back", async () => {
   const asked = mock(async () => ({ text: "Готово", citation: {} }));
   render(<AskTutor context={["lesson.md", "pattern.regex"]} onAsk={asked} />);
-  fireEvent.click(
-    screen.getByRole("button", { name: "Убрать источник pattern.regex" }),
-  );
-  fireEvent.click(
-    screen.getByRole("button", { name: "Вернуть источник pattern.regex" }),
-  );
+  const source = screen.getByRole("button", { name: "pattern.regex" });
+  expect(source.getAttribute("aria-label")).toBeNull();
+  expect(source.getAttribute("aria-pressed")).toBe("true");
+  fireEvent.click(source);
+  expect(source.getAttribute("aria-pressed")).toBe("false");
+  fireEvent.click(source);
   await send("Почему упало?");
   expect(asked.mock.calls[0][1]).toEqual(["lesson.md", "pattern.regex"]);
   expect(screen.getByText("Готово")).toBeTruthy();
@@ -44,10 +44,14 @@ test("cancel drops a late answer, and a new context restores every source", asyn
   const view = render(
     <AskTutor context={["lesson.md"]} onAsk={asked} />,
   );
-  fireEvent.click(screen.getByRole("button", { name: "Убрать источник lesson.md" }));
-  expect(screen.getByRole("button", { name: "Вернуть источник lesson.md" })).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: "lesson.md" }));
+  expect(
+    screen.getByRole("button", { name: "lesson.md" }).getAttribute("aria-pressed"),
+  ).toBe("false");
   view.rerender(<AskTutor context={["pattern.regex"]} onAsk={asked} />);
-  expect(screen.getByRole("button", { name: "Убрать источник pattern.regex" })).toBeTruthy();
+  expect(
+    screen.getByRole("button", { name: "pattern.regex" }).getAttribute("aria-pressed"),
+  ).toBe("true");
   expect(screen.queryByRole("button", { name: /lesson.md/ })).toBeNull();
   const input = screen.getByRole("textbox", { name: "Запрос" });
   fireEvent.change(input, { target: { value: "Почему упало?" } });
@@ -70,4 +74,41 @@ test("the demo answer about repetition still cites the lesson", async () => {
   expect(
     screen.getByRole("button", { name: /Повторения в шаблоне/ }),
   ).toBeTruthy();
+});
+
+test("a new context drops the previous answer and a rejection stays empty", async () => {
+  const asked = mock(async () => ({ text: "Готово" }));
+  const view = render(<AskTutor context={["lesson.md"]} onAsk={asked} />);
+  await send("Вопрос");
+  expect(screen.getByText("Готово")).toBeTruthy();
+  view.rerender(<AskTutor context={["pattern.regex"]} onAsk={asked} />);
+  expect(screen.queryByText("Готово")).toBeNull();
+  view.unmount();
+  const rejected = mock(async () => {
+    throw new Error("offline");
+  });
+  render(<AskTutor context={["lesson.md"]} onAsk={rejected} />);
+  await send("Почему упало?");
+  expect(screen.queryByText("Готово")).toBeNull();
+  expect(screen.getByRole("alert").textContent).toContain("Не удалось отправить");
+  expect(screen.getByRole("textbox", { name: "Запрос" })).toBeTruthy();
+});
+
+test("a late answer from the previous context is ignored", async () => {
+  let finish = () => {};
+  const asked = mock(
+    () =>
+      new Promise((resolve) => {
+        finish = () => resolve({ text: "Старый" });
+      }),
+  );
+  const view = render(<AskTutor context={["lesson.md"]} onAsk={asked} />);
+  const input = screen.getByRole("textbox", { name: "Запрос" });
+  fireEvent.change(input, { target: { value: "Вопрос" } });
+  fireEvent.submit(input.form);
+  view.rerender(<AskTutor context={["pattern.regex"]} onAsk={asked} />);
+  await act(async () => {
+    finish();
+  });
+  expect(screen.queryByText("Старый")).toBeNull();
 });

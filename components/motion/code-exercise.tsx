@@ -2,6 +2,7 @@
 
 import {
   useEffect,
+  useId,
   useLayoutEffect,
   useRef,
   useState,
@@ -118,6 +119,8 @@ export function CodeExercise({
   initialSource = "^UI-[0-9]$",
   tests = cases,
   initialInput = "UI-42",
+  value: valueProp,
+  onChange,
   onExecute = runPatterns,
   onAsk,
   draftKey,
@@ -129,6 +132,8 @@ export function CodeExercise({
   initialSource?: string;
   initialInput?: string;
   tests?: InputCase[];
+  value?: string;
+  onChange?: (source: string) => void;
   onExecute?: Runner;
   onAsk?: (
     question: string,
@@ -149,9 +154,14 @@ export function CodeExercise({
     },
     () => null,
   );
-  const [edit, setEdit] = useState<{ key?: string; value: string }>();
-  const source =
-    edit && edit.key === draftKey ? edit.value : (saved ?? initialSource);
+  const testsKey = tests
+    .map((item) => item.input + "\0" + String(item.expected))
+    .join("\n");
+  const sourceKey = (draftKey ?? "") + "\0" + initialSource;
+  const [seenTests, setSeenTests] = useState(testsKey);
+  const [seenSource, setSeenSource] = useState(sourceKey);
+  const [seenInput, setSeenInput] = useState(initialInput);
+  const [internal, setInternal] = useState<string | undefined>(undefined);
   const [input, setInput] = useState(initialInput);
   const [state, setState] = useState<RunState>({ phase: "idle" });
   const [results, setResults] = useState<ExerciseCase[]>([]);
@@ -163,11 +173,39 @@ export function CodeExercise({
   const outputButton = useRef<HTMLButtonElement>(null);
   const returnTo = useRef<HTMLElement | null>(null);
   const nextFocus = useRef<HTMLElement | null>(null);
+  const active = useRef<AbortController | null>(null);
+  const testsKeyRef = useRef(testsKey);
+  const tutorTitle = useId();
+  if (seenSource !== sourceKey) {
+    setSeenSource(sourceKey);
+    setInternal(undefined);
+  }
+  if (seenInput !== initialInput) {
+    setSeenInput(initialInput);
+    setInput(initialInput);
+  }
+  if (seenTests !== testsKey) {
+    setSeenTests(testsKey);
+    setResults([]);
+    setState({ phase: "idle" });
+    setQuestion(null);
+    setTutorOpen(false);
+    setView("editor");
+  }
+  const value = valueProp ?? internal ?? saved ?? initialSource;
 
   useLayoutEffect(() => {
     nextFocus.current?.focus({ preventScroll: true });
     nextFocus.current = null;
   }, [view, tutorOpen]);
+
+  useLayoutEffect(() => {
+    if (testsKeyRef.current === testsKey) return;
+    testsKeyRef.current = testsKey;
+    if (!active.current) return;
+    active.current.abort();
+    active.current = null;
+  }, [testsKey]);
 
   function openTutor(context: string[], trigger: HTMLButtonElement) {
     returnTo.current = trigger;
@@ -180,7 +218,6 @@ export function CodeExercise({
     nextFocus.current = returnTo.current;
     setTutorOpen(false);
   }
-  const active = useRef<AbortController | null>(null);
   useEffect(
     () => () => {
       if (active.current) {
@@ -198,6 +235,7 @@ export function CodeExercise({
   }
   async function run(check: boolean) {
     if (active.current) return;
+    const key = testsKey;
     const controller = new AbortController();
     active.current = controller;
     const started = performance.now();
@@ -213,10 +251,10 @@ export function CodeExercise({
       setState({ phase: "error", output: "Превышено время выполнения" });
     }, 5000);
     try {
-      const values = await onExecute(source, batch, controller.signal, () => {
+      const values = await onExecute(value, batch, controller.signal, () => {
         if (active.current === controller) setState({ phase: "run" });
       });
-      if (active.current !== controller) return;
+      if (testsKeyRef.current !== key || active.current !== controller) return;
       if (values.length !== batch.length)
         throw new Error("Неполный ответ среды выполнения");
       const completed = batch.map((item, i) => ({
@@ -230,7 +268,7 @@ export function CodeExercise({
         output: check ? undefined : String(values[0]),
       });
     } catch (error) {
-      if (active.current === controller)
+      if (testsKeyRef.current === key && active.current === controller)
         setState({
           phase: "error",
           output: error instanceof Error ? error.message : "Ошибка запуска",
@@ -300,10 +338,10 @@ export function CodeExercise({
             onClick={(event) => {
               const node = editor.current;
               const selected = node
-                ? source.slice(node.selectionStart, node.selectionEnd)
+                ? value.slice(node.selectionStart, node.selectionEnd)
                 : "";
               openTutor(
-                [filename + " · " + (selected || source), title],
+                [filename + " · " + (selected || value), title],
                 event.currentTarget,
               );
             }}
@@ -327,9 +365,11 @@ export function CodeExercise({
                   rows={2}
                   spellCheck={false}
                   readOnly={busy}
-                  value={source}
+                  value={value}
                   onChange={(e) => {
-                    setEdit({ key: draftKey, value: e.target.value });
+                    const next = e.target.value;
+                    if (valueProp === undefined) setInternal(next);
+                    onChange?.(next);
                     setState({ phase: "idle" });
                     setQuestion(null);
                     setResults([]);
@@ -368,36 +408,45 @@ export function CodeExercise({
                 <button
                   className={action}
                   type="button"
-                  disabled={busy || !tests.length}
-                  onClick={() => void run(true)}
+                  disabled={busy}
+                  aria-disabled={tests.length === 0 ? true : undefined}
+                  onClick={() => {
+                    if (tests.length === 0) return;
+                    void run(true);
+                  }}
                 >
                   Проверить решение
                 </button>
               </div>
+              {tests.length === 0 ? (
+                <p role="status" className="text-xs text-muted-foreground">
+                  Нет пунктов
+                </p>
+              ) : null}
             </div>
           </div>
           <div
             hidden={view !== "output"}
             className="absolute inset-0 overflow-y-auto overscroll-contain p-1"
           >
-            {state.phase !== "idle" && !results.length && (
+            {state.phase !== "idle" && results.length === 0 ? (
               <RunConsole
                 state={state}
                 className="w-full border-0 p-0 shadow-none"
                 onStop={stop}
                 onErrorLocation={() => {
-                  editor.current?.setSelectionRange(0, source.length);
+                  editor.current?.setSelectionRange(0, value.length);
                   backToEditor();
                 }}
               />
-            )}
-            {results.length > 0 && (
+            ) : null}
+            {results.length > 0 ? (
               <TestResults
                 results={results}
                 onAsk={(row, trigger) =>
                   openTutor(
                     [
-                      filename + " · " + source,
+                      filename + " · " + value,
                       JSON.stringify(row.input) +
                         " → " +
                         row.actual +
@@ -410,14 +459,14 @@ export function CodeExercise({
                 }
                 className="w-full border-0 p-0 shadow-none"
               />
-            )}
+            ) : null}
           </div>
         </div>
       </div>
       <div
         role={tutorOpen ? "dialog" : undefined}
         aria-modal={tutorOpen ? true : undefined}
-        aria-label={tutorOpen ? "Спросить о коде" : undefined}
+        aria-labelledby={tutorOpen ? tutorTitle : undefined}
         inert={!tutorOpen}
         onKeyDown={tutorOpen ? trapTab : undefined}
         className={cn(
@@ -425,7 +474,7 @@ export function CodeExercise({
           tutorOpen ? "translate-x-0" : "translate-x-full",
         )}
       >
-        <div className="border-b px-3 py-2">
+        <div className="flex items-center justify-between gap-2 border-b px-3 py-2">
           <button
             ref={tutorBack}
             type="button"
@@ -435,8 +484,11 @@ export function CodeExercise({
             <ArrowLeft size={14} />
             {view === "output" ? "К результату" : "К редактору"}
           </button>
+          <h2 id={tutorTitle} className="truncate text-xs font-medium">
+            Спросить о коде
+          </h2>
         </div>
-        {question && (
+        {question ? (
           <div
             key={JSON.stringify(question)}
             className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-3"
@@ -448,7 +500,7 @@ export function CodeExercise({
               onReturn={backToEditor}
             />
           </div>
-        )}
+        ) : null}
       </div>
     </section>
   );

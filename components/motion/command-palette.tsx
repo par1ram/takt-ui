@@ -27,22 +27,40 @@ function optionDomId(base: string, id: string) {
 export function CommandPalette({
   className,
   commands = ["Новый проект", "Найти файл", "Настройки"],
+  value: valueProp,
+  defaultValue = null,
+  onValueChange,
   onExecute,
 }: {
   className?: string;
   commands?: CommandInput[];
+  value?: string | null;
+  defaultValue?: string | null;
+  onValueChange?: (id: string) => void;
   onExecute?: (command: string) => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const options = useRef(new Map<string, HTMLDivElement>());
   const base = useId().replace(/:/g, "");
   const listId = base + "-list";
+  const inputId = base + "-input";
+  const titleId = base + "-title";
+  const labelId = base + "-label";
+  const items = normalizeCommands(commands);
+  const commandsKey = items.map((item) => item.id + "\0" + item.label).join("\n");
+  const [seen, setSeen] = useState(commandsKey);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState(false);
-  const [lastId, setLastId] = useState<string | null>(null);
-  const items = normalizeCommands(commands);
-  const recent = items.find((item) => item.id === lastId);
+  const [internal, setInternal] = useState<string | null>(defaultValue);
+  if (seen !== commandsKey) {
+    setSeen(commandsKey);
+    setInternal(defaultValue);
+    setQuery("");
+    setActive(0);
+  }
+  const value = valueProp ?? internal;
+  const recent = items.find((item) => item.id === value);
   const ordered = recent
     ? [recent, ...items.filter((item) => item.id !== recent.id)]
     : items;
@@ -65,8 +83,9 @@ export function CommandPalette({
     setOpen(false);
   }
   function select(command: PaletteCommand) {
+    if (valueProp === undefined) setInternal(command.id);
+    onValueChange?.(command.id);
     onExecute?.(command.label);
-    setLastId(command.id);
     close();
   }
   function show() {
@@ -90,17 +109,24 @@ export function CommandPalette({
       </button>
       <dialog
         ref={dialog}
-        aria-label="Палитра команд"
+        aria-labelledby={titleId}
         className="fixed inset-0 m-auto max-h-[80dvh] w-80 max-w-[calc(100vw-2rem)] rounded-2xl border bg-popover p-3 text-popover-foreground shadow-xl backdrop:bg-black/40"
         onClose={() => setOpen(false)}
       >
+        <h2 id={titleId} className="mb-2 text-sm font-semibold">
+          Палитра команд
+        </h2>
+        <label id={labelId} htmlFor={inputId} className="mb-1 block text-xs font-medium">
+          Найти команду
+        </label>
         <input
+          id={inputId}
           role="combobox"
           aria-autocomplete="list"
           aria-expanded={open}
           aria-controls={listId}
           aria-activedescendant={activeDomId}
-          aria-label="Поиск команд"
+          aria-labelledby={labelId}
           className={surfaceField}
           placeholder="Найти команду"
           value={query}
@@ -131,7 +157,7 @@ export function CommandPalette({
         <div
           id={listId}
           role="listbox"
-          aria-label="Палитра команд"
+          aria-labelledby={titleId}
           className="my-2 grid max-h-[45dvh] gap-0.5 overflow-y-auto"
         >
           {filtered.length > 0
@@ -156,7 +182,7 @@ export function CommandPalette({
                   >
                     <span>
                       {command.label}
-                      {command.id === lastId ? (
+                      {command.id === value ? (
                         <small className="ml-2 text-[9px] font-normal text-muted-foreground">
                           Недавно
                         </small>

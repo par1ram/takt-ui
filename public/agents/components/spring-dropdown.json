@@ -38,6 +38,11 @@
         "required": false,
         "default": "\"Status\""
       },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
+      },
       "onSelect": {
         "type": "((value: string) => void) | undefined",
         "required": false

@@ -31,6 +31,18 @@
         "type": "((issues: TrackerIssue[]) => void) | undefined",
         "required": false
       },
+      "onReject": {
+        "type": "((rejection: TrackerRejection) => void) | undefined",
+        "required": false
+      },
+      "statusLabels": {
+        "type": "Partial<Record<\"done\" | \"backlog\" | \"active\", string>> | undefined",
+        "required": false
+      },
+      "priorityLabels": {
+        "type": "Partial<Record<\"high\" | \"medium\" | \"low\", string>> | undefined",
+        "required": false
+      },
       "className": {
         "type": "string | undefined",
         "required": false
@@ -60,7 +72,9 @@
   "models": {
     "TrackerIssue": "type TrackerIssue = {\n  id: string;\n  title: string;\n  status: IssueStatus;\n  priority: IssuePriority;\n  points: number;\n  cycleId?: string;\n};",
     "IssueStatus": "type IssueStatus = \"done\" | \"backlog\" | \"active\";",
-    "IssuePriority": "type IssuePriority = \"high\" | \"medium\" | \"low\";"
+    "IssuePriority": "type IssuePriority = \"high\" | \"medium\" | \"low\";",
+    "TrackerRejection": "type TrackerRejection = {\n  reason: TrackerDropReason;\n  text: string;\n  id: string;\n};",
+    "TrackerDropReason": "type TrackerDropReason =\n  | \"empty-id\"\n  | \"duplicate\"\n  | \"status\"\n  | \"priority\";"
   },
   "behavior": "cycleId associates issues with the cycle and capacity sets its point budget. Share issues and onIssuesChange to synchronize with the board.",
   "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-pressed, status.",

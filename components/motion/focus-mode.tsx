@@ -1,7 +1,6 @@
 "use client";
 import { cn } from "@/lib/utils";
-
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { CalendarDays, MessageCircle, Moon, Waves } from "lucide-react";
 
 type Notice = {
@@ -34,20 +33,84 @@ function sessionSeconds(minutes: number) {
   return Math.round(minutes * 60);
 }
 
+function noticeKey(notice: Notice, index: number) {
+  return notice.title + "\n" + notice.time + "\n" + notice.body + "\n" + index;
+}
+
 export function FocusMode({
   className,
   onChange,
   minutes = 25,
   notifications = inbox,
+  active: activeProp,
+  defaultActive = false,
 }: {
   className?: string;
   onChange?: (active: boolean) => void;
   minutes?: number;
   notifications?: Notice[];
+  active?: boolean;
+  defaultActive?: boolean;
 }) {
-  const [deadline, setDeadline] = useState<number | null>(null);
-  const [remaining, setRemaining] = useState(0);
-  const active = deadline !== null;
+  const [internalOn, setInternalOn] = useState(
+    () => (activeProp ?? defaultActive) && sessionSeconds(minutes) > 0,
+  );
+  const [deadline, setDeadline] = useState<number | null>(() => {
+    if (!(activeProp ?? defaultActive)) return null;
+    const seconds = sessionSeconds(minutes);
+    return seconds > 0 ? Date.now() + seconds * 1000 : null;
+  });
+  const [remaining, setRemaining] = useState(() =>
+    activeProp ?? defaultActive ? sessionSeconds(minutes) : 0,
+  );
+  const [seenActive, setSeenActive] = useState(activeProp);
+  const [seenMinutes, setSeenMinutes] = useState(minutes);
+  const [stopped, setStopped] = useState(0);
+  const [clockKey, setClockKey] = useState(0);
+  const notify = useRef(onChange);
+  const active = activeProp ?? internalOn;
+  if (seenMinutes !== minutes) {
+    setSeenMinutes(minutes);
+    if (active) {
+      const seconds = sessionSeconds(minutes);
+      setRemaining(seconds);
+      setDeadline(null);
+      if (seconds === 0) {
+        if (activeProp === undefined) setInternalOn(false);
+        setStopped((count) => count + 1);
+      } else {
+        setClockKey((key) => key + 1);
+      }
+    }
+  }
+  if (activeProp !== seenActive) {
+    setSeenActive(activeProp);
+    if (activeProp === true) {
+      const seconds = sessionSeconds(minutes);
+      setRemaining(seconds);
+      setDeadline(null);
+      if (seconds > 0) setClockKey((key) => key + 1);
+    } else if (activeProp === false) {
+      setDeadline(null);
+      setRemaining(0);
+    }
+  }
+  useEffect(() => {
+    notify.current = onChange;
+  });
+  useEffect(() => {
+    if (stopped === 0) return;
+    notify.current?.(false);
+  }, [stopped]);
+  useEffect(() => {
+    if (clockKey === 0) return;
+    const seconds = sessionSeconds(minutes);
+    if (seconds === 0) return;
+    const timeout = window.setTimeout(() => {
+      setDeadline(Date.now() + seconds * 1000);
+    }, 0);
+    return () => window.clearTimeout(timeout);
+  }, [clockKey, minutes]);
   useEffect(() => {
     if (deadline === null) return;
     const update = () => {
@@ -55,17 +118,40 @@ export function FocusMode({
       setRemaining(left);
       if (left === 0) {
         setDeadline(null);
-        onChange?.(false);
+        setInternalOn(false);
+        notify.current?.(false);
       }
     };
     update();
     const timer = setInterval(update, 1000);
     return () => clearInterval(timer);
-  }, [deadline, onChange]);
+  }, [deadline]);
   const clock =
     Math.floor(remaining / 60) + ":" + String(remaining % 60).padStart(2, "0");
   const total = sessionSeconds(minutes);
   const lit = total > 0 ? Math.ceil((24 * remaining) / total) : 0;
+  function press() {
+    if (active) {
+      if (activeProp === undefined) {
+        setInternalOn(false);
+        setDeadline(null);
+        setRemaining(0);
+      }
+      onChange?.(false);
+      return;
+    }
+    const seconds = sessionSeconds(minutes);
+    if (seconds === 0) {
+      setRemaining(0);
+      return;
+    }
+    if (activeProp === undefined) {
+      setInternalOn(true);
+      setRemaining(seconds);
+      setDeadline(Date.now() + seconds * 1000);
+    }
+    onChange?.(true);
+  }
   return (
     <div
       className={cn(
@@ -94,30 +180,40 @@ export function FocusMode({
             (active ? "-translate-y-5 scale-90 opacity-0" : "")
           }
         >
-          {notifications.map((notice, i) => (
-            <div
-              key={notice.title + i}
-              className="flex h-[53px] items-center gap-2.5 rounded-2xl border border-white/5 bg-white/[.065] px-3"
+          {notifications.length === 0 ? (
+            <p
+              tabIndex={0}
+              role="status"
+              className="flex h-[53px] items-center rounded-2xl border border-white/5 bg-white/[.065] px-3 text-xs text-white/65"
             >
-              <span
-                className={
-                  "grid size-8 shrink-0 place-items-center rounded-xl " +
-                  tones[i % tones.length]
-                }
+              Новых уведомлений нет
+            </p>
+          ) : (
+            notifications.map((notice, i) => (
+              <div
+                key={noticeKey(notice, i)}
+                className="flex h-[53px] items-center gap-2.5 rounded-2xl border border-white/5 bg-white/[.065] px-3"
               >
-                {notice.icon}
-              </span>
-              <span className="min-w-0 flex-1">
-                <strong className="block text-xs">{notice.title}</strong>
-                <span className="block truncate text-[11px] text-white/65">
-                  {notice.body}
+                <span
+                  className={
+                    "grid size-8 shrink-0 place-items-center rounded-xl " +
+                    tones[i % tones.length]
+                  }
+                >
+                  {notice.icon}
                 </span>
-              </span>
-              <small className="self-start pt-2 text-[9px] text-white/55">
-                {notice.time}
-              </small>
-            </div>
-          ))}
+                <span className="min-w-0 flex-1">
+                  <strong className="block text-xs">{notice.title}</strong>
+                  <span className="block truncate text-[11px] text-white/65">
+                    {notice.body}
+                  </span>
+                </span>
+                <small className="self-start pt-2 text-[9px] text-white/55">
+                  {notice.time}
+                </small>
+              </div>
+            ))
+          )}
         </div>
         <div
           aria-hidden={!active}
@@ -140,22 +236,7 @@ export function FocusMode({
         type="button"
         aria-pressed={active}
         className="mt-2 flex h-11 w-full items-center gap-2 rounded-[15px] bg-white/10 px-3 text-sm font-medium"
-        onClick={() => {
-          if (active) {
-            setDeadline(null);
-            setRemaining(0);
-            onChange?.(false);
-            return;
-          }
-          const seconds = sessionSeconds(minutes);
-          if (seconds === 0) {
-            setRemaining(0);
-            return;
-          }
-          setRemaining(seconds);
-          setDeadline(Date.now() + seconds * 1000);
-          onChange?.(true);
-        }}
+        onClick={press}
       >
         <Moon size={16} />
         Фокус

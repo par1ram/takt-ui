@@ -31,7 +31,7 @@
         "required": false
       },
       "onSelect": {
-        "type": "((id: string) => void) | undefined",
+        "type": "((id: string) => void | Promise<void>) | undefined",
         "required": false
       },
       "workspace": {
@@ -51,7 +51,7 @@
   },
   "behavior": "Use a stable ID per channel. Pass value and update it from onSelect to synchronize navigation with the displayed conversation.",
   "a11y": "The button name matches the conversation title. The topic is shown beside it and is not part of the name. Markup: aria-current.",
-  "motion": "The highlight moves with layoutId. With prefers-reduced-motion the transition is removed and the action still runs.",
+  "motion": "The highlight moves with a transform and does not move layout. With prefers-reduced-motion the transition is removed and the action still runs.",
   "parts": [],
   "related": [
     "/agents/components/course-messenger.json"

@@ -556,7 +556,7 @@
       "name": "card-field",
       "title": "Card Field",
       "category": "Inputs",
-      "task": "Enter a test card number or mount a Stripe payment field.",
+      "task": "A test card number or a payment field.",
       "useCases": [
         "In a checkout prototype, a tester selects the built-in test card and resets it for the next run.",
         "In a live checkout, a customer fills in Stripe Elements over HTTPS. The app uses onCompleteChange to decide when to offer payment confirmation."

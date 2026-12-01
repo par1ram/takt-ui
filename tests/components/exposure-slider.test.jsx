@@ -31,3 +31,20 @@ test("an uncontrolled exposure clamps when max shrinks", () => {
   view.rerender(<ExposureSlider max={0.4} />);
   expect(screen.getByRole("slider").getAttribute("aria-valuetext")).toBe("+0.4 EV");
 });
+
+test("compare uses the visible label and the thumb moves by transform", () => {
+  const changed = mock();
+  const view = render(<ExposureSlider comparing={false} onCompareChange={changed} />);
+  const compare = screen.getByRole("button", { name: "Сравнить с оригиналом" });
+  expect(compare.textContent).toBe("Сравнить с оригиналом");
+  fireEvent.click(compare);
+  expect(changed.mock.calls).toEqual([[true]]);
+  expect(compare.getAttribute("aria-pressed")).toBe("false");
+  view.rerender(<ExposureSlider comparing onCompareChange={changed} />);
+  const after = screen.getByRole("button", { name: "До / После" });
+  expect(after.textContent).toBe("До / После");
+  expect(after.getAttribute("aria-pressed")).toBe("true");
+  const thumb = view.container.querySelector("i.w-1");
+  expect(thumb.style.left).toBe("");
+  expect(thumb.style.transform).toContain("translate3d");
+});

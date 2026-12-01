@@ -39,6 +39,11 @@
         "type": "number | undefined",
         "required": false,
         "default": "1400"
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
       }
     }
   ],

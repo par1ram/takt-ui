@@ -62,3 +62,34 @@ test("a controlled channel waits for the owner", () => {
     screen.getByRole("button", { name: "Майя Ли" }).getAttribute("aria-current"),
   ).toBeNull();
 });
+
+test("the highlight uses transform, and an empty list keeps focus", () => {
+  const channels = [
+    { id: "design", name: "дизайн", kind: "channel" },
+    { id: "maya", name: "Майя Ли", kind: "direct" },
+  ];
+  const view = render(<ChannelList channels={channels} />);
+  fireEvent.click(screen.getByRole("button", { name: "Майя Ли" }));
+  expect(
+    screen.getByRole("button", { name: "Майя Ли" }).getAttribute("aria-current"),
+  ).toBe("true");
+  const indicator = view.container.querySelector("[data-indicator]");
+  expect(indicator).toBeTruthy();
+  const style = indicator.getAttribute("style") ?? "";
+  expect(style).toContain("translate");
+  expect(style).not.toContain("layout");
+  view.rerender(
+    <ChannelList channels={[{ id: "design", name: "дизайн", kind: "channel" }]} />,
+  );
+  expect(
+    screen.getByRole("button", { name: "дизайн" }).getAttribute("aria-current"),
+  ).toBe("true");
+  const current = screen.getByRole("button", { name: "дизайн" });
+  current.focus();
+  view.rerender(<ChannelList channels={[]} workspace="Design Lab" />);
+  const status = screen.getByRole("status");
+  expect(status.textContent).toContain("Пространство курса");
+  expect(status.textContent).toContain("Design Lab");
+  expect(document.activeElement).toBe(status);
+  expect(screen.queryByRole("button")).toBeNull();
+});

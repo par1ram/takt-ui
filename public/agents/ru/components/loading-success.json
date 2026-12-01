@@ -20,6 +20,11 @@
         "type": "string | undefined",
         "required": false
       },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
+      },
       "onRun": {
         "type": "((signal: AbortSignal) => void | Promise<void>) | undefined",
         "required": false

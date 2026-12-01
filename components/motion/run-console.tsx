@@ -46,6 +46,8 @@ export function RunConsole({
   const [demo, setDemo] = useState<RunState>({ phase: "idle" });
   const current = state ?? demo;
   const busy = current.phase === "compile" || current.phase === "run";
+  const showStop = busy && (onStop !== undefined || state === undefined);
+  const showRun = !busy && state === undefined;
   useEffect(() => {
     if (state || (demo.phase !== "compile" && demo.phase !== "run")) return;
     const started = performance.now();
@@ -105,23 +107,18 @@ export function RunConsole({
           </pre>
         ) : null}
       </div>
-      {busy && (onStop || !state) ? (
+      {showStop || showRun ? (
         <button
           type="button"
           className={secondary}
-          onClick={onStop ?? (() => setDemo({ phase: "stopped" }))}
+          onClick={
+            showStop
+              ? (onStop ?? (() => setDemo({ phase: "stopped" })))
+              : () => setDemo({ phase: "compile" })
+          }
         >
-          <Square size={12} />
-          Остановить
-        </button>
-      ) : !state ? (
-        <button
-          type="button"
-          className={secondary}
-          onClick={() => setDemo({ phase: "compile" })}
-        >
-          <Play size={13} />
-          Повторить пример
+          {showStop ? <Square aria-hidden size={12} /> : <Play aria-hidden size={13} />}
+          {showStop ? "Остановить" : "Повторить пример"}
         </button>
       ) : null}
       {current.phase === "error" && onErrorLocation ? (

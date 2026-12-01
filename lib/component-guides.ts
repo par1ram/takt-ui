@@ -79,19 +79,19 @@ export default function TeamMessage() {
   "latency-chart": {
     behavior: "Передайте samples в хронологическом порядке. null означает отсутствие замера, а 0 отображается как измеренное значение.",
     a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed, role=\"status\".",
-    motion: "Подсветка едет через layoutId. При prefers-reduced-motion переход убирается, действие остаётся.",
+    motion: "Подсветка переезжает трансформацией и не двигает раскладку. При prefers-reduced-motion переход убирается, действие остаётся.",
     related: ["conversion-funnel", "cohort-retention"],
   },
   "conversion-funnel": {
     behavior: "Порядок stages задаёт последовательность воронки. Каждый count — число участников этапа.",
     a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed, aria-live.",
-    motion: "Подсветка едет через layoutId. При prefers-reduced-motion переход убирается, действие остаётся.",
+    motion: "Подсветка переезжает трансформацией и не двигает раскладку. При prefers-reduced-motion переход убирается, действие остаётся.",
     related: ["cohort-retention", "latency-chart"],
   },
   "cohort-retention": {
     behavior: "size задаёт размер когорты. В retained передайте число вернувшихся по каждому периоду. null обозначает будущий или неизмеренный период.",
     a11y: "С клавиатуры: ArrowLeft, ArrowRight, ArrowUp, ArrowDown, Home, End. В разметке: aria-pressed.",
-    motion: "Подсветка едет через layoutId. При prefers-reduced-motion переход убирается, действие остаётся.",
+    motion: "Подсветка переезжает трансформацией и не двигает раскладку. При prefers-reduced-motion переход убирается, действие остаётся.",
     related: ["conversion-funnel", "latency-chart"],
   },
   "invite-people": {
@@ -150,7 +150,7 @@ export default function TeamMessage() {
   "spring-dock": {
     behavior: "Для каждого пункта передайте label и компонент иконки Lucide. onChange возвращает индекс пункта. Собирайте список иконок в клиентском компоненте.",
     a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
-    motion: "Подсветка едет через layoutId. При prefers-reduced-motion переход убирается, действие остаётся.",
+    motion: "Подсветка переезжает трансформацией и не двигает раскладку. При prefers-reduced-motion переход убирается, действие остаётся.",
     related: ["rubber-dock"],
   },
   "file-drop": {
@@ -219,7 +219,7 @@ export default function TeamMessage() {
     motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "bell-button": {
-    behavior: "onChange передаёт новое логическое состояние подписки. Сохранение настройки между сессиями выполняет приложение.",
+    behavior: "value и defaultValue держат включённые оповещения. onChange передаёт новое логическое состояние подписки. Сохранение настройки между сессиями выполняет приложение.",
     a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
     motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["spring-switch"],
@@ -243,13 +243,13 @@ export default function TeamMessage() {
   "tab-pill": {
     behavior: "options и panels связаны по индексу. onChange получает индекс активной вкладки, начиная с нуля.",
     a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет.",
-    motion: "Подсветка едет через layoutId. При prefers-reduced-motion переход убирается, действие остаётся.",
+    motion: "Подсветка переезжает трансформацией и не двигает раскладку. При prefers-reduced-motion переход убирается, действие остаётся.",
     related: ["swipe-tabs", "segmented-control"],
   },
   "segmented-control": {
     behavior: "Передайте варианты в options. onChange сообщает индекс, по которому приложение может переключить набор данных или режим.",
     a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
-    motion: "Подсветка едет через layoutId. При prefers-reduced-motion переход убирается, действие остаётся.",
+    motion: "Подсветка переезжает трансформацией и не двигает раскладку. При prefers-reduced-motion переход убирается, действие остаётся.",
     related: ["swipe-tabs", "tab-pill"],
   },
   "rubber-dock": {
@@ -577,7 +577,7 @@ export default function TeamMessage() {
   "channel-list": {
     behavior: "Укажите стабильный id для каждого канала. Передайте value и обновляйте его через onSelect, чтобы связать навигацию с отображаемой перепиской.",
     a11y: "Имя кнопки совпадает с названием диалога. Тема показана рядом и не входит в имя. В разметке: aria-current.",
-    motion: "Подсветка едет через layoutId. При prefers-reduced-motion переход убирается, действие остаётся.",
+    motion: "Подсветка переезжает трансформацией и не двигает раскладку. При prefers-reduced-motion переход убирается, действие остаётся.",
     related: ["course-messenger"],
   },
   "message-reactions": {
@@ -606,7 +606,7 @@ export default function Reactions() {
   "issue-board": {
     behavior: "Передайте defaultIssues для локальной доски. Для синхронизации с таблицей передайте обеим один массив issues и один onIssuesChange. У каждой задачи должен быть стабильный id.",
     a11y: "С клавиатуры: Escape. В разметке: aria-pressed, aria-expanded.",
-    motion: "Подсветка едет через layoutId. При prefers-reduced-motion переход убирается, действие остаётся.",
+    motion: "Подсветка переезжает трансформацией и не двигает раскладку. При prefers-reduced-motion переход убирается, действие остаётся.",
     related: ["issue-table", "cycle-planner"],
   },
   "issue-table": {

@@ -40,6 +40,11 @@
         "required": false,
         "default": "\"Open lesson\""
       },
+      "returnLabel": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Go back\""
+      },
       "open": {
         "type": "boolean | undefined",
         "required": false

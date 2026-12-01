@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "tool-approval",
   "title": "Tool Approval",
-  "description": "Разрешите или отклоните действие",
+  "description": "Запрос разрешения на действие с успехом, отказом и ошибкой.",
   "dependencies": [
     "lucide-react"
   ],

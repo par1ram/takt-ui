@@ -5,8 +5,21 @@ import {
   secondary as surfaceSecondary,
 } from "@/lib/takt-surface";
 
-import { useState, useEffect } from "react";
-import { useReducedMotion } from "motion/react";
+import { useEffect, useState } from "react";
+
+function prefersReducedMotion() {
+  return (
+    typeof matchMedia === "function" &&
+    matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
+function replyAction(total: number, count: number, running: boolean) {
+  if (total === 0 || (count === 0 && !running)) return "Показать ответ";
+  if (running && count < total) return "Приостановить";
+  if (count >= total) return "Повторить";
+  return "Продолжить";
+}
 
 export function StreamingReply({
   className,
@@ -25,10 +38,9 @@ export function StreamingReply({
   }
   const words = text.trim() ? text.trim().split(/\s+/) : [];
   const count = Math.min(revealed, words.length);
-  const reduced = useReducedMotion();
   useEffect(() => {
     if (!running || count >= words.length) return;
-    const id = setTimeout(() => setCount((i) => i + 1), 85);
+    const id = setTimeout(() => setCount((current) => current + 1), 85);
     return () => clearTimeout(id);
   }, [running, count, words.length]);
   return (
@@ -47,12 +59,12 @@ export function StreamingReply({
               </span>
             ))
           : "Предпросмотр ответа"}
-        {running && count < words.length && (
+        {running && count < words.length ? (
           <i
             aria-hidden
             className="inline-block size-1.5 rounded-full bg-primary motion-safe:animate-pulse"
           />
-        )}
+        ) : null}
       </p>
       <progress
         aria-label="Готовность ответа"
@@ -63,24 +75,22 @@ export function StreamingReply({
       <button
         type="button"
         className={surfaceSecondary}
-        disabled={!words.length}
         onClick={() => {
+          if (!words.length) return;
           if (running && count < words.length) {
             setRunning(false);
             return;
           }
-          if (count === words.length) setCount(0);
-          if (reduced) setCount(words.length);
+          if (prefersReducedMotion()) {
+            setCount(words.length);
+            setRunning(true);
+            return;
+          }
+          if (count >= words.length) setCount(0);
           setRunning(true);
         }}
       >
-        {running && count < words.length
-          ? "Приостановить"
-          : count === words.length
-            ? "Повторить"
-            : count
-              ? "Продолжить"
-              : "Показать ответ"}
+        {replyAction(words.length, count, running)}
       </button>
     </div>
   );

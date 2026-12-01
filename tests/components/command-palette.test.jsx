@@ -25,7 +25,7 @@ test("palette exposes a listbox, keeps duplicate labels, and scrolls the active 
     );
     fireEvent.click(screen.getByRole("button", { name: /Палитра команд/ }));
     const dialog = screen.getByRole("dialog", { name: "Палитра команд" });
-    const input = screen.getByRole("combobox", { name: "Поиск команд" });
+    const input = screen.getByRole("combobox", { name: "Найти команду" });
     const options = screen.getAllByRole("option");
     expect(options).toHaveLength(3);
     expect(new Set(options.map((option) => option.id)).size).toBe(3);
@@ -54,4 +54,39 @@ test("an empty palette query is announced without an active option", () => {
   expect(screen.getByText("Ничего не найдено")).toBeTruthy();
   expect(screen.queryByRole("option")).toBeNull();
   expect(input.getAttribute("aria-activedescendant")).toBeNull();
+  expect(screen.getByRole("listbox", { name: "Палитра команд" })).toBeTruthy();
+});
+
+test("a controlled command stays selected until value changes and a new list clears the query", () => {
+  const execute = mock();
+  const view = render(
+    <CommandPalette
+      commands={[
+        { id: "print", label: "Печать" },
+        { id: "find", label: "Найти файл" },
+      ]}
+      value="print"
+      onExecute={execute}
+    />,
+  );
+  fireEvent.click(screen.getByRole("button", { name: /Печать/ }));
+  const input = screen.getByRole("combobox", { name: "Найти команду" });
+  fireEvent.change(input, { target: { value: "найти" } });
+  fireEvent.keyDown(input, { key: "Enter" });
+  expect(execute.mock.calls).toEqual([["Найти файл"]]);
+  expect(screen.getByRole("button", { name: /Печать/ })).toBeTruthy();
+  view.rerender(
+    <CommandPalette
+      commands={[{ id: "settings", label: "Настройки" }]}
+      onExecute={execute}
+    />,
+  );
+  fireEvent.click(screen.getByRole("button", { name: /Палитра команд/ }));
+  const next = screen.getByRole("combobox", { name: "Найти команду" });
+  expect(next.value).toBe("");
+  expect(screen.getByRole("option").textContent).toContain("Настройки");
+  fireEvent.change(next, { target: { value: "" } });
+  view.rerender(<CommandPalette commands={[]} onExecute={execute} />);
+  expect(screen.getByRole("combobox", { name: "Найти команду" })).toBeTruthy();
+  expect(screen.getByText("Ничего не найдено")).toBeTruthy();
 });

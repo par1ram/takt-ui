@@ -1,6 +1,6 @@
 import "@happy-dom/global-registrator/register";
-import { afterEach, expect, test } from "bun:test";
-const { cleanup, fireEvent, render, screen } = await import(
+import { afterEach, expect, mock, test } from "bun:test";
+const { act, cleanup, fireEvent, render, screen } = await import(
   "@testing-library/react/pure"
 );
 import { CartButton } from "../../components/motion/cart-button";
@@ -41,4 +41,54 @@ test("the default cover stays a safe image and a hostile url is dropped", () => 
     <CartButton cover="/photos/orbit.jpg" title="Постер Orbit" />,
   );
   expect(coverOf(relative).style.backgroundImage).toContain("/photos/orbit.jpg");
+});
+
+test("quantity waits for the owner and for add to resolve", async () => {
+  const changed = mock();
+  let resolve = () => {};
+  const added = mock(
+    () =>
+      new Promise((done) => {
+        resolve = done;
+      }),
+  );
+  const view = render(
+    <CartButton
+      value={0}
+      title="Постер"
+      price={10}
+      locale="en-US"
+      currency="USD"
+      onQuantityChange={changed}
+      onAdd={added}
+    />,
+  );
+  fireEvent.click(screen.getByRole("button", { name: "В корзину" }));
+  expect(screen.getByRole("button", { name: "В корзину" })).toBeTruthy();
+  expect(changed).not.toHaveBeenCalled();
+  await act(async () => {
+    resolve();
+  });
+  expect(changed.mock.calls).toEqual([[1]]);
+  expect(screen.getByRole("button", { name: "В корзину" })).toBeTruthy();
+  view.rerender(
+    <CartButton
+      value={1}
+      title="Постер"
+      price={10}
+      locale="en-US"
+      currency="USD"
+      onQuantityChange={changed}
+      onAdd={added}
+    />,
+  );
+  expect(screen.getByRole("button", { name: "Убрать один" })).toBeTruthy();
+  const rejected = mock(() => Promise.reject(new Error("no")));
+  view.rerender(
+    <CartButton title="Постер" price={10} onAdd={rejected} />,
+  );
+  await act(async () => {
+    fireEvent.click(screen.getByRole("button", { name: "В корзину" }));
+  });
+  expect(screen.queryByRole("button", { name: "Убрать один" })).toBeNull();
 });

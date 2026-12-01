@@ -23,8 +23,41 @@ test("a local reaction toggles itself and an empty list says so", () => {
   fireEvent.click(applause);
   const next = screen.getByRole("button", { name: "Аплодисменты, 4" });
   expect(next.getAttribute("aria-pressed")).toBe("true");
+  expect(next.textContent).toContain("Аплодисменты, 4");
   rerender(<MessageReactions reactions={[]} />);
-  expect(screen.getByRole("status").textContent).toBe("Реакций нет");
+  const status = screen.getByRole("status");
+  expect(status.textContent).toBe("Реакций нет");
+  expect(status.tabIndex).toBe(0);
+});
+
+test("removing the last reaction keeps focus", () => {
+  let reactions = [
+    { emoji: "👏", label: "Аплодисменты", count: 1, mine: true },
+    { emoji: "❤️", label: "Нравится", count: 0, mine: false },
+  ];
+  const view = render(
+    <MessageReactions
+      reactions={reactions}
+      onToggle={(emoji) => {
+        reactions = toggleReaction(reactions, emoji);
+      }}
+    />,
+  );
+  const applause = screen.getByRole("button", { name: "Аплодисменты, 1" });
+  applause.focus();
+  fireEvent.click(applause);
+  view.rerender(
+    <MessageReactions
+      reactions={reactions}
+      onToggle={(emoji) => {
+        reactions = toggleReaction(reactions, emoji);
+      }}
+    />,
+  );
+  expect(screen.queryByRole("button", { name: "Аплодисменты, 1" })).toBeNull();
+  expect(document.activeElement).toBe(
+    screen.getByRole("button", { name: "Добавить реакцию" }),
+  );
 });
 
 test("a controlled list reports the emoji and keeps the count the parent passed", () => {

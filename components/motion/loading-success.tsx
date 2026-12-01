@@ -44,9 +44,11 @@ function statusLabel(status: Status) {
 
 export function LoadingSuccess({
   className,
+  disabled = false,
   onRun,
 }: {
   className?: string;
+  disabled?: boolean;
   onRun?: (signal: AbortSignal) => void | Promise<void>;
 }) {
   const [status, setStatus] = useState<Status>("idle");
@@ -59,6 +61,7 @@ export function LoadingSuccess({
     [],
   );
   async function run() {
+    if (disabled) return;
     active.current?.abort();
     const controller = new AbortController();
     active.current = controller;
@@ -81,31 +84,26 @@ export function LoadingSuccess({
       type="button"
       className={cn(
         surfaceAction +
-          " w-36 overflow-hidden whitespace-nowrap motion-safe:transition-[background-color,transform] motion-safe:duration-300 " +
+          " min-w-36 motion-safe:transition-[background-color,transform] motion-safe:duration-300 " +
           (status === "ok" ? "bg-emerald-700! text-white!" : ""),
         className,
       )}
       aria-busy={status === "busy"}
-      disabled={status === "busy"}
+      disabled={disabled || status === "busy"}
       onClick={() => {
         void run();
       }}
     >
       {status === "busy" ? (
         <span className="motion-safe:animate-spin">
-          <LoaderCircle size={16} />
+          <LoaderCircle aria-hidden size={16} />
         </span>
       ) : status === "ok" ? (
-        <Check size={16} />
+        <Check aria-hidden size={16} />
       ) : (
-        <Play size={16} />
+        <Play aria-hidden size={16} />
       )}
-      <span
-        aria-live="polite"
-        className={status === "busy" ? "sr-only" : undefined}
-      >
-        {statusLabel(status)}
-      </span>
+      <span aria-live="polite">{statusLabel(status)}</span>
     </button>
   );
 }

@@ -37,8 +37,8 @@ export function LetterLimit({
   const composing = useRef(false);
   const countId = useId();
   const max = Number.isFinite(limit) ? Math.max(0, Math.floor(limit)) : 80;
-  const source = composingValue ?? (value !== undefined ? value : stored);
-  const text = composingValue === null ? clip(source, max) : composingValue;
+  const committed = value ?? stored;
+  const text = composingValue === null ? clip(committed, max) : composingValue;
   const size = characters(text).length;
   const left = Math.max(0, max - size);
   function commit(raw: string) {
@@ -107,6 +107,7 @@ export function LetterLimit({
         </span>
         <small
           id={countId}
+          role="status"
           className={
             "ml-auto font-mono text-[10px] tabular-nums " +
             (left < 10 ? "font-semibold" : "text-muted-foreground")

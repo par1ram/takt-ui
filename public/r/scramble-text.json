@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "scramble-text",
   "title": "Scramble Text",
-  "description": "Reveal the scrambled text",
+  "description": "A line that stays scrambled until it is revealed.",
   "files": [
     {
       "path": "components/motion/scramble-text.tsx",

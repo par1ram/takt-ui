@@ -49,10 +49,23 @@
         "type": "string | undefined",
         "required": false,
         "default": "\"10:05\""
+      },
+      "open": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "defaultOpen": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
+      },
+      "onOpenChange": {
+        "type": "((open: boolean) => void) | undefined",
+        "required": false
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "ru",
   "task": "Посадочный талон с маршрутом, номером выхода и раскрывающимся штрихкодом.",
   "page": "/ru/components/boarding-pass",

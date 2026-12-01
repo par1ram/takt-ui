@@ -31,7 +31,7 @@
         "required": false
       },
       "onSelect": {
-        "type": "((id: string) => void) | undefined",
+        "type": "((id: string) => void | Promise<void>) | undefined",
         "required": false
       },
       "workspace": {
@@ -51,7 +51,7 @@
   },
   "behavior": "Укажите стабильный id для каждого канала. Передайте value и обновляйте его через onSelect, чтобы связать навигацию с отображаемой перепиской.",
   "a11y": "Имя кнопки совпадает с названием диалога. Тема показана рядом и не входит в имя. В разметке: aria-current.",
-  "motion": "Подсветка едет через layoutId. При prefers-reduced-motion переход убирается, действие остаётся.",
+  "motion": "Подсветка переезжает трансформацией и не двигает раскладку. При prefers-reduced-motion переход убирается, действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/course-messenger.json"

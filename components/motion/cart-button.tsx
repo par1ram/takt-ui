@@ -2,12 +2,13 @@
 // Copyright (c) 2025 kokonutUI. Licensed under the MIT License.
 // Full license text: https://github.com/par1ram/takt-ui/blob/main/THIRD_PARTY_NOTICES.md
 "use client";
-import { useActionFocus } from "@/lib/takt-focus";
-import { cn } from "@/lib/utils";
+
 import { useState } from "react";
 import { ShoppingBag, Minus, Plus } from "lucide-react";
+import { useActionFocus } from "@/lib/takt-focus";
 import { orbitCover } from "@/lib/takt-art-orbit";
 import { panel, action } from "@/lib/takt-surface";
+import { cn } from "@/lib/utils";
 
 const moneyFormats = new Map<string, Intl.NumberFormat>();
 
@@ -40,11 +41,11 @@ function formatMoney(amount: number, locale: string, currency: string): string {
   }
 }
 
-function isSafeDataImage(value: string): boolean {
+function isSafeDataImage(image: string): boolean {
   const marker = ";base64,";
-  const splitAt = value.toLowerCase().indexOf(marker);
+  const splitAt = image.toLowerCase().indexOf(marker);
   if (splitAt < 0) return false;
-  const header = value.slice(0, splitAt).toLowerCase();
+  const header = image.slice(0, splitAt).toLowerCase();
   switch (header) {
     case "data:image/avif":
     case "data:image/gif":
@@ -56,12 +57,12 @@ function isSafeDataImage(value: string): boolean {
     default:
       return false;
   }
-  const payload = value.slice(splitAt + marker.length);
+  const payload = image.slice(splitAt + marker.length);
   return payload.length > 0 && !/[^a-z0-9+/=]/i.test(payload);
 }
 
-function safeCoverUrl(value: string): string | undefined {
-  const trimmed = value.trim();
+function safeCoverUrl(image: string): string | undefined {
+  const trimmed = image.trim();
   if (!trimmed || /[()"\\\s]/.test(trimmed)) return undefined;
   if (trimmed.startsWith("data:")) {
     return isSafeDataImage(trimmed) ? 'url("' + trimmed + '")' : undefined;
@@ -80,6 +81,16 @@ function safeCoverUrl(value: string): string | undefined {
   }
 }
 
+function normalizeQuantity(amount: number): number {
+  if (!Number.isFinite(amount)) return 0;
+  return Math.max(0, Math.trunc(amount));
+}
+
+function isPromise(value: unknown): value is Promise<unknown> {
+  if (typeof value !== "object" || value === null || !("then" in value)) return false;
+  return typeof value.then === "function";
+}
+
 export function CartButton({
   className,
   onAdd,
@@ -89,26 +100,50 @@ export function CartButton({
   cover = orbitCover,
   currency = "RUB",
   locale = "ru-RU",
+  value: valueProp,
+  defaultValue = 0,
 }: {
   className?: string;
-  onAdd?: () => void;
+  onAdd?: () => void | Promise<void>;
   onQuantityChange?: (n: number) => void;
   title?: string;
   price?: number;
   cover?: string;
   currency?: string;
   locale?: string;
+  value?: number;
+  defaultValue?: number;
 }) {
   const { root, focusAfterRender } = useActionFocus<HTMLDivElement>();
-  const [quantity, setQuantity] = useState(0);
+  const [internal, setInternal] = useState(() => normalizeQuantity(defaultValue));
+  const [pending, setPending] = useState(false);
+  const quantity = normalizeQuantity(valueProp ?? internal);
   const image = safeCoverUrl(cover);
   const unit = formatMoney(price, locale, currency);
-  function change(delta: number) {
-    const n = Math.max(0, quantity + delta);
-    if (!quantity || !n) focusAfterRender(n ? "[data-increase]" : "[data-add]");
-    setQuantity(n);
-    if (delta > 0) onAdd?.();
-    onQuantityChange?.(n);
+  async function change(delta: number) {
+    if (pending) return;
+    const next = normalizeQuantity(quantity + delta);
+    if (delta > 0) {
+      let result: void | Promise<unknown>;
+      try {
+        result = onAdd?.();
+      } catch {
+        return;
+      }
+      if (isPromise(result)) {
+        setPending(true);
+        try {
+          await result;
+        } catch {
+          return;
+        } finally {
+          setPending(false);
+        }
+      }
+    }
+    if (!quantity || !next) focusAfterRender(next ? "[data-increase]" : "[data-add]");
+    if (valueProp === undefined) setInternal(next);
+    onQuantityChange?.(next);
   }
   return (
     <div ref={root} className={cn(panel + " w-60", className)}>
@@ -128,8 +163,11 @@ export function CartButton({
           <button
             type="button"
             data-add
+            aria-disabled={pending ? true : undefined}
             className={action + " w-full"}
-            onClick={() => change(1)}
+            onClick={() => {
+              void change(1);
+            }}
           >
             <ShoppingBag size={15} />В корзину
           </button>
@@ -139,8 +177,11 @@ export function CartButton({
               <button
                 type="button"
                 aria-label="Убрать один"
+                aria-disabled={pending ? true : undefined}
                 className="grid size-8 place-items-center"
-                onClick={() => change(-1)}
+                onClick={() => {
+                  void change(-1);
+                }}
               >
                 <Minus size={14} />
               </button>
@@ -149,8 +190,11 @@ export function CartButton({
                 type="button"
                 data-increase
                 aria-label="Добавить один"
+                aria-disabled={pending ? true : undefined}
                 className="grid size-8 place-items-center"
-                onClick={() => change(1)}
+                onClick={() => {
+                  void change(1);
+                }}
               >
                 <Plus size={14} />
               </button>

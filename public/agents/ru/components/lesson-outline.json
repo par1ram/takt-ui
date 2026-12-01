@@ -30,6 +30,15 @@
         "type": "string | undefined",
         "required": false
       },
+      "defaultCurrentId": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"\""
+      },
+      "onCurrentChange": {
+        "type": "((id: string) => void) | undefined",
+        "required": false
+      },
       "onResume": {
         "type": "((id: string) => void) | undefined",
         "required": false

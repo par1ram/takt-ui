@@ -53,7 +53,7 @@
   "models": {},
   "behavior": "options and panels are paired by index. onChange receives the zero-based active tab index.",
   "a11y": "The button answers Enter and Space. The source adds no arrow keys.",
-  "motion": "The highlight moves with layoutId. With prefers-reduced-motion the transition is removed and the action still runs.",
+  "motion": "The highlight moves with a transform and does not move layout. With prefers-reduced-motion the transition is removed and the action still runs.",
   "parts": [],
   "related": [
     "/agents/components/swipe-tabs.json",

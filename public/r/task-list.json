@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "task-list",
   "title": "Task List",
-  "description": "Work through the task queue",
+  "description": "A task queue with several checks and a count.",
   "dependencies": [
     "lucide-react"
   ],

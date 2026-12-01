@@ -7,6 +7,8 @@ import {
   Component,
   lazy,
   Suspense,
+  useEffect,
+  useRef,
   useState,
   useSyncExternalStore,
   type ReactNode,
@@ -25,15 +27,30 @@ const securePage = () =>
 const serverSnapshot = () => null;
 const testCard = "4242424242424242";
 type Props = { className?: string } & (
-  | { mode?: "demo"; onChange?: (testDigits: string) => void }
+  | {
+      mode?: "demo";
+      value?: string;
+      defaultValue?: string;
+      onChange?: (testDigits: string) => void | Promise<void>;
+    }
   | { mode: "payment"; onCompleteChange?: (complete: boolean) => void }
 );
 
+function isPromise(value: unknown): value is Promise<unknown> {
+  if (typeof value !== "object" || value === null || !("then" in value)) return false;
+  return typeof value.then === "function";
+}
+
 function PaymentAlert({ onRetry }: { onRetry: () => void }) {
+  const retry = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    retry.current?.focus();
+  }, []);
   return (
     <div role="alert" className="grid gap-2 text-sm">
       Не удалось загрузить платёжную форму.
       <button
+        ref={retry}
         type="button"
         className="justify-self-start rounded-md border px-3 py-1"
         onClick={onRetry}
@@ -119,13 +136,39 @@ function HostedField({
 }
 
 export function CardField(props: Props) {
-  const [selected, setSelected] = useState(false);
   const payment = props.mode === "payment";
+  const valueProp = props.mode === "payment" ? undefined : props.value;
+  const [internal, setInternal] = useState(() =>
+    props.mode === "payment" ? "" : (props.defaultValue ?? ""),
+  );
+  const [pending, setPending] = useState(false);
+  const value = valueProp ?? internal;
+  const selected = value === testCard;
+  async function commit(next: string) {
+    if (props.mode === "payment" || pending) return;
+    let result: void | Promise<unknown>;
+    try {
+      result = props.onChange?.(next);
+    } catch {
+      return;
+    }
+    if (isPromise(result)) {
+      setPending(true);
+      try {
+        await result;
+      } catch {
+        return;
+      } finally {
+        setPending(false);
+      }
+    }
+    if (props.value === undefined) setInternal(next);
+  }
   return (
     <section
       className={cn(
         "grid w-full max-w-[290px] gap-4 rounded-2xl border bg-card p-4 text-card-foreground shadow-sm",
-        payment && "max-w-md",
+        payment ? "max-w-md" : undefined,
         props.className,
       )}
     >
@@ -145,7 +188,7 @@ export function CardField(props: Props) {
           )}
         </span>
       </div>
-      {payment ? (
+      {props.mode === "payment" ? (
         <HostedField onCompleteChange={props.onCompleteChange} />
       ) : (
         <>
@@ -157,17 +200,16 @@ export function CardField(props: Props) {
               aria-live="polite"
               className="font-mono text-base tracking-[.07em] tabular-nums"
             >
-              <span aria-hidden>•••• •••• •••• </span>
+              <span>•••• •••• •••• </span>
               {selected ? "4242" : "••••"}
             </output>
           </div>
           <button
             type="button"
             aria-pressed={selected}
+            aria-disabled={pending ? true : undefined}
             onClick={() => {
-              const next = !selected;
-              setSelected(next);
-              props.onChange?.(next ? testCard : "");
+              void commit(selected ? "" : testCard);
             }}
             className="flex min-h-9 items-center justify-center gap-2 rounded-lg bg-primary px-3 text-xs font-semibold text-primary-foreground"
           >

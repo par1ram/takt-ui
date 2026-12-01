@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 
 import {
   useId,
+  useLayoutEffect,
   useRef,
   useState,
   type CSSProperties,
@@ -51,7 +52,7 @@ export function SwipeTabs({
   className,
   items = defaults,
   defaultValue,
-  value,
+  value: valueProp,
   onChange,
   label = "Разделы проекта",
 }: {
@@ -62,23 +63,33 @@ export function SwipeTabs({
   onChange?: (id: string) => void;
   label?: string;
 }) {
-  const [selected, setSelected] = useState(defaultValue ?? items[0]?.id);
-  const activeId = value ?? selected;
-  const index = items.findIndex((item) => item.id === activeId);
-  const id = useId();
+  const itemsKey = items.map((item) => item.id).join("\0");
+  const fallback = items.find((item) => item.id === defaultValue)?.id ?? items[0]?.id ?? "";
+  const [seen, setSeen] = useState(itemsKey);
+  const [selected, setSelected] = useState(fallback);
+  const stored = seen === itemsKey ? selected : fallback;
+  if (seen !== itemsKey) {
+    setSeen(itemsKey);
+    setSelected(fallback);
+  }
+  const value = valueProp ?? stored;
+  const index = items.findIndex((item) => item.id === value);
+  const id = useId().replace(/:/g, "");
   const root = useRef<HTMLDivElement>(null);
+  const held = useRef(false);
+  useLayoutEffect(() => {
+    if (!items.length && held.current) root.current?.focus();
+  }, [items.length]);
   const drag = useRef<{
     pointer: number;
     start: number;
     width: number;
     started: number;
   } | null>(null);
-  if (!items.length) return null;
-
   function activate(next: number, focus = false) {
     if (!items[next]) return;
     if (next !== index) {
-      if (value === undefined) setSelected(items[next].id);
+      if (valueProp === undefined) setSelected(items[next].id);
       onChange?.(items[next].id);
     }
     if (focus) document.getElementById(id + "-tab-" + next)?.focus();
@@ -93,12 +104,27 @@ export function SwipeTabs({
   return (
     <div
       ref={root}
+      onFocus={() => {
+        held.current = true;
+      }}
+      onBlur={(event) => {
+        const next = event.relatedTarget;
+        if (next instanceof Node && !event.currentTarget.contains(next)) held.current = false;
+      }}
+      tabIndex={items.length ? undefined : 0}
+      role={items.length ? undefined : "status"}
       className={cn(
-        "group/swipe w-68 max-w-full rounded-2xl border border-foreground/10 bg-card p-2 text-card-foreground shadow-sm",
+        items.length
+          ? "group/swipe w-68 max-w-full rounded-2xl border border-foreground/10 bg-card p-2 text-card-foreground shadow-sm"
+          : "w-68 max-w-full rounded-2xl border border-foreground/10 bg-card p-4 text-sm text-muted-foreground",
         className,
       )}
-      style={{ "--swipe-index": Math.max(index, 0) } as CSSProperties}
+      style={items.length ? ({ "--swipe-index": Math.max(index, 0) } as CSSProperties) : undefined}
     >
+      {items.length === 0 ? (
+        "Вариантов нет"
+      ) : (
+      <>
       <div
         role="tablist"
         aria-label={label}
@@ -227,6 +253,8 @@ export function SwipeTabs({
           ))}
         </div>
       </div>
+      </>
+      )}
     </div>
   );
 }

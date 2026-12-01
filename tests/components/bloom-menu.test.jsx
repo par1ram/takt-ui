@@ -1,6 +1,6 @@
 import "@happy-dom/global-registrator/register";
 import { afterEach, expect, mock, test } from "bun:test";
-const { cleanup, fireEvent, render, screen } = await import(
+const { act, cleanup, fireEvent, render, screen } = await import(
   "@testing-library/react/pure"
 );
 import { BloomMenu } from "../../components/motion/bloom-menu";
@@ -58,4 +58,40 @@ test("arrows, home and end move focus between the trigger and actions", () => {
   expect(selected.mock.calls).toEqual([["Звук"]]);
   expect(trigger.getAttribute("aria-expanded")).toBe("false");
   expect(document.activeElement).toBe(trigger);
+});
+
+test("a controlled menu waits to open and an empty menu keeps the trigger", () => {
+  silenceAnimations();
+  const changed = mock();
+  const view = render(<BloomMenu open={false} onOpenChange={changed} />);
+  const trigger = screen.getByRole("button", { name: "Действия" });
+  fireEvent.click(trigger);
+  expect(changed.mock.calls).toEqual([[true]]);
+  expect(trigger.getAttribute("aria-expanded")).toBe("false");
+  expect(screen.queryByRole("button", { name: "Фото" })).toBeNull();
+  view.rerender(<BloomMenu open onOpenChange={changed} />);
+  expect(trigger.getAttribute("aria-expanded")).toBe("true");
+  expect(screen.getByRole("button", { name: "Фото" })).toBeTruthy();
+  view.unmount();
+  render(<BloomMenu actions={[]} />);
+  const empty = screen.getByRole("button", { name: "Действия" });
+  expect(document.querySelector("[aria-live]")?.textContent).toBe("Действия");
+  empty.focus();
+  fireEvent.keyDown(empty, { key: "ArrowDown" });
+  expect(empty.getAttribute("aria-expanded")).toBe("true");
+  expect(document.activeElement).toBe(empty);
+  expect(screen.queryByRole("button", { name: "Фото" })).toBeNull();
+});
+
+test("a rejected action does not close the menu", async () => {
+  silenceAnimations();
+  const selected = mock(() => Promise.reject(new Error("no")));
+  render(<BloomMenu onSelect={selected} />);
+  const trigger = screen.getByRole("button", { name: "Действия" });
+  fireEvent.click(trigger);
+  await act(async () => {
+    fireEvent.click(screen.getByRole("button", { name: "Звук" }));
+  });
+  expect(selected).toHaveBeenCalledTimes(1);
+  expect(trigger.getAttribute("aria-expanded")).toBe("true");
 });

@@ -5,6 +5,7 @@
 import { cn } from "@/lib/utils";
 import {
   useEffect,
+  useId,
   useLayoutEffect,
   useRef,
   useState,
@@ -24,6 +25,7 @@ function clamp(value: number) {
 }
 
 function snap(value: number) {
+  if (!Number.isFinite(value)) return MIN;
   return clamp(Math.round(value));
 }
 
@@ -44,16 +46,20 @@ export function DetentDial({
   label = "Уровень",
   value,
   defaultValue = RESET,
+  disabled = false,
   onChange,
 }: {
   className?: string;
   label?: string;
   value?: number;
   defaultValue?: number;
+  disabled?: boolean;
   onChange?: (value: number) => void;
 }) {
   const [uncontrolled, setUncontrolled] = useState(() => snap(defaultValue));
   const level = snap(value ?? uncontrolled);
+  const valueId = useId();
+  const labelId = useId();
   const announced = useRef(level);
   const arrow = useRef<HTMLSpanElement>(null);
   const grip = useRef<{ id: number; angle: number; notch: number } | null>(
@@ -123,7 +129,10 @@ export function DetentDial({
             />
           </i>
         ))}
-        <span className="relative grid size-[76px] place-items-center rounded-full border border-neutral-500 bg-[linear-gradient(145deg,#575a60,#272a2f_60%,#1c1d21)] font-mono text-2xl text-white shadow-[inset_0_1px_2px_#ffffff50,0_3px_5px_#0004,0_7px_11px_-5px_#0006]">
+        <span
+          id={valueId}
+          className="relative grid size-[76px] place-items-center rounded-full border border-neutral-500 bg-[linear-gradient(145deg,#575a60,#272a2f_60%,#1c1d21)] font-mono text-2xl text-white shadow-[inset_0_1px_2px_#ffffff50,0_3px_5px_#0004,0_7px_11px_-5px_#0006]"
+        >
           {level}
           <span
             ref={arrow}
@@ -135,17 +144,20 @@ export function DetentDial({
           </span>
         </span>
       </span>
-      <span className="text-xs font-medium text-muted-foreground">{label}</span>
+      <span id={labelId} className="text-xs font-medium text-muted-foreground">
+        {label}
+      </span>
       <input
         type="range"
-        aria-label={label}
+        aria-labelledby={valueId + " " + labelId}
+        disabled={disabled}
         min={MIN}
         max={MAX}
         step={1}
         value={level}
-        className="absolute top-0 left-1/2 size-[116px] -translate-x-1/2 touch-none cursor-grab opacity-0 active:cursor-grabbing"
+        className="absolute top-0 left-1/2 size-[116px] -translate-x-1/2 touch-none cursor-grab opacity-0 active:cursor-grabbing disabled:cursor-default"
         onPointerDown={(event) => {
-          if (!event.isPrimary || event.button !== 0) return;
+          if (disabled || !event.isPrimary || event.button !== 0) return;
           event.preventDefault();
           event.currentTarget.focus();
           const angle = pointerAngle(event);
@@ -179,11 +191,12 @@ export function DetentDial({
         onPointerCancel={release}
         onLostPointerCapture={release}
         onDoubleClick={() => {
+          if (disabled) return;
           grip.current = null;
           commit(defaultValue);
         }}
         onChange={(event) => {
-          if (grip.current) return;
+          if (disabled || grip.current) return;
           commit(Number(event.target.value));
         }}
       />

@@ -28,6 +28,8 @@ export function ExposureSlider({
   max = 2,
   defaultValue = 0,
   value,
+  comparing,
+  onCompareChange,
 }: {
   className?: string;
   onChange?: (ev: number) => void;
@@ -36,13 +38,16 @@ export function ExposureSlider({
   max?: number;
   defaultValue?: number;
   value?: number;
+  comparing?: boolean;
+  onCompareChange?: (comparing: boolean) => void;
 }) {
   const lo = Math.min(min, max);
   const hi = Math.max(min, max);
   const [ev, setEv] = useState(() =>
     clampNumber(defaultValue, Math.min(min, max), Math.max(min, max)),
   );
-  const [compare, setCompare] = useState(false);
+  const [compareInternal, setCompareInternal] = useState(false);
+  const compare = comparing ?? compareInternal;
   const [bounds, setBounds] = useState({ lo, hi });
   const shown = clampNumber(value ?? ev, lo, hi);
   if (bounds.lo !== lo || bounds.hi !== hi) {
@@ -81,12 +86,15 @@ export function ExposureSlider({
         {compareLayer(compare, image)}
         <button
           type="button"
-          aria-label="Сравнить с оригиналом"
           aria-pressed={compare}
-          onClick={() => setCompare((current) => !current)}
-          className="absolute bottom-2 left-2 rounded-full bg-black/75 px-2.5 py-1.5 text-[11px] text-white"
+          onClick={() => {
+            const next = !compare;
+            if (comparing === undefined) setCompareInternal(next);
+            onCompareChange?.(next);
+          }}
+          className="absolute bottom-2 left-2 max-w-[calc(100%-1rem)] whitespace-nowrap rounded-full bg-black/75 px-2.5 py-1.5 text-[11px] text-white"
         >
-          {compare ? "До / После" : "Сравнить"}
+          {compare ? "До / После" : "Сравнить с оригиналом"}
         </button>
         <output className="absolute top-2 right-2 rounded-full bg-black/65 px-2 py-0.5 font-mono text-[10px] tabular-nums">
           {caption}
@@ -114,10 +122,14 @@ export function ExposureSlider({
                 "repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 5%)",
             }}
           />
-          <span className="absolute inset-x-1 top-1">
+          <span className="absolute inset-x-1 top-1 h-5 [container-type:inline-size]">
             <i
-              className="absolute h-5 w-1 -translate-x-1/2 rounded-full bg-white shadow-md"
-              style={{ left: thumb + "%" }}
+              aria-hidden
+              className="absolute start-0 top-0 h-5 w-1 rounded-full bg-white shadow-md"
+              style={{
+                transform:
+                  "translate3d(calc(" + thumb + " * 1cqi - 50%), 0, 0)",
+              }}
             />
           </span>
           <input

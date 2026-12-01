@@ -74,6 +74,15 @@
             "type": "Notice[] | undefined",
             "required": false,
             "default": "[\n  {\n    title: \"Mira\",\n    body: \"Left a comment\",\n    time: \"now\",\n    icon: <MessageCircle size={16} />,\n  },\n  {\n    title: \"Calendar\",\n    body: \"Design review\",\n    time: \"5 min\",\n    icon: <CalendarDays size={16} />,\n  },\n]"
+          },
+          "active": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultActive": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
           }
         }
       ],
@@ -279,6 +288,11 @@
             "required": false,
             "default": "\"Pull me\""
           },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
+          },
           "onClick": {
             "type": "(() => void) | undefined",
             "required": false
@@ -421,6 +435,11 @@
             "required": false,
             "default": "99"
           },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
+          },
           "onValueChange": {
             "type": "((value: number) => void) | undefined",
             "required": false
@@ -470,6 +489,11 @@
             "type": "number | undefined",
             "required": false,
             "default": "1400"
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
           }
         }
       ],
@@ -516,6 +540,11 @@
             "required": false,
             "default": "\"Section switcher\""
           },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
+          },
           "onChange": {
             "type": "((index: number) => void) | undefined",
             "required": false
@@ -547,7 +576,7 @@
             "required": false
           },
           "onFiles": {
-            "type": "((files: File[]) => void) | undefined",
+            "type": "((files: File[]) => void | Promise<void>) | undefined",
             "required": false
           },
           "files": {
@@ -557,6 +586,11 @@
           "accept": {
             "type": "string | undefined",
             "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
           }
         }
       ],
@@ -685,13 +719,26 @@
             "required": false,
             "default": "[\n  { label: \"Photo\", icon: Picture },\n  { label: \"Audio\", icon: Music2 },\n  { label: \"Text\", icon: Type },\n]"
           },
+          "open": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultOpen": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
+          },
+          "onOpenChange": {
+            "type": "((open: boolean) => void) | undefined",
+            "required": false
+          },
           "onSelect": {
-            "type": "((label: string) => void) | undefined",
+            "type": "((label: string) => void | Promise<void>) | undefined",
             "required": false
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "morph-tooltip",
@@ -724,6 +771,14 @@
             "type": "readonly MorphAction[] | undefined",
             "required": false
           },
+          "pressed": {
+            "type": "readonly string[] | undefined",
+            "required": false
+          },
+          "onPressedChange": {
+            "type": "((pressed: string[]) => void) | undefined",
+            "required": false
+          },
           "onClick": {
             "type": "(() => void) | undefined",
             "required": false
@@ -734,7 +789,7 @@
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "command-button",
@@ -798,6 +853,11 @@
             "type": "string | undefined",
             "required": false
           },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
+          },
           "onRun": {
             "type": "((signal: AbortSignal) => void | Promise<void>) | undefined",
             "required": false
@@ -848,6 +908,11 @@
             "required": false,
             "default": "\"Copy unavailable\""
           },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
+          },
           "onCopy": {
             "type": "((text: string) => void | Promise<void>) | undefined",
             "required": false
@@ -888,6 +953,11 @@
             "required": false
           },
           "defaultLiked": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
+          },
+          "disabled": {
             "type": "boolean | undefined",
             "required": false,
             "default": "false"
@@ -967,7 +1037,7 @@
             "required": false
           },
           "onAdd": {
-            "type": "(() => void) | undefined",
+            "type": "(() => void | Promise<void>) | undefined",
             "required": false
           },
           "onQuantityChange": {
@@ -998,10 +1068,19 @@
             "type": "string | undefined",
             "required": false,
             "default": "\"en-US\""
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false,
+            "default": "0"
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "undo-button",
@@ -1035,7 +1114,7 @@
             "required": false
           },
           "onChange": {
-            "type": "((removed: boolean) => void) | undefined",
+            "type": "((removed: boolean) => void | Promise<void>) | undefined",
             "required": false
           }
         }
@@ -1075,7 +1154,7 @@
             "default": "false"
           },
           "onChange": {
-            "type": "((on: boolean) => void) | undefined",
+            "type": "((on: boolean) => void | Promise<void>) | undefined",
             "required": false
           }
         }
@@ -1114,12 +1193,57 @@
             "required": false
           },
           "onScan": {
-            "type": "(() => void) | undefined",
+            "type": "(() => void | Promise<void>) | undefined",
             "required": false
           },
           "onCancel": {
             "type": "(() => void) | undefined",
             "required": false
+          },
+          "fileName": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "defaults.file"
+          },
+          "idleLabel": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "defaults.idle"
+          },
+          "scanningLabel": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "defaults.scanning"
+          },
+          "doneLabel": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "defaults.done"
+          },
+          "grantedLabel": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "defaults.granted"
+          },
+          "retryLabel": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "defaults.retry"
+          },
+          "lockedLabel": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "defaults.locked"
+          },
+          "unrecognizedLabel": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "defaults.unrecognized"
+          },
+          "cancelLabel": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "defaults.cancel"
           }
         }
       ],
@@ -1164,6 +1288,11 @@
             "type": "string | undefined",
             "required": false,
             "default": "\"Status\""
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
           },
           "onSelect": {
             "type": "((value: string) => void) | undefined",
@@ -1306,6 +1435,11 @@
             "required": false,
             "default": "\"Period\""
           },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
+          },
           "onChange": {
             "type": "((index: number) => void) | undefined",
             "required": false
@@ -1385,13 +1519,25 @@
             "required": false,
             "default": "[\"PDF\", \"SVG\"]"
           },
+          "value": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "view": {
+            "type": "MenuView | undefined",
+            "required": false
+          },
           "onChoose": {
             "type": "((format: string) => void) | undefined",
+            "required": false
+          },
+          "onViewChange": {
+            "type": "((view: MenuView) => void) | undefined",
             "required": false
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "sidebar-collapse",
@@ -1511,13 +1657,26 @@
             "required": false,
             "default": "[\"New project\", \"Find file\", \"Settings\"]"
           },
+          "value": {
+            "type": "string | null | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "string | null | undefined",
+            "required": false,
+            "default": "null"
+          },
+          "onValueChange": {
+            "type": "((id: string) => void) | undefined",
+            "required": false
+          },
           "onExecute": {
             "type": "((command: string) => void) | undefined",
             "required": false
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "step-progress",
@@ -1593,6 +1752,11 @@
           "value": {
             "type": "readonly string[] | undefined",
             "required": false
+          },
+          "defaultValue": {
+            "type": "readonly string[] | undefined",
+            "required": false,
+            "default": "[]"
           },
           "onChange": {
             "type": "((styles: string[]) => void) | undefined",
@@ -1836,6 +2000,11 @@
           "onChange": {
             "type": "((value: number) => void) | undefined",
             "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
           }
         }
       ],
@@ -1909,6 +2078,15 @@
             "type": "string | undefined",
             "required": false,
             "default": "\"\""
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
+          },
+          "error": {
+            "type": "string | undefined",
+            "required": false
           },
           "onChange": {
             "type": "((value: string, score: number) => void) | undefined",
@@ -2042,6 +2220,11 @@
             "required": false,
             "default": "4"
           },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
+          },
           "onChange": {
             "type": "((value: number) => void) | undefined",
             "required": false
@@ -2098,6 +2281,14 @@
           },
           "value": {
             "type": "number | undefined",
+            "required": false
+          },
+          "comparing": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onCompareChange": {
+            "type": "((comparing: boolean) => void) | undefined",
             "required": false
           }
         }
@@ -2221,6 +2412,10 @@
             "required": false,
             "default": "\"Takt\""
           },
+          "locale": {
+            "type": "string | undefined",
+            "required": false
+          },
           "order": {
             "type": "ReceiptOrder | undefined",
             "required": false,
@@ -2262,8 +2457,16 @@
             "type": "\"demo\" | undefined",
             "required": false
           },
+          "value": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "string | undefined",
+            "required": false
+          },
           "onChange": {
-            "type": "((testDigits: string) => void) | undefined",
+            "type": "((testDigits: string) => void | Promise<void>) | undefined",
             "required": false
           }
         },
@@ -2282,7 +2485,7 @@
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "signature-pad",
@@ -2327,6 +2530,14 @@
           "onValueChange": {
             "type": "((text: string) => void) | undefined",
             "required": false
+          },
+          "strokes": {
+            "type": "StrokeSource | undefined",
+            "required": false
+          },
+          "onStrokesChange": {
+            "type": "((strokes: StrokePoint[][]) => void) | undefined",
+            "required": false
           }
         }
       ],
@@ -2369,6 +2580,14 @@
             "type": "string | undefined",
             "required": false,
             "default": "orbitCover"
+          },
+          "back": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onBackChange": {
+            "type": "((back: boolean) => void) | undefined",
+            "required": false
           }
         }
       ],
@@ -2405,6 +2624,19 @@
             "type": "string | undefined",
             "required": false,
             "default": "glassCover"
+          },
+          "zoomed": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultZoomed": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
+          },
+          "onZoomedChange": {
+            "type": "((zoomed: boolean) => void) | undefined",
+            "required": false
           }
         }
       ],
@@ -2433,7 +2665,7 @@
             "required": false
           },
           "onRefresh": {
-            "type": "(() => void | Promise<void>) | undefined",
+            "type": "((signal: AbortSignal) => void | Promise<void>) | undefined",
             "required": false
           },
           "items": {
@@ -2530,10 +2762,31 @@
             "type": "string[] | undefined",
             "required": false,
             "default": "[\"♣\", \"♢\", \"♤\"]"
+          },
+          "open": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultOpen": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
+          },
+          "raised": {
+            "type": "number | null | undefined",
+            "required": false
+          },
+          "onOpenChange": {
+            "type": "((open: boolean) => void) | undefined",
+            "required": false
+          },
+          "onRaisedChange": {
+            "type": "((index: number | null) => void) | undefined",
+            "required": false
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "profile-card",
@@ -2577,6 +2830,11 @@
             "required": false,
             "default": "12489"
           },
+          "locale": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"en-US\""
+          },
           "following": {
             "type": "boolean | undefined",
             "required": false
@@ -2586,12 +2844,20 @@
             "required": false,
             "default": "false"
           },
+          "draft": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "onDraftChange": {
+            "type": "((value: string) => void) | undefined",
+            "required": false
+          },
           "onFollow": {
             "type": "((value: boolean) => void) | undefined",
             "required": false
           },
           "onMessage": {
-            "type": "((name: string, text: string) => void | Promise<void>) | undefined",
+            "type": "((name: string, text: string, signal: AbortSignal) => void | Promise<void>) | undefined",
             "required": false
           }
         }
@@ -2649,10 +2915,23 @@
             "type": "string | undefined",
             "required": false,
             "default": "\"10:05\""
+          },
+          "open": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultOpen": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
+          },
+          "onOpenChange": {
+            "type": "((open: boolean) => void) | undefined",
+            "required": false
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "notification-stack",
@@ -3376,7 +3655,7 @@
             "default": "0"
           },
           "onStep": {
-            "type": "((step: number) => void) | undefined",
+            "type": "((step: number) => void | Promise<void>) | undefined",
             "required": false
           }
         }
@@ -3456,9 +3735,19 @@
             "required": false,
             "default": "\"Composing a reply…\""
           },
+          "idle": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"Start processing\""
+          },
           "active": {
             "type": "boolean | undefined",
             "required": false
+          },
+          "defaultActive": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
           },
           "onActiveChange": {
             "type": "((active: boolean) => void) | undefined",
@@ -3625,8 +3914,21 @@
             "required": false,
             "default": "\"Search project\""
           },
-          "onSearch": {
+          "value": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"\""
+          },
+          "onChange": {
             "type": "((query: string) => void) | undefined",
+            "required": false
+          },
+          "onSearch": {
+            "type": "((query: string) => void | Promise<void>) | undefined",
             "required": false
           },
           "shortcut": {
@@ -3636,7 +3938,7 @@
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "swipe-tabs",
@@ -3716,6 +4018,15 @@
             "type": "string | undefined",
             "required": false
           },
+          "defaultCurrentId": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"\""
+          },
+          "onCurrentChange": {
+            "type": "((id: string) => void) | undefined",
+            "required": false
+          },
           "onResume": {
             "type": "((id: string) => void) | undefined",
             "required": false
@@ -3776,6 +4087,14 @@
             "required": false,
             "default": "[\n  { input: \"UI-7\", expected: true },\n  { input: \"UI-X\", expected: false },\n  { input: \"7\", expected: false },\n  { input: \"UI-\", expected: false },\n  { input: \"UI-42\", expected: true },\n]"
           },
+          "value": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "onChange": {
+            "type": "((source: string) => void) | undefined",
+            "required": false
+          },
           "onExecute": {
             "type": "Runner | undefined",
             "required": false,
@@ -3795,7 +4114,7 @@
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "run-console",
@@ -3959,6 +4278,11 @@
             "required": false,
             "default": "\"Open lesson\""
           },
+          "returnLabel": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"Go back\""
+          },
           "open": {
             "type": "boolean | undefined",
             "required": false
@@ -4022,6 +4346,14 @@
             "required": false,
             "default": "\"After slice(3), the remaining string \\\"42\\\" has length 2.\""
           },
+          "value": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "onChange": {
+            "type": "((guess: string | undefined) => void) | undefined",
+            "required": false
+          },
           "onAnswer": {
             "type": "((guess: string) => void) | undefined",
             "required": false
@@ -4032,7 +4364,7 @@
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "execution-trace",
@@ -4125,6 +4457,31 @@
           "className": {
             "type": "string | undefined",
             "required": false
+          },
+          "title": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"Hints\""
+          },
+          "emptyLabel": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"No hints\""
+          },
+          "revealLabel": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"Reveal hint\""
+          },
+          "moreLabel": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"Next hint\""
+          },
+          "hideLabel": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"Hide hints\""
           }
         }
       ],
@@ -4163,7 +4520,7 @@
             "required": false
           },
           "onSelect": {
-            "type": "((id: string) => void) | undefined",
+            "type": "((id: string) => void | Promise<void>) | undefined",
             "required": false
           },
           "workspace": {
@@ -4464,12 +4821,29 @@
             "required": false,
             "default": "false"
           },
+          "error": {
+            "type": "string | undefined",
+            "required": false
+          },
           "index": {
             "type": "number | undefined",
             "required": false
           },
           "onIndexChange": {
             "type": "((index: number) => void) | undefined",
+            "required": false
+          },
+          "series": {
+            "type": "LatencySeries | undefined",
+            "required": false
+          },
+          "defaultSeries": {
+            "type": "LatencySeries | undefined",
+            "required": false,
+            "default": "\"p95\""
+          },
+          "onSeriesChange": {
+            "type": "((series: LatencySeries) => void) | undefined",
             "required": false
           }
         }
@@ -4573,6 +4947,14 @@
             "required": false,
             "default": "\"en-US\""
           },
+          "value": {
+            "type": "{ id: string; period: number; } | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "{ id: string; period: number; } | undefined",
+            "required": false
+          },
           "onSelect": {
             "type": "((id: string, period: number) => void) | undefined",
             "required": false
@@ -4583,7 +4965,7 @@
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "issue-board",
@@ -4620,6 +5002,18 @@
             "type": "((issues: TrackerIssue[]) => void) | undefined",
             "required": false
           },
+          "onReject": {
+            "type": "((rejection: TrackerRejection) => void) | undefined",
+            "required": false
+          },
+          "statusLabels": {
+            "type": "Partial<Record<\"done\" | \"backlog\" | \"active\", string>> | undefined",
+            "required": false
+          },
+          "priorityLabels": {
+            "type": "Partial<Record<\"high\" | \"medium\" | \"low\", string>> | undefined",
+            "required": false
+          },
           "className": {
             "type": "string | undefined",
             "required": false
@@ -4628,6 +5022,24 @@
             "type": "string | undefined",
             "required": false,
             "default": "\"Issue board\""
+          },
+          "lane": {
+            "type": "\"done\" | \"backlog\" | \"active\" | undefined",
+            "required": false
+          },
+          "defaultLane": {
+            "type": "\"done\" | \"backlog\" | \"active\" | undefined",
+            "required": false,
+            "default": "\"backlog\""
+          },
+          "onLaneChange": {
+            "type": "((lane: IssueStatus) => void) | undefined",
+            "required": false
+          },
+          "pointsUnit": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"pt\""
           }
         }
       ],
@@ -4668,6 +5080,18 @@
             "type": "((issues: TrackerIssue[]) => void) | undefined",
             "required": false
           },
+          "onReject": {
+            "type": "((rejection: TrackerRejection) => void) | undefined",
+            "required": false
+          },
+          "statusLabels": {
+            "type": "Partial<Record<\"done\" | \"backlog\" | \"active\", string>> | undefined",
+            "required": false
+          },
+          "priorityLabels": {
+            "type": "Partial<Record<\"high\" | \"medium\" | \"low\", string>> | undefined",
+            "required": false
+          },
           "className": {
             "type": "string | undefined",
             "required": false
@@ -4676,6 +5100,19 @@
             "type": "string | undefined",
             "required": false,
             "default": "\"Issue database\""
+          },
+          "sortOrder": {
+            "type": "SortOrder | undefined",
+            "required": false
+          },
+          "defaultSortOrder": {
+            "type": "SortOrder | undefined",
+            "required": false,
+            "default": "\"descending\""
+          },
+          "onSortOrderChange": {
+            "type": "((order: SortOrder) => void) | undefined",
+            "required": false
           }
         }
       ],
@@ -4712,6 +5149,18 @@
           },
           "onIssuesChange": {
             "type": "((issues: TrackerIssue[]) => void) | undefined",
+            "required": false
+          },
+          "onReject": {
+            "type": "((rejection: TrackerRejection) => void) | undefined",
+            "required": false
+          },
+          "statusLabels": {
+            "type": "Partial<Record<\"done\" | \"backlog\" | \"active\", string>> | undefined",
+            "required": false
+          },
+          "priorityLabels": {
+            "type": "Partial<Record<\"high\" | \"medium\" | \"low\", string>> | undefined",
             "required": false
           },
           "className": {

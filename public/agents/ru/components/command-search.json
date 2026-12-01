@@ -31,8 +31,21 @@
         "required": false,
         "default": "\"Найти в проекте\""
       },
-      "onSearch": {
+      "value": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"\""
+      },
+      "onChange": {
         "type": "((query: string) => void) | undefined",
+        "required": false
+      },
+      "onSearch": {
+        "type": "((query: string) => void | Promise<void>) | undefined",
         "required": false
       },
       "shortcut": {
@@ -42,7 +55,7 @@
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "ru",
   "task": "Ввести произвольный поисковый запрос и передать его в поиск приложения.",
   "page": "/ru/components/command-search",

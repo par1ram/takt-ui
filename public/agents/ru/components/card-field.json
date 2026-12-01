@@ -26,8 +26,16 @@
         "type": "\"demo\" | undefined",
         "required": false
       },
+      "value": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "string | undefined",
+        "required": false
+      },
       "onChange": {
-        "type": "((testDigits: string) => void) | undefined",
+        "type": "((testDigits: string) => void | Promise<void>) | undefined",
         "required": false
       }
     },
@@ -46,9 +54,9 @@
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "ru",
-  "task": "Ввести тестовый номер карты или подключить платёжное поле Stripe.",
+  "task": "Тестовый номер карты или платёжное поле.",
   "page": "/ru/components/card-field",
   "example": "import { CardField } from \"@/components/ui/card-field\";\n\nexport default function Example() {\n  return <CardField mode=\"demo\" />;\n}",
   "models": {},

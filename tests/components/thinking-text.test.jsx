@@ -36,3 +36,24 @@ test("a local indicator still toggles from the start button", () => {
   expect(button.getAttribute("aria-pressed")).toBe("true");
   expect(button.textContent).toContain("Формирую ответ");
 });
+
+test("the accessible name is the visible caption, even when the label is blank", () => {
+  const view = render(<ThinkingText label="   " active />);
+  const button = screen.getByRole("button", { name: "Формирую ответ…" });
+  expect(button.getAttribute("aria-label")).toBeNull();
+  expect(button.getAttribute("aria-pressed")).toBe("true");
+  expect(button.querySelector("[class*='animate-pulse']").className).toContain(
+    "motion-safe:animate-pulse",
+  );
+  view.rerender(<ThinkingText idle="  " />);
+  expect(screen.getByRole("button", { name: "Начать обработку" })).toBeTruthy();
+});
+
+test("defaultActive starts the indicator without a click", () => {
+  render(<ThinkingText defaultActive />);
+  expect(
+    screen.getByRole("button", { name: "Формирую ответ…" }).getAttribute(
+      "aria-pressed",
+    ),
+  ).toBe("true");
+});

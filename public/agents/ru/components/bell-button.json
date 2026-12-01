@@ -31,7 +31,7 @@
         "default": "false"
       },
       "onChange": {
-        "type": "((on: boolean) => void) | undefined",
+        "type": "((on: boolean) => void | Promise<void>) | undefined",
         "required": false
       }
     }
@@ -42,7 +42,7 @@
   "page": "/ru/components/bell-button",
   "example": "\"use client\";\n\nimport { BellButton } from \"@/components/ui/bell-button\";\n\nexport default function Example() {\n  return <BellButton onChange={(enabled) => localStorage.setItem(\"alerts\", String(enabled))} />;\n}",
   "models": {},
-  "behavior": "onChange передаёт новое логическое состояние подписки. Сохранение настройки между сессиями выполняет приложение.",
+  "behavior": "value и defaultValue держат включённые оповещения. onChange передаёт новое логическое состояние подписки. Сохранение настройки между сессиями выполняет приложение.",
   "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
   "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
