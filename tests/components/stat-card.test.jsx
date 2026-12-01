@@ -1,9 +1,24 @@
 import "@happy-dom/global-registrator/register";
-import { afterEach, expect, test } from "bun:test";
+import { afterEach, expect, mock, test } from "bun:test";
 const { cleanup, fireEvent, render, screen } = await import("@testing-library/react/pure");
 import { StatCard } from "../../components/motion/stat-card";
 
 afterEach(cleanup);
+
+test("a controlled period and point stay with the parent, and an empty series announces itself", () => {
+  const period = mock();
+  const point = mock();
+  const view = render(<StatCard period="day" onPeriodChange={period} index={null} onIndexChange={point} />);
+  fireEvent.click(screen.getByRole("button", { name: "День ↔" }));
+  expect(period.mock.calls).toEqual([["week"]]);
+  expect(screen.queryByText("ПН")).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Значение 1: 12" }));
+  expect(point.mock.calls).toEqual([[0]]);
+  view.rerender(<StatCard period="week" onPeriodChange={period} index={0} onIndexChange={point} />);
+  expect(screen.getByText("ПН")).toBeTruthy();
+  view.rerender(<StatCard daily={[]} weekly={[]} />);
+  expect(screen.getByRole("status").textContent).toBe("Нет данных");
+});
 
 test("the daily axis follows the series length and the gradient id has no colon", () => {
   render(<StatCard />);

@@ -7,16 +7,33 @@ import { cn } from "@/lib/utils";
 export function GooMorph({
   className,
   words = ["Жидкость", "Форма", "Контур"],
+  index: indexProp,
+  onIndexChange,
 }: {
   className?: string;
   words?: string[];
+  index?: number;
+  onIndexChange?: (index: number) => void;
 }) {
+  const wordsKey = words.join("\0");
+  const [seen, setSeen] = useState(wordsKey);
   const [requested, setRequested] = useState(0);
+  if (seen !== wordsKey) {
+    setSeen(wordsKey);
+    setRequested(0);
+  }
   const reduced = useReducedMotion() === true;
   const total = words.length;
-  const index = total === 0 ? 0 : ((requested % total) + total) % total;
+  const cursor = indexProp ?? requested;
+  const index = total === 0 ? 0 : ((cursor % total) + total) % total;
   const word = words[index] ?? "";
-  if (total === 0) return null;
+  if (total === 0) {
+    return (
+      <span className={cn("text-sm text-muted-foreground", className)} role="status">
+        Надписей нет
+      </span>
+    );
+  }
   return (
     <button
       type="button"
@@ -25,13 +42,11 @@ export function GooMorph({
         "inline-grid place-items-center overflow-hidden rounded-lg px-3 py-2 text-[40px] leading-tight font-black tracking-[-.07em]",
         className,
       )}
-      onClick={() =>
-        setRequested((current) => {
-          if (total === 0) return 0;
-          const safe = ((current % total) + total) % total;
-          return (safe + 1) % total;
-        })
-      }
+      onClick={() => {
+        const next = (index + 1) % total;
+        if (indexProp === undefined) setRequested(next);
+        onIndexChange?.(next);
+      }}
     >
       <AnimatePresence initial={false}>
         <motion.span

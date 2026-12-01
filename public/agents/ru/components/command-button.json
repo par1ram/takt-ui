@@ -31,7 +31,7 @@
         "default": "true"
       },
       "onExecute": {
-        "type": "(() => void) | undefined",
+        "type": "(() => void | Promise<void>) | undefined",
         "required": false
       }
     }
@@ -42,7 +42,7 @@
   "page": "/ru/components/command-button",
   "example": "\"use client\";\n\nimport { CommandButton } from \"@/components/ui/command-button\";\n\nexport default function Example() {\n  return <CommandButton label=\"Печать\" onExecute={() => window.print()} />;\n}",
   "models": {},
-  "behavior": "Задайте текст в label и передайте само действие в onExecute.",
+  "behavior": "Задайте текст в label и передайте действие в onExecute. Если обработчик возвращает Promise, счётчик и галочка появляются после успешного завершения.",
   "a11y": "С клавиатуры: Enter. В разметке: role=\"dialog\".",
   "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],

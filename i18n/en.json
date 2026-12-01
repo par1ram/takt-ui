@@ -1345,5 +1345,17 @@
   "Шагов нет": "No steps",
   "Страниц нет": "No pages",
   "Не удалось подтвердить": "Confirmation failed",
-  "Имя кнопки совпадает с названием диалога. Тема показана рядом и не входит в имя. В разметке: aria-current.": "The button name matches the conversation title. The topic is shown beside it and is not part of the name. Markup: aria-current."
+  "Имя кнопки совпадает с названием диалога. Тема показана рядом и не входит в имя. В разметке: aria-current.": "The button name matches the conversation title. The topic is shown beside it and is not part of the name. Markup: aria-current.",
+  "Передайте две серии чисел в daily и weekly. period и onPeriodChange держат день или неделю, index и onIndexChange — выбранную точку. Пустая серия объявляет «Нет данных».": "Pass two number series in daily and weekly. period and onPeriodChange hold the day or the week, and index and onIndexChange hold the selected point. An empty series announces “No data”.",
+  "options и prices должны быть одной длины и связаны по индексу: иначе цена не показывается. currency задаёт обозначение валюты, по умолчанию ₽. value и onChange держат выбранный период. Пустой список объявляет «Периодов нет».": "options and prices must have the same length and line up by index, or the price stays hidden. currency sets the currency mark, ₽ by default. value and onChange hold the selected period. An empty list announces “No periods”.",
+  "Задайте текст в label и передайте действие в onExecute. Если обработчик возвращает Promise, счётчик и галочка появляются после успешного завершения.": "Set the text in label and pass the action to onExecute. If the handler returns a Promise, the counter and the check appear after it succeeds.",
+  "words задаёт последовательность слов для перехода по нажатию. index и onIndexChange держат номер слова. Пустой список объявляет «Надписей нет».": "words sets the words that advance on press. index and onIndexChange hold the word number. An empty list announces “No labels”.",
+  "Передайте в text итоговую строку. revealed показывает её сразу, onReveal вызывается когда расшифровка закончилась.": "Pass the final string in text. revealed shows it immediately, and onReveal runs when the decode finishes.",
+  "Передайте текст целиком. interval задаёт задержку между словами в миллисекундах, минимум 120. index и onIndexChange держат номер слова. Пустой текст объявляет «Текста нет».": "Pass the whole text. interval sets the delay between words in milliseconds, at least 120. index and onIndexChange hold the word number. Empty text announces “No text”.",
+  "tasks принимает строки или объекты { id, label }. onChange передаёт id завершённых задач. У строки id равен её индексу. value и defaultValue принимают те же id. Новый список сбрасывает локальные отметки. Пустой список объявляет «Задач нет».": "tasks takes strings or { id, label } objects. onChange reports the ids of completed tasks. A string’s id is its index. value and defaultValue take those same ids. A new list clears the local checks. An empty list announces “No tasks”.",
+  "Задач нет": "No tasks",
+  "Надписей нет": "No labels",
+  "Периодов нет": "No periods",
+  "Текста нет": "No text",
+  "Нет данных": "No data"
 }

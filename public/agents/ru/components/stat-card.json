@@ -35,16 +35,34 @@
         "type": "number[] | undefined",
         "required": false,
         "default": "[82, 64, 99, 71, 115, 86, 92]"
+      },
+      "period": {
+        "type": "StatPeriod | undefined",
+        "required": false
+      },
+      "onPeriodChange": {
+        "type": "((period: StatPeriod) => void) | undefined",
+        "required": false
+      },
+      "index": {
+        "type": "number | null | undefined",
+        "required": false
+      },
+      "onIndexChange": {
+        "type": "((index: number) => void) | undefined",
+        "required": false
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "ru",
   "task": "График показывает значение в выбранной точке и меняет период.",
   "page": "/ru/components/stat-card",
   "example": "import { StatCard } from \"@/components/ui/stat-card\";\n\nexport default function Example() {\n  return <StatCard label=\"P95\" daily={[82, 91, 85]} weekly={[88, 84, 82]} />;\n}",
-  "models": {},
-  "behavior": "Передайте две серии чисел в daily и weekly. Карточка управляет выбранным периодом и точкой серии.",
+  "models": {
+    "StatPeriod": "type StatPeriod = \"day\" | \"week\";"
+  },
+  "behavior": "Передайте две серии чисел в daily и weekly. period и onPeriodChange держат день или неделю, index и onIndexChange — выбранную точку. Пустая серия объявляет «Нет данных».",
   "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
   "motion": "Жест ведёт пружина. При prefers-reduced-motion переход убирается, действие остаётся.",
   "parts": [],

@@ -1,5 +1,5 @@
 import "@happy-dom/global-registrator/register";
-import { afterEach, expect, test } from "bun:test";
+import { afterEach, expect, mock, test } from "bun:test";
 const { act, cleanup, fireEvent, render, screen } = await import("@testing-library/react/pure");
 import { ScrambleText } from "../../components/motion/scramble-text";
 
@@ -48,4 +48,15 @@ test("motion reveals the text once and a second click does not scramble it again
   expect(hidden.textContent).toBe("NO");
   fireEvent.click(screen.getByRole("button"));
   expect(hidden.textContent).toBe("NO");
+});
+
+test("a controlled reveal stays scrambled until the parent accepts it", () => {
+  media(true);
+  const revealed = mock();
+  const view = render(<ScrambleText text="SIGNAL" revealed={false} onReveal={revealed} />);
+  fireEvent.click(screen.getByRole("button"));
+  expect(revealed).toHaveBeenCalledTimes(1);
+  expect(document.querySelector("[aria-hidden]").textContent).not.toBe("SIGNAL");
+  view.rerender(<ScrambleText text="SIGNAL" revealed onReveal={revealed} />);
+  expect(document.querySelector("[aria-hidden]").textContent).toBe("SIGNAL");
 });

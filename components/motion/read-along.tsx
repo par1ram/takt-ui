@@ -1,20 +1,28 @@
 "use client";
 import { cn } from "@/lib/utils";
 import { motion, useReducedMotion } from "motion/react";
-import { useEffect, useState, useId } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Pause, Play, SkipForward } from "lucide-react";
 import { panel } from "@/lib/takt-surface";
 export function ReadAlong({
   className,
   text = "Всё начинается с простого движения.",
   interval = 600,
+  index: indexProp,
+  onIndexChange,
 }: {
   className?: string;
   text?: string;
   interval?: number;
+  index?: number;
+  onIndexChange?: (index: number) => void;
 }) {
   const highlight = useId();
   const reduced = useReducedMotion();
+  const onIndexChangeRef = useRef(onIndexChange);
+  useEffect(() => {
+    onIndexChangeRef.current = onIndexChange;
+  }, [onIndexChange]);
   const words = text.trim() ? text.trim().split(/\s+/) : [];
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -25,18 +33,27 @@ export function ReadAlong({
     setPlaying(false);
   }
   const last = words.length - 1;
-  const position = words.length === 0 ? -1 : Math.min(index, last);
+  const cursor = indexProp ?? index;
+  const position = words.length === 0 ? -1 : Math.min(Math.max(0, cursor), last);
+  function move(next: number) {
+    if (indexProp === undefined) setIndex(next);
+    onIndexChange?.(next);
+  }
   useEffect(() => {
     if (!playing || position < 0) return;
     const id = setTimeout(
       () => {
         if (position >= last) setPlaying(false);
-        else setIndex(position + 1);
+        else {
+          const next = position + 1;
+          if (indexProp === undefined) setIndex(next);
+          onIndexChangeRef.current?.(next);
+        }
       },
       Math.max(120, interval),
     );
     return () => clearTimeout(id);
-  }, [playing, position, last, interval]);
+  }, [playing, position, last, interval, indexProp]);
   const control =
     "grid size-8 place-items-center rounded-full hover:bg-muted motion-safe:active:scale-95";
   return (
@@ -45,6 +62,9 @@ export function ReadAlong({
         aria-label={text}
         className="mb-3 flex max-h-28 flex-wrap gap-x-1 gap-y-0.5 overflow-auto text-lg leading-relaxed font-medium tracking-tight"
       >
+        {words.length === 0 ? (
+          <p role="status">Текста нет</p>
+        ) : null}
         {words.map((word, i) => {
           const current = i === position;
           const read = i < position;
@@ -53,7 +73,7 @@ export function ReadAlong({
               type="button"
               aria-current={current ? "true" : undefined}
               aria-label={"Читать со слова «" + word + "»"}
-              onClick={() => setIndex(i)}
+              onClick={() => move(i)}
               key={word + ":" + i}
               className={
                 "relative isolate rounded px-0.5 motion-safe:transition-colors motion-safe:duration-300 " +
@@ -88,7 +108,7 @@ export function ReadAlong({
           disabled={words.length === 0}
           aria-label={playing ? "Приостановить чтение" : "Воспроизвести чтение"}
           onClick={() => {
-            if (!playing && position === last) setIndex(0);
+            if (!playing && position === last) move(0);
             setPlaying((now) => !now);
           }}
         >
@@ -101,7 +121,7 @@ export function ReadAlong({
           aria-label="Выделить следующее слово"
           onClick={() => {
             setPlaying(false);
-            setIndex(position === last ? 0 : position + 1);
+            move(position === last ? 0 : position + 1);
           }}
         >
           <SkipForward size={15} />

@@ -1,7 +1,7 @@
 "use client";
 import { cn } from "@/lib/utils";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const steps = 12;
 const glyphs = "◒◇+≋⌁";
@@ -13,10 +13,18 @@ function reducedMotion() {
 export function ScrambleText({
   className,
   text = "SIGNAL",
+  revealed,
+  onReveal,
 }: {
   className?: string;
   text?: string;
+  revealed?: boolean;
+  onReveal?: () => void;
 }) {
+  const onRevealRef = useRef(onReveal);
+  useEffect(() => {
+    onRevealRef.current = onReveal;
+  }, [onReveal]);
   const [frame, setFrame] = useState(0);
   const [running, setRunning] = useState(false);
   const [seen, setSeen] = useState(text);
@@ -25,7 +33,12 @@ export function ScrambleText({
     setFrame(0);
     setRunning(false);
   }
-  const revealed = frame >= steps;
+  const shown = revealed === true ? steps : frame;
+  const clear = shown >= steps;
+  useEffect(() => {
+    if (frame < steps) return;
+    onRevealRef.current?.();
+  }, [frame]);
   useEffect(() => {
     if (!running || frame >= steps) return;
     const timer = setTimeout(() => setFrame((current) => current + 1), 32);
@@ -40,7 +53,11 @@ export function ScrambleText({
       )}
       aria-label={text + " — расшифровать"}
       onClick={() => {
-        if (revealed) return;
+        if (clear) return;
+        if (revealed === false) {
+          onReveal?.();
+          return;
+        }
         if (reducedMotion()) {
           setFrame(steps);
           setRunning(false);
@@ -52,7 +69,7 @@ export function ScrambleText({
       <span aria-hidden>
         {Array.from(text).map((letter, i, letters) => {
           const settled =
-            i < Math.ceil((letters.length * frame) / steps) || /\s/.test(letter);
+            i < Math.ceil((letters.length * shown) / steps) || /\s/.test(letter);
           return (
             <span key={i} className={settled ? "" : "text-primary"}>
               {settled ? letter : glyphs[(i + frame) % glyphs.length]}
