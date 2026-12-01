@@ -45,6 +45,8 @@
     "Frame": "type Frame = { line: number; variables: Record<string, string | number> };"
   },
   "behavior": "code содержит строки программы. В каждом шаге line нумеруется с единицы, а variables задаёт значения для этого шага.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-current, aria-live.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [],
   "files": [

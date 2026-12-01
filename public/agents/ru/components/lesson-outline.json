@@ -49,6 +49,8 @@
     "Lesson": "type Lesson = {\n  id: string;\n  title: string;\n  complete?: boolean;\n  href?: string;\n  excerpt?: string;\n};"
   },
   "behavior": "Укажите currentId и список уроков с id. onResume получает идентификатор урока для открытия в приложении.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-current, role=\"status\".",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [],
   "files": [

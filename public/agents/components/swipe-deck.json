@@ -38,6 +38,8 @@
     "DeckCard": "type DeckCard = {\n  title: string;\n  color: string;\n  ink: string;\n  cover?: string;\n};"
   },
   "behavior": "Pass cards in display order. onSwipe receives the card object and the direction left or right.",
+  "a11y": "Keyboard: Left, Right. Markup: aria-live.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [

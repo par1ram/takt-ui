@@ -41,6 +41,8 @@
     "PaletteCommand": "type PaletteCommand = { id: string; label: string };"
   },
   "behavior": "Pass action names in commands. onExecute receives the selected name on confirmation. The dialog filters the list locally.",
+  "a11y": "Keyboard: Up, Down, Enter. Markup: aria-expanded, aria-live, listbox.",
+  "motion": "The component does not read prefers-reduced-motion, and the gesture still runs when that setting is on.",
   "parts": [],
   "related": [
     "/agents/components/command-search.json",

@@ -38,6 +38,8 @@
   "example": "import { DynamicMenu } from \"@/components/ui/dynamic-menu\";\n\nexport default function Example() {\n  return <DynamicMenu formats={[\"PNG\", \"WebP\"]} />;\n}",
   "models": {},
   "behavior": "Supply format names in formats and connect export through onChoose, which receives the chosen format.",
+  "a11y": "Keyboard: Escape. Markup: aria-expanded.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [

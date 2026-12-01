@@ -37,6 +37,8 @@
   "example": "import { RollLinks } from \"@/components/ui/roll-links\";\n\nexport default function Example() {\n  return <RollLinks label=\"Документация\" href=\"/docs\" />;\n}",
   "models": {},
   "behavior": "href задаёт реальный адрес перехода, а label используется для обеих визуальных версий подписи.",
+  "a11y": "Отдельного обработчика клавиш в компоненте нет.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [],
   "files": [

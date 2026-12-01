@@ -40,6 +40,8 @@
     "ExerciseCase": "type ExerciseCase = {\n  input: string;\n  expected: boolean;\n  actual: boolean;\n};"
   },
   "behavior": "Each results entry contains input, expected and actual. onAsk receives the selected case and the button to which focus can return.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-pressed.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [
     "/agents/components/code-exercise.json",

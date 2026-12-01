@@ -33,6 +33,8 @@
   "example": "\"use client\";\n\nimport { LoadingSuccess } from \"@/components/ui/loading-success\";\n\nexport default function Example() {\n  return <LoadingSuccess onRun={async () => { const response = await fetch(\"/api/status\"); if (!response.ok) throw new Error(\"HTTP \" + response.status); }} />;\n}",
   "models": {},
   "behavior": "Return a Promise from onRun. The control shows pending, success or retry based on the result.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-live.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [

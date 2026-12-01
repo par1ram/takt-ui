@@ -36,6 +36,8 @@
   "example": "import { GhostSuggestion } from \"@/components/ui/ghost-suggestion\";\n\nexport default function Example() {\n  return <GhostSuggestion options={[\"Amsterdam\", \"Athens\", \"Lisbon\"]} />;\n}",
   "models": {},
   "behavior": "Pass completion candidates in options. onChange reports the field text after typing or accepting a suggestion.",
+  "a11y": "Keyboard: Right, Escape, Tab.",
+  "motion": "The component does not read prefers-reduced-motion, and the gesture still runs when that setting is on.",
   "parts": [],
   "related": [],
   "files": [

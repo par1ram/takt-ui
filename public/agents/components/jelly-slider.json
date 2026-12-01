@@ -51,6 +51,8 @@
   "example": "import { JellySlider } from \"@/components/ui/jelly-slider\";\n\nexport default function Example() {\n  return <JellySlider label=\"Volume\" />;\n}",
   "models": {},
   "behavior": "label provides the accessible name. onChange receives a number as the slider moves.",
+  "a11y": "The component adds no key handler of its own.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [
     "/agents/components/wave-slider.json",

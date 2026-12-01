@@ -38,6 +38,8 @@
   "example": "\"use client\";\n\nimport { VoiceInput } from \"@/components/ui/voice-input\";\n\nexport default function Example() {\n  return <VoiceInput onRecord={blob => console.info(blob.type, blob.size)} />;\n}",
   "models": {},
   "behavior": "Запись запрашивает разрешение на микрофон. После остановки onRecord получает Blob с фактическим MIME-типом записи для сохранения или отправки.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: role=\"status\".",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/siri-orb.json"

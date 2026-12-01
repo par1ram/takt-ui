@@ -45,6 +45,8 @@
   "example": "import { StatCard } from \"@/components/ui/stat-card\";\n\nexport default function Example() {\n  return <StatCard label=\"P95\" daily={[82, 91, 85]} weekly={[88, 84, 82]} />;\n}",
   "models": {},
   "behavior": "Pass two numeric series in daily and weekly. The card owns the selected period and point.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-pressed.",
+  "motion": "A spring drives the gesture. With prefers-reduced-motion the transition is removed and the action still runs.",
   "parts": [],
   "related": [
     "/agents/components/latency-chart.json"

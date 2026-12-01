@@ -51,6 +51,8 @@
     "SwipeTab": "type SwipeTab = { id: string; title: string; content: ReactNode };"
   },
   "behavior": "У каждого элемента есть стабильный id, title и content. Используйте defaultValue для начальной вкладки или value и onChange для управления извне.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/tab-pill.json",

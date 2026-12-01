@@ -50,6 +50,8 @@
     "GooPhase": "type GooPhase = \"thinking\" | \"merging\" | \"reply\";"
   },
   "behavior": "label supplies the waiting caption and reply supplies the displayed response. Update that prop with application content.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-expanded.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [

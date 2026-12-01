@@ -40,6 +40,8 @@
   "example": "import { MarkerText } from \"@/components/ui/marker-text\";\n\nexport default function Example() {\n  return <MarkerText text=\"Новая версия\" />;\n}",
   "models": {},
   "behavior": "Передайте выделяемую фразу в text. Компонент сам переключает её выделение.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [],
   "files": [

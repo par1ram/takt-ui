@@ -48,6 +48,8 @@
     "PullRefreshEntry": "type PullRefreshEntry = {\n  title: string;\n  detail?: string;\n};"
   },
   "behavior": "Верните Promise из onRefresh и обновите данные приложения внутри обработчика. Отклонение переводит управление в состояние ошибки.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [],
   "files": [

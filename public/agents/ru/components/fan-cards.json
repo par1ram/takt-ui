@@ -34,6 +34,8 @@
   "example": "import { FanCards } from \"@/components/ui/fan-cards\";\n\nexport default function Example() {\n  return <FanCards cards={[\"Orbit\", \"Fold\", \"Glass\"]} />;\n}",
   "models": {},
   "behavior": "cards содержит подписи карточек в порядке показа. Раскрытием веера управляет сам компонент.",
+  "a11y": "С клавиатуры: ArrowLeft, ArrowRight, ArrowUp, ArrowDown, Home, End. В разметке: aria-expanded, aria-current.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [],
   "files": [

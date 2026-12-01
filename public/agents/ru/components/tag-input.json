@@ -43,6 +43,8 @@
   "example": "import { TagInput } from \"@/components/ui/tag-input\";\n\nexport default function Example() {\n  return <TagInput initial={[\"design\", \"review\"]} />;\n}",
   "models": {},
   "behavior": "initial задаёт начальный набор тегов. onChange получает полный обновлённый массив после редактирования.",
+  "a11y": "С клавиатуры: Backspace. В разметке: role=\"status\".",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [],
   "files": [

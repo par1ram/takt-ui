@@ -50,6 +50,8 @@
     "ChatChannel": "type ChatChannel = {\n  id: string;\n  name: string;\n  kind: \"channel\" | \"direct\";\n  topic?: string;\n};"
   },
   "behavior": "Укажите стабильный id для каждого канала. Передайте value и обновляйте его через onSelect, чтобы связать навигацию с отображаемой перепиской.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-current.",
+  "motion": "Подсветка едет через layoutId. При prefers-reduced-motion переход убирается, действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/course-messenger.json"

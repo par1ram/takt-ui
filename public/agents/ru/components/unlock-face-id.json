@@ -48,6 +48,8 @@
     "ScanState": "type ScanState = \"idle\" | \"scanning\" | \"success\" | \"error\";"
   },
   "behavior": "Без status компонент моделирует сканирование. Для подключения своего механизма проверки запускайте его в onScan и передавайте фактическое состояние в status.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: role=\"status\".",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/otp-code.json"

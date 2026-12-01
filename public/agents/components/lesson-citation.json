@@ -70,6 +70,8 @@
   "example": "import { LessonCitation } from \"@/components/ui/lesson-citation\";\n\nexport default function Example() {\n  return <LessonCitation title=\"React\" locator=\"§ 2\" excerpt=\"State\" href=\"/lessons/state\" />;\n}",
   "models": {},
   "behavior": "Supply a title, source locator, excerpt and link. Use onReturn to restore the relevant application view.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-expanded.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [
     "/agents/components/ask-tutor.json"

@@ -54,6 +54,8 @@
     "OrbState": "type OrbState = \"idle\" | \"error\" | \"thinking\" | \"listening\" | \"streaming\" | \"done\";"
   },
   "behavior": "The named export is AssistantOrb. For external control pass state, normalized audio amplitude and showControls={false}.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-pressed, status.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [
     "/agents/components/voice-input.json"

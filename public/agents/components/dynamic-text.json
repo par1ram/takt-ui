@@ -47,6 +47,8 @@
   "example": "import { DynamicText } from \"@/components/ui/dynamic-text\";\n\nexport default function Example() {\n  return <DynamicText prefix=\"Takt\" words={[\"Studio\", \"Motion\"]} />;\n}",
   "models": {},
   "behavior": "prefix remains fixed. words supplies alternatives for the second part, cycled on click.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [
     "/agents/components/rolling-text.json",

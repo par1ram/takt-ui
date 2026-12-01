@@ -48,7 +48,9 @@
   "models": {
     "TaskItem": "type TaskItem = { id: string; label: string };"
   },
-  "behavior": "tasks задаёт названия задач. onChange передаёт полный массив названий завершённых задач.",
+  "behavior": "tasks принимает строки или объекты { id, label }. onChange передаёт id завершённых задач. У строки id равен её индексу. value и defaultValue принимают те же id.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/checkbox-list.json"

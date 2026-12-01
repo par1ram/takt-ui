@@ -45,6 +45,8 @@
   "example": "import { Scrubber } from \"@/components/ui/scrubber\";\n\nexport default function Example() {\n  return <Scrubber frames={24} />;\n}",
   "models": {},
   "behavior": "frames sets the maximum position. onChange receives an integer from 0 through frames inclusive.",
+  "a11y": "The component adds no key handler of its own.",
+  "motion": "The component does not read prefers-reduced-motion, and the gesture still runs when that setting is on.",
   "parts": [],
   "related": [],
   "files": [

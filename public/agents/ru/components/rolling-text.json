@@ -48,6 +48,8 @@
   "example": "import { RollingText } from \"@/components/ui/rolling-text\";\n\nexport default function Example() {\n  return <RollingText words={[\"Добро пожаловать\", \"Bonjour\", \"Hello\"]} />;\n}",
   "models": {},
   "behavior": "Передайте непустой массив words в порядке смены надписей. При пустом массиве компонент ничего не отображает.",
+  "a11y": "С клавиатуры: ArrowLeft, ArrowRight.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/dynamic-text.json",

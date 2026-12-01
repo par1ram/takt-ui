@@ -61,6 +61,8 @@
     "FunnelStage": "type FunnelStage = { id: string; label: string; count: number };"
   },
   "behavior": "Порядок stages задаёт последовательность воронки. Каждый count — число участников этапа.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed, aria-live.",
+  "motion": "Подсветка едет через layoutId. При prefers-reduced-motion переход убирается, действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/cohort-retention.json",

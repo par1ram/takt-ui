@@ -42,6 +42,8 @@
     "ChatPost": "type ChatPost = {\n  id: string;\n  author: string;\n  initials: string;\n  time: string;\n  text: string;\n  code?: string;\n  resource?: { title: string; detail: string; href: string };\n};"
   },
   "behavior": "Pass post with the author, time and text. The optional code and resource fields show a code sample and a link. Supply actions or reactions below the message using children.",
+  "a11y": "The component adds no key handler of its own.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [
     "/agents/components/message-reactions.json",

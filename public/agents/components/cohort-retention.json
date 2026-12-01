@@ -58,6 +58,8 @@
     "RetentionCohort": "type RetentionCohort = {\n  id: string;\n  label: string;\n  size: number;\n  retained: (number | null)[];\n};"
   },
   "behavior": "size is the cohort size. retained contains the number returning in each period. Use null for future or unobserved periods.",
+  "a11y": "Keyboard: Left, Right, Up, Down, Home, End. Markup: aria-pressed.",
+  "motion": "The highlight moves with layoutId. With prefers-reduced-motion the transition is removed and the action still runs.",
   "parts": [],
   "related": [
     "/agents/components/conversion-funnel.json",

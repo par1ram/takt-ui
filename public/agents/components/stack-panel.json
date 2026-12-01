@@ -63,6 +63,8 @@
     "Row": "type Row = {\n  id: string;\n  label: string;\n  to?: string;\n  detail?: string;\n  icon?: ReactNode;\n  selected?: boolean;\n  onSelect?: () => void;\n};"
   },
   "behavior": "Use items and renderPanel for a flat menu. For nested navigation pass a pages map and the initial root key.",
+  "a11y": "Keyboard: Escape. Markup: aria-pressed.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [

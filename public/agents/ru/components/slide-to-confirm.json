@@ -47,6 +47,8 @@
   "example": "\"use client\";\n\nimport { SlideToConfirm } from \"@/components/ui/slide-to-confirm\";\n\nexport default function Example() {\n  return <SlideToConfirm onConfirm={() => window.print()} />;\n}",
   "models": {},
   "behavior": "Передайте подтверждаемое действие в onConfirm. Компонент управляет прогрессом жеста и вызовом после подтверждения.",
+  "a11y": "С клавиатуры: Escape. В разметке: role=\"status\".",
+  "motion": "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
   "parts": [],
   "related": [
     "/agents/ru/components/hold-button.json",

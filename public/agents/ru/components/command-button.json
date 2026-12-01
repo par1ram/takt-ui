@@ -43,6 +43,8 @@
   "example": "\"use client\";\n\nimport { CommandButton } from \"@/components/ui/command-button\";\n\nexport default function Example() {\n  return <CommandButton label=\"Печать\" onExecute={() => window.print()} />;\n}",
   "models": {},
   "behavior": "Задайте текст в label и передайте само действие в onExecute.",
+  "a11y": "С клавиатуры: Enter. В разметке: role=\"dialog\".",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/command-palette.json"

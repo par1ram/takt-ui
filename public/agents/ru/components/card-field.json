@@ -53,6 +53,8 @@
   "example": "import { CardField } from \"@/components/ui/card-field\";\n\nexport default function Example() {\n  return <CardField mode=\"demo\" />;\n}",
   "models": {},
   "behavior": "В режиме demo onChange получает тестовые цифры. Для mode=\"payment\" разместите компонент внутри настроенного Stripe Elements на HTTPS и используйте onCompleteChange для состояния заполнения.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed, aria-live, role=\"status\", role=\"alert\".",
+  "motion": "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
   "parts": [],
   "related": [
     "/agents/ru/components/receipt-printer.json"

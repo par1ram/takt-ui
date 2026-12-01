@@ -40,6 +40,8 @@
   "example": "import { ReadAlong } from \"@/components/ui/read-along\";\n\nexport default function Example() {\n  return <ReadAlong text=\"Follow the highlighted text\" interval={300} />;\n}",
   "models": {},
   "behavior": "Pass the full passage. interval sets the delay between words in milliseconds, with a minimum of 120.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-current.",
+  "motion": "The highlight moves with layoutId. With prefers-reduced-motion the transition is removed and the action still runs.",
   "parts": [],
   "related": [],
   "files": [

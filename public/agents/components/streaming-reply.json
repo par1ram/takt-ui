@@ -34,6 +34,8 @@
   "example": "import { StreamingReply } from \"@/components/ui/streaming-reply\";\n\nexport default function Example() {\n  return <StreamingReply text=\"The draft reply is ready.\" />;\n}",
   "models": {},
   "behavior": "text contains the reply to reveal progressively. The application retrieves the model response.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-live.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [

@@ -39,6 +39,8 @@
   "example": "\"use client\";\n\nimport { BloomMenu } from \"@/components/ui/bloom-menu\";\n\nexport default function Example() {\n  return <BloomMenu onSelect={(action) => console.log(action)} />;\n}",
   "models": {},
   "behavior": "actions содержит пары label и icon. Для запуска действия сопоставьте полученную в onSelect подпись с обработчиком приложения.",
+  "a11y": "С клавиатуры: ArrowLeft, ArrowRight, ArrowUp, ArrowDown, Escape, Home, End, Tab. В разметке: aria-expanded, aria-live.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [],
   "files": [

@@ -45,6 +45,8 @@
   "example": "import { Scrubber } from \"@/components/ui/scrubber\";\n\nexport default function Example() {\n  return <Scrubber frames={24} />;\n}",
   "models": {},
   "behavior": "frames задаёт максимальную позицию. onChange получает целое число от 0 до frames включительно.",
+  "a11y": "Отдельного обработчика клавиш в компоненте нет.",
+  "motion": "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
   "parts": [],
   "related": [],
   "files": [

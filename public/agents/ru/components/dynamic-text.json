@@ -47,6 +47,8 @@
   "example": "import { DynamicText } from \"@/components/ui/dynamic-text\";\n\nexport default function Example() {\n  return <DynamicText prefix=\"Takt\" words={[\"Studio\", \"Motion\"]} />;\n}",
   "models": {},
   "behavior": "prefix остаётся постоянным. words задаёт варианты второй части надписи, которые сменяются при нажатии.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/rolling-text.json",

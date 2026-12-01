@@ -40,6 +40,8 @@
     "ExerciseCase": "type ExerciseCase = {\n  input: string;\n  expected: boolean;\n  actual: boolean;\n};"
   },
   "behavior": "Каждая запись results содержит input, expected и actual. onAsk получает выбранный тест и кнопку, к которой можно вернуть фокус.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/code-exercise.json",

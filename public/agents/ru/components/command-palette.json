@@ -41,6 +41,8 @@
     "PaletteCommand": "type PaletteCommand = { id: string; label: string };"
   },
   "behavior": "Передайте названия действий в commands. onExecute получает выбранное название после подтверждения. Список фильтруется внутри диалога.",
+  "a11y": "С клавиатуры: ArrowUp, ArrowDown, Enter. В разметке: aria-expanded, aria-live, role=\"listbox\".",
+  "motion": "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
   "parts": [],
   "related": [
     "/agents/ru/components/command-search.json",

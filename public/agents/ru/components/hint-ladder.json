@@ -55,6 +55,8 @@
   "example": "import { HintLadder } from \"@/components/ui/hint-ladder\";\n\nexport default function Example() {\n  return <HintLadder items={[\"Сравните входные данные\", \"Проверьте длину\"]} />;\n}",
   "models": {},
   "behavior": "Передайте подсказки от общей к конкретной. onReveal получает индекс только что открытой подсказки, начиная с нуля.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-live.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [],
   "files": [

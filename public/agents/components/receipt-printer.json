@@ -47,6 +47,8 @@
     "PaymentReceipt": "type PaymentReceipt = { orderId: string };"
   },
   "behavior": "Omitting onPay enables demo checkout. Supply order.amount in major currency units. Resolve onPay with { orderId } after server confirmation. Rejection enables retry. Reprinting reuses the saved receipt.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: status, alert.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [
     "/agents/components/card-field.json"

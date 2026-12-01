@@ -39,6 +39,8 @@
   "example": "import { GlassLens } from \"@/components/ui/glass-lens\";\n\nexport default function Example() {\n  return <GlassLens label=\"Orbit\" image=\"/photos/orbit.jpg\" />;\n}",
   "models": {},
   "behavior": "Supply an image URL in image. The lens magnifies that same image and label names the control.",
+  "a11y": "Keyboard: Enter, Space. Markup: aria-pressed.",
+  "motion": "The component does not read prefers-reduced-motion, and the gesture still runs when that setting is on.",
   "parts": [],
   "related": [],
   "files": [

@@ -55,6 +55,8 @@
   "example": "import { HintLadder } from \"@/components/ui/hint-ladder\";\n\nexport default function Example() {\n  return <HintLadder items={[\"Compare the inputs\", \"Check the length\"]} />;\n}",
   "models": {},
   "behavior": "Order hints from general to specific. onReveal receives the zero-based index of the newly revealed hint.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-live.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [

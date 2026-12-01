@@ -43,6 +43,8 @@
   "example": "import { TagInput } from \"@/components/ui/tag-input\";\n\nexport default function Example() {\n  return <TagInput initial={[\"design\", \"review\"]} />;\n}",
   "models": {},
   "behavior": "initial seeds the tags. onChange receives the complete updated array after edits.",
+  "a11y": "Keyboard: Backspace. Markup: status.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [

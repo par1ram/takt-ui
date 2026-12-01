@@ -54,6 +54,8 @@
     "OrbState": "type OrbState = \"idle\" | \"error\" | \"thinking\" | \"listening\" | \"streaming\" | \"done\";"
   },
   "behavior": "Именованный экспорт — AssistantOrb. Для внешнего управления передайте state, нормализованную амплитуду звука в amplitude и showControls={false}.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed, role=\"status\".",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/voice-input.json"

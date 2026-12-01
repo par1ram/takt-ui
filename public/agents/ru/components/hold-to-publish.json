@@ -44,6 +44,8 @@
   "example": "\"use client\";\n\nimport { HoldToPublish } from \"@/components/ui/hold-to-publish\";\n\nexport default function Example() {\n  return <HoldToPublish onPublish={() => console.log('published')} />;\n}",
   "models": {},
   "behavior": "duration задаёт длительность удержания в миллисекундах. Подключите публикацию к onPublish, который вызывается по завершении удержания.",
+  "a11y": "С клавиатуры: Enter, Space. В разметке: role=\"progressbar\".",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/hold-button.json",

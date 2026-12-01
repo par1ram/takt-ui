@@ -70,6 +70,8 @@
   "example": "import { LessonCitation } from \"@/components/ui/lesson-citation\";\n\nexport default function Example() {\n  return <LessonCitation title=\"React\" locator=\"§ 2\" excerpt=\"State\" href=\"/lessons/state\" />;\n}",
   "models": {},
   "behavior": "Передайте название, позицию источника, цитату и ссылку. Используйте onReturn для возврата к нужному месту в приложении.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-expanded.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/ask-tutor.json"

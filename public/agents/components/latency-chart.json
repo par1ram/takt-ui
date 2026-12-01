@@ -65,6 +65,8 @@
     "LatencySample": "type LatencySample = {\n  label: string;\n  p50: number | null;\n  p95: number | null;\n};"
   },
   "behavior": "Pass samples in chronological order. A null value means no observation and zero is a measured value.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-pressed, status.",
+  "motion": "The highlight moves with layoutId. With prefers-reduced-motion the transition is removed and the action still runs.",
   "parts": [],
   "related": [
     "/agents/components/conversion-funnel.json",

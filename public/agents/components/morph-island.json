@@ -39,6 +39,8 @@
   "example": "\"use client\";\n\nimport { MorphIsland } from \"@/components/ui/morph-island\";\n\nexport default function Example() {\n  return <MorphIsland title=\"Studio\" onCall={(accepted) => console.info({ accepted })} />;\n}",
   "models": {},
   "behavior": "title labels the call. onCall receives a boolean indicating acceptance or dismissal.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-pressed.",
+  "motion": "A spring drives the gesture. With prefers-reduced-motion the transition is removed and the action still runs.",
   "parts": [],
   "related": [],
   "files": [

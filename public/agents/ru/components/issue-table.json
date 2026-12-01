@@ -55,6 +55,8 @@
     "IssuePriority": "type IssuePriority = \"high\" | \"medium\" | \"low\";"
   },
   "behavior": "При внешнем управлении onIssuesChange получает обновления как полный массив TrackerIssue. Передайте обновлённые issues таблице и связанным представлениям.",
+  "a11y": "С клавиатуры: Enter, Escape.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/issue-board.json",

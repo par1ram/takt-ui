@@ -49,6 +49,8 @@
     "Lesson": "type Lesson = {\n  id: string;\n  title: string;\n  complete?: boolean;\n  href?: string;\n  excerpt?: string;\n};"
   },
   "behavior": "Supply currentId and lessons with IDs. onResume receives the lesson ID to open in the app.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-current, status.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [

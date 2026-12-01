@@ -47,6 +47,8 @@
     "CheckboxItem": "type CheckboxItem = {\n  id: string;\n  label: string;\n};"
   },
   "behavior": "items содержит подписи вариантов. onChange сообщает весь список выбранных значений.",
+  "a11y": "Отдельного обработчика клавиш в компоненте нет.",
+  "motion": "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
   "parts": [],
   "related": [
     "/agents/ru/components/task-list.json"

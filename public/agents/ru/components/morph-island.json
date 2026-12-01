@@ -39,6 +39,8 @@
   "example": "\"use client\";\n\nimport { MorphIsland } from \"@/components/ui/morph-island\";\n\nexport default function Example() {\n  return <MorphIsland title=\"Studio\" onCall={(accepted) => console.info({ accepted })} />;\n}",
   "models": {},
   "behavior": "title задаёт подпись звонка. onCall получает логический результат принятия или отклонения.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
+  "motion": "Жест ведёт пружина. При prefers-reduced-motion переход убирается, действие остаётся.",
   "parts": [],
   "related": [],
   "files": [

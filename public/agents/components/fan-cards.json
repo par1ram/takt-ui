@@ -34,6 +34,8 @@
   "example": "import { FanCards } from \"@/components/ui/fan-cards\";\n\nexport default function Example() {\n  return <FanCards cards={[\"Orbit\", \"Fold\", \"Glass\"]} />;\n}",
   "models": {},
   "behavior": "cards contains labels in display order. The component manages the open fan state.",
+  "a11y": "Keyboard: Left, Right, Up, Down, Home, End. Markup: aria-expanded, aria-current.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [

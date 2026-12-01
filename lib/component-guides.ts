@@ -11,6 +11,8 @@ type Guide = {
 const guides: Record<Entry["slug"], Guide> = {
   "chat-composer": {
     behavior: "Без onSend форма показывает локальное подтверждение. Для отправки верните Promise из onSend. Пока он выполняется, редактор блокирует повторную отправку. При успехе он очищает текст, при ошибке сохраняет его для повтора. В управляемом режиме передайте value и onChange вместе. Пример ожидает POST /api/messages в вашем приложении.",
+    a11y: "С клавиатуры: Enter. В разметке: aria-invalid, role=\"status\".",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["message-thread", "course-messenger", "prompt-box"],
     example: `"use client";
 
@@ -34,62 +36,94 @@ export default function TeamMessage() {
   },
   "chat-post": {
     behavior: "Передайте post с автором, временем и текстом. Поля code и resource добавляют фрагмент кода и ссылку. Через children можно подставить действия или реакции под сообщением.",
+    a11y: "Отдельного обработчика клавиш в компоненте нет.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["message-reactions", "message-thread"],
   },
   "message-thread": {
     behavior: "Передайте parent и replies из приложения. При управляемом списке добавляйте ответ в источник данных после onReply. Пара draft и onDraftChange сохраняет черновик при переключении веток.",
+    a11y: "Отдельного обработчика клавиш в компоненте нет.",
+    motion: "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
     related: ["chat-post", "chat-composer", "course-messenger"],
   },
   "course-messenger": {
     behavior: "initialMessages задаёт начальные данные локального режима. Для синхронизации с сервером передайте messages по ID канала, сохраняйте ответы через onSend и обновляйте reactions через onToggleReaction. Третий аргумент onSend указывает родительское сообщение в ветке.",
+    a11y: "С клавиатуры: Escape.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["channel-list", "chat-post", "chat-composer", "message-reactions", "message-thread"],
   },
   "command-search": {
     behavior: "onSearch получает строку запроса. Маршрут и результаты поиска определяет приложение. Если приложение уже обрабатывает Ctrl/⌘+K, передайте shortcut={false}.",
+    a11y: "С клавиатуры: ArrowUp, Enter, Escape. В разметке: aria-expanded.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["command-palette", "springy-input"],
   },
   "command-palette": {
     behavior: "Передайте названия действий в commands. onExecute получает выбранное название после подтверждения. Список фильтруется внутри диалога.",
+    a11y: "С клавиатуры: ArrowUp, ArrowDown, Enter. В разметке: aria-expanded, aria-live, role=\"listbox\".",
+    motion: "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
     related: ["command-search", "command-button"],
   },
   "receipt-printer": {
     behavior: "Без onPay используется демонстрационная оплата. Передайте order.amount в основных единицах валюты. Возвращайте { orderId } из onPay после подтверждения на сервере. Отклонённый Promise позволяет повторить оплату. Повторная печать использует сохранённый чек.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: role=\"status\", role=\"alert\".",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["card-field"],
   },
   "card-field": {
     behavior: "В режиме demo onChange получает тестовые цифры. Для mode=\"payment\" разместите компонент внутри настроенного Stripe Elements на HTTPS и используйте onCompleteChange для состояния заполнения.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed, aria-live, role=\"status\", role=\"alert\".",
+    motion: "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
     related: ["receipt-printer"],
   },
   "latency-chart": {
     behavior: "Передайте samples в хронологическом порядке. null означает отсутствие замера, а 0 отображается как измеренное значение.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed, role=\"status\".",
+    motion: "Подсветка едет через layoutId. При prefers-reduced-motion переход убирается, действие остаётся.",
     related: ["conversion-funnel", "cohort-retention"],
   },
   "conversion-funnel": {
     behavior: "Порядок stages задаёт последовательность воронки. Каждый count — число участников этапа.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed, aria-live.",
+    motion: "Подсветка едет через layoutId. При prefers-reduced-motion переход убирается, действие остаётся.",
     related: ["cohort-retention", "latency-chart"],
   },
   "cohort-retention": {
     behavior: "size задаёт размер когорты. В retained передайте число вернувшихся по каждому периоду. null обозначает будущий или неизмеренный период.",
+    a11y: "С клавиатуры: ArrowLeft, ArrowRight, ArrowUp, ArrowDown, Home, End. В разметке: aria-pressed.",
+    motion: "Подсветка едет через layoutId. При prefers-reduced-motion переход убирается, действие остаётся.",
     related: ["conversion-funnel", "latency-chart"],
   },
   "invite-people": {
     behavior: "Передайте участников в members. onInvite получает нормализованный email. При отклонении Promise форма сохраняет адрес для повторной попытки.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed, role=\"status\".",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "focus-mode": {
     behavior: "minutes задаёт продолжительность сессии. Синхронизируйте внешние уведомления через onChange, который сообщает о включении и завершении режима.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "swipe-deck": {
     behavior: "Передайте cards в порядке показа. onSwipe получает саму карточку и направление left или right.",
+    a11y: "С клавиатуры: ArrowLeft, ArrowRight. В разметке: aria-live.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "glass-player": {
     behavior: "Укажите в src доступный браузеру аудиофайл, а в cover — изображение. Путь /audio/intro.mp3 в примере замените адресом своей записи.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed, role=\"status\".",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "stat-card": {
     behavior: "Передайте две серии чисел в daily и weekly. Карточка управляет выбранным периодом и точкой серии.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
+    motion: "Жест ведёт пружина. При prefers-reduced-motion переход убирается, действие остаётся.",
     related: ["latency-chart"],
   },
   "magnetic-button": {
     behavior: "children задаёт подпись кнопки. Передайте действие в onClick из клиентского компонента.",
+    a11y: "Отдельного обработчика клавиш в компоненте нет.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "plan-switch": {
     behavior: "options и prices должны быть одной длины и связаны по индексу: иначе цена не показывается. currency задаёт обозначение валюты, по умолчанию ₽. Выбранный индекс хранит переключатель. onChange получает этот индекс.",
@@ -98,91 +132,141 @@ export default function TeamMessage() {
   },
   "wave-slider": {
     behavior: "Уровень задаётся числом от 0 до 100. Используйте defaultValue для начального значения или value вместе с onValueChange для внешнего управления.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
+    motion: "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
     related: ["jelly-slider", "detent-dial"],
   },
   "flip-counter": {
     behavior: "min и max ограничивают счётчик. defaultValue задаёт начальное число, а onValueChange передаёт следующее значение.",
+    a11y: "С клавиатуры: ArrowUp, ArrowDown. В разметке: aria-live.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "hold-button": {
     behavior: "duration и resetAfter задаются в миллисекундах. Привяжите действие к onConfirm, который срабатывает после завершённого удержания.",
+    a11y: "С клавиатуры: Enter, Space. В разметке: role=\"progressbar\".",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["slide-to-confirm", "hold-to-publish"],
   },
   "spring-dock": {
     behavior: "Для каждого пункта передайте label и компонент иконки Lucide. onChange возвращает индекс пункта. Собирайте список иконок в клиентском компоненте.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
+    motion: "Подсветка едет через layoutId. При prefers-reduced-motion переход убирается, действие остаётся.",
     related: ["rubber-dock"],
   },
   "file-drop": {
     behavior: "onFiles получает текущий список объектов File. Загрузку в хранилище выполняет приложение.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["signature-pad"],
   },
   "rolling-text": {
     behavior: "Передайте непустой массив words в порядке смены надписей. При пустом массиве компонент ничего не отображает.",
+    a11y: "С клавиатуры: ArrowLeft, ArrowRight.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["dynamic-text", "goo-morph"],
   },
   "spring-switch": {
     behavior: "Для локального переключателя задайте defaultChecked. Для настройки, которой владеет приложение, передайте checked и обновляйте его через onCheckedChange.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["bell-button"],
   },
   "bloom-menu": {
     behavior: "actions содержит пары label и icon. Для запуска действия сопоставьте полученную в onSelect подпись с обработчиком приложения.",
+    a11y: "С клавиатуры: ArrowLeft, ArrowRight, ArrowUp, ArrowDown, Escape, Home, End, Tab. В разметке: aria-expanded, aria-live.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "morph-tooltip": {
     behavior: "onAction получает bookmark, favorite или pin. onClick вызывается только для bookmark, если onAction не передан.",
+    a11y: "С клавиатуры: Escape. В разметке: aria-pressed.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "command-button": {
     behavior: "Задайте текст в label и передайте само действие в onExecute.",
+    a11y: "С клавиатуры: Enter. В разметке: role=\"dialog\".",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["command-palette"],
   },
   "loading-success": {
     behavior: "Верните Promise из onRun. Компонент показывает ожидание, успех или возможность повтора по результату операции.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-live.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "copy-button": {
     behavior: "В text передайте точную строку для буфера обмена. Компонент сам запрашивает запись и сообщает о её результате.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-live.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "like-burst": {
     behavior: "likes задаёт базовое число отметок. onChange получает новый флаг liked для текущего пользователя.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "slide-to-confirm": {
     behavior: "Передайте подтверждаемое действие в onConfirm. Компонент управляет прогрессом жеста и вызовом после подтверждения.",
+    a11y: "С клавиатуры: Escape. В разметке: role=\"status\".",
+    motion: "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
     related: ["hold-button", "hold-to-publish"],
   },
   "cart-button": {
     behavior: "onAdd вызывается при увеличении количества, а onQuantityChange получает новое общее количество. Используйте второй обработчик для синхронизации корзины.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "undo-button": {
     behavior: "Используйте onChange для обновления видимости записи. Значение true означает удаление, false — восстановление.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: role=\"status\".",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "bell-button": {
     behavior: "onChange передаёт новое логическое состояние подписки. Сохранение настройки между сессиями выполняет приложение.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["spring-switch"],
   },
   "unlock-face-id": {
     behavior: "Без status компонент моделирует сканирование. Для подключения своего механизма проверки запускайте его в onScan и передавайте фактическое состояние в status.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: role=\"status\".",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["otp-code"],
   },
   "spring-dropdown": {
     behavior: "options содержит строки для показа. onSelect получает выбранную строку.",
+    a11y: "С клавиатуры: Escape. В разметке: aria-pressed, aria-expanded.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "morph-island": {
     behavior: "title задаёт подпись звонка. onCall получает логический результат принятия или отклонения.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
+    motion: "Жест ведёт пружина. При prefers-reduced-motion переход убирается, действие остаётся.",
   },
   "tab-pill": {
     behavior: "options и panels связаны по индексу. onChange получает индекс активной вкладки, начиная с нуля.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет.",
+    motion: "Подсветка едет через layoutId. При prefers-reduced-motion переход убирается, действие остаётся.",
     related: ["swipe-tabs", "segmented-control"],
   },
   "segmented-control": {
     behavior: "Передайте варианты в options. onChange сообщает индекс, по которому приложение может переключить набор данных или режим.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
+    motion: "Подсветка едет через layoutId. При prefers-reduced-motion переход убирается, действие остаётся.",
     related: ["swipe-tabs", "tab-pill"],
   },
   "rubber-dock": {
     behavior: "onSelect передаёт индекс выбранной кнопки встроенной панели. Для собственного набора пунктов и иконок используйте Spring Dock.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
+    motion: "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
     related: ["spring-dock"],
   },
   "dynamic-menu": {
     behavior: "Передайте форматы в formats и подключите экспорт через onChoose. Обработчик получает название формата.",
+    a11y: "С клавиатуры: Escape. В разметке: aria-expanded.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "sidebar-collapse": {
     behavior: "items принимает пару названий. onSelect передаёт индекс для переключения представления приложения.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed, aria-expanded.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "pagination-dots": {
     behavior: "pages задаёт число страниц. value — индекс с нуля, которым владеет приложение, поэтому внешний свайп двигает точки. Без value индекс хранится внутри. onChange получает выбранный индекс.",
@@ -191,19 +275,29 @@ export default function TeamMessage() {
   },
   "step-progress": {
     behavior: "Порядок steps определяет последовательность. onChange сообщает индекс шага, который можно связать с содержимым формы.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-current, role=\"status\".",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["agent-steps"],
   },
   "toolbar": {
     behavior: "text задаёт текст для предпросмотра. onChange возвращает список включённых стилей.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "morph-popover": {
     behavior: "onSubmit получает текст и может вернуть Promise. При ошибке отправки отклоните Promise, чтобы форма показала состояние повтора.",
+    a11y: "С клавиатуры: Enter, Escape. В разметке: aria-expanded, role=\"status\", role=\"alert\".",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "letter-limit": {
     behavior: "limit задаёт максимальную длину. onChange получает уже ограниченный текст, который можно сохранить как значение поля.",
+    a11y: "Отдельного обработчика клавиш в компоненте нет.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "springy-input": {
     behavior: "onChange вызывается при редактировании. Для запуска поиска передайте onSubmit, который получает запрос с удалёнными крайними пробелами.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: role=\"status\", role=\"alert\".",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["command-search"],
   },
   "otp-code": {
@@ -214,9 +308,13 @@ export default function TeamMessage() {
   },
   "star-rating": {
     behavior: "Передайте onChange для сохранения выбранной оценки. Значение обработчика — номер выбранной звезды.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "tag-input": {
     behavior: "initial задаёт начальный набор тегов. onChange получает полный обновлённый массив после редактирования.",
+    a11y: "С клавиатуры: Backspace. В разметке: role=\"status\".",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "password-strength": {
     behavior: "Без value поле хранит пароль само, defaultValue задаёт старт. С value паролем владеет приложение. onChange получает текст и оценку от 0 до 4. Каждое правило — одна запись со своей проверкой.",
@@ -225,27 +323,41 @@ export default function TeamMessage() {
   },
   "checkbox-list": {
     behavior: "items содержит подписи вариантов. onChange сообщает весь список выбранных значений.",
+    a11y: "Отдельного обработчика клавиш в компоненте нет.",
+    motion: "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
     related: ["task-list"],
   },
   "jelly-slider": {
     behavior: "label задаёт доступное имя. onChange получает числовое значение при перемещении бегунка.",
+    a11y: "Отдельного обработчика клавиш в компоненте нет.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["wave-slider", "detent-dial"],
   },
   "detent-dial": {
     behavior: "Диск выбирает значение от 0 до 10. Используйте onChange для преобразования позиции в единицы приложения.",
+    a11y: "Отдельного обработчика клавиш в компоненте нет.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["jelly-slider", "wave-slider"],
   },
   "exposure-slider": {
     behavior: "Передайте собственную фотографию в image. onChange сообщает поправку экспозиции от −2 до +2.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
+    motion: "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
   },
   "wheel-picker": {
     behavior: "Передайте варианты в items. onChange возвращает выбранную строку, которую можно сохранить в настройках.",
+    a11y: "С клавиатуры: ArrowUp, ArrowDown, Home, End. В разметке: aria-pressed.",
+    motion: "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
   },
   "scrubber": {
     behavior: "frames задаёт максимальную позицию. onChange получает целое число от 0 до frames включительно.",
+    a11y: "Отдельного обработчика клавиш в компоненте нет.",
+    motion: "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
   },
   "signature-pad": {
     behavior: "onSave получает PNG в виде data URL. Его можно скачать или преобразовать в файл для загрузки.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет.",
+    motion: "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
     related: ["file-drop"],
   },
   "parallax-ticket": {
@@ -255,15 +367,23 @@ export default function TeamMessage() {
   },
   "glass-lens": {
     behavior: "Укажите URL изображения в image. Линза использует то же изображение, а label подписывает управление.",
+    a11y: "С клавиатуры: Enter, Space. В разметке: aria-pressed.",
+    motion: "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
   },
   "pull-refresh": {
     behavior: "Верните Promise из onRefresh и обновите данные приложения внутри обработчика. Отклонение переводит управление в состояние ошибки.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "expand-card": {
     behavior: "Для одной карточки передайте title, body и cover. Для нескольких используйте items с содержимым каждой карточки.",
+    a11y: "С клавиатуры: Escape. В разметке: aria-expanded.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "fan-cards": {
     behavior: "cards содержит подписи карточек в порядке показа. Раскрытием веера управляет сам компонент.",
+    a11y: "С клавиатуры: ArrowLeft, ArrowRight, ArrowUp, ArrowDown, Home, End. В разметке: aria-expanded, aria-current.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "profile-card": {
     behavior: "followers — число подписчиков без этой подписки; включённая подписка прибавляет одного. following отдаёт подписку приложению, defaultFollowing задаёт только локальный старт. onFollow получает следующее значение. avatar подменяет портрет. Кнопка «Сообщение» открывает черновик, onMessage получает имя и текст после отправки.",
@@ -272,6 +392,8 @@ export default function TeamMessage() {
   },
   "boarding-pass": {
     behavior: "Передайте готовые для показа обозначения аэропортов, рейса, места и выхода. boarding содержит отображаемое время посадки.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-expanded.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "notification-stack": {
     behavior: "Если передан notifications, видимость равна этому массиву: onDismiss получает id, карточка остаётся, пока приложение не уберёт id, и снова видна, если id возвращается. Без notifications стопка сама скрывает id, пока он есть в источнике, и показывает его снова, когда id уходил и вернулся.",
@@ -285,32 +407,50 @@ export default function TeamMessage() {
   },
   "stack-panel": {
     behavior: "Для плоского меню передайте items и renderPanel. Для вложенных переходов задайте карту pages и начальный ключ root.",
+    a11y: "С клавиатуры: Escape. В разметке: aria-pressed.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "weight-wave": {
     behavior: "text задаёт строку для анимации букв. Стили контейнера можно изменить через className.",
+    a11y: "С клавиатуры: ArrowLeft, ArrowRight.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "goo-morph": {
     behavior: "words задаёт последовательность слов для перехода по нажатию. Пустой массив скрывает управление.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-live.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["rolling-text", "dynamic-text"],
   },
   "scramble-text": {
     behavior: "Передайте в text итоговую строку, которую показывает эффект расшифровки.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет.",
+    motion: "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
   },
   "read-along": {
     behavior: "Передайте текст целиком. interval задаёт задержку между словами в миллисекундах, минимум 120.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-current.",
+    motion: "Подсветка едет через layoutId. При prefers-reduced-motion переход убирается, действие остаётся.",
   },
   "roll-links": {
     behavior: "href задаёт реальный адрес перехода, а label используется для обеих визуальных версий подписи.",
+    a11y: "Отдельного обработчика клавиш в компоненте нет.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "marker-text": {
     behavior: "Передайте выделяемую фразу в text. Компонент сам переключает её выделение.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "dynamic-text": {
     behavior: "prefix остаётся постоянным. words задаёт варианты второй части надписи, которые сменяются при нажатии.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["rolling-text", "goo-morph"],
   },
   "typewriter": {
     behavior: "text задаёт строку, а interval — темп печати в миллисекундах.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "music-toggle": {
     behavior: "pressed отдаёт состояние приложению: клик вызывает onChange и не меняет pressed, пока приложение не передаст его снова. defaultOn задаёт только локальный старт. onChange получает следующее логическое значение.",
@@ -319,68 +459,104 @@ export default function TeamMessage() {
   },
   "prompt-box": {
     behavior: "Передайте подсказки в suggestions, а отправку запроса ассистенту подключите через onSend. Верните Promise запроса для отображения состояния отправки.",
+    a11y: "С клавиатуры: Enter.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["chat-composer"],
   },
   "streaming-reply": {
     behavior: "text содержит ответ для постепенного показа. Получение ответа от модели выполняется в приложении.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-live.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "ghost-suggestion": {
     behavior: "Передайте словарь автодополнения в options. onChange сообщает текст поля при вводе или принятии подсказки.",
+    a11y: "С клавиатуры: ArrowRight, Escape, Tab.",
+    motion: "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
   },
   "goo-thinking": {
     behavior: "label задаёт подпись ожидания, reply — текст демонстрируемого ответа. Для ответа из приложения обновите этот проп.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-expanded.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "siri-orb": {
     behavior: "Именованный экспорт — AssistantOrb. Для внешнего управления передайте state, нормализованную амплитуду звука в amplitude и showControls={false}.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed, role=\"status\".",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["voice-input"],
   },
   "agent-steps": {
     behavior: "steps задаёт порядок этапов. Подпишитесь на onStep, чтобы синхронизировать продвижение с другой частью экрана.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-current.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["step-progress"],
   },
   "tool-approval": {
     behavior: "Передайте описание действия и ресурса. onDecision сообщает выбор пользователя. Выполнение операции и проверка полномочий остаются в приложении.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: role=\"status\".",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "thinking-text": {
     behavior: "Передайте статус в label и показывайте компонент, пока операция выполняется.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "task-list": {
-    behavior: "tasks задаёт названия задач. onChange передаёт полный массив названий завершённых задач.",
+    behavior: "tasks принимает строки или объекты { id, label }. onChange передаёт id завершённых задач. У строки id равен её индексу. value и defaultValue принимают те же id.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["checkbox-list"],
   },
   "voice-input": {
     behavior: "Запись запрашивает разрешение на микрофон. После остановки onRecord получает Blob с фактическим MIME-типом записи для сохранения или отправки.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: role=\"status\".",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["siri-orb"],
   },
   "hold-to-publish": {
     behavior: "duration задаёт длительность удержания в миллисекундах. Подключите публикацию к onPublish, который вызывается по завершении удержания.",
+    a11y: "С клавиатуры: Enter, Space. В разметке: role=\"progressbar\".",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["hold-button", "slide-to-confirm"],
   },
   "swipe-tabs": {
     behavior: "У каждого элемента есть стабильный id, title и content. Используйте defaultValue для начальной вкладки или value и onChange для управления извне.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["tab-pill", "segmented-control"],
   },
   "lesson-outline": {
     behavior: "Укажите currentId и список уроков с id. onResume получает идентификатор урока для открытия в приложении.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-current, role=\"status\".",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "code-exercise": {
     behavior: "Для сохранения черновика используйте отдельный draftKey на урок. Собственный onExecute получает исходник, тесты, AbortSignal и onRunning. Верните по одному результату boolean на тест в исходном порядке.",
+    a11y: "С клавиатуры: Escape, Tab. В разметке: aria-pressed.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["run-console", "test-results", "ask-tutor"],
   },
   "run-console": {
     behavior: "Для внешнего исполнителя передайте state с phase, output и duration в миллисекундах. Подключите остановку через onStop и переход к ошибке через onErrorLocation.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: role=\"status\".",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["code-exercise", "test-results", "ask-tutor"],
   },
   "test-results": {
     behavior: "Каждая запись results содержит input, expected и actual. onAsk получает выбранный тест и кнопку, к которой можно вернуть фокус.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["code-exercise", "run-console", "ask-tutor"],
   },
   "ask-tutor": {
     behavior: "onAsk получает вопрос и оставшиеся источники из context. Верните Promise с текстом и необязательной цитатой. Без обработчика отображается демонстрационный ответ.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed, aria-live.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["code-exercise", "run-console", "test-results", "lesson-citation"],
   },
   "lesson-citation": {
     behavior: "Передайте название, позицию источника, цитату и ссылку. Используйте onReturn для возврата к нужному месту в приложении.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-expanded.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["ask-tutor"],
   },
   "predict-output": {
@@ -390,12 +566,18 @@ export default function TeamMessage() {
   },
   "execution-trace": {
     behavior: "code содержит строки программы. В каждом шаге line нумеруется с единицы, а variables задаёт значения для этого шага.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-current, aria-live.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "hint-ladder": {
     behavior: "Передайте подсказки от общей к конкретной. onReveal получает индекс только что открытой подсказки, начиная с нуля.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-live.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "channel-list": {
     behavior: "Укажите стабильный id для каждого канала. Передайте value и обновляйте его через onSelect, чтобы связать навигацию с отображаемой перепиской.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-current.",
+    motion: "Подсветка едет через layoutId. При prefers-reduced-motion переход убирается, действие остаётся.",
     related: ["course-messenger"],
   },
   "message-reactions": {
@@ -417,18 +599,26 @@ export default function Reactions() {
   );
 }`,
     behavior: "При переданном reactions список управляется приложением. onToggle получает emoji, а экспорт toggleReaction вычисляет новый массив для обновления состояния.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["chat-post"],
   },
   "issue-board": {
     behavior: "Передайте defaultIssues для локальной доски. Для синхронизации с таблицей передайте обеим один массив issues и один onIssuesChange. У каждой задачи должен быть стабильный id.",
+    a11y: "С клавиатуры: Escape. В разметке: aria-pressed, aria-expanded.",
+    motion: "Подсветка едет через layoutId. При prefers-reduced-motion переход убирается, действие остаётся.",
     related: ["issue-table", "cycle-planner"],
   },
   "issue-table": {
     behavior: "При внешнем управлении onIssuesChange получает обновления как полный массив TrackerIssue. Передайте обновлённые issues таблице и связанным представлениям.",
+    a11y: "С клавиатуры: Enter, Escape.",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["issue-board", "cycle-planner"],
   },
   "cycle-planner": {
     behavior: "cycleId связывает задачи с циклом, а capacity задаёт ёмкость в баллах. Передайте общие issues и onIssuesChange для синхронизации с доской.",
+    a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed, role=\"status\".",
+    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["issue-table", "issue-board"],
   },
 };

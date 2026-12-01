@@ -78,6 +78,8 @@
     "Citation": "type Citation = Pick<\n  React.ComponentProps<typeof LessonCitation>,\n  \"title\" | \"locator\" | \"excerpt\" | \"href\"\n>;"
   },
   "behavior": "Use a distinct draftKey per lesson to persist drafts. A custom onExecute receives source, cases, an AbortSignal and onRunning. Return one boolean per case in input order.",
+  "a11y": "Keyboard: Escape, Tab. Markup: aria-pressed.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [
     "prompt-box",
     "run-console",

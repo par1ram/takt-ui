@@ -47,6 +47,8 @@
   "example": "\"use client\";\n\nimport { SlideToConfirm } from \"@/components/ui/slide-to-confirm\";\n\nexport default function Example() {\n  return <SlideToConfirm onConfirm={() => window.print()} />;\n}",
   "models": {},
   "behavior": "Supply the action in onConfirm. The component owns gesture progress and invokes the handler on confirmation.",
+  "a11y": "Keyboard: Escape. Markup: status.",
+  "motion": "The component does not read prefers-reduced-motion, and the gesture still runs when that setting is on.",
   "parts": [],
   "related": [
     "/agents/components/hold-button.json",

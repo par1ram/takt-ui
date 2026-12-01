@@ -49,6 +49,8 @@
   "example": "\"use client\";\n\nimport { HoldButton } from \"@/components/ui/hold-button\";\n\nexport default function Example() {\n  return <HoldButton duration={800} onConfirm={() => console.log('done')} />;\n}",
   "models": {},
   "behavior": "duration и resetAfter задаются в миллисекундах. Привяжите действие к onConfirm, который срабатывает после завершённого удержания.",
+  "a11y": "С клавиатуры: Enter, Space. В разметке: role=\"progressbar\".",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/slide-to-confirm.json",

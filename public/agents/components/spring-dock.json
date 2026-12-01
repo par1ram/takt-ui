@@ -54,6 +54,8 @@
     "DockItem": "type DockItem = { id?: string; label: string; icon: LucideIcon };"
   },
   "behavior": "Each item takes a label and a Lucide icon component. onChange reports the selected index. Construct the icon list in a client component.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-pressed.",
+  "motion": "The highlight moves with layoutId. With prefers-reduced-motion the transition is removed and the action still runs.",
   "parts": [],
   "related": [
     "/agents/components/rubber-dock.json"

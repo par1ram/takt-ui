@@ -47,6 +47,8 @@
   "example": "\"use client\";\n\nimport { RubberDock } from \"@/components/ui/rubber-dock\";\n\nexport default function Example() {\n  return <RubberDock onSelect={(index) => console.info({ index })} />;\n}",
   "models": {},
   "behavior": "onSelect передаёт индекс выбранной кнопки встроенной панели. Для собственного набора пунктов и иконок используйте Spring Dock.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
+  "motion": "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
   "parts": [],
   "related": [
     "/agents/ru/components/spring-dock.json"

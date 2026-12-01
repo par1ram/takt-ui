@@ -45,6 +45,8 @@
     "Notice": "type Notice = {\n  title: string;\n  body: string;\n  time: string;\n  icon?: ReactNode;\n};"
   },
   "behavior": "minutes задаёт продолжительность сессии. Синхронизируйте внешние уведомления через onChange, который сообщает о включении и завершении режима.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [],
   "files": [

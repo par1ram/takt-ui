@@ -47,6 +47,8 @@
   "example": "import { AgentSteps } from \"@/components/ui/agent-steps\";\n\nexport default function Example() {\n  return <AgentSteps steps={[\"Прочитать\", \"Проверить\", \"Сохранить\"]} />;\n}",
   "models": {},
   "behavior": "steps задаёт порядок этапов. Подпишитесь на onStep, чтобы синхронизировать продвижение с другой частью экрана.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-current.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/step-progress.json"

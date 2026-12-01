@@ -67,6 +67,8 @@
     "ChatChannel": "type ChatChannel = {\n  id: string;\n  name: string;\n  kind: \"channel\" | \"direct\";\n  topic?: string;\n};"
   },
   "behavior": "Use initialMessages for local state. For server-backed conversations pass messages keyed by channel ID, persist replies with onSend and update reactions through onToggleReaction. The third onSend argument identifies the parent message in a thread.",
+  "a11y": "Keyboard: Escape.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [
     "channel-list",
     "chat-composer",

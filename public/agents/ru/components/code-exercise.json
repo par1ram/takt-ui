@@ -78,6 +78,8 @@
     "Citation": "type Citation = Pick<\n  React.ComponentProps<typeof LessonCitation>,\n  \"title\" | \"locator\" | \"excerpt\" | \"href\"\n>;"
   },
   "behavior": "Для сохранения черновика используйте отдельный draftKey на урок. Собственный onExecute получает исходник, тесты, AbortSignal и onRunning. Верните по одному результату boolean на тест в исходном порядке.",
+  "a11y": "С клавиатуры: Escape, Tab. В разметке: aria-pressed.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [
     "prompt-box",
     "run-console",

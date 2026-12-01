@@ -33,6 +33,8 @@
   "example": "\"use client\";\n\nimport { SignaturePad } from \"@/components/ui/signature-pad\";\n\nexport default function Example() {\n  return <SignaturePad onSave={png => { const link = document.createElement(\"a\"); link.download = \"signature.png\"; link.href = png; link.click(); }} />;\n}",
   "models": {},
   "behavior": "onSave receives the PNG as a data URL. Download it or convert it to a file for upload.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys.",
+  "motion": "The component does not read prefers-reduced-motion, and the gesture still runs when that setting is on.",
   "parts": [],
   "related": [
     "/agents/components/file-drop.json"

@@ -59,6 +59,7 @@
   "related": [],
   "files": [
     "components/motion/predict-output.tsx",
-    "lib/takt-surface.ts"
+    "lib/takt-surface.ts",
+    "lib/takt-focus.ts"
   ]
 }

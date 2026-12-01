@@ -42,6 +42,8 @@
   "example": "\"use client\";\n\nimport { UndoButton } from \"@/components/ui/undo-button\";\n\nexport default function Example() {\n  return <UndoButton label=\"Draft\" onChange={(removed) => console.info({ removed })} />;\n}",
   "models": {},
   "behavior": "Use onChange to update row visibility. True means removed and false means restored.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: status.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [

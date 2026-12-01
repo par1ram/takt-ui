@@ -47,6 +47,8 @@
   "example": "import { StepProgress } from \"@/components/ui/step-progress\";\n\nexport default function Example() {\n  return <StepProgress steps={[\"Draft\", \"Review\", \"Done\"]} />;\n}",
   "models": {},
   "behavior": "steps defines the sequence. Use the index from onChange to switch the corresponding form content.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-current, status.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [
     "/agents/components/agent-steps.json"

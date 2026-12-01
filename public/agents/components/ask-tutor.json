@@ -45,6 +45,8 @@
     "Citation": "type Citation = Pick<\n  React.ComponentProps<typeof LessonCitation>,\n  \"title\" | \"locator\" | \"excerpt\" | \"href\"\n>;"
   },
   "behavior": "onAsk receives the question and the remaining sources from context. Return a Promise with text and an optional citation. Omitting the handler enables the demo reply.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-pressed, aria-live.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [
     "prompt-box",
     "lesson-citation"

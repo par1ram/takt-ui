@@ -47,6 +47,8 @@
   "example": "\"use client\";\n\nimport { WaveSlider } from \"@/components/ui/wave-slider\";\n\nexport default function Example() {\n  return <WaveSlider defaultValue={60} onValueChange={console.log} />;\n}",
   "models": {},
   "behavior": "Уровень задаётся числом от 0 до 100. Используйте defaultValue для начального значения или value вместе с onValueChange для внешнего управления.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
+  "motion": "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
   "parts": [],
   "related": [
     "/agents/ru/components/jelly-slider.json",

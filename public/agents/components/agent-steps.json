@@ -47,6 +47,8 @@
   "example": "import { AgentSteps } from \"@/components/ui/agent-steps\";\n\nexport default function Example() {\n  return <AgentSteps steps={[\"Read\", \"Verify\", \"Save\"]} />;\n}",
   "models": {},
   "behavior": "steps supplies the ordered stages. Subscribe to onStep to synchronize progress elsewhere on the page.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-current.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [
     "/agents/components/step-progress.json"

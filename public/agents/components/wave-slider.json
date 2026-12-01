@@ -47,6 +47,8 @@
   "example": "\"use client\";\n\nimport { WaveSlider } from \"@/components/ui/wave-slider\";\n\nexport default function Example() {\n  return <WaveSlider defaultValue={60} onValueChange={console.log} />;\n}",
   "models": {},
   "behavior": "Volume ranges from 0 to 100. Use defaultValue for local state or supply value with onValueChange for external control.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-pressed.",
+  "motion": "The component does not read prefers-reduced-motion, and the gesture still runs when that setting is on.",
   "parts": [],
   "related": [
     "/agents/components/jelly-slider.json",

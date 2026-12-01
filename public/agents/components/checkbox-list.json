@@ -47,6 +47,8 @@
     "CheckboxItem": "type CheckboxItem = {\n  id: string;\n  label: string;\n};"
   },
   "behavior": "items contains the option labels. onChange reports the full list of selected values.",
+  "a11y": "The component adds no key handler of its own.",
+  "motion": "The component does not read prefers-reduced-motion, and the gesture still runs when that setting is on.",
   "parts": [],
   "related": [
     "/agents/components/task-list.json"

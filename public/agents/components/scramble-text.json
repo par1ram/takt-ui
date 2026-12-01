@@ -32,6 +32,8 @@
   "example": "import { ScrambleText } from \"@/components/ui/scramble-text\";\n\nexport default function Example() {\n  return <ScrambleText text=\"STUDIO\" />;\n}",
   "models": {},
   "behavior": "Pass the final string to reveal in text.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys.",
+  "motion": "The component does not read prefers-reduced-motion, and the gesture still runs when that setting is on.",
   "parts": [],
   "related": [],
   "files": [

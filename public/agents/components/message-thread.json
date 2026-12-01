@@ -64,6 +64,8 @@
     "ChatPost": "type ChatPost = {\n  id: string;\n  author: string;\n  initials: string;\n  time: string;\n  text: string;\n  code?: string;\n  resource?: { title: string; detail: string; href: string };\n};"
   },
   "behavior": "Pass parent and replies from your app. With a controlled list, append the reply in your data source after onReply succeeds. Use draft and onDraftChange to retain a draft when switching threads.",
+  "a11y": "The component adds no key handler of its own.",
+  "motion": "The component does not read prefers-reduced-motion, and the gesture still runs when that setting is on.",
   "parts": [
     "chat-composer",
     "chat-post"

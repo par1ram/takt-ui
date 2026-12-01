@@ -49,6 +49,8 @@
   "example": "\"use client\";\n\nimport { HoldButton } from \"@/components/ui/hold-button\";\n\nexport default function Example() {\n  return <HoldButton duration={800} onConfirm={() => console.log('done')} />;\n}",
   "models": {},
   "behavior": "duration and resetAfter are in milliseconds. Attach the action to onConfirm, which fires after a completed hold.",
+  "a11y": "Keyboard: Enter, Space. Markup: progressbar.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [
     "/agents/components/slide-to-confirm.json",

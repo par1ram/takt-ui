@@ -36,6 +36,8 @@
   "example": "import { GhostSuggestion } from \"@/components/ui/ghost-suggestion\";\n\nexport default function Example() {\n  return <GhostSuggestion options={[\"Amsterdam\", \"Athens\", \"Lisbon\"]} />;\n}",
   "models": {},
   "behavior": "Передайте словарь автодополнения в options. onChange сообщает текст поля при вводе или принятии подсказки.",
+  "a11y": "С клавиатуры: ArrowRight, Escape, Tab.",
+  "motion": "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
   "parts": [],
   "related": [],
   "files": [

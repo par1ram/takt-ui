@@ -43,6 +43,8 @@
     "SidebarSection": "type SidebarSection = {\n  id?: string;\n  label: string;\n  items?: readonly string[];\n};"
   },
   "behavior": "items принимает пару названий. onSelect передаёт индекс для переключения представления приложения.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed, aria-expanded.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [],
   "files": [

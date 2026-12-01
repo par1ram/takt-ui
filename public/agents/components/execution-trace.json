@@ -45,6 +45,8 @@
     "Frame": "type Frame = { line: number; variables: Record<string, string | number> };"
   },
   "behavior": "code contains the source lines. Each step uses a one-based line number and a variables snapshot for that step.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-current, aria-live.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [

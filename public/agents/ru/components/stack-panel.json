@@ -63,6 +63,8 @@
     "Row": "type Row = {\n  id: string;\n  label: string;\n  to?: string;\n  detail?: string;\n  icon?: ReactNode;\n  selected?: boolean;\n  onSelect?: () => void;\n};"
   },
   "behavior": "Для плоского меню передайте items и renderPanel. Для вложенных переходов задайте карту pages и начальный ключ root.",
+  "a11y": "С клавиатуры: Escape. В разметке: aria-pressed.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [],
   "files": [

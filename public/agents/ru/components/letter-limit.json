@@ -50,6 +50,8 @@
   "example": "import { LetterLimit } from \"@/components/ui/letter-limit\";\n\nexport default function Example() {\n  return <LetterLimit label=\"Bio\" limit={160} />;\n}",
   "models": {},
   "behavior": "limit задаёт максимальную длину. onChange получает уже ограниченный текст, который можно сохранить как значение поля.",
+  "a11y": "Отдельного обработчика клавиш в компоненте нет.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [],
   "files": [

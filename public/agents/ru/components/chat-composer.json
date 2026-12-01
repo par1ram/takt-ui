@@ -53,6 +53,8 @@
   "example": "\"use client\";\n\nimport { useState } from \"react\";\nimport { ChatComposer } from \"@/components/ui/chat-composer\";\n\nexport default function TeamMessage() {\n  const [draft, setDraft] = useState(\"\");\n\n  async function send(text: string) {\n    const response = await fetch(\"/api/messages\", {\n      method: \"POST\",\n      headers: { \"Content-Type\": \"application/json\" },\n      body: JSON.stringify({ text }),\n    });\n    if (!response.ok) throw new Error(\"HTTP \" + response.status);\n  }\n\n  return <ChatComposer value={draft} onChange={setDraft} onSend={send} />;\n}",
   "models": {},
   "behavior": "Без onSend форма показывает локальное подтверждение. Для отправки верните Promise из onSend. Пока он выполняется, редактор блокирует повторную отправку. При успехе он очищает текст, при ошибке сохраняет его для повтора. В управляемом режиме передайте value и onChange вместе. Пример ожидает POST /api/messages в вашем приложении.",
+  "a11y": "С клавиатуры: Enter. В разметке: aria-invalid, role=\"status\".",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "registryExample": "/r/ru/chat-composer-demo.json",
   "parts": [],
   "related": [

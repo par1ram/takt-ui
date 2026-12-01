@@ -59,6 +59,8 @@
   "example": "import { BoardingPass } from \"@/components/ui/boarding-pass\";\n\nexport default function Example() {\n  return <BoardingPass from=\"LIS\" to=\"AMS\" flight=\"TK 204\" seat=\"12A\" />;\n}",
   "models": {},
   "behavior": "Provide display-ready airport, flight, seat and gate labels. boarding holds the displayed boarding time.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-expanded.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [

@@ -49,6 +49,8 @@
   "example": "\"use client\";\n\nimport { CommandSearch } from \"@/components/ui/command-search\";\n\nexport default function Example() {\n  return <CommandSearch onSearch={query => location.assign(\"/search?q=\" + encodeURIComponent(query))} />;\n}",
   "models": {},
   "behavior": "onSearch receives the query string. The app supplies the route and results. Pass shortcut={false} if the app already handles Ctrl/⌘+K.",
+  "a11y": "Keyboard: Up, Enter, Escape. Markup: aria-expanded.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [
     "/agents/components/command-palette.json",

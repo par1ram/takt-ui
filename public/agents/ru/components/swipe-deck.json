@@ -38,6 +38,8 @@
     "DeckCard": "type DeckCard = {\n  title: string;\n  color: string;\n  ink: string;\n  cover?: string;\n};"
   },
   "behavior": "Передайте cards в порядке показа. onSwipe получает саму карточку и направление left или right.",
+  "a11y": "С клавиатуры: ArrowLeft, ArrowRight. В разметке: aria-live.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [],
   "files": [

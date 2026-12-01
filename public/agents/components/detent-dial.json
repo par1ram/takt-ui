@@ -45,6 +45,8 @@
   "example": "import { DetentDial } from \"@/components/ui/detent-dial\";\n\nexport default function Example() {\n  return <DetentDial label=\"Brightness\" />;\n}",
   "models": {},
   "behavior": "The dial selects a value from 0 to 10. Convert the position into application units in onChange.",
+  "a11y": "The component adds no key handler of its own.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [
     "/agents/components/jelly-slider.json",

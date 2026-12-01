@@ -45,6 +45,8 @@
   "example": "import { DetentDial } from \"@/components/ui/detent-dial\";\n\nexport default function Example() {\n  return <DetentDial label=\"Яркость\" />;\n}",
   "models": {},
   "behavior": "Диск выбирает значение от 0 до 10. Используйте onChange для преобразования позиции в единицы приложения.",
+  "a11y": "Отдельного обработчика клавиш в компоненте нет.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/jelly-slider.json",

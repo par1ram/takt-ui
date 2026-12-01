@@ -51,6 +51,8 @@
   "example": "import { SpringDropdown } from \"@/components/ui/spring-dropdown\";\n\nexport default function Example() {\n  return <SpringDropdown options={[\"PNG\", \"WebP\", \"SVG\"]} />;\n}",
   "models": {},
   "behavior": "options provides the displayed strings. onSelect receives the selected string.",
+  "a11y": "Keyboard: Escape. Markup: aria-pressed, aria-expanded.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [

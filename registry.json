@@ -1628,6 +1628,10 @@
         {
           "path": "lib/takt-surface.ts",
           "type": "registry:lib"
+        },
+        {
+          "path": "lib/takt-focus.ts",
+          "type": "registry:lib"
         }
       ]
     },

@@ -48,6 +48,8 @@
     "MorphAction": "type MorphAction = {\n  id: string;\n  label: string;\n  icon?: ComponentType<{ size?: number }>;\n};"
   },
   "behavior": "onAction receives bookmark, favorite or pin. onClick runs only for bookmark when onAction is omitted.",
+  "a11y": "Keyboard: Escape. Markup: aria-pressed.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [

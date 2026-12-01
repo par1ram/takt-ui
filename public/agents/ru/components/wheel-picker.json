@@ -50,6 +50,8 @@
   "example": "import { WheelPicker } from \"@/components/ui/wheel-picker\";\n\nexport default function Example() {\n  return <WheelPicker label=\"UTC\" items={[\"UTC−1\", \"UTC\", \"UTC+1\"]} />;\n}",
   "models": {},
   "behavior": "Передайте варианты в items. onChange возвращает выбранную строку, которую можно сохранить в настройках.",
+  "a11y": "С клавиатуры: ArrowUp, ArrowDown, Home, End. В разметке: aria-pressed.",
+  "motion": "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
   "parts": [],
   "related": [],
   "files": [

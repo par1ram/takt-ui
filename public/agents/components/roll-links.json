@@ -37,6 +37,8 @@
   "example": "import { RollLinks } from \"@/components/ui/roll-links\";\n\nexport default function Example() {\n  return <RollLinks label=\"Documentation\" href=\"/docs\" />;\n}",
   "models": {},
   "behavior": "href is the navigation target. label supplies both visual versions of the link text.",
+  "a11y": "The component adds no key handler of its own.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [

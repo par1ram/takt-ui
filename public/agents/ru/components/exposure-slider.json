@@ -57,6 +57,8 @@
   "example": "import { ExposureSlider } from \"@/components/ui/exposure-slider\";\n\nexport default function Example() {\n  return <ExposureSlider image=\"/photos/portrait.jpg\" />;\n}",
   "models": {},
   "behavior": "Передайте собственную фотографию в image. onChange сообщает поправку экспозиции от −2 до +2.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
+  "motion": "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
   "parts": [],
   "related": [],
   "files": [

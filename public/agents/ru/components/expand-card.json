@@ -48,6 +48,8 @@
     "ExpandCardItem": "type ExpandCardItem = {\n  title: string;\n  cover: string;\n  body: string;\n  subtitle?: string;\n};"
   },
   "behavior": "Для одной карточки передайте title, body и cover. Для нескольких используйте items с содержимым каждой карточки.",
+  "a11y": "С клавиатуры: Escape. В разметке: aria-expanded.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [],
   "files": [

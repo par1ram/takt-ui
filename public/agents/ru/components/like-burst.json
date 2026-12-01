@@ -47,6 +47,8 @@
   "example": "import { LikeBurst } from \"@/components/ui/like-burst\";\n\nexport default function Example() {\n  return <LikeBurst likes={12} />;\n}",
   "models": {},
   "behavior": "likes задаёт базовое число отметок. onChange получает новый флаг liked для текущего пользователя.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [],
   "files": [

@@ -32,6 +32,8 @@
   "example": "import { WeightWave } from \"@/components/ui/weight-wave\";\n\nexport default function Example() {\n  return <WeightWave text=\"Takt Studio\" />;\n}",
   "models": {},
   "behavior": "text задаёт строку для анимации букв. Стили контейнера можно изменить через className.",
+  "a11y": "С клавиатуры: ArrowLeft, ArrowRight.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [],
   "files": [

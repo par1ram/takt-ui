@@ -41,6 +41,8 @@
     "ChatReaction": "type ChatReaction = {\n  emoji: string;\n  label: string;\n  count: number;\n  mine: boolean;\n};"
   },
   "behavior": "Supplying reactions makes the list controlled. onToggle receives the emoji and the exported toggleReaction helper computes the next array for state updates.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-pressed.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "registryExample": "/r/message-reactions-demo.json",
   "parts": [],
   "related": [

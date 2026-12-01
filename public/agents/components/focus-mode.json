@@ -45,6 +45,8 @@
     "Notice": "type Notice = {\n  title: string;\n  body: string;\n  time: string;\n  icon?: ReactNode;\n};"
   },
   "behavior": "minutes sets the session length. Use onChange to synchronize external notifications when the session starts or ends.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-pressed.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [
