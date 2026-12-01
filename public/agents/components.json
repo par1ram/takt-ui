@@ -382,7 +382,8 @@
       ],
       "registryItem": "/r/hold-button.json",
       "dependencies": [
-        "lucide-react"
+        "lucide-react",
+        "motion"
       ],
       "registryDependencies": [],
       "props": [
@@ -3133,7 +3134,8 @@
       ],
       "registryItem": "/r/siri-orb.json",
       "dependencies": [
-        "lucide-react"
+        "lucide-react",
+        "motion"
       ],
       "registryDependencies": [],
       "props": [

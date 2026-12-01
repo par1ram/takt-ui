@@ -32,8 +32,7 @@ export function BoardingPass({
     <button
       type="button"
       aria-expanded={open}
-      aria-labelledby={titleId + " " + routeId}
-      aria-describedby={detailsId + " " + barcodeId}
+      aria-labelledby={[titleId, routeId, detailsId, barcodeId].join(" ")}
       className={cn(
         "w-64 max-w-full overflow-hidden rounded-xl border border-foreground/10 bg-[#f3f4ed] text-left text-[#222924] shadow-[0_4px_7px_#0001,0_16px_24px_-14px_#0005] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2",
         className,

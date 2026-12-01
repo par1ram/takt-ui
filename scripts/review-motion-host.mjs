@@ -75,7 +75,10 @@ export async function reviewHost(browser, origin) {
       if (component === "TabPill")
         await page.getByRole("tab", { name: "C" }).click();
       else if (component === "StepProgress") await btn("03 C").click();
-      else await btn("Страница 1 из 3, A").press("ArrowLeft");
+      else
+        await page
+          .getByRole("button", { name: /Страница 1 из 3, A/ })
+          .press("ArrowLeft");
       await render(component, { [prop]: ["Один"] });
       if (component === "TabPill")
         assert.equal(

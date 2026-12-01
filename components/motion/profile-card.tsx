@@ -54,28 +54,31 @@ const CountRoll = memo(function CountRoll({
   }
   return (
     <span className="inline-flex tabular-nums">
-      {Array.from(idle, (digit, index) =>
-        digit === active[index] ? (
-          <span key={index}>{digit}</span>
-        ) : (
-          <span key={index} className="inline-block h-5 overflow-hidden">
-            <motion.span
-              initial={false}
-              animate={{ y: following ? "-50%" : "0%" }}
-              transition={{
-                type: "spring",
-                stiffness: 260,
-                damping: 22,
-                delay: (idle.length - 1 - index) * 0.06,
-              }}
-              className="grid"
-            >
-              <span>{digit}</span>
-              <span>{active[index]}</span>
-            </motion.span>
-          </span>
-        ),
-      )}
+      <span className="sr-only">{shown}</span>
+      <span aria-hidden className="inline-flex">
+        {Array.from(idle, (digit, index) =>
+          digit === active[index] ? (
+            <span key={index}>{digit}</span>
+          ) : (
+            <span key={index} className="inline-block h-5 overflow-hidden">
+              <motion.span
+                initial={false}
+                animate={{ y: following ? "-50%" : "0%" }}
+                transition={{
+                  type: "spring",
+                  stiffness: 260,
+                  damping: 22,
+                  delay: (idle.length - 1 - index) * 0.06,
+                }}
+                className="grid"
+              >
+                <span>{digit}</span>
+                <span>{active[index]}</span>
+              </motion.span>
+            </span>
+          ),
+        )}
+      </span>
     </span>
   );
 });

@@ -108,7 +108,8 @@
       "title": "Hold to Confirm",
       "description": "Удержание заполняет кнопку и подтверждает действие.",
       "dependencies": [
-        "lucide-react"
+        "lucide-react",
+        "motion"
       ],
       "registryDependencies": [],
       "files": [
@@ -1401,7 +1402,8 @@
       "title": "Assistant Orb",
       "description": "Сфера с шестью состояниями ассистента и реакцией на амплитуду.",
       "dependencies": [
-        "lucide-react"
+        "lucide-react",
+        "motion"
       ],
       "files": [
         {

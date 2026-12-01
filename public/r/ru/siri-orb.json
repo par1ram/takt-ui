@@ -4,7 +4,8 @@
   "title": "Assistant Orb",
   "description": "Сфера с шестью состояниями ассистента и реакцией на амплитуду.",
   "dependencies": [
-    "lucide-react"
+    "lucide-react",
+    "motion"
   ],
   "files": [
     {

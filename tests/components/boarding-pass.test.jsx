@@ -7,7 +7,7 @@ import { BoardingPass } from "../../components/motion/boarding-pass";
 
 afterEach(cleanup);
 
-test("the accessible name is the flight, not the small labels", () => {
+test("the accessible name includes the flight and the visible details", () => {
   render(
     <BoardingPass
       from="LIS"
@@ -20,10 +20,11 @@ test("the accessible name is the flight, not the small labels", () => {
   );
   const pass = screen.getByRole("button", { name: /Посадочный талон/ });
   expect(pass.getAttribute("aria-expanded")).toBe("false");
-  expect(screen.queryByRole("button", { name: /Выход/ })).toBeNull();
-  expect(screen.queryByRole("button", { name: /Посадка/ })).toBeNull();
-  expect(screen.queryByRole("button", { name: /Место/ })).toBeNull();
-  expect(screen.queryByRole("button", { name: /Штрихкод/ })).toBeNull();
+  expect(screen.getAllByRole("button")).toHaveLength(1);
+  expect(pass).toBe(screen.getByRole("button", { name: /Выход/ }));
+  expect(pass).toBe(screen.getByRole("button", { name: /Посадка/ }));
+  expect(pass).toBe(screen.getByRole("button", { name: /Место/ }));
+  expect(pass).toBe(screen.getByRole("button", { name: /Штрихкод/ }));
   expect(screen.getByText("Выход")).toBeTruthy();
   expect(screen.getByText("B12")).toBeTruthy();
   fireEvent.click(pass);

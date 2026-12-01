@@ -4,7 +4,8 @@
   "title": "Assistant Orb",
   "description": "An orb that visualizes six assistant states and responds to audio amplitude.",
   "dependencies": [
-    "lucide-react"
+    "lucide-react",
+    "motion"
   ],
   "files": [
     {

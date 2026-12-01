@@ -289,7 +289,7 @@ const scenarios = {
     assert(await ask.evaluate(el => el === document.activeElement));
     assert.deepEqual(await geometry(), before);
     await ask.click();
-    await button(s,"Почему тест упал?").click();
+    await button(s,"Как работает повторение?").click();
     await button(s,"Отправить").click();
     await s.getByRole("button",{name:/Повторения в шаблоне/}).click();
     await s.getByRole("blockquote").waitFor();
@@ -566,7 +566,7 @@ const scenarios = {
   "command-palette": async (s, p) => {
     await first(s).click();
     const d = p.getByRole("dialog"),
-      input = d.getByRole("textbox");
+      input = d.getByRole("combobox");
     await input.fill("xxxxx");
     await contains(d, "Ничего не найдено");
     await input.fill("файл");

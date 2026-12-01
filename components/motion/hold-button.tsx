@@ -14,7 +14,7 @@ function accessibleName(phase: Phase, label: string) {
   switch (phase) {
     case "idle":
     case "holding":
-      return label + ". Удерживайте";
+      return label + " Удерживайте";
     case "pending":
       return "Выполняется";
     case "done":
@@ -225,7 +225,12 @@ export function HoldButton({
       }}
     >
       {phase === "done" ? <Check size={18} aria-hidden /> : <Fingerprint size={18} aria-hidden />}
-      <span className="relative z-10 grid text-left leading-tight">
+      <span
+        className={cn(
+          "relative z-10 grid text-left leading-tight",
+          covered && "text-primary-foreground",
+        )}
+      >
         <span>{phase === "idle" || phase === "holding" ? label : instruction(phase)}</span>
         {phase === "idle" || phase === "holding" ? (
           <span className="text-[10px] font-normal">Удерживайте</span>
@@ -234,6 +239,7 @@ export function HoldButton({
       <span
         ref={progressNode}
         role="progressbar"
+        aria-label="Прогресс"
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={0}
@@ -243,7 +249,10 @@ export function HoldButton({
       <span
         aria-hidden
         data-fill={covered ? "full" : "empty"}
-        className="absolute inset-0 bg-primary motion-safe:transition-[clip-path] motion-reduce:transition-none! motion-reduce:duration-0!"
+        className={cn(
+          "absolute inset-y-0 left-0 bg-primary motion-safe:transition-[clip-path] motion-reduce:transition-none! motion-reduce:duration-0!",
+          covered ? "w-full" : "w-0",
+        )}
         style={{
           clipPath: covered ? "inset(0)" : "inset(0 100% 0 0)",
           transitionTimingFunction: "linear",

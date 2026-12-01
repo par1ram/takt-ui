@@ -108,7 +108,8 @@
       "title": "Hold to Confirm",
       "description": "Hold to fill the button and confirm the action.",
       "dependencies": [
-        "lucide-react"
+        "lucide-react",
+        "motion"
       ],
       "registryDependencies": [],
       "files": [
@@ -1401,7 +1402,8 @@
       "title": "Assistant Orb",
       "description": "An orb that visualizes six assistant states and responds to audio amplitude.",
       "dependencies": [
-        "lucide-react"
+        "lucide-react",
+        "motion"
       ],
       "files": [
         {

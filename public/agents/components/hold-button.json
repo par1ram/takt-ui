@@ -11,7 +11,8 @@
   ],
   "registryItem": "/r/hold-button.json",
   "dependencies": [
-    "lucide-react"
+    "lucide-react",
+    "motion"
   ],
   "registryDependencies": [],
   "props": [

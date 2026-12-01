@@ -85,7 +85,9 @@ export function PageFlip({
   const prev = Math.min(state.previous, total - 1);
   const forward = state.direction > 0;
   const moving = state.turning && !reduced;
-  const label = "Страница " + (idx + 1) + " из " + total + ", " + pages[idx];
+  const spoken =
+    "Страница " + (idx + 1) + " из " + total + ", " + pages[idx];
+  const label = spoken + ", " + (idx + 1) + " / " + total + ", TAKT";
   function nextSheet(current: FlipState, direction: number, queued: number): FlipState {
     const from = Math.min(current.index, total - 1);
     return {
@@ -127,7 +129,7 @@ export function PageFlip({
   return (
     <span className="contents">
       <span role="status" className="sr-only">
-        {label}
+        {spoken}
       </span>
       <button
         type="button"

@@ -11,7 +11,7 @@ function accessibleName(phase: Phase, label: string) {
   switch (phase) {
     case "idle":
     case "holding":
-      return label + ". Удерживайте";
+      return label + " Удерживайте";
     case "pending":
       return "Публикуем";
     case "published":
@@ -239,7 +239,12 @@ export function HoldToPublish({
       ) : (
         <span className="relative z-10 flex items-center gap-2 whitespace-nowrap px-4">
           {phase === "error" ? null : <Upload size={16} aria-hidden />}
-          <span className="grid text-left leading-tight">
+          <span
+            className={cn(
+              "grid text-left leading-tight",
+              covered && "text-primary-foreground",
+            )}
+          >
             <span>
               {phase === "idle" || phase === "holding" ? label : instruction(phase, label)}
             </span>
@@ -250,6 +255,7 @@ export function HoldToPublish({
           <span
             ref={progressNode}
             role="progressbar"
+            aria-label="Прогресс"
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={0}
@@ -261,7 +267,10 @@ export function HoldToPublish({
       <span
         aria-hidden
         data-fill={covered ? "full" : "empty"}
-        className="absolute inset-0 bg-primary motion-safe:transition-[clip-path] motion-reduce:transition-none! motion-reduce:duration-0!"
+        className={cn(
+          "absolute inset-y-0 left-0 bg-primary motion-safe:transition-[clip-path] motion-reduce:transition-none! motion-reduce:duration-0!",
+          covered ? "w-full" : "w-0",
+        )}
         style={{
           clipPath: covered ? "inset(0)" : "inset(0 100% 0 0)",
           transitionDuration:

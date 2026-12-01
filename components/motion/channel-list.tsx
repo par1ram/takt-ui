@@ -122,8 +122,7 @@ export function ChannelList({
                 <button
                   type="button"
                   key={channel.id}
-                  aria-labelledby={nameId}
-                  aria-describedby={topic ? topicId : undefined}
+                  aria-labelledby={topic ? nameId + " " + topicId : nameId}
                   aria-current={active ? "true" : undefined}
                   onClick={() => {
                     if (value === undefined) setLocal(channel.id);
