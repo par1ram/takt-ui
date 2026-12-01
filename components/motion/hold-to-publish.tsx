@@ -246,7 +246,9 @@ export function HoldToPublish({
             )}
           >
             <span>
-              {phase === "idle" || phase === "holding" ? label : instruction(phase, label)}
+              {phase === "idle" || phase === "holding"
+                ? label + " "
+                : instruction(phase, label)}
             </span>
             {phase === "idle" || phase === "holding" ? (
               <span className="text-[10px] font-normal">Удерживайте</span>

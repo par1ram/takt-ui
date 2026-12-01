@@ -1344,5 +1344,6 @@
   "pages задаёт страницы по порядку. index и onIndexChange отдают номер наружу. Пока лист переворачивается, очередь держит не больше одного следующего шага. Пустой список объявляет «Страниц нет».": "pages sets the pages in order. index and onIndexChange expose the page number. While a leaf is turning, the queue holds at most one further step. An empty list announces “No pages”.",
   "Шагов нет": "No steps",
   "Страниц нет": "No pages",
-  "Не удалось подтвердить": "Confirmation failed"
+  "Не удалось подтвердить": "Confirmation failed",
+  "Имя кнопки совпадает с названием диалога. Тема показана рядом и не входит в имя. В разметке: aria-current.": "The button name matches the conversation title. The topic is shown beside it and is not part of the name. Markup: aria-current."
 }

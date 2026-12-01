@@ -27,9 +27,9 @@ test("group labels name their buttons and a topic is optional", () => {
   const design = screen.getByRole("button", { name: "дизайн" });
   expect(channels.contains(design)).toBe(true);
   const direct = screen.getByRole("group", { name: "Личные сообщения" });
-  const maya = screen.getByRole("button", { name: /Майя Ли/ });
+  const maya = screen.getByRole("button", { name: "Майя Ли", exact: true });
   expect(direct.contains(maya)).toBe(true);
-  expect(maya).toBe(screen.getByRole("button", { name: /Наставник курса/ }));
+  expect(maya.textContent).not.toContain("Наставник курса");
   expect(screen.getByText("Наставник курса")).toBeTruthy();
   fireEvent.click(maya);
   expect(selected.mock.calls).toEqual([["maya"]]);
