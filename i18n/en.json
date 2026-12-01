@@ -1357,5 +1357,10 @@
   "Надписей нет": "No labels",
   "Периодов нет": "No periods",
   "Текста нет": "No text",
-  "Нет данных": "No data"
+  "Нет данных": "No data",
+  "Передайте участников в members. Новый список заменяет людей, добавленных в форме. onInvite получает нормализованный email. При отклонении Promise форма сохраняет адрес для повторной попытки.": "Pass the participants in members. A new list replaces people added in the form. onInvite receives the normalized email. If the Promise rejects, the form keeps the address for another try.",
+  "src задаёт аудиофайл, cover — обложку. playing, time, loop и muted вместе с onPlayingChange, onTimeChange, onLoopChange и onMutedChange отдают воспроизведение странице.": "src sets the audio file and cover sets the artwork. playing, time, loop and muted, with onPlayingChange, onTimeChange, onLoopChange and onMutedChange, give playback to the page.",
+  "title задаёт подпись звонка. index и onIndexChange держат состояние острова. onCall получает логический результат принятия или отклонения.": "title sets the call label. index and onIndexChange hold the island state. onCall receives whether the call was accepted or declined.",
+  "sections задаёт разделы и их файлы. open и onOpenChange держат панель, index и onIndexChange — выбранный раздел. onSelect получает тот же индекс. Пустой раздел показывает «Нет файлов».": "sections sets the sections and their files. open and onOpenChange hold the panel, and index and onIndexChange hold the selected section. onSelect receives the same index. An empty section shows “No files”.",
+  "Передайте описание действия и ресурса. phase и onPhaseChange держат приглашение, ожидание, результат или ошибку. onDecision сообщает выбор. Выполнение операции и проверка полномочий остаются в приложении.": "Pass the action and the resource. phase and onPhaseChange hold the prompt, the wait, the result or the error. onDecision reports the choice. The app still performs the operation and checks permission."
 }

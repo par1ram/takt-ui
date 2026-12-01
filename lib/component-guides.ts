@@ -95,7 +95,7 @@ export default function TeamMessage() {
     related: ["conversion-funnel", "latency-chart"],
   },
   "invite-people": {
-    behavior: "Передайте участников в members. onInvite получает нормализованный email. При отклонении Promise форма сохраняет адрес для повторной попытки.",
+    behavior: "Передайте участников в members. Новый список заменяет людей, добавленных в форме. onInvite получает нормализованный email. При отклонении Promise форма сохраняет адрес для повторной попытки.",
     a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed, role=\"status\".",
     motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
@@ -110,7 +110,7 @@ export default function TeamMessage() {
     motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "glass-player": {
-    behavior: "Укажите в src доступный браузеру аудиофайл, а в cover — изображение. Путь /audio/intro.mp3 в примере замените адресом своей записи.",
+    behavior: "src задаёт аудиофайл, cover — обложку. playing, time, loop и muted вместе с onPlayingChange, onTimeChange, onLoopChange и onMutedChange отдают воспроизведение странице.",
     a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed, role=\"status\".",
     motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
@@ -236,7 +236,7 @@ export default function TeamMessage() {
     motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "morph-island": {
-    behavior: "title задаёт подпись звонка. onCall получает логический результат принятия или отклонения.",
+    behavior: "title задаёт подпись звонка. index и onIndexChange держат состояние острова. onCall получает логический результат принятия или отклонения.",
     a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
     motion: "Жест ведёт пружина. При prefers-reduced-motion переход убирается, действие остаётся.",
   },
@@ -264,7 +264,7 @@ export default function TeamMessage() {
     motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "sidebar-collapse": {
-    behavior: "items принимает пару названий. onSelect передаёт индекс для переключения представления приложения.",
+    behavior: "sections задаёт разделы и их файлы. open и onOpenChange держат панель, index и onIndexChange — выбранный раздел. onSelect получает тот же индекс. Пустой раздел показывает «Нет файлов».",
     a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed, aria-expanded.",
     motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
@@ -491,7 +491,7 @@ export default function TeamMessage() {
     related: ["step-progress"],
   },
   "tool-approval": {
-    behavior: "Передайте описание действия и ресурса. onDecision сообщает выбор пользователя. Выполнение операции и проверка полномочий остаются в приложении.",
+    behavior: "Передайте описание действия и ресурса. phase и onPhaseChange держат приглашение, ожидание, результат или ошибку. onDecision сообщает выбор. Выполнение операции и проверка полномочий остаются в приложении.",
     a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: role=\"status\".",
     motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },

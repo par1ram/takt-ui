@@ -50,14 +50,35 @@ export function GlassPlayer({
   title = "Этюд",
   cover = foldCover,
   src,
+  playing: playingProp,
+  onPlayingChange,
+  time: timeProp,
+  onTimeChange,
+  loop: loopProp,
+  onLoopChange,
+  muted: mutedProp,
+  onMutedChange,
 }: {
   className?: string;
   title?: string;
   src?: string;
   cover?: string;
+  playing?: boolean;
+  onPlayingChange?: (playing: boolean) => void;
+  time?: number;
+  onTimeChange?: (time: number) => void;
+  loop?: boolean;
+  onLoopChange?: (loop: boolean) => void;
+  muted?: boolean;
+  onMutedChange?: (muted: boolean) => void;
 }) {
-  const [playing, setPlaying] = useState(false);
+  const [playingState, setPlayingState] = useState(false);
   const [error, setError] = useState("");
+  const playing = playingProp ?? playingState;
+  function reportPlaying(next: boolean) {
+    if (playingProp === undefined) setPlayingState(next);
+    onPlayingChange?.(next);
+  }
   const audio = useRef<HTMLAudioElement>(null);
   const sample = useRef("");
   useEffect(() => {
@@ -70,10 +91,25 @@ export function GlassPlayer({
       }
     };
   }, []);
-  const [time, setTime] = useState(0);
+  const [timeState, setTimeState] = useState(0);
   const [duration, setDuration] = useState(src ? 0 : 8);
-  const [loop, setLoop] = useState(false);
-  const [muted, setMuted] = useState(false);
+  const [loopState, setLoopState] = useState(false);
+  const [mutedState, setMutedState] = useState(false);
+  const time = timeProp ?? timeState;
+  const loop = loopProp ?? loopState;
+  const muted = mutedProp ?? mutedState;
+  function reportTime(next: number) {
+    if (timeProp === undefined) setTimeState(next);
+    onTimeChange?.(next);
+  }
+  function reportLoop(next: boolean) {
+    if (loopProp === undefined) setLoopState(next);
+    onLoopChange?.(next);
+  }
+  function reportMuted(next: boolean) {
+    if (mutedProp === undefined) setMutedState(next);
+    onMutedChange?.(next);
+  }
   const stamp = (v: number) =>
     Math.floor(v / 60) + ":" + String(Math.floor(v) % 60).padStart(2, "0");
   function prepare(player: HTMLAudioElement) {
@@ -164,7 +200,7 @@ export function GlassPlayer({
               if (audio.current && duration) {
                 prepare(audio.current);
                 audio.current.currentTime = +e.target.value;
-                setTime(+e.target.value);
+                reportTime(+e.target.value);
               }
             }}
             className="absolute inset-0 size-full cursor-pointer opacity-0"
@@ -178,7 +214,7 @@ export function GlassPlayer({
             aria-label="Повторять трек"
             aria-pressed={loop}
             type="button"
-            onClick={() => setLoop(!loop)}
+            onClick={() => reportLoop(!loop)}
             className="grid size-8 place-items-center rounded-md text-muted-foreground hover:bg-muted aria-pressed:bg-muted aria-pressed:text-foreground"
           >
             <Repeat2 size={15} />
@@ -187,7 +223,7 @@ export function GlassPlayer({
             aria-label="Без звука"
             aria-pressed={muted}
             type="button"
-            onClick={() => setMuted(!muted)}
+            onClick={() => reportMuted(!muted)}
             className="grid size-8 place-items-center rounded-md text-muted-foreground hover:bg-muted aria-pressed:bg-muted aria-pressed:text-foreground"
           >
             {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
@@ -201,14 +237,14 @@ export function GlassPlayer({
         loop={loop}
         preload={src ? "metadata" : "none"}
         onError={() => {
-          setPlaying(false);
+          reportPlaying(false);
           setDuration(0);
-          setTime(0);
+          reportTime(0);
           setError("Аудио недоступно");
         }}
         onEmptied={() => {
-          setPlaying(false);
-          setTime(0);
+          reportPlaying(false);
+          reportTime(0);
           setDuration(src ? 0 : 8);
         }}
         onLoadedMetadata={(e) => {
@@ -219,13 +255,13 @@ export function GlassPlayer({
           );
           setError("");
         }}
-        onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
+        onTimeUpdate={(e) => reportTime(e.currentTarget.currentTime)}
         onPlay={() => {
-          setPlaying(true);
+          reportPlaying(true);
           setError("");
         }}
-        onPause={() => setPlaying(false)}
-        onEnded={() => setPlaying(false)}
+        onPause={() => reportPlaying(false)}
+        onEnded={() => reportPlaying(false)}
       />
     </section>
   );

@@ -29,12 +29,19 @@ export function InvitePeople({
   members?: ProjectMember[];
   onInvite?: (email: string) => void | Promise<void>;
 }) {
+  const membersKey = members.map((member) => member.email.toLowerCase()).join("\n");
+  const [seenMembers, setSeenMembers] = useState(membersKey);
   const [added, setAdded] = useState<ProjectMember[]>([]);
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
   const [inspected, setInspected] = useState<string | null>(null);
   const [expanded, setExpanded] = useState(false);
+  if (seenMembers !== membersKey) {
+    setSeenMembers(membersKey);
+    setAdded([]);
+    setInspected(null);
+  }
   const pending = useRef(false);
   const messageId = useId();
   const team = [

@@ -8,7 +8,7 @@ import { useActionFocus } from "@/lib/takt-focus";
 import { cn } from "@/lib/utils";
 import { panel, action as primary, secondary } from "@/lib/takt-surface";
 
-type ApprovalPhase =
+export type ApprovalPhase =
   | { kind: "prompt" }
   | { kind: "waiting"; allowed: boolean }
   | { kind: "done"; allowed: boolean }
@@ -44,16 +44,25 @@ export function ToolApproval({
   className,
   action = "Прочитать файл?",
   resource = "project/brief.md",
+  phase: phaseProp,
+  onPhaseChange,
   onDecision,
 }: {
   className?: string;
   action?: string;
   resource?: string;
+  phase?: ApprovalPhase;
+  onPhaseChange?: (phase: ApprovalPhase) => void;
   onDecision?: (allowed: boolean) => void | Promise<void>;
 }) {
   const { root, focusAfterRender } = useActionFocus<HTMLElement>();
   const request = useRef(0);
-  const [phase, setPhase] = useState<ApprovalPhase>({ kind: "prompt" });
+  const [phaseState, setPhaseState] = useState<ApprovalPhase>({ kind: "prompt" });
+  const phase = phaseProp ?? phaseState;
+  function move(next: ApprovalPhase) {
+    if (phaseProp === undefined) setPhaseState(next);
+    onPhaseChange?.(next);
+  }
 
   function respond(allowed: boolean) {
     let decision: void | Promise<void>;
@@ -61,28 +70,28 @@ export function ToolApproval({
       decision = onDecision?.(allowed);
     } catch {
       focusAfterRender("[data-retry]");
-      setPhase({ kind: "error", allowed });
+      move({ kind: "error", allowed });
       return;
     }
     if (!isPromise(decision)) {
       focusAfterRender("[data-reset]");
-      setPhase({ kind: "done", allowed });
+      move({ kind: "done", allowed });
       return;
     }
     const generation = request.current + 1;
     request.current = generation;
     focusAfterRender("[data-wait]");
-    setPhase({ kind: "waiting", allowed });
+    move({ kind: "waiting", allowed });
     decision.then(
       () => {
         if (request.current !== generation) return;
         focusAfterRender("[data-reset]");
-        setPhase({ kind: "done", allowed });
+        move({ kind: "done", allowed });
       },
       () => {
         if (request.current !== generation) return;
         focusAfterRender("[data-retry]");
-        setPhase({ kind: "error", allowed });
+        move({ kind: "error", allowed });
       },
     );
   }
@@ -90,7 +99,7 @@ export function ToolApproval({
   function reset() {
     request.current += 1;
     focusAfterRender("button");
-    setPhase({ kind: "prompt" });
+    move({ kind: "prompt" });
   }
 
   let decision: ReactNode;

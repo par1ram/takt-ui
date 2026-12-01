@@ -28,13 +28,29 @@
         "type": "readonly SidebarSection[] | undefined",
         "required": false
       },
+      "open": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "onOpenChange": {
+        "type": "((open: boolean) => void) | undefined",
+        "required": false
+      },
+      "index": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "onIndexChange": {
+        "type": "((index: number) => void) | undefined",
+        "required": false
+      },
       "onSelect": {
         "type": "((index: number) => void) | undefined",
         "required": false
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "ru",
   "task": "Боковая навигация студии с рабочей областью выбранного раздела.",
   "page": "/ru/components/sidebar-collapse",
@@ -42,7 +58,7 @@
   "models": {
     "SidebarSection": "type SidebarSection = {\n  id?: string;\n  label: string;\n  items?: readonly string[];\n};"
   },
-  "behavior": "items принимает пару названий. onSelect передаёт индекс для переключения представления приложения.",
+  "behavior": "sections задаёт разделы и их файлы. open и onOpenChange держат панель, index и onIndexChange — выбранный раздел. onSelect получает тот же индекс. Пустой раздел показывает «Нет файлов».",
   "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed, aria-expanded.",
   "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],

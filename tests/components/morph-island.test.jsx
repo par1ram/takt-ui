@@ -50,3 +50,13 @@ test("the call is labeled by title and does not fall through from another activi
   );
   expect(screen.queryByRole("button", { name: "Принять звонок" })).toBeNull();
 });
+
+test("a controlled activity stays until the parent advances", () => {
+  const changed = mock();
+  const view = render(<MorphIsland index={0} onIndexChange={changed} />);
+  fireEvent.click(screen.getByRole("button", { name: "Таймер" }));
+  expect(changed.mock.calls).toEqual([[1]]);
+  expect(screen.getByRole("button", { name: "Покой" }).getAttribute("aria-pressed")).toBe("true");
+  view.rerender(<MorphIsland index={1} onIndexChange={changed} />);
+  expect(screen.getByRole("button", { name: "Таймер" }).getAttribute("aria-pressed")).toBe("true");
+});

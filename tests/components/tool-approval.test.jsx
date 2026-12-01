@@ -1,6 +1,6 @@
 import "@happy-dom/global-registrator/register";
 import { useState } from "react";
-import { afterEach, expect, test } from "bun:test";
+import { afterEach, expect, mock, test } from "bun:test";
 const { act, cleanup, fireEvent, render, screen } = await import(
   "@testing-library/react/pure"
 );
@@ -69,4 +69,14 @@ test("a pending decision stays in progress until it resolves or fails", async ()
   expect(document.activeElement).toBe(
     screen.getByRole("button", { name: "Повторить" }),
   );
+});
+
+test("a controlled phase stays on the prompt until the parent moves it", () => {
+  const changed = mock();
+  const view = render(<ToolApproval phase={{ kind: "prompt" }} onPhaseChange={changed} />);
+  fireEvent.click(screen.getByRole("button", { name: "Разрешить" }));
+  expect(changed.mock.calls[0][0]).toEqual({ kind: "done", allowed: true });
+  expect(screen.getByRole("button", { name: "Разрешить" })).toBeTruthy();
+  view.rerender(<ToolApproval phase={{ kind: "done", allowed: true }} onPhaseChange={changed} />);
+  expect(screen.getByText("Разрешено")).toBeTruthy();
 });

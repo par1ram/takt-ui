@@ -33,6 +33,38 @@
         "type": "string | undefined",
         "required": false,
         "default": "foldCover"
+      },
+      "playing": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "onPlayingChange": {
+        "type": "((playing: boolean) => void) | undefined",
+        "required": false
+      },
+      "time": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "onTimeChange": {
+        "type": "((time: number) => void) | undefined",
+        "required": false
+      },
+      "loop": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "onLoopChange": {
+        "type": "((loop: boolean) => void) | undefined",
+        "required": false
+      },
+      "muted": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "onMutedChange": {
+        "type": "((muted: boolean) => void) | undefined",
+        "required": false
       }
     }
   ],
@@ -42,7 +74,7 @@
   "page": "/ru/components/glass-player",
   "example": "import { GlassPlayer } from \"@/components/ui/glass-player\";\n\nexport default function Example() {\n  return <GlassPlayer src=\"/audio/intro.mp3\" title=\"Введение\" />;\n}",
   "models": {},
-  "behavior": "Укажите в src доступный браузеру аудиофайл, а в cover — изображение. Путь /audio/intro.mp3 в примере замените адресом своей записи.",
+  "behavior": "src задаёт аудиофайл, cover — обложку. playing, time, loop и muted вместе с onPlayingChange, onTimeChange, onLoopChange и onMutedChange отдают воспроизведение странице.",
   "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed, role=\"status\".",
   "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
