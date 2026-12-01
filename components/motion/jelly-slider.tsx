@@ -69,16 +69,24 @@ export function JellySlider({
         {drag ? (
           <span
             aria-hidden
-            className="absolute bottom-7 -translate-x-1/2 rounded-md bg-primary px-1.5 py-1 font-mono text-[10px] text-primary-foreground motion-safe:animate-in motion-safe:slide-in-from-bottom-1"
-            style={{ left: level + "%" }}
+            className="pointer-events-none absolute inset-x-0 bottom-7"
+            style={{ transform: "translateX(" + level + "%)" }}
           >
-            {level}
+            <span className="absolute left-0 -translate-x-1/2 rounded-md bg-primary px-1.5 py-1 font-mono text-[10px] text-primary-foreground motion-safe:animate-in motion-safe:slide-in-from-bottom-1">
+              {level}
+            </span>
           </span>
         ) : null}
-        <motion.span
-          style={{ left: level + "%", x: "-50%", scaleX, scaleY }}
-          className="absolute top-0 size-5 rounded-full bg-primary"
-        />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0"
+          style={{ transform: "translateX(" + level + "%)" }}
+        >
+          <motion.span
+            style={{ x: "-50%", scaleX, scaleY }}
+            className="absolute left-0 top-0 size-5 rounded-full bg-primary"
+          />
+        </span>
         <input
           type="range"
           min={0}

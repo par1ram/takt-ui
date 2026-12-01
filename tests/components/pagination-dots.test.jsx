@@ -19,6 +19,8 @@ test("value owns the page so an external swipe can move the dots", () => {
   expect(idle.className).toContain("bg-foreground");
   expect(active.className).toContain("bg-primary");
   expect(active.className).not.toContain("opacity");
+  expect(active.style.transform).toBe("scaleX(1)");
+  expect(idle.style.transform).toBe("scaleX(0.333)");
 });
 
 test("arrow keys move an uncontrolled pager", () => {
