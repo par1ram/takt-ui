@@ -56,6 +56,25 @@ test("a new post does not pin the feed when the reader has moved up", () => {
   }
 });
 
+test("choosing a dialog focuses its composer and Enter posts the message", async () => {
+  render(<CourseMessenger />);
+  fireEvent.click(screen.getByRole("button", { name: "Выбрать диалог" }));
+  fireEvent.click(screen.getByRole("button", { name: "Майя Ли" }));
+  const box = screen.getByRole("textbox", { name: "Сообщение в Майя Ли" });
+  expect(document.activeElement).toBe(box);
+  fireEvent.change(box, { target: { value: "Личный вопрос" } });
+  fireEvent.keyDown(box, {
+    key: "Enter",
+    code: "Enter",
+    keyCode: 13,
+    which: 13,
+    isComposing: false,
+  });
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  expect(box.value).toBe("");
+  expect(screen.getByText("Личный вопрос").tagName).toBe("P");
+});
+
 test("a feed that is already at the end follows a new post", () => {
   const view = render(
     <CourseMessenger channels={[channel]} messages={{ studio: [first] }} />,

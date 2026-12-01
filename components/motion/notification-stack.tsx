@@ -198,9 +198,11 @@ export function NotificationStack({
   className?: string;
   messages?: string[];
   notifications?: readonly StackNotification[];
-  onDismiss?: (id: string) => void;
+  onDismiss?: (id: string) => void | Promise<void>;
 }) {
   const [removed, setRemoved] = useState<string[]>([]);
+  const [failed, setFailed] = useState<string | null>(null);
+  const pendingDismiss = useRef(new Set<string>());
   const [hovered, setHovered] = useState(false),
     [focused, setFocused] = useState(false);
   const [manual, setManual] = useState<boolean | null>(null);
@@ -226,20 +228,41 @@ export function NotificationStack({
   const open = rows.length > 1 && (manual ?? (hovered || focused));
   const list = useId();
   function dismiss(row: StackNotification, index: number, side: number) {
+    if (pendingDismiss.current.has(row.id)) return;
     if (!controlled && removed.includes(row.id)) return;
-    if (!controlled) {
-      const next = rows[index + 1] ?? rows[index - 1];
-      const card = document.activeElement?.closest("[data-notice]");
-      if (card?.getAttribute("data-notice") === row.id)
-        focusAfterRender(
-          next
-            ? '[data-notice="' + CSS.escape(next.id) + '"] button'
-            : "[data-empty]",
-        );
-      setRemoved((prev) => (prev.includes(row.id) ? prev : [...prev, row.id]));
+    function commit() {
+      pendingDismiss.current.delete(row.id);
+      setFailed(null);
+      if (!controlled) {
+        const next = rows[index + 1] ?? rows[index - 1];
+        const card = document.activeElement?.closest("[data-notice]");
+        if (card?.getAttribute("data-notice") === row.id)
+          focusAfterRender(
+            next
+              ? '[data-notice="' + CSS.escape(next.id) + '"] button'
+              : "[data-empty]",
+          );
+        setRemoved((prev) => (prev.includes(row.id) ? prev : [...prev, row.id]));
+      }
+      setDirection(side);
     }
-    setDirection(side);
-    onDismiss?.(row.id);
+    function reject() {
+      pendingDismiss.current.delete(row.id);
+      setFailed(row.id);
+    }
+    let result: void | Promise<void>;
+    try {
+      result = onDismiss?.(row.id);
+    } catch {
+      reject();
+      return;
+    }
+    if (result && typeof result.then === "function") {
+      pendingDismiss.current.add(row.id);
+      void result.then(commit, reject);
+      return;
+    }
+    commit();
   }
   return (
     <div
@@ -296,7 +319,7 @@ export function NotificationStack({
         <ol
           id={list}
           aria-label="Уведомления"
-          className="relative motion-safe:transition-[height] motion-safe:duration-300"
+          className="relative"
           style={{
             height: !rows.length
               ? 0
@@ -320,6 +343,11 @@ export function NotificationStack({
           </AnimatePresence>
         </ol>
       </div>
+      {failed ? (
+        <p role="alert" className="px-1 pt-1 text-xs text-destructive">
+          Не удалось скрыть
+        </p>
+      ) : null}
       {!rows.length && (
         <p
           role="status"

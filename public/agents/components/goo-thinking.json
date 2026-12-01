@@ -51,7 +51,7 @@
   },
   "behavior": "label sets the waiting caption and reply sets the answer. The button name of the answer matches the visible caption and the answer text.",
   "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-expanded.",
-  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
+  "motion": "The button width changes immediately, without a layout animation. With reduced motion the phase still changes.",
   "parts": [],
   "related": [],
   "files": [

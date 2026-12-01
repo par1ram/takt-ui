@@ -53,7 +53,7 @@
   "models": {},
   "behavior": "options and prices must have the same length and line up by index, or the price stays hidden. currency sets the currency mark, ₽ by default. value and onChange hold the selected period. An empty list announces “No periods”.",
   "a11y": "The period is chosen with buttons in the Billing period group. The selected button has aria-pressed. The total is announced in an aria-live region.",
-  "motion": "The period indicator slides and the total rises into place. With reduced motion both snap into place.",
+  "motion": "The period pill moves with a transform, and the price arrives from below. With reduced motion the pill and the price settle without a transition.",
   "parts": [],
   "related": [],
   "files": [

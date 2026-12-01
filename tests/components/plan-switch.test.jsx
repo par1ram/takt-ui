@@ -5,6 +5,15 @@ import { PlanSwitch } from "../../components/motion/plan-switch";
 
 afterEach(cleanup);
 
+test("the period pill moves with a transform", () => {
+  render(<PlanSwitch options={["Месяц", "Год"]} />);
+  const pill = document.querySelector("[style*='translateX']");
+  expect(pill.style.transform).toBe("translateX(0%)");
+  expect(pill.style.left).toBe("");
+  fireEvent.click(screen.getByRole("button", { name: "Год" }));
+  expect(pill.style.transform).toBe("translateX(100%)");
+});
+
 test("a currency prop replaces the rouble sign and a length mismatch hides the price", () => {
   const change = mock();
   const view = render(

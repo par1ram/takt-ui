@@ -2686,7 +2686,7 @@
             "required": false
           },
           "onDismiss": {
-            "type": "((id: string) => void) | undefined",
+            "type": "((id: string) => void | Promise<void>) | undefined",
             "required": false
           }
         }

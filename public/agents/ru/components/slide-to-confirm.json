@@ -48,7 +48,7 @@
   "models": {},
   "behavior": "onConfirm может вернуть Promise. Подтверждение появляется после resolve. Отклонённый Promise возвращает бегунок и показывает ошибку.",
   "a11y": "С клавиатуры: Escape. В разметке: role=\"status\".",
-  "motion": "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
+  "motion": "Заливка идёт через scaleX, бегунок через transform. Жест выполняется и при reduced motion.",
   "parts": [],
   "related": [
     "/agents/ru/components/hold-button.json",
