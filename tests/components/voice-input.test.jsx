@@ -14,6 +14,14 @@ import { VoiceInput } from "../../components/motion/voice-input";
 
 afterEach(cleanup);
 
+test("the page can show and clear a saved recording", () => {
+  const saved = new Blob(["a"], { type: "audio/webm" });
+  const view = render(<VoiceInput value={saved} />);
+  expect(document.querySelector("audio")).toBeTruthy();
+  view.rerender(<VoiceInput value={null} />);
+  expect(document.querySelector("audio")).toBeNull();
+});
+
 test("the clock is text and a refused microphone calls onError", async () => {
   const error = new Error("denied");
   const onError = mock();

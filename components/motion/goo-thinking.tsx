@@ -48,8 +48,7 @@ export function GooThinking({
           : { type: "spring", stiffness: 240, damping: 24 }
       }
       style={{ borderRadius: answered ? 18 : 28 }}
-      aria-label={answered ? "Повторить обработку" : label}
-      aria-describedby={answered ? filter + "-reply" : undefined}
+      aria-label={answered ? undefined : label}
       aria-expanded={answered}
       onClick={activate}
       className={cn(

@@ -950,8 +950,9 @@ const scenarios = {
       });
     }
     await first(s).click();
-    await button(s, "Повторить обработку").waitFor();
-    await button(s, "Повторить обработку").click();
+    const answer = s.getByRole("button", { name: /Демоответ/ });
+    await answer.waitFor();
+    await answer.click();
     assert.equal(await first(s).getAttribute("aria-expanded"), "false");
   },
   "siri-orb": async (s) => {
