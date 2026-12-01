@@ -22,14 +22,17 @@
       },
       "label": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Lens ×2\""
       },
       "image": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "glassCover"
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Move the lens over the artwork",
   "page": "/components/glass-lens",

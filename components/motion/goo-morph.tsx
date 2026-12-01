@@ -1,8 +1,8 @@
 "use client";
-import { cn } from "@/lib/utils";
 
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { cn } from "@/lib/utils";
 
 export function GooMorph({
   className,
@@ -11,19 +11,27 @@ export function GooMorph({
   className?: string;
   words?: string[];
 }) {
-  const [requested, setIndex] = useState(0);
-  const index = Math.min(requested, Math.max(0, words.length - 1));
-  const reduced = useReducedMotion();
-  if (!words.length) return null;
+  const [requested, setRequested] = useState(0);
+  const reduced = useReducedMotion() === true;
+  const total = words.length;
+  const index = total === 0 ? 0 : ((requested % total) + total) % total;
+  const word = words[index] ?? "";
+  if (total === 0) return null;
   return (
     <button
       type="button"
-      title="Сменить надпись"
+      aria-label={"Сменить надпись: " + word}
       className={cn(
         "inline-grid place-items-center overflow-hidden rounded-lg px-3 py-2 text-[40px] leading-tight font-black tracking-[-.07em]",
         className,
       )}
-      onClick={() => setIndex((index + 1) % Math.max(1, words.length))}
+      onClick={() =>
+        setRequested((current) => {
+          if (total === 0) return 0;
+          const safe = ((current % total) + total) % total;
+          return (safe + 1) % total;
+        })
+      }
     >
       <AnimatePresence initial={false}>
         <motion.span
@@ -33,6 +41,7 @@ export function GooMorph({
               : { opacity: 0, filter: "blur(2.5px)", scaleX: 1.06 }
           }
           key={index}
+          aria-hidden
           className="col-start-1 row-start-1 inline-block"
           initial={
             reduced
@@ -45,9 +54,12 @@ export function GooMorph({
             ease: [0.18, 0.85, 0.25, 1],
           }}
         >
-          {words[index]}
+          {word}
         </motion.span>
       </AnimatePresence>
+      <span className="sr-only" aria-live="polite">
+        {word}
+      </span>
     </button>
   );
 }

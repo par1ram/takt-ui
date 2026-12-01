@@ -21,16 +21,32 @@
         "required": false
       },
       "onRefresh": {
-        "type": "(() => Promise<void>) | undefined",
+        "type": "(() => void | Promise<void>) | undefined",
         "required": false
+      },
+      "items": {
+        "type": "readonly PullRefreshEntry[] | undefined",
+        "required": false
+      },
+      "children": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "label": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Обновить\""
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Синхронизация файла с предварительным натяжением и отменой короткого жеста.",
   "page": "/ru/components/pull-refresh",
   "example": "\"use client\";\n\nimport { PullRefresh } from \"@/components/ui/pull-refresh\";\n\nexport default function Example() {\n  return <PullRefresh onRefresh={async () => { const result = await fetch(\"/api/status\", { cache: \"no-store\" }); if (!result.ok) throw new Error(\"Refresh failed\"); }} />;\n}",
-  "models": {},
+  "models": {
+    "PullRefreshEntry": "type PullRefreshEntry = {\n  title: string;\n  detail?: string;\n};"
+  },
   "behavior": "Верните Promise из onRefresh и обновите данные приложения внутри обработчика. Отклонение переводит управление в состояние ошибки.",
   "parts": [],
   "related": [],

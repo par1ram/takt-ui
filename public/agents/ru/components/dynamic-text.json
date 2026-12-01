@@ -22,14 +22,25 @@
       },
       "prefix": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Создавай\""
       },
       "words": {
         "type": "string[] | undefined",
+        "required": false,
+        "default": "[\"формы\", \"связи\", \"движение\"]"
+      },
+      "index": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "onChange": {
+        "type": "((index: number) => void) | undefined",
         "required": false
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
   "task": "Смените слово в заголовке",
   "page": "/ru/components/dynamic-text",

@@ -22,30 +22,37 @@
       },
       "from": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"LIS\""
       },
       "to": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"OSL\""
       },
       "flight": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"TK 024\""
       },
       "seat": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"12A\""
       },
       "gate": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"B12\""
       },
       "boarding": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"10:05\""
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Посадочный талон с маршрутом, номером выхода и раскрывающимся штрихкодом.",
   "page": "/ru/components/boarding-pass",

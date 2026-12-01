@@ -21,12 +21,22 @@
         "type": "string | undefined",
         "required": false
       },
+      "value": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
+      },
       "onChange": {
         "type": "((on: boolean) => void) | undefined",
         "required": false
       }
     }
   ],
+  "control": "both",
   "locale": "en",
   "task": "Toggle notifications",
   "page": "/components/bell-button",

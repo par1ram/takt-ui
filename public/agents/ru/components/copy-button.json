@@ -22,10 +22,31 @@
       },
       "text": {
         "type": "string | undefined",
+        "required": false,
+        "default": "\"Takt Motion\""
+      },
+      "label": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Скопировать\""
+      },
+      "copiedLabel": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Скопировано\""
+      },
+      "errorLabel": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Копирование недоступно\""
+      },
+      "onCopy": {
+        "type": "((text: string) => void | Promise<void>) | undefined",
         "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Скопируйте текст",
   "page": "/ru/components/copy-button",

@@ -22,7 +22,8 @@
       },
       "title": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Study\""
       },
       "src": {
         "type": "string | undefined",
@@ -30,10 +31,12 @@
       },
       "cover": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "foldCover"
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "An audio player with cover art, seeking, repeat and mute.",
   "page": "/components/glass-player",

@@ -23,7 +23,8 @@
       },
       "actions": {
         "type": "{ label: string; icon: LucideIcon; }[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\n  { label: \"Фото\", icon: Picture },\n  { label: \"Звук\", icon: Music2 },\n  { label: \"Текст\", icon: Type },\n]"
       },
       "onSelect": {
         "type": "((label: string) => void) | undefined",
@@ -31,6 +32,7 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Меню раскрывает действия веером вокруг кнопки.",
   "page": "/ru/components/bloom-menu",

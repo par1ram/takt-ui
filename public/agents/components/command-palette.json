@@ -21,8 +21,9 @@
         "required": false
       },
       "commands": {
-        "type": "string[] | undefined",
-        "required": false
+        "type": "CommandInput[] | undefined",
+        "required": false,
+        "default": "[\"New project\", \"Find file\", \"Settings\"]"
       },
       "onExecute": {
         "type": "((command: string) => void) | undefined",
@@ -30,11 +31,15 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Find and execute an action from a known list of commands.",
   "page": "/components/command-palette",
   "example": "\"use client\";\n\nimport { CommandPalette } from \"@/components/ui/command-palette\";\n\nexport default function Example() {\n  return <CommandPalette commands={[\"Print\"]} onExecute={() => window.print()} />;\n}",
-  "models": {},
+  "models": {
+    "CommandInput": "type CommandInput = string | PaletteCommand;",
+    "PaletteCommand": "type PaletteCommand = { id: string; label: string };"
+  },
   "behavior": "Pass action names in commands. onExecute receives the selected name on confirmation. The dialog filters the list locally.",
   "parts": [],
   "related": [

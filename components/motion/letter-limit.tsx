@@ -1,6 +1,6 @@
 "use client";
 import { cn } from "@/lib/utils";
-import { useRef, useState, useId } from "react";
+import { useId, useRef, useState } from "react";
 import { panel, field } from "@/lib/takt-surface";
 
 const graphemes =
@@ -12,23 +12,33 @@ function characters(value: string) {
     ? Array.from(graphemes.segment(value), (part) => part.segment)
     : Array.from(value);
 }
+function clip(value: string, max: number) {
+  return characters(value).slice(0, max).join("");
+}
 
 export function LetterLimit({
   className,
   label = "Заметка",
   limit = 80,
+  value,
+  defaultValue = "",
   onChange,
 }: {
   className?: string;
   label?: string;
   limit?: number;
+  value?: string;
+  defaultValue?: string;
   onChange?: (text: string) => void;
 }) {
-  const [text, setText] = useState("");
+  const [stored, setStored] = useState(defaultValue);
+  const [composingValue, setComposingValue] = useState<string | null>(null);
   const [discard, setDiscard] = useState({ letters: "", revision: 0 });
   const composing = useRef(false);
   const countId = useId();
   const max = Number.isFinite(limit) ? Math.max(0, Math.floor(limit)) : 80;
+  const source = composingValue ?? (value !== undefined ? value : stored);
+  const text = composingValue === null ? clip(source, max) : composingValue;
   const size = characters(text).length;
   const left = Math.max(0, max - size);
   function commit(raw: string) {
@@ -39,7 +49,8 @@ export function LetterLimit({
         revision: old.revision + 1,
         letters: chars.slice(max, max + 5).join(""),
       }));
-    setText(next);
+    setComposingValue(null);
+    if (value === undefined) setStored(next);
     onChange?.(next);
   }
   return (
@@ -81,7 +92,7 @@ export function LetterLimit({
           commit(e.currentTarget.value);
         }}
         onChange={(e) => {
-          if (composing.current) setText(e.target.value);
+          if (composing.current) setComposingValue(e.target.value);
           else commit(e.target.value);
         }}
       />

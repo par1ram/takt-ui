@@ -198,7 +198,7 @@ export function NotificationStack({
   className?: string;
   messages?: string[];
   notifications?: readonly StackNotification[];
-  onDismiss?: (message: string) => void;
+  onDismiss?: (id: string) => void;
 }) {
   const [removed, setRemoved] = useState<string[]>([]);
   const [hovered, setHovered] = useState(false),
@@ -207,6 +207,7 @@ export function NotificationStack({
   const [direction, setDirection] = useState(1);
   const { root, focusAfterRender } = useActionFocus<HTMLDivElement>();
   const counts = new Map<string, number>();
+  const controlled = notifications !== undefined;
   const all =
     notifications ??
     messages?.map((title) => {
@@ -215,25 +216,30 @@ export function NotificationStack({
       return { title, id: JSON.stringify([title, i]) };
     }) ??
     inbox;
-  const hidden = new Set(removed);
+  const sourceIds = new Set(all.map((row) => row.id));
+  const kept = removed.filter((id) => sourceIds.has(id));
+  if (!controlled && kept.length !== removed.length) setRemoved(kept);
+  const hidden = new Set(controlled ? [] : kept);
   const rows = all
     .map((row, i) => ({ ...row, color: colors[i % colors.length] }))
     .filter((row) => !hidden.has(row.id));
   const open = rows.length > 1 && (manual ?? (hovered || focused));
   const list = useId();
   function dismiss(row: StackNotification, index: number, side: number) {
-    if (removed.includes(row.id)) return;
-    const next = rows[index + 1] ?? rows[index - 1];
-    const card = document.activeElement?.closest("[data-notice]");
-    if (card?.getAttribute("data-notice") === row.id)
-      focusAfterRender(
-        next
-          ? '[data-notice="' + CSS.escape(next.id) + '"] button'
-          : "[data-empty]",
-      );
+    if (!controlled && removed.includes(row.id)) return;
+    if (!controlled) {
+      const next = rows[index + 1] ?? rows[index - 1];
+      const card = document.activeElement?.closest("[data-notice]");
+      if (card?.getAttribute("data-notice") === row.id)
+        focusAfterRender(
+          next
+            ? '[data-notice="' + CSS.escape(next.id) + '"] button'
+            : "[data-empty]",
+        );
+      setRemoved((prev) => (prev.includes(row.id) ? prev : [...prev, row.id]));
+    }
     setDirection(side);
-    setRemoved((prev) => [...prev, row.id]);
-    onDismiss?.(row.title);
+    onDismiss?.(row.id);
   }
   return (
     <div
@@ -270,13 +276,14 @@ export function NotificationStack({
             className="mr-2 flex h-7 items-center gap-1 rounded-full px-2 text-[11px] text-muted-foreground hover:bg-muted"
           >
             {open ? "Свернуть" : "Показать все"}
-            <ChevronDown
-              size={12}
+            <span
               className={cn(
-                "motion-safe:transition-transform",
+                "inline-flex motion-safe:transition-transform",
                 open && "rotate-180",
               )}
-            />
+            >
+              <ChevronDown size={12} />
+            </span>
           </button>
         )}
       </div>

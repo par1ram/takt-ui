@@ -22,14 +22,25 @@
       },
       "prefix": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Create\""
       },
       "words": {
         "type": "string[] | undefined",
+        "required": false,
+        "default": "[\"forms\", \"connections\", \"motion\"]"
+      },
+      "index": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "onChange": {
+        "type": "((index: number) => void) | undefined",
         "required": false
       }
     }
   ],
+  "control": "both",
   "locale": "en",
   "task": "Change the word in the headline",
   "page": "/components/dynamic-text",

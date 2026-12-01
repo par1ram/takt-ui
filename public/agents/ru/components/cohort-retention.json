@@ -21,18 +21,26 @@
     {
       "cohorts": {
         "type": "RetentionCohort[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\n  {\n    id: \"april-1\",\n    label: \"01 апр\",\n    size: 100,\n    retained: [100, 78, 62, 56, 51],\n  },\n  {\n    id: \"april-8\",\n    label: \"08 апр\",\n    size: 120,\n    retained: [120, 99, 81, 72, null],\n  },\n  {\n    id: \"april-15\",\n    label: \"15 апр\",\n    size: 110,\n    retained: [110, 89, 73, null, null],\n  },\n  {\n    id: \"april-22\",\n    label: \"22 апр\",\n    size: 95,\n    retained: [95, 80, null, null, null],\n  },\n]"
       },
       "title": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Удержание по когортам\""
       },
       "periodLabel": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Неделя\""
       },
       "locale": {
         "type": "string | undefined",
+        "required": false,
+        "default": "\"ru-RU\""
+      },
+      "onSelect": {
+        "type": "((id: string, period: number) => void) | undefined",
         "required": false
       },
       "className": {
@@ -41,6 +49,7 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Показать возвращаемость участников по когортам и периодам.",
   "page": "/ru/components/cohort-retention",

@@ -19,8 +19,18 @@
         "required": false
       },
       "items": {
+        "type": "(string | CheckboxItem)[] | undefined",
+        "required": false,
+        "default": "[\"Design\", \"Prototype\", \"Review\"]"
+      },
+      "value": {
         "type": "string[] | undefined",
         "required": false
+      },
+      "defaultValue": {
+        "type": "string[] | undefined",
+        "required": false,
+        "default": "[]"
       },
       "onChange": {
         "type": "((items: string[]) => void) | undefined",
@@ -28,11 +38,14 @@
       }
     }
   ],
+  "control": "both",
   "locale": "en",
   "task": "Check off completed items",
   "page": "/components/checkbox-list",
   "example": "import { CheckboxList } from \"@/components/ui/checkbox-list\";\n\nexport default function Example() {\n  return <CheckboxList items={[\"Lint\", \"Build\", \"Review\"]} />;\n}",
-  "models": {},
+  "models": {
+    "CheckboxItem": "type CheckboxItem = {\n  id: string;\n  label: string;\n};"
+  },
   "behavior": "items contains the option labels. onChange reports the full list of selected values.",
   "parts": [],
   "related": [

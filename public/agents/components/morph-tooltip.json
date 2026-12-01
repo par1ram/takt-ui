@@ -22,6 +22,11 @@
       },
       "label": {
         "type": "string | undefined",
+        "required": false,
+        "default": "\"Bookmark\""
+      },
+      "actions": {
+        "type": "readonly MorphAction[] | undefined",
         "required": false
       },
       "onClick": {
@@ -29,17 +34,20 @@
         "required": false
       },
       "onAction": {
-        "type": "((action: \"bookmark\" | \"favorite\" | \"pin\") => void) | undefined",
+        "type": "((id: string) => void) | undefined",
         "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Hover or focus with the keyboard",
   "page": "/components/morph-tooltip",
   "example": "\"use client\";\n\nimport { MorphTooltip } from \"@/components/ui/morph-tooltip\";\n\nexport default function Example() {\n  return <MorphTooltip label=\"Article\" onAction={(action) => console.info(action)} />;\n}",
-  "models": {},
-  "behavior": "onAction reports bookmark, favorite or pin. The first action also calls onClick, so put its side effect in one handler.",
+  "models": {
+    "MorphAction": "type MorphAction = {\n  id: string;\n  label: string;\n  icon?: ComponentType<{ size?: number }>;\n};"
+  },
+  "behavior": "onAction receives bookmark, favorite or pin. onClick runs only for bookmark when onAction is omitted.",
   "parts": [],
   "related": [],
   "files": [

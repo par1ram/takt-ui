@@ -23,7 +23,8 @@
       },
       "title": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Фокус\""
       },
       "onCall": {
         "type": "((accepted: boolean) => void) | undefined",
@@ -31,6 +32,7 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Панель для таймера, экспорта и входящего звонка.",
   "page": "/ru/components/morph-island",

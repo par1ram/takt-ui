@@ -21,6 +21,16 @@
         "required": false
       },
       "tasks": {
+        "type": "readonly (string | TaskItem)[] | undefined",
+        "required": false,
+        "default": "[\"Собрать данные\", \"Проверить ответ\", \"Подготовить отчёт\"]"
+      },
+      "defaultValue": {
+        "type": "string[] | undefined",
+        "required": false,
+        "default": "[]"
+      },
+      "value": {
         "type": "string[] | undefined",
         "required": false
       },
@@ -30,11 +40,14 @@
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
   "task": "Пройдите очередь задач",
   "page": "/ru/components/task-list",
   "example": "import { TaskList } from \"@/components/ui/task-list\";\n\nexport default function Example() {\n  return <TaskList tasks={[\"Lint\", \"Build\", \"Deploy\"]} />;\n}",
-  "models": {},
+  "models": {
+    "TaskItem": "type TaskItem = { id: string; label: string };"
+  },
   "behavior": "tasks задаёт названия задач. onChange передаёт полный массив названий завершённых задач.",
   "parts": [],
   "related": [

@@ -3,7 +3,14 @@
 // Full license text: https://github.com/par1ram/takt-ui/blob/main/THIRD_PARTY_NOTICES.md
 "use client";
 
-import { lazy, Suspense, useState, useSyncExternalStore } from "react";
+import {
+  Component,
+  lazy,
+  Suspense,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
 import { Check, CreditCard, LockKeyhole, RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -16,10 +23,46 @@ const subscribe = () => () => {};
 const securePage = () =>
   window.isSecureContext && location.protocol === "https:";
 const serverSnapshot = () => null;
+const testCard = "4242424242424242";
 type Props = { className?: string } & (
   | { mode?: "demo"; onChange?: (testDigits: string) => void }
   | { mode: "payment"; onCompleteChange?: (complete: boolean) => void }
 );
+
+function PaymentAlert({ onRetry }: { onRetry: () => void }) {
+  return (
+    <div role="alert" className="grid gap-2 text-sm">
+      Не удалось загрузить платёжную форму.
+      <button
+        type="button"
+        className="justify-self-start rounded-md border px-3 py-1"
+        onClick={onRetry}
+      >
+        Повторить
+      </button>
+    </div>
+  );
+}
+
+class PaymentBoundary extends Component<
+  { children: ReactNode; onError: () => void; onRetry: () => void },
+  { failed: boolean }
+> {
+  state = { failed: false };
+
+  static getDerivedStateFromError(): { failed: boolean } {
+    return { failed: true };
+  }
+
+  componentDidCatch(): void {
+    this.props.onError();
+  }
+
+  render() {
+    if (this.state.failed) return <PaymentAlert onRetry={this.props.onRetry} />;
+    return this.props.children;
+  }
+}
 
 function HostedField({
   onCompleteChange,
@@ -33,6 +76,14 @@ function HostedField({
   );
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  function fail() {
+    onCompleteChange?.(false);
+    setError(true);
+  }
+  function retry() {
+    setError(false);
+    setAttempt((current) => current + 1);
+  }
   if (secure === null)
     return (
       <p role="status" className="text-sm">
@@ -45,41 +96,25 @@ function HostedField({
         Для ввода карты откройте страницу по HTTPS.
       </p>
     );
-  if (error)
-    return (
-      <div role="alert" className="grid gap-2 text-sm">
-        Не удалось загрузить платёжную форму.
-        <button
-          type="button"
-          className="justify-self-start rounded-md border px-3 py-1"
-          onClick={() => {
-            setError(false);
-            setAttempt(attempt + 1);
-          }}
-        >
-          Повторить
-        </button>
-      </div>
-    );
+  if (error) return <PaymentAlert onRetry={retry} />;
   return (
-    <Suspense
-      fallback={
-        <p role="status" className="text-sm">
-          Загрузка платёжной формы…
-        </p>
-      }
-    >
-      <HostedPaymentElement
-        key={attempt}
-        onChange={(event) => {
-          onCompleteChange?.(event.complete);
-        }}
-        onLoadError={() => {
-          onCompleteChange?.(false);
-          setError(true);
-        }}
-      />
-    </Suspense>
+    <PaymentBoundary onError={fail} onRetry={retry}>
+      <Suspense
+        fallback={
+          <p role="status" className="text-sm">
+            Загрузка платёжной формы…
+          </p>
+        }
+      >
+        <HostedPaymentElement
+          key={attempt}
+          onChange={(event) => {
+            onCompleteChange?.(event.complete);
+          }}
+          onLoadError={fail}
+        />
+      </Suspense>
+    </PaymentBoundary>
   );
 }
 
@@ -130,8 +165,9 @@ export function CardField(props: Props) {
             type="button"
             aria-pressed={selected}
             onClick={() => {
-              setSelected(!selected);
-              props.onChange?.(selected ? "" : "4242424242424242");
+              const next = !selected;
+              setSelected(next);
+              props.onChange?.(next ? testCard : "");
             }}
             className="flex min-h-9 items-center justify-center gap-2 rounded-lg bg-primary px-3 text-xs font-semibold text-primary-foreground"
           >

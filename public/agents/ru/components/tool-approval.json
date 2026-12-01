@@ -22,18 +22,21 @@
       },
       "action": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Прочитать файл?\""
       },
       "resource": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"project/brief.md\""
       },
       "onDecision": {
-        "type": "((allowed: boolean) => void) | undefined",
+        "type": "((allowed: boolean) => void | Promise<void>) | undefined",
         "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Разрешите или отклоните действие",
   "page": "/ru/components/tool-approval",

@@ -20,7 +20,8 @@
       },
       "options": {
         "type": "string[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\"Build a catalog\", \"Create a layout\", \"Open a file\"]"
       },
       "onChange": {
         "type": "((value: string) => void) | undefined",
@@ -28,6 +29,7 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Start typing and accept the suggestion with the right arrow",
   "page": "/components/ghost-suggestion",

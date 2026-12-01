@@ -22,11 +22,13 @@
       },
       "label": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Громкость\""
       },
       "defaultValue": {
         "type": "number | undefined",
-        "required": false
+        "required": false,
+        "default": "60"
       },
       "value": {
         "type": "number | undefined",
@@ -38,6 +40,7 @@
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
   "task": "Компактная регулировка громкости с запоминанием уровня при отключении звука.",
   "page": "/ru/components/wave-slider",

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Check, RotateCcw, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useActionFocus } from "@/lib/takt-focus";
 import { action, panel, secondary } from "@/lib/takt-surface";
 
 export function PredictOutput({
@@ -22,17 +23,25 @@ export function PredictOutput({
 }) {
   const [guess, setGuess] = useState<string>();
   const [revealed, setRevealed] = useState(false);
+  const optionsKey = JSON.stringify(options);
+  const [source, setSource] = useState({ answer, optionsKey });
+  const { root, focusAfterRender } = useActionFocus<HTMLElement>();
+  if (source.answer !== answer || source.optionsKey !== optionsKey) {
+    setSource({ answer, optionsKey });
+    setGuess(undefined);
+    setRevealed(false);
+  }
   const correct = guess === answer;
   return (
-    <section className={cn(panel, "grid w-72 max-w-full gap-3", className)}>
+    <section ref={root} className={cn(panel, "grid w-72 max-w-full gap-3", className)}>
       <strong>Что выведет код?</strong>
       <pre tabIndex={0} className="overflow-x-auto rounded-lg bg-muted p-3 text-xs">
         <code>{code}</code>
       </pre>
       <div className="flex flex-wrap gap-1">
-        {options.map((option) => (
+        {options.map((option, index) => (
           <button
-            key={option}
+            key={index}
             type="button"
             aria-pressed={guess === option}
             disabled={revealed}
@@ -45,7 +54,11 @@ export function PredictOutput({
       </div>
       {revealed ? (
         <div className="grid gap-2 motion-safe:animate-in motion-safe:slide-in-from-bottom-1">
-          <output className="grid gap-1">
+          <output
+            tabIndex={-1}
+            data-result
+            className="grid gap-1 rounded-md outline-offset-2 focus:outline-2"
+          >
             <strong className="flex items-center gap-2 text-sm">
               {correct ? <Check size={15} /> : <X size={15} />}
               {correct ? "Верно" : "Вывод программы"}
@@ -71,10 +84,10 @@ export function PredictOutput({
           disabled={guess === undefined || !options.includes(guess)}
           className={action}
           onClick={() => {
-            if (guess !== undefined) {
-              setRevealed(true);
-              onAnswer?.(guess);
-            }
+            if (guess === undefined || !options.includes(guess)) return;
+            setRevealed(true);
+            onAnswer?.(guess);
+            focusAfterRender("[data-result]");
           }}
         >
           Сверить прогноз

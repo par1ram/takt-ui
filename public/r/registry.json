@@ -2080,6 +2080,7 @@
       "type": "registry:ui"
     },
     {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "takt",
       "title": "Takt",
       "description": "All Takt motion components and their shared helpers.",

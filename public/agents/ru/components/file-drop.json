@@ -23,9 +23,18 @@
       "onFiles": {
         "type": "((files: File[]) => void) | undefined",
         "required": false
+      },
+      "files": {
+        "type": "File[] | undefined",
+        "required": false
+      },
+      "accept": {
+        "type": "string | undefined",
+        "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Папка принимает файлы и показывает список с размером каждого.",
   "page": "/ru/components/file-drop",

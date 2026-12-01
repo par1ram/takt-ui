@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { Grid2X2 } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { Card } from "@/components/ui/card";
@@ -39,6 +39,94 @@ const example: RetentionCohort[] = [
     retained: [95, 80, null, null, null],
   },
 ];
+type GridKey =
+  | "ArrowLeft"
+  | "ArrowRight"
+  | "ArrowUp"
+  | "ArrowDown"
+  | "Home"
+  | "End";
+
+function isGridKey(key: string): key is GridKey {
+  switch (key) {
+    case "ArrowLeft":
+    case "ArrowRight":
+    case "ArrowUp":
+    case "ArrowDown":
+    case "Home":
+    case "End":
+      return true;
+    default:
+      return false;
+  }
+}
+
+function arrowDelta(
+  key: "ArrowLeft" | "ArrowRight" | "ArrowUp" | "ArrowDown",
+): [number, number] {
+  switch (key) {
+    case "ArrowLeft":
+      return [0, -1];
+    case "ArrowRight":
+      return [0, 1];
+    case "ArrowUp":
+      return [-1, 0];
+    case "ArrowDown":
+      return [1, 0];
+    default: {
+      const exhaustive: never = key;
+      return exhaustive;
+    }
+  }
+}
+
+function nextCell(
+  cohorts: RetentionCohort[],
+  periods: number,
+  rowIndex: number,
+  period: number,
+  key: GridKey,
+): { id: string; period: number } | null {
+  switch (key) {
+    case "ArrowLeft":
+    case "ArrowRight":
+    case "ArrowUp":
+    case "ArrowDown": {
+      const [rowStep, columnStep] = arrowDelta(key);
+      let row = rowIndex + rowStep;
+      let column = period + columnStep;
+      while (
+        row >= 0 &&
+        column >= 0 &&
+        row < cohorts.length &&
+        column < periods
+      ) {
+        const cohort = cohorts[row];
+        if (cohort && observed(cohort.retained[column], cohort.size))
+          return { id: cohort.id, period: column };
+        row += rowStep;
+        column += columnStep;
+      }
+      return null;
+    }
+    case "Home":
+    case "End": {
+      const cohort = cohorts[rowIndex];
+      if (!cohort) return null;
+      const indexes = cohort.retained.flatMap((item, index) =>
+        observed(item, cohort.size) ? [index] : [],
+      );
+      const edge = key === "Home" ? indexes[0] : indexes[indexes.length - 1];
+      if (edge === undefined || edge === period) return null;
+      return { id: cohort.id, period: edge };
+    }
+    default: {
+      const exhaustive: never = key;
+      return exhaustive;
+    }
+  }
+}
+
 function observed(
   value: number | null | undefined,
   size: number,
@@ -57,16 +145,22 @@ export function CohortRetention({
   title = "Удержание по когортам",
   periodLabel = "Неделя",
   locale = "ru-RU",
+  onSelect,
   className,
 }: {
   cohorts?: RetentionCohort[];
   title?: string;
   periodLabel?: string;
   locale?: string;
+  onSelect?: (id: string, period: number) => void;
   className?: string;
 }) {
   const [selected, setSelected] = useState<{ id: string; period: number }>();
-  const reduce = useReducedMotion();
+  const grid = useRef<HTMLTableElement>(null);
+  const moveFocus = useRef(false);
+  // null is "not known yet". Treating it as reduced would hold the first
+  // frame at the hidden pose for people who did not ask for reduced motion.
+  const reduce = useReducedMotion() === true;
   const indicator = useId();
   const percent = new Intl.NumberFormat(locale, {
     style: "percent",
@@ -88,6 +182,24 @@ export function CohortRetention({
     ? selected.period
     : (row?.retained.findLastIndex((v) => observed(v, row.size)) ?? -1);
   const count = row?.retained[period];
+  useLayoutEffect(() => {
+    if (!moveFocus.current) return;
+    moveFocus.current = false;
+    grid.current?.querySelector<HTMLElement>("[aria-pressed='true']")?.focus();
+  }, [row?.id, period]);
+  function choose(id: string, nextPeriod: number, focus: boolean) {
+    if (focus) moveFocus.current = true;
+    setSelected({ id, period: nextPeriod });
+    onSelect?.(id, nextPeriod);
+  }
+  function onGridKey(event: ReactKeyboardEvent<HTMLTableElement>) {
+    if (!isGridKey(event.key) || !row) return;
+    const rowIndex = cohorts.findIndex((cohort) => cohort.id === row.id);
+    const next = nextCell(cohorts, periods, rowIndex, period, event.key);
+    if (!next) return;
+    event.preventDefault();
+    choose(next.id, next.period, true);
+  }
   return (
     <Card
       className={cn("w-full min-w-0 gap-0 p-4 text-left sm:p-5", className)}
@@ -113,10 +225,13 @@ export function CohortRetention({
           </p>
           <motion.div layoutScroll className="mt-3 overflow-x-auto p-1">
             <motion.table
+              ref={grid}
               initial="hidden"
               whileInView="shown"
               viewport={{ once: true }}
+              role="grid"
               aria-label={title}
+              onKeyDown={onGridKey}
               className="w-full border-separate border-spacing-1 text-center text-[10px] tabular-nums"
             >
               <thead>
@@ -183,16 +298,14 @@ export function CohortRetention({
                         <td key={i}>
                           <motion.button
                             type="button"
-                            tabIndex={0}
+                            tabIndex={active ? 0 : -1}
                             aria-pressed={active}
                             aria-label={[
                               cohort.label,
                               periodLabel + " " + i,
                               percent.format(ratio),
                             ].join(", ")}
-                            onClick={() =>
-                              setSelected({ id: cohort.id, period: i })
-                            }
+                            onClick={() => choose(cohort.id, i, false)}
                             whileTap={reduce ? undefined : { scale: 0.94 }}
                             variants={{
                               hidden: { opacity: 0.25, y: 5, scale: 0.88 },

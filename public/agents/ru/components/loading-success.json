@@ -21,11 +21,12 @@
         "required": false
       },
       "onRun": {
-        "type": "(() => Promise<void>) | undefined",
+        "type": "((signal: AbortSignal) => void | Promise<void>) | undefined",
         "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Запустите действие и дождитесь результата",
   "page": "/ru/components/loading-success",

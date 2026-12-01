@@ -23,18 +23,20 @@
       },
       "title": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Обратная связь\""
       },
       "children": {
         "type": "ReactNode",
         "required": false
       },
       "onSubmit": {
-        "type": "((text: string) => void | Promise<void>) | undefined",
+        "type": "((text: string, signal: AbortSignal) => void | Promise<void>) | undefined",
         "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Оставьте отзыв: кнопка развернётся в форму",
   "page": "/ru/components/morph-popover",

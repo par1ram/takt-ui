@@ -22,16 +22,18 @@
       },
       "pages": {
         "type": "string[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\"Form\", \"Rhythm\", \"Space\"]"
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Turn a double-sided page around its spine.",
   "page": "/components/page-flip",
   "example": "import { PageFlip } from \"@/components/ui/page-flip\";\n\nexport default function Example() {\n  return <PageFlip pages={[\"Introduction\", \"API\", \"CLI\"]} />;\n}",
   "models": {},
-  "behavior": "Pass page text in reading order. Navigation and the current position are managed internally.",
+  "behavior": "pages sets the pages in order. The component owns the page number. While a leaf is turning, the queue holds at most one next step.",
   "parts": [],
   "related": [],
   "files": [

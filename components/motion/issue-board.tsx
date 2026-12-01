@@ -79,39 +79,58 @@ export function IssueBoard({
           <Plus size={15} />
         </Button>
       </header>
-      {draft !== null && (
+      {draft !== null ? (
         <form
-          className="my-2 flex items-center gap-1 rounded-lg border bg-muted/40 p-1 motion-safe:animate-in motion-safe:fade-in"
+          className="my-2 grid gap-1 rounded-lg border bg-muted/40 p-1 motion-safe:animate-in motion-safe:fade-in"
           onSubmit={(e) => {
             e.preventDefault();
             add();
           }}
         >
-          <input
-            autoFocus
-            value={draft}
-            onChange={(e) => setDraft(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Escape") closeForm();
-            }}
-            placeholder="Название задачи"
-            aria-label="Название задачи"
-            className="min-w-0 flex-1 rounded-md bg-transparent px-2 py-1 text-xs"
-          />
-          <Button size="sm" type="submit" disabled={!draft.trim()}>
-            Создать
-          </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon-sm"
-            aria-label="Отмена"
-            onClick={closeForm}
+          <div
+            role="group"
+            aria-label="Колонка новой задачи"
+            className="flex gap-1 px-1"
           >
-            <X />
-          </Button>
+            {issueStatuses.map((status) => (
+              <button
+                key={status}
+                type="button"
+                aria-pressed={lane === status}
+                onClick={() => setLane(status)}
+                className="min-h-7 flex-1 rounded-md text-[11px] font-medium text-muted-foreground aria-pressed:bg-card aria-pressed:text-foreground"
+              >
+                {statusNames[status]}
+              </button>
+            ))}
+          </div>
+          <div className="flex items-center gap-1">
+            <input
+              autoFocus
+              value={draft}
+              onChange={(e) => setDraft(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Escape") closeForm();
+              }}
+              placeholder="Название задачи"
+              aria-label="Название задачи"
+              className="min-w-0 flex-1 rounded-md bg-transparent px-2 py-1 text-xs"
+            />
+            <Button size="sm" type="submit" disabled={!draft.trim()}>
+              Создать
+            </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-sm"
+              aria-label="Отмена"
+              onClick={closeForm}
+            >
+              <X />
+            </Button>
+          </div>
         </form>
-      )}
+      ) : null}
       <div
         className="mt-2 flex gap-1 rounded-lg bg-muted/65 p-1 @min-[34rem]:hidden"
         role="group"
@@ -171,8 +190,9 @@ export function IssueBoard({
                 setOver(null);
               }}
               className={cn(
-                "min-w-0 rounded-xl border border-transparent bg-muted/40 p-1.5 @min-[34rem]:block",
-                lane !== status && "hidden",
+                "min-w-0 rounded-xl border border-transparent bg-muted/40 p-1.5",
+                lane === status ? "block" : "hidden @min-[34rem]:block!",
+                draft !== null && lane === status && "border-primary/45",
                 over === status && "border-primary/45 bg-primary/5",
               )}
             >

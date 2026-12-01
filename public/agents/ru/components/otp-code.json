@@ -20,6 +20,21 @@
       },
       "length": {
         "type": "number | undefined",
+        "required": false,
+        "default": "4"
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
+      },
+      "invalid": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
+      },
+      "error": {
+        "type": "string | undefined",
         "required": false
       },
       "onComplete": {
@@ -28,12 +43,13 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Введите или вставьте цифровой код",
   "page": "/ru/components/otp-code",
   "example": "import { OtpCode } from \"@/components/ui/otp-code\";\n\nexport default function Example() {\n  return <OtpCode length={6} />;\n}",
   "models": {},
-  "behavior": "length задаёт длину кода. onComplete получает строку после заполнения, что сохраняет начальные нули. Проверку кода выполняет приложение.",
+  "behavior": "length задаёт число цифр. Код хранит поле. onComplete один раз получает полную строку и сохраняет начальные нули. disabled блокирует ввод. invalid или текст error показывают ошибку, проверку выполняет приложение.",
   "parts": [],
   "related": [
     "/agents/ru/components/unlock-face-id.json"

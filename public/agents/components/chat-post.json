@@ -33,6 +33,7 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Render one message in your own feed or discussion.",
   "page": "/components/chat-post",

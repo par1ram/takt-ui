@@ -20,10 +20,20 @@
       },
       "label": {
         "type": "string | undefined",
+        "required": false,
+        "default": "\"Composing a reply…\""
+      },
+      "active": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "onActiveChange": {
+        "type": "((active: boolean) => void) | undefined",
         "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Start the thinking indicator",
   "page": "/components/thinking-text",

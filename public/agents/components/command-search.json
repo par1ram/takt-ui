@@ -23,11 +23,13 @@
       },
       "label": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Search\""
       },
       "placeholder": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Search project\""
       },
       "onSearch": {
         "type": "((query: string) => void) | undefined",
@@ -35,10 +37,12 @@
       },
       "shortcut": {
         "type": "boolean | undefined",
-        "required": false
+        "required": false,
+        "default": "true"
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Submit a free-text query to application search.",
   "page": "/components/command-search",

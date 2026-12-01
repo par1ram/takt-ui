@@ -22,7 +22,8 @@
       },
       "title": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Этюд\""
       },
       "src": {
         "type": "string | undefined",
@@ -30,10 +31,12 @@
       },
       "cover": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "foldCover"
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Аудиоплеер с обложкой, перемоткой, повтором и отключением звука.",
   "page": "/ru/components/glass-player",

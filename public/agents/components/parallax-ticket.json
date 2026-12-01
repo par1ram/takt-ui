@@ -23,24 +23,28 @@
       },
       "title": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Motion Night\""
       },
       "date": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"18 NOV\""
       },
       "cover": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "orbitCover"
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Move the pointer to tilt the ticket",
   "page": "/components/parallax-ticket",
   "example": "import { ParallaxTicket } from \"@/components/ui/parallax-ticket\";\n\nexport default function Example() {\n  return <ParallaxTicket title=\"Studio Night\" date=\"2027-04-17\" />;\n}",
   "models": {},
-  "behavior": "Supply the title, display date and cover image URL. The component handles pointer-driven tilt.",
+  "behavior": "title, date and cover set the label, date and cover address. The ticket itself stores the back. cover is passed as the image src and is not concatenated into a url(\"…\") string.",
   "parts": [],
   "related": [],
   "files": [

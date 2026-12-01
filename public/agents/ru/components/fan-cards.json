@@ -22,10 +22,12 @@
       },
       "cards": {
         "type": "string[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\"♣\", \"♢\", \"♤\"]"
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Колода раскрывается веером и мягко приподнимает карту под указателем.",
   "page": "/ru/components/fan-cards",

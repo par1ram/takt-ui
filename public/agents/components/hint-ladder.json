@@ -18,10 +18,28 @@
     {
       "items": {
         "type": "string[] | undefined",
+        "required": false,
+        "default": "[\n  \"Compare the lengths of UI-7 and UI-42.\",\n  \"Check how many digits [0-9] accepts.\",\n  \"In [a-z]+ the plus allows consecutive letters.\",\n]"
+      },
+      "count": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "defaultCount": {
+        "type": "number | undefined",
+        "required": false,
+        "default": "0"
+      },
+      "onCountChange": {
+        "type": "((count: number) => void) | undefined",
         "required": false
       },
       "onReveal": {
         "type": "((index: number) => void) | undefined",
+        "required": false
+      },
+      "onHide": {
+        "type": "(() => void) | undefined",
         "required": false
       },
       "className": {
@@ -30,6 +48,7 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Reveal hints one at a time, from a question to a related example.",
   "page": "/components/hint-ladder",

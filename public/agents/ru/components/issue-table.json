@@ -39,10 +39,12 @@
       },
       "title": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Реестр задач\""
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Таблица задач с редактированием названий, статусов и приоритетов.",
   "page": "/ru/components/issue-table",

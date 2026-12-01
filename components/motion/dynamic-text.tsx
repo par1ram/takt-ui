@@ -11,15 +11,26 @@ export function DynamicText({
   className,
   prefix = "Создавай",
   words = ["формы", "связи", "движение"],
+  index: indexProp,
+  onChange,
 }: {
   className?: string;
   prefix?: string;
   words?: string[];
+  index?: number;
+  onChange?: (index: number) => void;
 }) {
-  const [requested, setIndex] = useState(0);
-  const index = Math.min(requested, Math.max(0, words.length - 1));
+  const [requested, setRequested] = useState(0);
+  const count = words.length;
+  const selected = indexProp ?? requested;
+  const index = count
+    ? Math.min(
+        count - 1,
+        Math.max(0, Number.isFinite(selected) ? Math.trunc(selected) : 0),
+      )
+    : 0;
   const reduced = useReducedMotion();
-  if (!words.length) return null;
+  if (!count) return null;
   return (
     <button
       type="button"
@@ -27,7 +38,11 @@ export function DynamicText({
         "grid justify-items-start gap-0.5 rounded-md text-left font-serif text-3xl leading-tight tracking-tight",
         className,
       )}
-      onClick={() => setIndex((index + 1) % Math.max(1, words.length))}
+      onClick={() => {
+        const next = (index + 1) % count;
+        if (indexProp === undefined) setRequested(next);
+        onChange?.(next);
+      }}
     >
       <span className="text-sm font-sans text-muted-foreground">{prefix}</span>
       <span className="inline-grid overflow-hidden">

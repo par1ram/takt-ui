@@ -20,6 +20,11 @@
       },
       "pages": {
         "type": "number | undefined",
+        "required": false,
+        "default": "5"
+      },
+      "value": {
+        "type": "number | undefined",
         "required": false
       },
       "onChange": {
@@ -28,12 +33,13 @@
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
   "task": "Перейдите к другой странице",
   "page": "/ru/components/pagination-dots",
   "example": "import { PaginationDots } from \"@/components/ui/pagination-dots\";\n\nexport default function Example() {\n  return <PaginationDots pages={5} />;\n}",
   "models": {},
-  "behavior": "pages задаёт количество страниц. onChange возвращает индекс с нуля. Для серверной пагинации преобразуйте его в принятую вашим API нумерацию.",
+  "behavior": "pages задаёт число страниц. value — индекс с нуля, которым владеет приложение, поэтому внешний свайп двигает точки. Без value индекс хранится внутри. onChange получает выбранный индекс.",
   "parts": [],
   "related": [],
   "files": [

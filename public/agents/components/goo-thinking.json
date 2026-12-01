@@ -23,19 +23,32 @@
       },
       "label": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Thinking…\""
       },
       "reply": {
         "type": "string | undefined",
+        "required": false,
+        "default": "\"The layout is ready. You can start prototyping.\""
+      },
+      "phase": {
+        "type": "GooPhase | undefined",
+        "required": false
+      },
+      "onPhaseChange": {
+        "type": "((phase: GooPhase) => void) | undefined",
         "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Tap the dots to reveal the answer",
   "page": "/components/goo-thinking",
   "example": "import { GooThinking } from \"@/components/ui/goo-thinking\";\n\nexport default function Example() {\n  return <GooThinking label=\"Analysis\" reply=\"Ready\" />;\n}",
-  "models": {},
+  "models": {
+    "GooPhase": "type GooPhase = \"thinking\" | \"merging\" | \"reply\";"
+  },
   "behavior": "label supplies the waiting caption and reply supplies the displayed response. Update that prop with application content.",
   "parts": [],
   "related": [],

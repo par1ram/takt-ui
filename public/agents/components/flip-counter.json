@@ -20,17 +20,24 @@
         "type": "string | undefined",
         "required": false
       },
-      "defaultValue": {
+      "value": {
         "type": "number | undefined",
         "required": false
+      },
+      "defaultValue": {
+        "type": "number | undefined",
+        "required": false,
+        "default": "12"
       },
       "min": {
         "type": "number | undefined",
-        "required": false
+        "required": false,
+        "default": "0"
       },
       "max": {
         "type": "number | undefined",
-        "required": false
+        "required": false,
+        "default": "99"
       },
       "onValueChange": {
         "type": "((value: number) => void) | undefined",
@@ -38,6 +45,7 @@
       }
     }
   ],
+  "control": "both",
   "locale": "en",
   "task": "Digits roll into place as the count changes.",
   "page": "/components/flip-counter",

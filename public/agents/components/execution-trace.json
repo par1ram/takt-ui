@@ -18,18 +18,25 @@
     {
       "code": {
         "type": "string[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\n  \"let total = 0\",\n  \"for (const n of [2, 3]) {\",\n  \"  total += n\",\n  \"}\",\n  \"return total\",\n]"
       },
       "steps": {
         "type": "Frame[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\n  { line: 1, variables: { total: 0 } },\n  { line: 2, variables: { total: 0, n: 2 } },\n  { line: 3, variables: { total: 2, n: 2 } },\n  { line: 2, variables: { total: 2, n: 3 } },\n  { line: 3, variables: { total: 5, n: 3 } },\n  { line: 5, variables: { total: 5 } },\n]"
       },
       "className": {
         "type": "string | undefined",
         "required": false
+      },
+      "onStep": {
+        "type": "((step: number) => void) | undefined",
+        "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Step through a trace with the active line and live variable values.",
   "page": "/components/execution-trace",

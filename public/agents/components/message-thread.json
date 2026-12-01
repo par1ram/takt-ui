@@ -30,7 +30,8 @@
       },
       "parent": {
         "type": "ChatPost | undefined",
-        "required": false
+        "required": false,
+        "default": "{\n  id: \"review\",\n  author: \"Maya Lee\",\n  initials: \"ML\",\n  time: \"09:41\",\n  text: \"Today we’re reviewing the transition between states. Which spring should we use for the panel?\",\n  code: \"spring({ stiffness: 320, damping: 30 })\",\n}"
       },
       "replies": {
         "type": "ChatPost[] | undefined",
@@ -47,9 +48,14 @@
       "onReply": {
         "type": "((text: string) => void | Promise<void>) | undefined",
         "required": false
+      },
+      "self": {
+        "type": "{ author: string; initials: string; } | undefined",
+        "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Show a parent message and its replies with a separate composer.",
   "page": "/components/message-thread",

@@ -39,10 +39,12 @@
       },
       "title": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Issue database\""
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "An inline-editable issue database with sortable priorities.",
   "page": "/components/issue-table",

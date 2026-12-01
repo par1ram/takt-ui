@@ -1,22 +1,58 @@
 "use client";
+
+import { useRef, useState } from "react";
+import { motion, useMotionValue, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { panel as surfacePanel } from "@/lib/takt-surface";
 
-import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+function clampLevel(value: number) {
+  if (!Number.isFinite(value)) return 0;
+  return Math.min(100, Math.max(0, value));
+}
 
 export function JellySlider({
   className,
   label = "Упругость",
+  defaultValue = 45,
+  value,
+  onValueChange,
   onChange,
 }: {
   className?: string;
   label?: string;
+  defaultValue?: number;
+  value?: number;
+  onValueChange?: (value: number) => void;
   onChange?: (value: number) => void;
 }) {
-  const [level, setLevel] = useState(45);
+  const [uncontrolled, setUncontrolled] = useState(defaultValue);
   const [drag, setDrag] = useState(false);
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotion() === true;
+  const level = clampLevel(value ?? uncontrolled);
+  const pointer = useRef({ active: false, left: 0, width: 1, x: 0 });
+  const scaleX = useMotionValue(1);
+  const scaleY = useMotionValue(1);
+  function commit(next: number) {
+    const clamped = clampLevel(next);
+    if (value === undefined) setUncontrolled(clamped);
+    onValueChange?.(clamped);
+    onChange?.(clamped);
+  }
+  function follow(clientX: number) {
+    pointer.current.x = clientX;
+    if (!pointer.current.active || reduced) return;
+    const delta =
+      (clientX - pointer.current.left) / pointer.current.width - level / 100;
+    const squash = Math.max(-0.18, Math.min(0.18, delta));
+    scaleX.set(1.22 + squash);
+    scaleY.set(0.8 - squash * 0.5);
+  }
+  function release() {
+    pointer.current.active = false;
+    scaleX.set(1);
+    scaleY.set(1);
+    setDrag(false);
+  }
   return (
     <label className={cn(surfacePanel + " grid w-52 gap-3", className)}>
       <span className="flex justify-between">
@@ -30,7 +66,7 @@ export function JellySlider({
           className="absolute inset-x-0 top-2 h-1 origin-left rounded bg-primary"
           style={{ transform: "scaleX(" + level / 100 + ")" }}
         />
-        {drag && (
+        {drag ? (
           <span
             aria-hidden
             className="absolute bottom-7 -translate-x-1/2 rounded-md bg-primary px-1.5 py-1 font-mono text-[10px] text-primary-foreground motion-safe:animate-in motion-safe:slide-in-from-bottom-1"
@@ -38,39 +74,42 @@ export function JellySlider({
           >
             {level}
           </span>
-        )}
+        ) : null}
         <motion.span
-          style={{ left: level + "%", x: "-50%" }}
-          animate={{
-            scaleX: drag && !reduced ? 1.22 : 1,
-            scaleY: drag && !reduced ? 0.8 : 1,
-          }}
-          transition={
-            reduced
-              ? { duration: 0 }
-              : { type: "spring", stiffness: 215, damping: 24 }
-          }
+          style={{ left: level + "%", x: "-50%", scaleX, scaleY }}
           className="absolute top-0 size-5 rounded-full bg-primary"
         />
         <input
           type="range"
+          min={0}
+          max={100}
           className="absolute inset-0 w-full opacity-0"
           aria-label={label}
+          aria-valuetext={level + "%"}
           value={level}
-          onPointerDown={(e) => {
-            if (e.isPrimary && e.button === 0) {
-              e.currentTarget.setPointerCapture(e.pointerId);
-              setDrag(true);
+          onPointerDown={(event) => {
+            if (!event.isPrimary || event.button !== 0) return;
+            const rect = event.currentTarget.getBoundingClientRect();
+            pointer.current.left = rect.left;
+            pointer.current.width = rect.width || 1;
+            pointer.current.active = true;
+            pointer.current.x = event.clientX;
+            event.currentTarget.setPointerCapture(event.pointerId);
+            if (!reduced) {
+              scaleX.set(1.22);
+              scaleY.set(0.8);
             }
+            setDrag(true);
           }}
-          onLostPointerCapture={() => setDrag(false)}
-          onPointerUp={() => setDrag(false)}
-          onPointerCancel={() => setDrag(false)}
-          onBlur={() => setDrag(false)}
-          onChange={(e) => {
-            setLevel(+e.target.value);
-            onChange?.(+e.target.value);
+          onPointerMove={(event) => {
+            if (!pointer.current.active) return;
+            follow(event.clientX);
           }}
+          onLostPointerCapture={release}
+          onPointerUp={release}
+          onPointerCancel={release}
+          onBlur={release}
+          onChange={(event) => commit(Number(event.target.value))}
         />
       </span>
     </label>

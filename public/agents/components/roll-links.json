@@ -20,14 +20,17 @@
       },
       "label": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Back to top\""
       },
       "href": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"#top\""
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Hover or focus the link",
   "page": "/components/roll-links",

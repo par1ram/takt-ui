@@ -21,14 +21,29 @@
     {
       "stages": {
         "type": "FunnelStage[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\n  { id: \"enrolled\", label: \"Enrolled\", count: 1240 },\n  { id: \"started\", label: \"Started a lesson\", count: 986 },\n  { id: \"submitted\", label: \"Submitted an exercise\", count: 735 },\n  { id: \"finished\", label: \"Completed the course\", count: 618 },\n]"
       },
       "title": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Course funnel\""
       },
       "locale": {
         "type": "string | undefined",
+        "required": false,
+        "default": "\"en-US\""
+      },
+      "value": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "onSelect": {
+        "type": "((id: string) => void) | undefined",
         "required": false
       },
       "className": {
@@ -37,6 +52,7 @@
       }
     }
   ],
+  "control": "both",
   "locale": "en",
   "task": "Compare conversion between successive stages.",
   "page": "/components/conversion-funnel",

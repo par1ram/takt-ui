@@ -22,11 +22,18 @@
       },
       "options": {
         "type": "string[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\"Месяц\", \"Год\"]"
       },
       "prices": {
         "type": "{ monthly: number; total: number; }[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\n  { monthly: 1200, total: 1200 },\n  { monthly: 1000, total: 12000 },\n]"
+      },
+      "currency": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"₽\""
       },
       "onChange": {
         "type": "((index: number) => void) | undefined",
@@ -34,12 +41,13 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Переключение периода пересчитывает месячную стоимость, итог и скидку.",
   "page": "/ru/components/plan-switch",
   "example": "import { PlanSwitch } from \"@/components/ui/plan-switch\";\n\nexport default function Example() {\n  return <PlanSwitch options={[\"Месяц\", \"Год\"]} prices={[{ monthly: 20, total: 20 }, { monthly: 15, total: 180 }]} />;\n}",
   "models": {},
-  "behavior": "Каждому элементу options соответствует объект prices с той же позицией. onChange возвращает индекс выбранного периода.",
+  "behavior": "options и prices должны быть одной длины и связаны по индексу: иначе цена не показывается. currency задаёт обозначение валюты, по умолчанию ₽. Выбранный индекс хранит переключатель. onChange получает этот индекс.",
   "parts": [],
   "related": [],
   "files": [

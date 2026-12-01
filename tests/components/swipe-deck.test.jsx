@@ -1,0 +1,66 @@
+import "@happy-dom/global-registrator/register";
+import { afterEach, expect, mock, test } from "bun:test";
+const { act, cleanup, fireEvent, render, screen } = await import("@testing-library/react/pure");
+import { SwipeDeck } from "../../components/motion/swipe-deck";
+
+const originalAnimate = HTMLElement.prototype.animate;
+
+afterEach(() => {
+  HTMLElement.prototype.animate = originalAnimate;
+  cleanup();
+});
+
+function settleAnimation() {
+  HTMLElement.prototype.animate = () => ({ finished: Promise.resolve(), cancel() {} });
+}
+
+test("the accessible name includes the position and every card has an indicator", () => {
+  const cards = Array.from({ length: 13 }, (_, index) => ({
+    title: "Card " + index,
+    color: "#ccc",
+    ink: "#111",
+  }));
+  render(<SwipeDeck cards={cards} />);
+  expect(screen.getByRole("button", { name: /Card 0/ }).getAttribute("aria-label")).toContain("1 из 13");
+  expect(document.querySelectorAll("i").length).toBe(13);
+});
+
+test("swipe right keeps the card, and back is a separate move", async () => {
+  settleAnimation();
+  const swiped = mock();
+  render(<SwipeDeck onSwipe={swiped} />);
+  const card = screen.getByRole("button", { name: /Orbit/ });
+  await act(async () => {
+    fireEvent.keyDown(card, { key: "ArrowRight" });
+  });
+  expect(swiped.mock.calls).toEqual([[expect.objectContaining({ title: "Orbit" }), "right"]]);
+  expect(screen.getByRole("button", { name: /Fold/ })).toBeTruthy();
+  swiped.mockClear();
+  await act(async () => {
+    fireEvent.click(screen.getByRole("button", { name: "Назад" }));
+  });
+  expect(swiped).not.toHaveBeenCalled();
+  expect(screen.getByRole("button", { name: /Orbit/ }).getAttribute("aria-label")).toContain("1 из 3");
+});
+
+test("an exit animation can be cancelled before the card leaves", async () => {
+  let rejectFinished = () => {};
+  HTMLElement.prototype.animate = () => ({
+    finished: new Promise((_, reject) => {
+      rejectFinished = reject;
+    }),
+    cancel() {
+      rejectFinished(new DOMException("canceled", "AbortError"));
+    },
+  });
+  const swiped = mock();
+  render(<SwipeDeck onSwipe={swiped} />);
+  const card = screen.getByRole("button", { name: /Orbit/ });
+  fireEvent.keyDown(card, { key: "ArrowRight" });
+  expect(swiped).not.toHaveBeenCalled();
+  await act(async () => {
+    fireEvent.keyDown(card, { key: "ArrowLeft" });
+  });
+  expect(swiped).not.toHaveBeenCalled();
+  expect(screen.getByRole("button", { name: /Glass/ }).getAttribute("aria-label")).toContain("3 из 3");
+});

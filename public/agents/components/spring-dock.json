@@ -22,8 +22,22 @@
         "required": false
       },
       "items": {
-        "type": "{ label: string; icon: LucideIcon; }[] | undefined",
+        "type": "DockItem[] | undefined",
+        "required": false,
+        "default": "[\n  { label: \"Home\", icon: House },\n  { label: \"Layers\", icon: Layers },\n  { label: \"Favorites\", icon: Heart },\n]"
+      },
+      "value": {
+        "type": "string | undefined",
         "required": false
+      },
+      "defaultValue": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "label": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Section switcher\""
       },
       "onChange": {
         "type": "((index: number) => void) | undefined",
@@ -31,11 +45,14 @@
       }
     }
   ],
+  "control": "both",
   "locale": "en",
   "task": "The indicator slides under the selected item.",
   "page": "/components/spring-dock",
   "example": "\"use client\";\n\nimport { SpringDock } from \"@/components/ui/spring-dock\";\n\nexport default function Example() {\n  return <SpringDock onChange={(index) => console.log(index)} />;\n}",
-  "models": {},
+  "models": {
+    "DockItem": "type DockItem = { id?: string; label: string; icon: LucideIcon };"
+  },
   "behavior": "Each item takes a label and a Lucide icon component. onChange reports the selected index. Construct the icon list in a client component.",
   "parts": [],
   "related": [

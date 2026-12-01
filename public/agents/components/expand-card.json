@@ -39,6 +39,7 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Select a collection to reveal its cover and details",
   "page": "/components/expand-card",

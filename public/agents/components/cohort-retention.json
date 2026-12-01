@@ -21,18 +21,26 @@
     {
       "cohorts": {
         "type": "RetentionCohort[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\n  {\n    id: \"april-1\",\n    label: \"Apr 01\",\n    size: 100,\n    retained: [100, 78, 62, 56, 51],\n  },\n  {\n    id: \"april-8\",\n    label: \"Apr 08\",\n    size: 120,\n    retained: [120, 99, 81, 72, null],\n  },\n  {\n    id: \"april-15\",\n    label: \"Apr 15\",\n    size: 110,\n    retained: [110, 89, 73, null, null],\n  },\n  {\n    id: \"april-22\",\n    label: \"Apr 22\",\n    size: 95,\n    retained: [95, 80, null, null, null],\n  },\n]"
       },
       "title": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Cohort retention\""
       },
       "periodLabel": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Week\""
       },
       "locale": {
         "type": "string | undefined",
+        "required": false,
+        "default": "\"en-US\""
+      },
+      "onSelect": {
+        "type": "((id: string, period: number) => void) | undefined",
         "required": false
       },
       "className": {
@@ -41,6 +49,7 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Show returning participants by cohort and period.",
   "page": "/components/cohort-retention",

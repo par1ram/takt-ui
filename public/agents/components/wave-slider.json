@@ -22,11 +22,13 @@
       },
       "label": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Volume\""
       },
       "defaultValue": {
         "type": "number | undefined",
-        "required": false
+        "required": false,
+        "default": "60"
       },
       "value": {
         "type": "number | undefined",
@@ -38,6 +40,7 @@
       }
     }
   ],
+  "control": "both",
   "locale": "en",
   "task": "A compact volume control that remembers the level before muting.",
   "page": "/components/wave-slider",

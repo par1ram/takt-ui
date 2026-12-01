@@ -24,22 +24,39 @@
     {
       "samples": {
         "type": "LatencySample[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\n  [84, 142],\n  [79, 137],\n  [93, 156],\n  [88, 149],\n  [104, 196],\n  [117, 232],\n  [97, 178],\n  [91, 160],\n  [94, 169],\n  [83, 150],\n  [78, 136],\n  [81, 144],\n].map(([p50, p95], i) => ({\n  label: \"10:\" + String(i * 5).padStart(2, \"0\"),\n  p50,\n  p95,\n}))"
       },
       "title": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Response time\""
       },
       "unit": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"ms\""
       },
       "className": {
         "type": "string | undefined",
         "required": false
+      },
+      "loading": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
+      },
+      "index": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "onIndexChange": {
+        "type": "((index: number) => void) | undefined",
+        "required": false
       }
     }
   ],
+  "control": "both",
   "locale": "en",
   "task": "Compare p50 and p95 latency over time.",
   "page": "/components/latency-chart",

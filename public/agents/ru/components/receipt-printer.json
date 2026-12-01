@@ -23,18 +23,21 @@
       },
       "merchant": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Takt\""
       },
       "order": {
         "type": "ReceiptOrder | undefined",
-        "required": false
+        "required": false,
+        "default": "{\n  description: \"Takt Studio\",\n  amount: 24,\n  currency: \"EUR\",\n}"
       },
       "onPay": {
-        "type": "((order: ReceiptOrder) => Promise<PaymentReceipt>) | undefined",
+        "type": "((order: ReceiptOrder, signal: AbortSignal) => Promise<PaymentReceipt>) | undefined",
         "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Напечатать чек после подтверждения оплаты.",
   "page": "/ru/components/receipt-printer",

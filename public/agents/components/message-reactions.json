@@ -32,6 +32,7 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Message reactions with participant counts.",
   "page": "/components/message-reactions",

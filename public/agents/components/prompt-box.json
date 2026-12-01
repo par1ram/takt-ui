@@ -22,14 +22,24 @@
       },
       "suggestions": {
         "type": "string[] | undefined",
+        "required": false,
+        "default": "[\"Find an idea\", \"Refine the task\"]"
+      },
+      "value": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "onChange": {
+        "type": "((text: string) => void) | undefined",
         "required": false
       },
       "onSend": {
-        "type": "((text: string) => void | Promise<void>) | undefined",
+        "type": "((text: string, signal: AbortSignal) => void | Promise<void>) | undefined",
         "required": false
       }
     }
   ],
+  "control": "both",
   "locale": "en",
   "task": "Enter a prompt and send it",
   "page": "/components/prompt-box",

@@ -20,7 +20,8 @@
       },
       "options": {
         "type": "string[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\"Собрать каталог\", \"Создать макет\", \"Открыть файл\"]"
       },
       "onChange": {
         "type": "((value: string) => void) | undefined",
@@ -28,6 +29,7 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Начните ввод и примите подсказку стрелкой вправо",
   "page": "/ru/components/ghost-suggestion",

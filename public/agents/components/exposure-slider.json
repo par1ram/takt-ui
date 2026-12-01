@@ -26,10 +26,31 @@
       },
       "image": {
         "type": "string | undefined",
+        "required": false,
+        "default": "foldCover"
+      },
+      "min": {
+        "type": "number | undefined",
+        "required": false,
+        "default": "-2"
+      },
+      "max": {
+        "type": "number | undefined",
+        "required": false,
+        "default": "2"
+      },
+      "defaultValue": {
+        "type": "number | undefined",
+        "required": false,
+        "default": "0"
+      },
+      "value": {
+        "type": "number | undefined",
         "required": false
       }
     }
   ],
+  "control": "both",
   "locale": "en",
   "task": "Adjust photo brightness in EV and restore the original exposure.",
   "page": "/components/exposure-slider",

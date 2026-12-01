@@ -20,14 +20,21 @@
       },
       "text": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Motion begins.\""
       },
       "interval": {
         "type": "number | undefined",
+        "required": false,
+        "default": "45"
+      },
+      "onComplete": {
+        "type": "((text: string) => void) | undefined",
         "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Start typing the text",
   "page": "/components/typewriter",

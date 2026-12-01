@@ -18,7 +18,8 @@
     {
       "context": {
         "type": "string[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\"lesson.md § 2.3\", \"pattern.regex\"]"
       },
       "onAsk": {
         "type": "((question: string, context: string[]) => Promise<TutorAnswer>) | undefined",
@@ -34,6 +35,7 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Вопрос по материалу урока или ошибке с выбранными источниками.",
   "page": "/ru/components/ask-tutor",

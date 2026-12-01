@@ -20,7 +20,8 @@
       },
       "items": {
         "type": "SwipeTab[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\n  {\n    id: \"overview\",\n    title: \"Overview\",\n    content: (\n      <>\n        <span className=\"text-xs text-muted-foreground\">Views today</span>\n        <strong className=\"block text-3xl tracking-tight\">1 284</strong>\n      </>\n    ),\n  },\n  {\n    id: \"activity\",\n    title: \"Activity\",\n    content: (\n      <>\n        <span className=\"text-xs text-muted-foreground\">\n          Last change\n        </span>\n        <strong className=\"block text-base\">New design published</strong>\n      </>\n    ),\n  },\n  {\n    id: \"team\",\n    title: \"Team\",\n    content: (\n      <>\n        <span className=\"text-xs text-muted-foreground\">Project members</span>\n        <strong className=\"block text-base\">Mira, Dana and Alex</strong>\n      </>\n    ),\n  },\n]"
       },
       "defaultValue": {
         "type": "string | undefined",
@@ -36,10 +37,12 @@
       },
       "label": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Project sections\""
       }
     }
   ],
+  "control": "both",
   "locale": "en",
   "task": "Swipe horizontally to move between panels and update the active tab.",
   "page": "/components/swipe-tabs",

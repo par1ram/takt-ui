@@ -22,16 +22,18 @@
       },
       "pages": {
         "type": "string[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\"Форма\", \"Ритм\", \"Воздух\"]"
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Лист с двумя сторонами переворачивается вокруг корешка.",
   "page": "/ru/components/page-flip",
   "example": "import { PageFlip } from \"@/components/ui/page-flip\";\n\nexport default function Example() {\n  return <PageFlip pages={[\"Введение\", \"API\", \"CLI\"]} />;\n}",
   "models": {},
-  "behavior": "Передайте текст страниц в pages в порядке чтения. Навигация и текущая позиция остаются внутри компонента.",
+  "behavior": "pages задаёт страницы по порядку. Номер хранит компонент. Пока лист переворачивается, очередь держит не больше одного следующего шага.",
   "parts": [],
   "related": [],
   "files": [

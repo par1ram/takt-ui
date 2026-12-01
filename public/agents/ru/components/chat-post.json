@@ -33,6 +33,7 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Показать одно сообщение в собственной ленте или обсуждении.",
   "page": "/ru/components/chat-post",

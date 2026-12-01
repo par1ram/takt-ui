@@ -73,8 +73,8 @@ export function IssueTable({
                   type="button"
                   title="Сортировать по приоритету"
                   onClick={() =>
-                    setOrder(
-                      order === "descending" ? "ascending" : "descending",
+                    setOrder((current) =>
+                      current === "descending" ? "ascending" : "descending",
                     )
                   }
                   className="inline-flex items-center gap-0.5 rounded py-2"

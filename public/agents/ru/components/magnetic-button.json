@@ -24,7 +24,8 @@
       },
       "children": {
         "type": "ReactNode",
-        "required": false
+        "required": false,
+        "default": "\"Притянуть\""
       },
       "onClick": {
         "type": "(() => void) | undefined",
@@ -32,6 +33,7 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Кнопка тянется за курсором и мягко возвращается на место.",
   "page": "/ru/components/magnetic-button",

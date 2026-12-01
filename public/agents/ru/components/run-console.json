@@ -34,6 +34,7 @@
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
   "task": "Состояния компиляции и выполнения с выводом, временем и остановкой.",
   "page": "/ru/components/run-console",

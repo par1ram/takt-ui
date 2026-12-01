@@ -22,14 +22,17 @@
       },
       "label": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Линза ×2\""
       },
       "image": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "glassCover"
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Перемещайте линзу по рисунку",
   "page": "/ru/components/glass-lens",

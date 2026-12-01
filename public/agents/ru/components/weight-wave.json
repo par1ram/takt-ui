@@ -20,10 +20,12 @@
       },
       "text": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Амплитуда\""
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Проведите по буквам или нажмите",
   "page": "/ru/components/weight-wave",

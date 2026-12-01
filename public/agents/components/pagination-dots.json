@@ -20,6 +20,11 @@
       },
       "pages": {
         "type": "number | undefined",
+        "required": false,
+        "default": "5"
+      },
+      "value": {
+        "type": "number | undefined",
         "required": false
       },
       "onChange": {
@@ -28,12 +33,13 @@
       }
     }
   ],
+  "control": "both",
   "locale": "en",
   "task": "Go to another page",
   "page": "/components/pagination-dots",
   "example": "import { PaginationDots } from \"@/components/ui/pagination-dots\";\n\nexport default function Example() {\n  return <PaginationDots pages={5} />;\n}",
   "models": {},
-  "behavior": "pages sets the page count. onChange reports a zero-based index. Translate it to the numbering expected by your pagination API.",
+  "behavior": "pages sets the page count. value is the zero-based index owned by the app, so an external swipe moves the dots. Without value the index stays inside. onChange receives the selected index.",
   "parts": [],
   "related": [],
   "files": [

@@ -39,6 +39,7 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Выберите коллекцию, чтобы развернуть обложку и детали",
   "page": "/ru/components/expand-card",

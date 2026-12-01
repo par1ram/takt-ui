@@ -5,7 +5,7 @@ import {
   secondary as surfaceSecondary,
 } from "@/lib/takt-surface";
 
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 
 export function GhostSuggestion({
   className,
@@ -19,26 +19,42 @@ export function GhostSuggestion({
   const [value, setValue] = useState("");
   const [dismissed, setDismissed] = useState(false);
   const [atEnd, setAtEnd] = useState(true);
+  const field = useRef<HTMLInputElement>(null);
+  const ghost = useRef<HTMLSpanElement>(null);
   const match =
     !dismissed &&
     atEnd &&
     value.length > 0 &&
     options.find(
-      (x) =>
-        x.toLowerCase().startsWith(value.toLowerCase()) &&
-        x.toLowerCase() !== value.toLowerCase(),
+      (option) =>
+        option.toLowerCase().startsWith(value.toLowerCase()) &&
+        option.toLowerCase() !== value.toLowerCase(),
     );
-  function update(v: string) {
-    setValue(v);
+  function update(next: string) {
+    setValue(next);
     setDismissed(false);
-    onChange?.(v);
+    onChange?.(next);
   }
+  function track(node: HTMLInputElement) {
+    setAtEnd(
+      node.selectionStart === node.value.length &&
+        node.selectionEnd === node.value.length,
+    );
+    if (ghost.current) ghost.current.scrollLeft = node.scrollLeft;
+  }
+  useLayoutEffect(() => {
+    const node = field.current;
+    const layer = ghost.current;
+    if (!node || !layer) return;
+    layer.scrollLeft = node.scrollLeft;
+  }, [value, match]);
   return (
     <div
       className={cn(surfacePanel + " grid w-64 max-w-full gap-2", className)}
     >
       <label className="relative flex min-h-11 items-center rounded-lg border border-foreground/15 bg-background px-3 text-sm focus-within:border-foreground/50">
         <span
+          ref={ghost}
           aria-hidden
           className="pointer-events-none absolute inset-x-3 overflow-hidden whitespace-pre text-muted-foreground"
         >
@@ -46,35 +62,34 @@ export function GhostSuggestion({
           {match ? match.slice(value.length) : ""}
         </span>
         <input
-          aria-label="Автодополнение"
+          ref={field}
+          aria-label={match ? "Автодополнение, " + match : "Автодополнение"}
+          aria-autocomplete="inline"
           spellCheck={false}
           autoComplete="off"
           placeholder="Начните ввод…"
-          onSelect={(e) => {
-            const n = e.currentTarget;
-            setAtEnd(
-              n.selectionStart === n.value.length &&
-                n.selectionEnd === n.value.length &&
-                n.scrollLeft === 0,
-            );
-          }}
+          onSelect={(event) => track(event.currentTarget)}
+          onScroll={(event) => track(event.currentTarget)}
           className="relative w-full min-w-0 bg-transparent caret-foreground outline-none! selection:bg-primary/20"
           value={value}
-          onChange={(e) => update(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.nativeEvent.isComposing || e.keyCode === 229) return;
+          onChange={(event) => {
+            update(event.target.value);
+            track(event.target);
+          }}
+          onKeyDown={(event) => {
+            if (event.nativeEvent.isComposing || event.keyCode === 229) return;
 
-            if (e.key === "Escape") {
+            if (event.key === "Escape") {
               setDismissed(true);
               return;
             }
             if (
-              (e.key === "ArrowRight" ||
-                (e.key === "Tab" && !e.shiftKey && value.length > 0)) &&
+              (event.key === "ArrowRight" ||
+                (event.key === "Tab" && !event.shiftKey && value.length > 0)) &&
               match &&
-              e.currentTarget.selectionStart === value.length
+              event.currentTarget.selectionStart === value.length
             ) {
-              e.preventDefault();
+              event.preventDefault();
               update(match);
             }
           }}

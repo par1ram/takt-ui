@@ -39,10 +39,12 @@
       },
       "title": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Issue board\""
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "A kanban board with status transitions and inline issue creation.",
   "page": "/components/issue-board",

@@ -26,6 +26,7 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Нарисуйте подпись и сохраните результат",
   "page": "/ru/components/signature-pad",

@@ -29,9 +29,9 @@ export function ChatPostBody({
   const reduce = useReducedMotion();
   return (
     <motion.article
-      initial={reduce ? false : { opacity: 0, y: 4 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.2 }}
+      initial={reduce ? false : { y: 4 }}
+      animate={{ y: 0 }}
+      transition={{ duration: reduce ? 0 : 0.2 }}
       className={cn("flex min-w-0 items-start gap-2.5 text-left", className)}
     >
       <Avatar aria-hidden className="size-8 shrink-0 rounded-xl">
@@ -49,17 +49,14 @@ export function ChatPostBody({
         <p className="mt-0.5 whitespace-pre-wrap text-sm leading-relaxed wrap-anywhere">
           {post.text}
         </p>
-        {post.resource && (
+        {post.resource ? (
           <a
             href={post.resource.href}
             target="_blank"
             rel="noopener noreferrer"
             className="group mt-2 flex w-fit max-w-full items-center gap-2.5 overflow-hidden rounded-xl border bg-card p-1.5 pr-3 transition-colors hover:border-primary/40"
           >
-            <span
-              aria-hidden
-              className={styles.thumbnail}
-            >
+            <span aria-hidden className={styles.thumbnail}>
               <Layers2 size={19} strokeWidth={1.5} />
             </span>
             <span className="min-w-0">
@@ -72,15 +69,20 @@ export function ChatPostBody({
             </span>
             <ArrowUpRight
               size={13}
+              aria-hidden
               className="shrink-0 text-muted-foreground"
             />
+            <span className="sr-only">, откроется в новой вкладке</span>
           </a>
-        )}
-        {post.code && (
-          <pre tabIndex={0} className="mt-2 overflow-x-auto rounded-lg border bg-muted/55 px-2.5 py-2 font-mono text-[11px]">
+        ) : null}
+        {post.code ? (
+          <pre
+            tabIndex={0}
+            className="mt-2 overflow-x-auto rounded-lg border bg-muted/55 px-2.5 py-2 font-mono text-[11px]"
+          >
             <code>{post.code}</code>
           </pre>
-        )}
+        ) : null}
         {children}
       </div>
     </motion.article>

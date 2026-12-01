@@ -18,31 +18,38 @@
     {
       "title": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Проверка идентификатора\""
       },
       "instruction": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Примите UI- и одну или несколько цифр.\""
       },
       "filename": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"pattern.regex\""
       },
       "initialSource": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"^UI-[0-9]$\""
       },
       "initialInput": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"UI-42\""
       },
       "tests": {
         "type": "InputCase[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\n  { input: \"UI-7\", expected: true },\n  { input: \"UI-X\", expected: false },\n  { input: \"7\", expected: false },\n  { input: \"UI-\", expected: false },\n  { input: \"UI-42\", expected: true },\n]"
       },
       "onExecute": {
         "type": "Runner | undefined",
-        "required": false
+        "required": false,
+        "default": "(source, inputs, signal, onRunning) =>\n  new Promise((resolve, reject) => {\n    signal.throwIfAborted();\n    const url = URL.createObjectURL(\n      new Blob([workerProgram], { type: \"text/javascript\" }),\n    );\n    let worker: Worker;\n    try {\n      worker = new Worker(url);\n    } finally {\n      URL.revokeObjectURL(url);\n    }\n    function stop() {\n      cleanup();\n      reject(signal.reason);\n    }\n    function cleanup() {\n      worker.terminate();\n      signal.removeEventListener(\"abort\", stop);\n    }\n    signal.addEventListener(\"abort\", stop, { once: true });\n    worker.onmessage = ({ data }) => {\n      if (data.running) {\n        onRunning();\n        return;\n      }\n      cleanup();\n      if (data.error) reject(new Error(data.error));\n      else resolve(data.values);\n    };\n    worker.onerror = (event) => {\n      cleanup();\n      reject(new Error(event.message));\n    };\n    worker.postMessage({ source, inputs: inputs.map((item) => item.input) });\n  })"
       },
       "onAsk": {
         "type": "((question: string, context: string[]) => Promise<TutorAnswer>) | undefined",
@@ -58,6 +65,7 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Редактор задания с запуском, проверкой тестов и разбором ошибки.",
   "page": "/ru/components/code-exercise",

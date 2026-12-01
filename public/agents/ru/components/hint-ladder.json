@@ -18,10 +18,28 @@
     {
       "items": {
         "type": "string[] | undefined",
+        "required": false,
+        "default": "[\n  \"Сравните длину строк UI-7 и UI-42.\",\n  \"Посмотрите, сколько цифр допускает [0-9].\",\n  \"В шаблоне [a-z]+ знак + разрешает несколько букв подряд.\",\n]"
+      },
+      "count": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "defaultCount": {
+        "type": "number | undefined",
+        "required": false,
+        "default": "0"
+      },
+      "onCountChange": {
+        "type": "((count: number) => void) | undefined",
         "required": false
       },
       "onReveal": {
         "type": "((index: number) => void) | undefined",
+        "required": false
+      },
+      "onHide": {
+        "type": "(() => void) | undefined",
         "required": false
       },
       "className": {
@@ -30,6 +48,7 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Подсказки раскрываются по одной от вопроса до похожего примера.",
   "page": "/ru/components/hint-ladder",

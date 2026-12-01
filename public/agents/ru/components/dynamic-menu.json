@@ -22,7 +22,8 @@
       },
       "formats": {
         "type": "string[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\"PDF\", \"SVG\"]"
       },
       "onChoose": {
         "type": "((format: string) => void) | undefined",
@@ -30,6 +31,7 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Откройте меню и вложенный раздел",
   "page": "/ru/components/dynamic-menu",

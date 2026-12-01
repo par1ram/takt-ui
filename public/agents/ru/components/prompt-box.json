@@ -22,14 +22,24 @@
       },
       "suggestions": {
         "type": "string[] | undefined",
+        "required": false,
+        "default": "[\"Найти идею\", \"Уточнить задачу\"]"
+      },
+      "value": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "onChange": {
+        "type": "((text: string) => void) | undefined",
         "required": false
       },
       "onSend": {
-        "type": "((text: string) => void | Promise<void>) | undefined",
+        "type": "((text: string, signal: AbortSignal) => void | Promise<void>) | undefined",
         "required": false
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
   "task": "Введите запрос и отправьте",
   "page": "/ru/components/prompt-box",

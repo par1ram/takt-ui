@@ -23,7 +23,8 @@
       },
       "title": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Library\""
       },
       "items": {
         "type": "string[] | undefined",
@@ -39,10 +40,20 @@
       },
       "root": {
         "type": "string | undefined",
+        "required": false,
+        "default": "\"home\""
+      },
+      "path": {
+        "type": "readonly string[] | undefined",
+        "required": false
+      },
+      "onPathChange": {
+        "type": "((path: string[]) => void) | undefined",
         "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Open a project and swipe right to go back",
   "page": "/components/stack-panel",

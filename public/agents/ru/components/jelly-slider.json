@@ -22,6 +22,20 @@
       },
       "label": {
         "type": "string | undefined",
+        "required": false,
+        "default": "\"Упругость\""
+      },
+      "defaultValue": {
+        "type": "number | undefined",
+        "required": false,
+        "default": "45"
+      },
+      "value": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "((value: number) => void) | undefined",
         "required": false
       },
       "onChange": {
@@ -30,6 +44,7 @@
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
   "task": "Потяните упругий бегунок",
   "page": "/ru/components/jelly-slider",

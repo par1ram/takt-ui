@@ -30,18 +30,32 @@
       },
       "title": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Orbit poster\""
       },
       "price": {
         "type": "number | undefined",
-        "required": false
+        "required": false,
+        "default": "1800"
       },
       "cover": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "orbitCover"
+      },
+      "currency": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"RUB\""
+      },
+      "locale": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"en-US\""
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Expand the cart to adjust quantities and see the total.",
   "page": "/components/cart-button",

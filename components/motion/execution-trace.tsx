@@ -6,6 +6,12 @@ import { cn } from "@/lib/utils";
 import { panel, secondary } from "@/lib/takt-surface";
 
 type Frame = { line: number; variables: Record<string, string | number> };
+
+function clampLine(line: number, count: number) {
+  if (count < 1) return 1;
+  const rounded = Number.isFinite(line) ? Math.round(line) : 1;
+  return Math.min(count, Math.max(1, rounded));
+}
 const lines = [
   "let total = 0",
   "for (const n of [2, 3]) {",
@@ -25,15 +31,26 @@ export function ExecutionTrace({
   code = lines,
   steps = frames,
   className,
+  onStep,
 }: {
   code?: string[];
   steps?: Frame[];
   className?: string;
+  onStep?: (step: number) => void;
 }) {
   const [position, setPosition] = useState(0);
-  const index = Math.min(position, steps.length - 1);
+  const index = steps.length
+    ? Math.min(Math.max(0, position), steps.length - 1)
+    : 0;
   const frame = steps[index];
   if (!frame) return null;
+  const line = clampLine(frame.line, code.length);
+  function go(next: number) {
+    if (!steps.length) return;
+    const clamped = Math.min(steps.length - 1, Math.max(0, next));
+    setPosition(clamped);
+    onStep?.(clamped);
+  }
   return (
     <section className={cn(panel, "grid w-72 max-w-full gap-3", className)}>
       <header className="flex items-center justify-between">
@@ -47,16 +64,16 @@ export function ExecutionTrace({
           <div
             aria-hidden
             className="pointer-events-none absolute inset-x-0 top-0 h-6 border-s-2 border-primary bg-primary/10 motion-safe:transition-transform motion-safe:duration-200"
-            style={{ transform: `translateY(${(frame.line - 1) * 100}%)` }}
+            style={{ transform: `translateY(${(line - 1) * 100}%)` }}
           />
-          {code.map((line, i) => (
+          {code.map((source, i) => (
             <div
               key={i}
-              aria-current={frame.line === i + 1 ? "step" : undefined}
+              aria-current={line === i + 1 ? "step" : undefined}
               className="relative flex h-6 items-center gap-3 px-2"
             >
               <span className="text-muted-foreground">{i + 1}</span>
-              <code className="whitespace-pre">{line}</code>
+              <code className="whitespace-pre">{source}</code>
             </div>
           ))}
         </div>
@@ -83,7 +100,7 @@ export function ExecutionTrace({
           aria-label="Назад"
           className={secondary}
           disabled={index === 0}
-          onClick={() => setPosition(index - 1)}
+          onClick={() => go(index - 1)}
         >
           <ArrowLeft size={14} />
         </button>
@@ -91,7 +108,7 @@ export function ExecutionTrace({
           type="button"
           className={secondary}
           disabled={index === steps.length - 1}
-          onClick={() => setPosition(index + 1)}
+          onClick={() => go(index + 1)}
         >
           Шаг вперёд
           <ArrowRight size={14} />

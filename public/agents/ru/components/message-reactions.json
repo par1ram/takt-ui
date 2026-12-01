@@ -32,6 +32,7 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Реакции на сообщение со счётчиками участников.",
   "page": "/ru/components/message-reactions",

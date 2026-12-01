@@ -39,10 +39,12 @@
       },
       "title": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Доска задач\""
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Канбан с переносом задач между статусами и быстрым созданием карточек.",
   "page": "/ru/components/issue-board",

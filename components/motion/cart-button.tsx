@@ -8,6 +8,78 @@ import { useState } from "react";
 import { ShoppingBag, Minus, Plus } from "lucide-react";
 import { orbitCover } from "@/lib/takt-art-orbit";
 import { panel, action } from "@/lib/takt-surface";
+
+const moneyFormats = new Map<string, Intl.NumberFormat>();
+
+function roundedMoney(amount: number): number {
+  if (!Number.isFinite(amount)) return 0;
+  return Math.round(amount * 100) / 100;
+}
+
+function formatMoney(amount: number, locale: string, currency: string): string {
+  const value = roundedMoney(amount);
+  const fraction = Number.isInteger(value) ? 0 : 2;
+  const key = locale + "\0" + currency + "\0" + fraction;
+  const cached = moneyFormats.get(key);
+  if (cached) return cached.format(value);
+  try {
+    const formatter = new Intl.NumberFormat(locale, {
+      style: "currency",
+      currency,
+      minimumFractionDigits: fraction,
+      maximumFractionDigits: fraction,
+    });
+    moneyFormats.set(key, formatter);
+    return formatter.format(value);
+  } catch {
+    try {
+      return value.toLocaleString(locale) + " " + currency;
+    } catch {
+      return String(value) + " " + currency;
+    }
+  }
+}
+
+function isSafeDataImage(value: string): boolean {
+  const marker = ";base64,";
+  const splitAt = value.toLowerCase().indexOf(marker);
+  if (splitAt < 0) return false;
+  const header = value.slice(0, splitAt).toLowerCase();
+  switch (header) {
+    case "data:image/avif":
+    case "data:image/gif":
+    case "data:image/jpeg":
+    case "data:image/jpg":
+    case "data:image/png":
+    case "data:image/webp":
+      break;
+    default:
+      return false;
+  }
+  const payload = value.slice(splitAt + marker.length);
+  return payload.length > 0 && !/[^a-z0-9+/=]/i.test(payload);
+}
+
+function safeCoverUrl(value: string): string | undefined {
+  const trimmed = value.trim();
+  if (!trimmed || /[()"\\\s]/.test(trimmed)) return undefined;
+  if (trimmed.startsWith("data:")) {
+    return isSafeDataImage(trimmed) ? 'url("' + trimmed + '")' : undefined;
+  }
+  if (trimmed.startsWith("/")) {
+    if (trimmed.startsWith("//")) return undefined;
+    return 'url("' + trimmed + '")';
+  }
+  try {
+    const url = new URL(trimmed);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return undefined;
+    if (url.username || url.password) return undefined;
+    return 'url("' + trimmed + '")';
+  } catch {
+    return undefined;
+  }
+}
+
 export function CartButton({
   className,
   onAdd,
@@ -15,6 +87,8 @@ export function CartButton({
   title = "Постер Orbit",
   price = 1800,
   cover = orbitCover,
+  currency = "RUB",
+  locale = "ru-RU",
 }: {
   className?: string;
   onAdd?: () => void;
@@ -22,9 +96,13 @@ export function CartButton({
   title?: string;
   price?: number;
   cover?: string;
+  currency?: string;
+  locale?: string;
 }) {
   const { root, focusAfterRender } = useActionFocus<HTMLDivElement>();
   const [quantity, setQuantity] = useState(0);
+  const image = safeCoverUrl(cover);
+  const unit = formatMoney(price, locale, currency);
   function change(delta: number) {
     const n = Math.max(0, quantity + delta);
     if (!quantity || !n) focusAfterRender(n ? "[data-increase]" : "[data-add]");
@@ -36,16 +114,13 @@ export function CartButton({
     <div ref={root} className={cn(panel + " w-60", className)}>
       <div className="flex items-center gap-3">
         <span
-          role="img"
-          aria-label={title}
+          aria-hidden
           className="size-14 shrink-0 grayscale rounded-lg border border-black/10 bg-cover bg-center shadow-sm"
-          style={{ backgroundImage: 'url("' + cover + '")' }}
+          style={image ? { backgroundImage: image } : undefined}
         />
         <span className="grid gap-0.5">
           <strong>{title}</strong>
-          <small className="text-muted-foreground">
-            {price.toLocaleString("ru-RU")} ₽
-          </small>
+          <small className="text-muted-foreground">{unit}</small>
         </span>
       </div>
       <div className="mt-3 border-t pt-3">
@@ -81,7 +156,7 @@ export function CartButton({
               </button>
             </div>
             <output className="font-semibold tabular-nums">
-              {(quantity * price).toLocaleString("ru-RU")} ₽
+              {formatMoney(quantity * price, locale, currency)}
             </output>
           </div>
         )}

@@ -23,7 +23,8 @@
       },
       "title": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Focus\""
       },
       "onCall": {
         "type": "((accepted: boolean) => void) | undefined",
@@ -31,6 +32,7 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "A compact panel for a timer, an export and an incoming call.",
   "page": "/components/morph-island",

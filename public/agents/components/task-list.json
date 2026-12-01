@@ -21,6 +21,16 @@
         "required": false
       },
       "tasks": {
+        "type": "readonly (string | TaskItem)[] | undefined",
+        "required": false,
+        "default": "[\"Collect data\", \"Review answer\", \"Prepare report\"]"
+      },
+      "defaultValue": {
+        "type": "string[] | undefined",
+        "required": false,
+        "default": "[]"
+      },
+      "value": {
         "type": "string[] | undefined",
         "required": false
       },
@@ -30,11 +40,14 @@
       }
     }
   ],
+  "control": "both",
   "locale": "en",
   "task": "Work through the task queue",
   "page": "/components/task-list",
   "example": "import { TaskList } from \"@/components/ui/task-list\";\n\nexport default function Example() {\n  return <TaskList tasks={[\"Lint\", \"Build\", \"Deploy\"]} />;\n}",
-  "models": {},
+  "models": {
+    "TaskItem": "type TaskItem = { id: string; label: string };"
+  },
   "behavior": "tasks supplies task labels. onChange reports the complete array of completed labels.",
   "parts": [],
   "related": [

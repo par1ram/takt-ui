@@ -22,7 +22,13 @@
       },
       "label": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Запустить\""
+      },
+      "shortcut": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "true"
       },
       "onExecute": {
         "type": "(() => void) | undefined",
@@ -30,6 +36,7 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Выполните команду",
   "page": "/ru/components/command-button",

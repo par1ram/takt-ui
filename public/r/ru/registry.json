@@ -2080,6 +2080,7 @@
       "type": "registry:ui"
     },
     {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "takt",
       "title": "Takt",
       "description": "Все компоненты Takt и общие модули.",

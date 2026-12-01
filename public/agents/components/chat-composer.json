@@ -24,7 +24,8 @@
       },
       "pending": {
         "type": "boolean | undefined",
-        "required": false
+        "required": false,
+        "default": "false"
       },
       "value": {
         "type": "string | undefined",
@@ -40,10 +41,12 @@
       },
       "placeholder": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Write a message\""
       }
     }
   ],
+  "control": "both",
   "locale": "en",
   "task": "Send a message from an existing page and keep the draft on failure.",
   "page": "/components/chat-composer",

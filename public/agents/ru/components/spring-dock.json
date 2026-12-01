@@ -22,8 +22,22 @@
         "required": false
       },
       "items": {
-        "type": "{ label: string; icon: LucideIcon; }[] | undefined",
+        "type": "DockItem[] | undefined",
+        "required": false,
+        "default": "[\n  { label: \"Главная\", icon: House },\n  { label: \"Слои\", icon: Layers },\n  { label: \"Избранное\", icon: Heart },\n]"
+      },
+      "value": {
+        "type": "string | undefined",
         "required": false
+      },
+      "defaultValue": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "label": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Переключатель разделов\""
       },
       "onChange": {
         "type": "((index: number) => void) | undefined",
@@ -31,11 +45,14 @@
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
   "task": "Активная подложка скользит за выбранным пунктом.",
   "page": "/ru/components/spring-dock",
   "example": "\"use client\";\n\nimport { SpringDock } from \"@/components/ui/spring-dock\";\n\nexport default function Example() {\n  return <SpringDock onChange={(index) => console.log(index)} />;\n}",
-  "models": {},
+  "models": {
+    "DockItem": "type DockItem = { id?: string; label: string; icon: LucideIcon };"
+  },
   "behavior": "Для каждого пункта передайте label и компонент иконки Lucide. onChange возвращает индекс пункта. Собирайте список иконок в клиентском компоненте.",
   "parts": [],
   "related": [

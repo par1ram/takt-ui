@@ -23,18 +23,20 @@
       },
       "title": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Feedback\""
       },
       "children": {
         "type": "ReactNode",
         "required": false
       },
       "onSubmit": {
-        "type": "((text: string) => void | Promise<void>) | undefined",
+        "type": "((text: string, signal: AbortSignal) => void | Promise<void>) | undefined",
         "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Open the feedback button to leave a comment",
   "page": "/components/morph-popover",

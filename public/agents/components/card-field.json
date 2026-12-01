@@ -46,6 +46,7 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Enter a test card number or mount a Stripe payment field.",
   "page": "/components/card-field",

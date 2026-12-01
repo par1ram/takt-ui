@@ -5,34 +5,53 @@ import {
   field as surfaceField,
 } from "@/lib/takt-surface";
 
-import { useState } from "react";
+import { useId, useState } from "react";
+
+function duplicateNotice(tag: string) {
+  return "Метка {tag} уже есть".replace("{tag}", tag);
+}
 
 export function TagInput({
   className,
-  initial = ["Motion"],
+  initial,
+  defaultValue,
+  value,
   onChange,
 }: {
   className?: string;
   initial?: string[];
+  defaultValue?: string[];
+  value?: string[];
   onChange?: (tags: string[]) => void;
 }) {
-  const [tags, setTags] = useState(initial);
+  const [internal, setInternal] = useState(defaultValue ?? initial ?? ["Motion"]);
+  const tags = value ?? internal;
   const [draft, setDraft] = useState("");
-  function change(next: string[]) {
-    setTags(next);
+  const [notice, setNotice] = useState("");
+  const noticeId = useId().replace(/:/g, "");
+  function commit(next: string[]) {
+    setNotice("");
+    if (value === undefined) setInternal(next);
     onChange?.(next);
+  }
+  function add(raw: string) {
+    const next = raw.trim();
+    if (!next) return;
+    const duplicate = tags.some(
+      (tag) => tag.toLocaleLowerCase() === next.toLocaleLowerCase(),
+    );
+    if (duplicate) {
+      setNotice(duplicateNotice(next));
+      return;
+    }
+    commit([...tags, next]);
   }
   return (
     <form
       className={cn(surfacePanel + " grid w-56 gap-2", className)}
       onSubmit={(e) => {
         e.preventDefault();
-        const t = draft.trim();
-        if (
-          t &&
-          !tags.some((tag) => tag.toLocaleLowerCase() === t.toLocaleLowerCase())
-        )
-          change([...tags, t]);
+        add(draft);
         setDraft("");
       }}
     >
@@ -43,7 +62,7 @@ export function TagInput({
             key={t}
             aria-label={"Удалить " + t}
             className="min-h-8 rounded-md border border-foreground/10 bg-muted px-2.5 py-1 hover:bg-accent text-xs motion-safe:animate-in motion-safe:zoom-in"
-            onClick={() => change(tags.filter((x) => x !== t))}
+            onClick={() => commit(tags.filter((x) => x !== t))}
           >
             {t} ×
           </button>
@@ -51,14 +70,14 @@ export function TagInput({
       </div>
       <input
         aria-label="Новая метка"
+        aria-describedby={notice ? noticeId : undefined}
         className={surfaceField}
         placeholder="Метка + Enter"
         onKeyDown={(e) => {
           if (e.nativeEvent.isComposing || e.keyCode === 229) return;
-          if (e.nativeEvent.isComposing) return;
           if (e.key === "Backspace" && !draft && tags.length) {
             e.preventDefault();
-            change(tags.slice(0, -1));
+            commit(tags.slice(0, -1));
           }
           if (e.key === "," && draft.trim()) {
             e.preventDefault();
@@ -68,6 +87,11 @@ export function TagInput({
         value={draft}
         onChange={(e) => setDraft(e.target.value)}
       />
+      {notice ? (
+        <p id={noticeId} role="status" className="text-xs text-destructive">
+          {notice}
+        </p>
+      ) : null}
     </form>
   );
 }

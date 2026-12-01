@@ -23,7 +23,8 @@
       },
       "actions": {
         "type": "{ label: string; icon: LucideIcon; }[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\n  { label: \"Photo\", icon: Picture },\n  { label: \"Audio\", icon: Music2 },\n  { label: \"Text\", icon: Type },\n]"
       },
       "onSelect": {
         "type": "((label: string) => void) | undefined",
@@ -31,6 +32,7 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Actions fan out around the menu button.",
   "page": "/components/bloom-menu",

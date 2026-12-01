@@ -1,15 +1,26 @@
 "use client";
+
+import { useId, useLayoutEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
-import { useState } from "react";
+function caretFrom(raw: string, cursor: number, limit: number) {
+  const digitsBefore = raw.slice(0, Math.max(0, cursor)).replace(/\D/g, "").length;
+  return Math.min(digitsBefore, limit);
+}
 
 export function OtpCode({
   className,
   length: requestedLength = 4,
+  disabled = false,
+  invalid = false,
+  error,
   onComplete,
 }: {
   className?: string;
   length?: number;
+  disabled?: boolean;
+  invalid?: boolean;
+  error?: string;
   onComplete?: (code: string) => void;
 }) {
   const length = Number.isFinite(requestedLength)
@@ -18,8 +29,20 @@ export function OtpCode({
   const [raw, setCode] = useState("");
   const [focused, setFocused] = useState(false);
   const [caret, setCaret] = useState(0);
-  if (!length) return null;
+  const field = useRef<HTMLInputElement>(null);
+  const errorId = useId();
   const code = raw.slice(0, length);
+  const showError = invalid || Boolean(error);
+  useLayoutEffect(() => {
+    const node = field.current;
+    if (!node || document.activeElement !== node || node.disabled) return;
+    const point = Math.min(caret, node.value.length);
+    if (node.selectionStart !== point || node.selectionEnd !== point) {
+      node.setSelectionRange(point, point);
+    }
+  }, [caret, code]);
+  if (!length) return null;
+  const active = Math.min(caret, length - 1);
   return (
     <label
       className={cn(
@@ -31,13 +54,17 @@ export function OtpCode({
         {Array.from({ length }, (_, i) => (
           <span
             key={i}
+            data-cell
+            data-caret={focused && i === active ? "true" : "false"}
             className={
               "grid h-12 w-10 place-items-center rounded-xl border bg-card font-mono text-2xl font-semibold text-card-foreground shadow-[inset_0_1px_2px_#0001,0_2px_3px_#0001] motion-safe:transition-[transform,border-color] " +
-              (focused && i === Math.min(caret, length - 1)
-                ? "border-foreground ring-1 ring-foreground/25"
-                : code.length === length
-                  ? "border-emerald-600/60"
-                  : "")
+              (showError
+                ? "border-destructive"
+                : focused && i === active
+                  ? "border-foreground ring-1 ring-foreground/25"
+                  : code.length === length
+                    ? "border-emerald-600/60"
+                    : "")
             }
           >
             <span
@@ -54,25 +81,40 @@ export function OtpCode({
         ))}
       </span>
       <input
+        ref={field}
         className="absolute inset-0 h-full w-full opacity-0"
         aria-label="Одноразовый код"
+        aria-invalid={showError || undefined}
+        aria-describedby={error ? errorId : undefined}
+        disabled={disabled}
         inputMode="numeric"
-        onSelect={(e) =>
-          setCaret(e.currentTarget.selectionStart ?? code.length)
-        }
-        onFocus={(e) => {
+        onSelect={(event) => {
+          const node = event.currentTarget;
+          setCaret(caretFrom(node.value, node.selectionStart ?? code.length, length));
+        }}
+        onFocus={(event) => {
           setFocused(true);
-          setCaret(e.currentTarget.selectionStart ?? code.length);
+          const node = event.currentTarget;
+          setCaret(caretFrom(node.value, node.selectionStart ?? code.length, length));
         }}
         onBlur={() => setFocused(false)}
         autoComplete="one-time-code"
         value={code}
-        onChange={(e) => {
-          const v = e.target.value.replace(/\D/g, "").slice(0, length);
-          setCode(v);
-          if (v.length === length && v !== code) onComplete?.(v);
+        onChange={(event) => {
+          if (disabled) return;
+          const node = event.currentTarget;
+          const entry = node.value;
+          const next = entry.replace(/\D/g, "").slice(0, length);
+          setCaret(caretFrom(entry, node.selectionStart ?? entry.length, next.length));
+          setCode(next);
+          if (next.length === length && next !== code) onComplete?.(next);
         }}
       />
+      {error ? (
+        <span id={errorId} role="alert" className="mt-1 block text-xs text-destructive">
+          {error}
+        </span>
+      ) : null}
     </label>
   );
 }

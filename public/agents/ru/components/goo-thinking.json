@@ -23,19 +23,32 @@
       },
       "label": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Обработка…\""
       },
       "reply": {
         "type": "string | undefined",
+        "required": false,
+        "default": "\"Макет готов. Можно переходить к прототипу.\""
+      },
+      "phase": {
+        "type": "GooPhase | undefined",
+        "required": false
+      },
+      "onPhaseChange": {
+        "type": "((phase: GooPhase) => void) | undefined",
         "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Нажмите на капли, чтобы раскрыть ответ",
   "page": "/ru/components/goo-thinking",
   "example": "import { GooThinking } from \"@/components/ui/goo-thinking\";\n\nexport default function Example() {\n  return <GooThinking label=\"Анализ\" reply=\"Готово\" />;\n}",
-  "models": {},
+  "models": {
+    "GooPhase": "type GooPhase = \"thinking\" | \"merging\" | \"reply\";"
+  },
   "behavior": "label задаёт подпись ожидания, reply — текст демонстрируемого ответа. Для ответа из приложения обновите этот проп.",
   "parts": [],
   "related": [],

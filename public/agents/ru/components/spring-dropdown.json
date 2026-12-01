@@ -22,7 +22,21 @@
       },
       "options": {
         "type": "string[] | undefined",
+        "required": false,
+        "default": "[\"В работе\", \"На проверке\", \"Готово\"]"
+      },
+      "value": {
+        "type": "string | undefined",
         "required": false
+      },
+      "defaultValue": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "label": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Статус\""
       },
       "onSelect": {
         "type": "((value: string) => void) | undefined",
@@ -30,6 +44,7 @@
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
   "task": "Раскройте список и выберите статус",
   "page": "/ru/components/spring-dropdown",

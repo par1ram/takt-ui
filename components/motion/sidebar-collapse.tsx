@@ -1,29 +1,63 @@
 "use client";
 import { useState } from "react";
 import {
-  Folder,
   Bookmark,
-  PanelLeft,
   FileText,
+  Folder,
   Image as Picture,
+  PanelLeft,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const documents = [
-  ["Сетка макета", "Компоненты"],
-  ["Референсы", "Типографика"],
+type SidebarSection = {
+  id?: string;
+  label: string;
+  items?: readonly string[];
+};
+
+const demoSections: readonly SidebarSection[] = [
+  {
+    id: "projects",
+    label: "Проекты",
+    items: ["Сетка макета", "Компоненты"],
+  },
+  {
+    id: "collections",
+    label: "Подборки",
+    items: ["Референсы", "Типографика"],
+  },
 ];
+const sectionIcons = [Folder, Bookmark];
+
+function sectionKey(section: SidebarSection, seen: Map<string, number>) {
+  const base = section.id ?? section.label;
+  const count = seen.get(base) ?? 0;
+  seen.set(base, count + 1);
+  return count === 0 ? base : base + "\0" + count;
+}
+
 export function SidebarCollapse({
   className,
-  items = ["Проекты", "Подборки"],
+  items,
+  sections,
   onSelect,
 }: {
   className?: string;
-  items?: [string, string];
+  items?: readonly string[];
+  sections?: readonly SidebarSection[];
   onSelect?: (index: number) => void;
 }) {
-  const [open, setOpen] = useState(true),
-    [active, setActive] = useState(0);
+  const resolved =
+    sections ??
+    (items
+      ? items.map((label) => ({ label, items: [] as readonly string[] }))
+      : demoSections);
+  const [open, setOpen] = useState(true);
+  const [requested, setActive] = useState(0);
+  const active = Math.min(requested, Math.max(0, resolved.length - 1));
+  const current = resolved[active];
+  const files = current?.items ?? [];
+  const keys = new Map<string, number>();
   return (
     <div
       className={cn(
@@ -42,7 +76,7 @@ export function SidebarCollapse({
           type="button"
           aria-label={"Студия" + " · " + "Боковая панель"}
           aria-expanded={open}
-          onClick={() => setOpen(!open)}
+          onClick={() => setOpen((value) => !value)}
           className="mb-3 flex h-8 w-full items-center gap-2 overflow-hidden rounded-md px-2 hover:bg-muted"
         >
           <PanelLeft size={15} className="shrink-0" />
@@ -56,41 +90,48 @@ export function SidebarCollapse({
             Студия
           </span>
         </button>
-        {[Folder, Bookmark].map((Icon, i) => (
-          <button
-            type="button"
-            key={i}
-            title={items[i]}
-            aria-label={items[i]}
-            aria-pressed={active === i}
-            onClick={() => {
-              setActive(i);
-              onSelect?.(i);
-            }}
-            className="mb-1 flex h-8 w-full items-center gap-2 overflow-hidden rounded-md px-2 text-left text-xs text-muted-foreground hover:bg-muted aria-pressed:bg-card aria-pressed:font-semibold aria-pressed:text-card-foreground aria-pressed:shadow-sm"
-          >
-            <Icon size={15} className="shrink-0" />
-            <span className={open ? "opacity-100" : "opacity-0"}>
-              {items[i]}
-            </span>
-          </button>
-        ))}
+        {resolved.map((section, index) => {
+          const Icon = sectionIcons[index] ?? Folder;
+          return (
+            <button
+              type="button"
+              key={sectionKey(section, keys)}
+              title={section.label}
+              aria-label={section.label}
+              aria-pressed={active === index}
+              onClick={() => {
+                setActive(index);
+                onSelect?.(index);
+              }}
+              className="mb-1 flex h-8 w-full items-center gap-2 overflow-hidden rounded-md px-2 text-left text-xs text-muted-foreground hover:bg-muted aria-pressed:bg-card aria-pressed:font-semibold aria-pressed:text-card-foreground aria-pressed:shadow-sm"
+            >
+              <Icon size={15} className="shrink-0" />
+              <span className={open ? "opacity-100" : "opacity-0"}>
+                {section.label}
+              </span>
+            </button>
+          );
+        })}
       </nav>
       <section className="min-w-0 flex-1 p-3.5">
-        <h4 className="mb-3 text-sm font-semibold">{items[active]}</h4>
-        <ul
-          key={active}
-          className="grid gap-2 text-xs motion-safe:animate-in motion-safe:fade-in"
-        >
-          {documents[active].map((doc, i) => (
-            <li className="flex items-center gap-2" key={doc}>
-              <span className="grid size-7 shrink-0 place-items-center rounded-md border bg-muted/50">
-                {i ? <Picture size={13} /> : <FileText size={13} />}
-              </span>
-              <span className="truncate">{doc}</span>
-            </li>
-          ))}
-        </ul>
+        <h4 className="mb-3 text-sm font-semibold">{current?.label}</h4>
+        {files.length > 0 ? (
+          <ul
+            key={current?.id ?? current?.label}
+            className="grid gap-2 text-xs motion-safe:animate-in motion-safe:fade-in"
+          >
+            {files.map((file, index) => (
+              <li className="flex items-center gap-2" key={file + "\0" + index}>
+                <span className="grid size-7 shrink-0 place-items-center rounded-md border bg-muted/50">
+                  {index > 0 ? <Picture size={13} /> : <FileText size={13} />}
+                </span>
+                <span className="truncate">{file}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-xs text-muted-foreground">Нет файлов</p>
+        )}
       </section>
     </div>
   );

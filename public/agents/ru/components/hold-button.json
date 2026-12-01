@@ -20,20 +20,28 @@
         "type": "string | undefined",
         "required": false
       },
+      "label": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Подтвердить\""
+      },
       "onConfirm": {
-        "type": "(() => void) | undefined",
+        "type": "(() => void | Promise<void>) | undefined",
         "required": false
       },
       "duration": {
         "type": "number | undefined",
-        "required": false
+        "required": false,
+        "default": "800"
       },
       "resetAfter": {
         "type": "number | undefined",
-        "required": false
+        "required": false,
+        "default": "1400"
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Удержание заполняет кнопку и подтверждает действие.",
   "page": "/ru/components/hold-button",

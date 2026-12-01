@@ -60,8 +60,71 @@ const example: LatencySample[] = [
   p95,
 }));
 const config = { latency: { color: "var(--primary)" } };
-const valid = (value: number | null) =>
-  value !== null && Number.isFinite(value) && value >= 0 ? value : null;
+
+type Reading =
+  | { kind: "missing" }
+  | { kind: "invalid"; text: string }
+  | { kind: "value"; value: number };
+
+function readingOf(value: number | null | undefined): Reading {
+  if (value == null) return { kind: "missing" };
+  if (typeof value !== "number" || Number.isNaN(value))
+    return { kind: "invalid", text: "не число" };
+  if (value === Infinity) return { kind: "invalid", text: "∞" };
+  if (value === -Infinity) return { kind: "invalid", text: "−∞" };
+  return { kind: "value", value };
+}
+
+function readingText(reading: Reading) {
+  switch (reading.kind) {
+    case "missing":
+      return "—";
+    case "invalid":
+      return reading.text;
+    case "value":
+      return String(reading.value);
+    default: {
+      const unexpected: never = reading;
+      void unexpected;
+      return "";
+    }
+  }
+}
+
+function plotValue(reading: Reading) {
+  switch (reading.kind) {
+    case "value":
+      return reading.value;
+    case "missing":
+    case "invalid":
+      return null;
+    default: {
+      const unexpected: never = reading;
+      void unexpected;
+      return null;
+    }
+  }
+}
+
+function readingCaption(
+  reading: Reading,
+  series: "p50" | "p95",
+  label: string,
+) {
+  switch (reading.kind) {
+    case "missing":
+      return "Нет замера · " + label;
+    case "invalid":
+      return "Некорректное значение · " + label;
+    case "value":
+      return (series === "p95" ? "95-й перцентиль" : "Медиана") + " · " + label;
+    default: {
+      const unexpected: never = reading;
+      void unexpected;
+      return label;
+    }
+  }
+}
 
 // Recharts' bumpX curve puts both horizontal control points at the segment midpoint.
 function TraceCursor({
@@ -156,19 +219,27 @@ const LatencyPlot = memo(function LatencyPlot({
   target: MotionValue<number>;
   onInspect: (index: number) => void;
 }) {
-  const gradient = useId();
+  const gradient = "latency" + useId().replace(/:/g, "");
   const reduce = useReducedMotion();
   const visibility = useMotionValue(1);
   const hideCursor = useCallback(() => visibility.set(0), [visibility]);
   const showCursor = useCallback(() => visibility.set(1), [visibility]);
-  const highest = useMemo(
-    () =>
-      data.reduce(
-        (max, point) => Math.max(max, point.p95 ?? 0, point.p50 ?? 0),
-        0,
-      ),
-    [data],
-  );
+  const bounds = useMemo(() => {
+    let min = 0;
+    let max = 0;
+    for (const point of data) {
+      if (typeof point.p50 === "number") {
+        min = Math.min(min, point.p50);
+        max = Math.max(max, point.p50);
+      }
+      if (typeof point.p95 === "number") {
+        min = Math.min(min, point.p95);
+        max = Math.max(max, point.p95);
+      }
+    }
+    const lower = Math.min(0, min);
+    return { lower, upper: Math.max(lower + 1, max) };
+  }, [data]);
   const showDots = useMemo(
     () => data.length === 1 || data.some((sample) => sample[series] === null),
     [data, series],
@@ -211,8 +282,10 @@ const LatencyPlot = memo(function LatencyPlot({
           height={21}
         />
         <YAxis
-          domain={[0, Math.max(1, highest)]}
-          allowDecimals={highest < 2}
+          domain={[bounds.lower, bounds.upper]}
+          allowDecimals={
+            Math.max(Math.abs(bounds.lower), Math.abs(bounds.upper)) < 2
+          }
           width={33}
           tickCount={4}
           tickLine={false}
@@ -259,32 +332,61 @@ export function LatencyChart({
   title = "Время ответа",
   unit = "мс",
   className,
+  loading = false,
+  index: indexProp,
+  onIndexChange,
 }: {
   samples?: LatencySample[];
   title?: string;
   unit?: string;
   className?: string;
+  loading?: boolean;
+  index?: number;
+  onIndexChange?: (index: number) => void;
 }) {
   const [series, setSeries] = useState<"p50" | "p95">("p95");
-  const [active, setActive] = useState<number | null>(null);
+  const [uncontrolled, setUncontrolled] = useState<number | null>(null);
   const reduce = useReducedMotion();
-  const pill = useId();
+  const pill = "latency-pill" + useId().replace(/:/g, "");
   const data = useMemo(
     () =>
-      samples.map((sample, index) => ({
-        ...sample,
-        index,
-        p50: valid(sample.p50),
-        p95: valid(sample.p95),
-      })),
+      samples.map((sample, sampleIndex) => {
+        const p50 = readingOf(sample.p50);
+        const p95 = readingOf(sample.p95);
+        return {
+          label: sample.label,
+          index: sampleIndex,
+          p50: plotValue(p50),
+          p95: plotValue(p95),
+          reading: { p50, p95 },
+        };
+      }),
     [samples],
   );
-  const index = Math.min(active ?? data.length - 1, data.length - 1);
+  const index =
+    data.length === 0
+      ? -1
+      : Math.min(
+          data.length - 1,
+          Math.max(0, indexProp ?? uncontrolled ?? data.length - 1),
+        );
   const sample = data[index];
-  const target = useMotionValue(index);
-  useLayoutEffect(() => target.set(index), [index, target]);
+  const target = useMotionValue(Math.max(0, index));
+  const select = useCallback(
+    (next: number) => {
+      if (data.length === 0) return;
+      const clamped = Math.min(data.length - 1, Math.max(0, next));
+      if (indexProp === undefined) setUncontrolled(clamped);
+      onIndexChange?.(clamped);
+    },
+    [data.length, indexProp, onIndexChange],
+  );
+  useLayoutEffect(() => {
+    if (index >= 0) target.set(index);
+  }, [index, target]);
   return (
     <Card
+      aria-busy={loading}
       className={cn("w-full min-w-0 gap-0 p-4 text-left sm:p-5", className)}
     >
       <header className="flex items-center justify-between gap-2">
@@ -322,25 +424,29 @@ export function LatencyChart({
           ))}
         </div>
       </header>
-      {!sample ? (
+      {loading ? (
+        <p className="py-8 text-sm text-muted-foreground" role="status">
+          Загрузка измерений
+        </p>
+      ) : !sample ? (
         <p className="py-8 text-sm text-muted-foreground">Пока нет измерений</p>
       ) : (
         <>
           <div className="mt-4 flex items-baseline gap-1.5">
             <output className="text-4xl font-semibold tracking-tight tabular-nums">
-              <MetricReading value={String(sample[series] ?? "—")} />
+              <MetricReading value={readingText(sample.reading[series])} />
             </output>
             <span className="text-sm text-muted-foreground">{unit}</span>
           </div>
           <p className="mb-2 text-xs text-muted-foreground">
-            {series === "p95" ? "95-й перцентиль" : "Медиана"} · {sample.label}
+            {readingCaption(sample.reading[series], series, sample.label)}
           </p>
           <LatencyPlot
             data={data}
             series={series}
             title={title}
             target={target}
-            onInspect={setActive}
+            onInspect={select}
           />
           <div className="mt-3 flex items-center justify-between gap-2 border-t pt-2">
             <span className="font-mono text-[11px] text-muted-foreground">
@@ -352,7 +458,7 @@ export function LatencyChart({
                 variant="ghost"
                 aria-label="Предыдущий замер"
                 disabled={index <= 0}
-                onClick={() => setActive(index - 1)}
+                onClick={() => select(index - 1)}
               >
                 <ChevronLeft />
               </Button>
@@ -361,7 +467,7 @@ export function LatencyChart({
                 variant="ghost"
                 aria-label="Следующий замер"
                 disabled={index === data.length - 1}
-                onClick={() => setActive(index + 1)}
+                onClick={() => select(index + 1)}
               >
                 <ChevronRight />
               </Button>

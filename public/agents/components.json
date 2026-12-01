@@ -28,14 +28,16 @@
           },
           "members": {
             "type": "ProjectMember[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\n  { name: \"Mira Lee\", email: \"mira@example.com\", avatar: teamPortraits[0] },\n  { name: \"Alex Kim\", email: \"alex@example.com\", avatar: teamPortraits[1] },\n  { name: \"Dana Yu\", email: \"dana@example.com\", avatar: teamPortraits[2] },\n]"
           },
           "onInvite": {
             "type": "((email: string) => void | Promise<void>) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "focus-mode",
@@ -65,14 +67,17 @@
           },
           "minutes": {
             "type": "number | undefined",
-            "required": false
+            "required": false,
+            "default": "25"
           },
           "notifications": {
-            "type": "{ title: string; body: string; time: string; }[] | undefined",
-            "required": false
+            "type": "Notice[] | undefined",
+            "required": false,
+            "default": "[\n  {\n    title: \"Mira\",\n    body: \"Left a comment\",\n    time: \"now\",\n    icon: <MessageCircle size={16} />,\n  },\n  {\n    title: \"Calendar\",\n    body: \"Design review\",\n    time: \"5 min\",\n    icon: <CalendarDays size={16} />,\n  },\n]"
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "swipe-deck",
@@ -96,14 +101,16 @@
           },
           "cards": {
             "type": "DeckCard[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\n  { title: \"Orbit\", color: \"#b0c2ba\", ink: \"#1f2824\", cover: orbitCover },\n  { title: \"Fold\", color: \"#a6bdd4\", ink: \"#15263c\", cover: foldCover },\n  { title: \"Glass\", color: \"#acd0c4\", ink: \"#15362c\", cover: glassCover },\n]"
           },
           "onSwipe": {
             "type": "((card: DeckCard, direction: \"left\" | \"right\") => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "glass-player",
@@ -129,7 +136,8 @@
           },
           "title": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Study\""
           },
           "src": {
             "type": "string | undefined",
@@ -137,10 +145,12 @@
           },
           "cover": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "foldCover"
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "stat-card",
@@ -167,18 +177,22 @@
           },
           "label": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Views\""
           },
           "daily": {
             "type": "number[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[12, 17, 9, 24, 16, 29, 21]"
           },
           "weekly": {
             "type": "number[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[82, 64, 99, 71, 115, 86, 92]"
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "magnetic-button",
@@ -206,14 +220,16 @@
           },
           "children": {
             "type": "ReactNode",
-            "required": false
+            "required": false,
+            "default": "\"Pull me\""
           },
           "onClick": {
             "type": "(() => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "plan-switch",
@@ -239,18 +255,26 @@
           },
           "options": {
             "type": "string[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\"Month\", \"Year\"]"
           },
           "prices": {
             "type": "{ monthly: number; total: number; }[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\n  { monthly: 1200, total: 1200 },\n  { monthly: 1000, total: 12000 },\n]"
+          },
+          "currency": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"₽\""
           },
           "onChange": {
             "type": "((index: number) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "wave-slider",
@@ -276,11 +300,13 @@
           },
           "label": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Volume\""
           },
           "defaultValue": {
             "type": "number | undefined",
-            "required": false
+            "required": false,
+            "default": "60"
           },
           "value": {
             "type": "number | undefined",
@@ -291,7 +317,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "flip-counter",
@@ -315,24 +342,32 @@
             "type": "string | undefined",
             "required": false
           },
-          "defaultValue": {
+          "value": {
             "type": "number | undefined",
             "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false,
+            "default": "12"
           },
           "min": {
             "type": "number | undefined",
-            "required": false
+            "required": false,
+            "default": "0"
           },
           "max": {
             "type": "number | undefined",
-            "required": false
+            "required": false,
+            "default": "99"
           },
           "onValueChange": {
             "type": "((value: number) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "hold-button",
@@ -356,20 +391,28 @@
             "type": "string | undefined",
             "required": false
           },
+          "label": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"Confirm\""
+          },
           "onConfirm": {
-            "type": "(() => void) | undefined",
+            "type": "(() => void | Promise<void>) | undefined",
             "required": false
           },
           "duration": {
             "type": "number | undefined",
-            "required": false
+            "required": false,
+            "default": "800"
           },
           "resetAfter": {
             "type": "number | undefined",
-            "required": false
+            "required": false,
+            "default": "1400"
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "spring-dock",
@@ -395,15 +438,30 @@
             "required": false
           },
           "items": {
-            "type": "{ label: string; icon: LucideIcon; }[] | undefined",
+            "type": "DockItem[] | undefined",
+            "required": false,
+            "default": "[\n  { label: \"Home\", icon: House },\n  { label: \"Layers\", icon: Layers },\n  { label: \"Favorites\", icon: Heart },\n]"
+          },
+          "value": {
+            "type": "string | undefined",
             "required": false
+          },
+          "defaultValue": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "label": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"Section switcher\""
           },
           "onChange": {
             "type": "((index: number) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "file-drop",
@@ -430,9 +488,18 @@
           "onFiles": {
             "type": "((files: File[]) => void) | undefined",
             "required": false
+          },
+          "files": {
+            "type": "File[] | undefined",
+            "required": false
+          },
+          "accept": {
+            "type": "string | undefined",
+            "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "rolling-text",
@@ -458,11 +525,26 @@
             "required": false
           },
           "words": {
-            "type": "string[] | undefined",
+            "type": "readonly string[] | undefined",
+            "required": false,
+            "default": "[\"Hello\", \"Bonjour\", \"Hello\"]"
+          },
+          "index": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultIndex": {
+            "type": "number | undefined",
+            "required": false,
+            "default": "0"
+          },
+          "onIndexChange": {
+            "type": "((index: number) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "spring-switch",
@@ -489,22 +571,30 @@
           },
           "label": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Notifications\""
           },
           "defaultChecked": {
             "type": "boolean | undefined",
-            "required": false
+            "required": false,
+            "default": "true"
           },
           "checked": {
             "type": "boolean | undefined",
             "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
           },
           "onCheckedChange": {
             "type": "((value: boolean) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "bloom-menu",
@@ -531,14 +621,16 @@
           },
           "actions": {
             "type": "{ label: string; icon: LucideIcon; }[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\n  { label: \"Photo\", icon: Picture },\n  { label: \"Audio\", icon: Music2 },\n  { label: \"Text\", icon: Type },\n]"
           },
           "onSelect": {
             "type": "((label: string) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "morph-tooltip",
@@ -564,6 +656,11 @@
           },
           "label": {
             "type": "string | undefined",
+            "required": false,
+            "default": "\"Bookmark\""
+          },
+          "actions": {
+            "type": "readonly MorphAction[] | undefined",
             "required": false
           },
           "onClick": {
@@ -571,11 +668,12 @@
             "required": false
           },
           "onAction": {
-            "type": "((action: \"bookmark\" | \"favorite\" | \"pin\") => void) | undefined",
+            "type": "((id: string) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "command-button",
@@ -601,14 +699,21 @@
           },
           "label": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Run\""
+          },
+          "shortcut": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "true"
           },
           "onExecute": {
             "type": "(() => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "loading-success",
@@ -633,11 +738,12 @@
             "required": false
           },
           "onRun": {
-            "type": "(() => Promise<void>) | undefined",
+            "type": "((signal: AbortSignal) => void | Promise<void>) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "copy-button",
@@ -663,10 +769,31 @@
           },
           "text": {
             "type": "string | undefined",
+            "required": false,
+            "default": "\"Takt Motion\""
+          },
+          "label": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"Copy\""
+          },
+          "copiedLabel": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"Copied\""
+          },
+          "errorLabel": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"Copy unavailable\""
+          },
+          "onCopy": {
+            "type": "((text: string) => void | Promise<void>) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "like-burst",
@@ -692,14 +819,25 @@
           },
           "likes": {
             "type": "number | undefined",
+            "required": false,
+            "default": "24"
+          },
+          "liked": {
+            "type": "boolean | undefined",
             "required": false
+          },
+          "defaultLiked": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
           },
           "onChange": {
             "type": "((liked: boolean) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "slide-to-confirm",
@@ -723,12 +861,27 @@
             "type": "string | undefined",
             "required": false
           },
+          "label": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"Confirmation\""
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
+          },
           "onConfirm": {
+            "type": "(() => void) | undefined",
+            "required": false
+          },
+          "onReset": {
             "type": "(() => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "cart-button",
@@ -762,18 +915,32 @@
           },
           "title": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Orbit poster\""
           },
           "price": {
             "type": "number | undefined",
-            "required": false
+            "required": false,
+            "default": "1800"
           },
           "cover": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "orbitCover"
+          },
+          "currency": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"RUB\""
+          },
+          "locale": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"en-US\""
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "undo-button",
@@ -799,6 +966,11 @@
           },
           "label": {
             "type": "string | undefined",
+            "required": false,
+            "default": "\"Draft\""
+          },
+          "removed": {
+            "type": "boolean | undefined",
             "required": false
           },
           "onChange": {
@@ -806,7 +978,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "bell-button",
@@ -831,12 +1004,22 @@
             "type": "string | undefined",
             "required": false
           },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
+          },
           "onChange": {
             "type": "((on: boolean) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "unlock-face-id",
@@ -872,9 +1055,14 @@
           "onScan": {
             "type": "(() => void) | undefined",
             "required": false
+          },
+          "onCancel": {
+            "type": "(() => void) | undefined",
+            "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "spring-dropdown",
@@ -900,14 +1088,29 @@
           },
           "options": {
             "type": "string[] | undefined",
+            "required": false,
+            "default": "[\"In progress\", \"In review\", \"Done\"]"
+          },
+          "value": {
+            "type": "string | undefined",
             "required": false
+          },
+          "defaultValue": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "label": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"Status\""
           },
           "onSelect": {
             "type": "((value: string) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "morph-island",
@@ -934,14 +1137,16 @@
           },
           "title": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Focus\""
           },
           "onCall": {
             "type": "((accepted: boolean) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "tab-pill",
@@ -967,6 +1172,16 @@
           },
           "options": {
             "type": "string[] | undefined",
+            "required": false,
+            "default": "[\"Overview\", \"Files\", \"Team\"]"
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false,
+            "default": "0"
+          },
+          "value": {
+            "type": "number | undefined",
             "required": false
           },
           "onChange": {
@@ -975,10 +1190,12 @@
           },
           "panels": {
             "type": "string[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\"Recent changes\", \"Project files\", \"Project members\"]"
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "segmented-control",
@@ -1004,14 +1221,29 @@
           },
           "options": {
             "type": "string[] | undefined",
+            "required": false,
+            "default": "[\"Day\", \"Week\", \"Month\"]"
+          },
+          "value": {
+            "type": "string | undefined",
             "required": false
+          },
+          "defaultValue": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "label": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"Period\""
           },
           "onChange": {
             "type": "((index: number) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "rubber-dock",
@@ -1035,12 +1267,27 @@
             "type": "string | undefined",
             "required": false
           },
+          "items": {
+            "type": "readonly { label: string; icon: LucideIcon; }[] | undefined",
+            "required": false,
+            "default": "[\n  { label: \"Home\", icon: House },\n  { label: \"Files\", icon: Folder },\n  { label: \"Calendar\", icon: Calendar },\n  { label: \"Photo\", icon: Picture },\n]"
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultIndex": {
+            "type": "number | undefined",
+            "required": false,
+            "default": "0"
+          },
           "onSelect": {
             "type": "((index: number) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "dynamic-menu",
@@ -1066,14 +1313,16 @@
           },
           "formats": {
             "type": "string[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\"PDF\", \"SVG\"]"
           },
           "onChoose": {
             "type": "((format: string) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "sidebar-collapse",
@@ -1098,7 +1347,11 @@
             "required": false
           },
           "items": {
-            "type": "[string, string] | undefined",
+            "type": "readonly string[] | undefined",
+            "required": false
+          },
+          "sections": {
+            "type": "readonly SidebarSection[] | undefined",
             "required": false
           },
           "onSelect": {
@@ -1106,7 +1359,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "pagination-dots",
@@ -1130,6 +1384,11 @@
           },
           "pages": {
             "type": "number | undefined",
+            "required": false,
+            "default": "5"
+          },
+          "value": {
+            "type": "number | undefined",
             "required": false
           },
           "onChange": {
@@ -1137,7 +1396,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "command-palette",
@@ -1162,15 +1422,17 @@
             "required": false
           },
           "commands": {
-            "type": "string[] | undefined",
-            "required": false
+            "type": "CommandInput[] | undefined",
+            "required": false,
+            "default": "[\"New project\", \"Find file\", \"Settings\"]"
           },
           "onExecute": {
             "type": "((command: string) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "step-progress",
@@ -1196,6 +1458,16 @@
           },
           "steps": {
             "type": "string[] | undefined",
+            "required": false,
+            "default": "[\"Details\", \"Design\", \"Review\"]"
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false,
+            "default": "0"
+          },
+          "value": {
+            "type": "number | undefined",
             "required": false
           },
           "onChange": {
@@ -1203,7 +1475,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "toolbar",
@@ -1229,6 +1502,11 @@
           },
           "text": {
             "type": "string | undefined",
+            "required": false,
+            "default": "\"Form\""
+          },
+          "value": {
+            "type": "readonly string[] | undefined",
             "required": false
           },
           "onChange": {
@@ -1236,7 +1514,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "morph-popover",
@@ -1263,18 +1542,20 @@
           },
           "title": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Feedback\""
           },
           "children": {
             "type": "ReactNode",
             "required": false
           },
           "onSubmit": {
-            "type": "((text: string) => void | Promise<void>) | undefined",
+            "type": "((text: string, signal: AbortSignal) => void | Promise<void>) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "letter-limit",
@@ -1298,18 +1579,30 @@
           },
           "label": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Note\""
           },
           "limit": {
             "type": "number | undefined",
+            "required": false,
+            "default": "80"
+          },
+          "value": {
+            "type": "string | undefined",
             "required": false
+          },
+          "defaultValue": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"\""
           },
           "onChange": {
             "type": "((text: string) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "springy-input",
@@ -1335,18 +1628,29 @@
           },
           "placeholder": {
             "type": "string | undefined",
+            "required": false,
+            "default": "\"Search project\""
+          },
+          "value": {
+            "type": "string | undefined",
             "required": false
+          },
+          "defaultValue": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"\""
           },
           "onChange": {
             "type": "((text: string) => void) | undefined",
             "required": false
           },
           "onSubmit": {
-            "type": "((query: string) => void) | undefined",
+            "type": "((query: string) => void | Promise<void>) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "otp-code",
@@ -1370,6 +1674,21 @@
           },
           "length": {
             "type": "number | undefined",
+            "required": false,
+            "default": "4"
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
+          },
+          "invalid": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
+          },
+          "error": {
+            "type": "string | undefined",
             "required": false
           },
           "onComplete": {
@@ -1377,7 +1696,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "star-rating",
@@ -1401,12 +1721,22 @@
             "type": "string | undefined",
             "required": false
           },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false,
+            "default": "0"
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
           "onChange": {
             "type": "((value: number) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "tag-input",
@@ -1432,12 +1762,21 @@
             "type": "string[] | undefined",
             "required": false
           },
+          "defaultValue": {
+            "type": "string[] | undefined",
+            "required": false
+          },
+          "value": {
+            "type": "string[] | undefined",
+            "required": false
+          },
           "onChange": {
             "type": "((tags: string[]) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "password-strength",
@@ -1459,12 +1798,22 @@
             "type": "string | undefined",
             "required": false
           },
+          "value": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"\""
+          },
           "onChange": {
-            "type": "((value: string) => void) | undefined",
+            "type": "((value: string, score: number) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "checkbox-list",
@@ -1487,15 +1836,26 @@
             "required": false
           },
           "items": {
+            "type": "(string | CheckboxItem)[] | undefined",
+            "required": false,
+            "default": "[\"Design\", \"Prototype\", \"Review\"]"
+          },
+          "value": {
             "type": "string[] | undefined",
             "required": false
+          },
+          "defaultValue": {
+            "type": "string[] | undefined",
+            "required": false,
+            "default": "[]"
           },
           "onChange": {
             "type": "((items: string[]) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "jelly-slider",
@@ -1521,6 +1881,20 @@
           },
           "label": {
             "type": "string | undefined",
+            "required": false,
+            "default": "\"Elasticity\""
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false,
+            "default": "45"
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((value: number) => void) | undefined",
             "required": false
           },
           "onChange": {
@@ -1528,7 +1902,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "detent-dial",
@@ -1552,14 +1927,25 @@
           },
           "label": {
             "type": "string | undefined",
+            "required": false,
+            "default": "\"Level\""
+          },
+          "value": {
+            "type": "number | undefined",
             "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false,
+            "default": "4"
           },
           "onChange": {
             "type": "((value: number) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "exposure-slider",
@@ -1589,10 +1975,31 @@
           },
           "image": {
             "type": "string | undefined",
+            "required": false,
+            "default": "foldCover"
+          },
+          "min": {
+            "type": "number | undefined",
+            "required": false,
+            "default": "-2"
+          },
+          "max": {
+            "type": "number | undefined",
+            "required": false,
+            "default": "2"
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false,
+            "default": "0"
+          },
+          "value": {
+            "type": "number | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "wheel-picker",
@@ -1615,19 +2022,31 @@
             "required": false
           },
           "items": {
-            "type": "string[] | undefined",
-            "required": false
+            "type": "readonly string[] | undefined",
+            "required": false,
+            "default": "[\"08:00\", \"09:00\", \"10:00\", \"11:00\", \"12:00\"]"
           },
           "label": {
             "type": "string | undefined",
+            "required": false,
+            "default": "\"Time\""
+          },
+          "value": {
+            "type": "string | undefined",
             "required": false
+          },
+          "defaultIndex": {
+            "type": "number | undefined",
+            "required": false,
+            "default": "0"
           },
           "onChange": {
             "type": "((value: string) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "scrubber",
@@ -1651,6 +2070,16 @@
           },
           "frames": {
             "type": "number | undefined",
+            "required": false,
+            "default": "60"
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false,
+            "default": "0"
+          },
+          "value": {
+            "type": "number | undefined",
             "required": false
           },
           "onChange": {
@@ -1658,7 +2087,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "receipt-printer",
@@ -1685,18 +2115,21 @@
           },
           "merchant": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Takt\""
           },
           "order": {
             "type": "ReceiptOrder | undefined",
-            "required": false
+            "required": false,
+            "default": "{\n  description: \"Takt Studio\",\n  amount: 24,\n  currency: \"EUR\",\n}"
           },
           "onPay": {
-            "type": "((order: ReceiptOrder) => Promise<PaymentReceipt>) | undefined",
+            "type": "((order: ReceiptOrder, signal: AbortSignal) => Promise<PaymentReceipt>) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "card-field",
@@ -1745,7 +2178,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "signature-pad",
@@ -1774,7 +2208,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "parallax-ticket",
@@ -1801,18 +2236,22 @@
           },
           "title": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Motion Night\""
           },
           "date": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"18 NOV\""
           },
           "cover": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "orbitCover"
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "glass-lens",
@@ -1838,14 +2277,17 @@
           },
           "label": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Lens ×2\""
           },
           "image": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "glassCover"
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "pull-refresh",
@@ -1870,11 +2312,25 @@
             "required": false
           },
           "onRefresh": {
-            "type": "(() => Promise<void>) | undefined",
+            "type": "(() => void | Promise<void>) | undefined",
             "required": false
+          },
+          "items": {
+            "type": "readonly PullRefreshEntry[] | undefined",
+            "required": false
+          },
+          "children": {
+            "type": "ReactNode",
+            "required": false
+          },
+          "label": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"Refresh\""
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "expand-card",
@@ -1916,7 +2372,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "fan-cards",
@@ -1942,10 +2399,12 @@
           },
           "cards": {
             "type": "string[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\"♣\", \"♢\", \"♤\"]"
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "profile-card",
@@ -1972,22 +2431,43 @@
           },
           "name": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Alice Lee\""
           },
           "role": {
             "type": "string | undefined",
+            "required": false,
+            "default": "\"Designer\""
+          },
+          "avatar": {
+            "type": "string | undefined",
             "required": false
           },
-          "onMessage": {
-            "type": "((name: string) => void) | undefined",
+          "followers": {
+            "type": "number | undefined",
+            "required": false,
+            "default": "12489"
+          },
+          "following": {
+            "type": "boolean | undefined",
             "required": false
+          },
+          "defaultFollowing": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
           },
           "onFollow": {
             "type": "((value: boolean) => void) | undefined",
             "required": false
+          },
+          "onMessage": {
+            "type": "((name: string, text: string) => void | Promise<void>) | undefined",
+            "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "boarding-pass",
@@ -2013,30 +2493,37 @@
           },
           "from": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"LIS\""
           },
           "to": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"OSL\""
           },
           "flight": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"TK 024\""
           },
           "seat": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"12A\""
           },
           "gate": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"B12\""
           },
           "boarding": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"10:05\""
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "notification-stack",
@@ -2070,11 +2557,12 @@
             "required": false
           },
           "onDismiss": {
-            "type": "((message: string) => void) | undefined",
+            "type": "((id: string) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "page-flip",
@@ -2100,10 +2588,12 @@
           },
           "pages": {
             "type": "string[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\"Form\", \"Rhythm\", \"Space\"]"
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "stack-panel",
@@ -2130,7 +2620,8 @@
           },
           "title": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Library\""
           },
           "items": {
             "type": "string[] | undefined",
@@ -2146,10 +2637,20 @@
           },
           "root": {
             "type": "string | undefined",
+            "required": false,
+            "default": "\"home\""
+          },
+          "path": {
+            "type": "readonly string[] | undefined",
+            "required": false
+          },
+          "onPathChange": {
+            "type": "((path: string[]) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "weight-wave",
@@ -2173,10 +2674,12 @@
           },
           "text": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Amplitude\""
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "goo-morph",
@@ -2202,10 +2705,12 @@
           },
           "words": {
             "type": "string[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\"Liquid\", \"Form\", \"Contour\"]"
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "scramble-text",
@@ -2229,10 +2734,12 @@
           },
           "text": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"SIGNAL\""
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "read-along",
@@ -2259,14 +2766,17 @@
           },
           "text": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"It all starts with a simple movement.\""
           },
           "interval": {
             "type": "number | undefined",
-            "required": false
+            "required": false,
+            "default": "600"
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "roll-links",
@@ -2290,14 +2800,17 @@
           },
           "label": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Back to top\""
           },
           "href": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"#top\""
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "marker-text",
@@ -2321,10 +2834,20 @@
           },
           "text": {
             "type": "string | undefined",
+            "required": false,
+            "default": "\"A detail worth noticing\""
+          },
+          "pressed": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onPressedChange": {
+            "type": "((pressed: boolean) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "dynamic-text",
@@ -2350,14 +2873,25 @@
           },
           "prefix": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Create\""
           },
           "words": {
             "type": "string[] | undefined",
+            "required": false,
+            "default": "[\"forms\", \"connections\", \"motion\"]"
+          },
+          "index": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onChange": {
+            "type": "((index: number) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "typewriter",
@@ -2381,14 +2915,21 @@
           },
           "text": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Motion begins.\""
           },
           "interval": {
             "type": "number | undefined",
+            "required": false,
+            "default": "45"
+          },
+          "onComplete": {
+            "type": "((text: string) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "music-toggle",
@@ -2410,12 +2951,22 @@
             "type": "string | undefined",
             "required": false
           },
+          "defaultOn": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
+          },
+          "pressed": {
+            "type": "boolean | undefined",
+            "required": false
+          },
           "onChange": {
             "type": "((on: boolean) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "prompt-box",
@@ -2441,14 +2992,24 @@
           },
           "suggestions": {
             "type": "string[] | undefined",
+            "required": false,
+            "default": "[\"Find an idea\", \"Refine the task\"]"
+          },
+          "value": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "onChange": {
+            "type": "((text: string) => void) | undefined",
             "required": false
           },
           "onSend": {
-            "type": "((text: string) => void | Promise<void>) | undefined",
+            "type": "((text: string, signal: AbortSignal) => void | Promise<void>) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "streaming-reply",
@@ -2474,10 +3035,12 @@
           },
           "text": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Rhythm, contrast and motion give an interface its shape.\""
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "ghost-suggestion",
@@ -2501,14 +3064,16 @@
           },
           "options": {
             "type": "string[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\"Build a catalog\", \"Create a layout\", \"Open a file\"]"
           },
           "onChange": {
             "type": "((value: string) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "goo-thinking",
@@ -2535,14 +3100,25 @@
           },
           "label": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Thinking…\""
           },
           "reply": {
             "type": "string | undefined",
+            "required": false,
+            "default": "\"The layout is ready. You can start prototyping.\""
+          },
+          "phase": {
+            "type": "GooPhase | undefined",
+            "required": false
+          },
+          "onPhaseChange": {
+            "type": "((phase: GooPhase) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "siri-orb",
@@ -2567,7 +3143,7 @@
             "required": false
           },
           "state": {
-            "type": "\"idle\" | \"error\" | \"listening\" | \"thinking\" | \"streaming\" | \"done\" | undefined",
+            "type": "\"idle\" | \"error\" | \"thinking\" | \"listening\" | \"streaming\" | \"done\" | undefined",
             "required": false
           },
           "onStateChange": {
@@ -2576,7 +3152,8 @@
           },
           "amplitude": {
             "type": "number | undefined",
-            "required": false
+            "required": false,
+            "default": "0"
           },
           "onChange": {
             "type": "((active: boolean) => void) | undefined",
@@ -2584,10 +3161,12 @@
           },
           "showControls": {
             "type": "boolean | undefined",
-            "required": false
+            "required": false,
+            "default": "false"
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "agent-steps",
@@ -2613,14 +3192,25 @@
           },
           "steps": {
             "type": "string[] | undefined",
+            "required": false,
+            "default": "[\"Review request\", \"Find references\", \"Compose reply\"]"
+          },
+          "step": {
+            "type": "number | undefined",
             "required": false
+          },
+          "defaultStep": {
+            "type": "number | undefined",
+            "required": false,
+            "default": "0"
           },
           "onStep": {
             "type": "((step: number) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "tool-approval",
@@ -2646,18 +3236,21 @@
           },
           "action": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Read file?\""
           },
           "resource": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"project/brief.md\""
           },
           "onDecision": {
-            "type": "((allowed: boolean) => void) | undefined",
+            "type": "((allowed: boolean) => void | Promise<void>) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "thinking-text",
@@ -2681,10 +3274,20 @@
           },
           "label": {
             "type": "string | undefined",
+            "required": false,
+            "default": "\"Composing a reply…\""
+          },
+          "active": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onActiveChange": {
+            "type": "((active: boolean) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "task-list",
@@ -2709,6 +3312,16 @@
             "required": false
           },
           "tasks": {
+            "type": "readonly (string | TaskItem)[] | undefined",
+            "required": false,
+            "default": "[\"Collect data\", \"Review answer\", \"Prepare report\"]"
+          },
+          "defaultValue": {
+            "type": "string[] | undefined",
+            "required": false,
+            "default": "[]"
+          },
+          "value": {
             "type": "string[] | undefined",
             "required": false
           },
@@ -2717,7 +3330,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "voice-input",
@@ -2745,9 +3359,14 @@
           "onRecord": {
             "type": "((blob: Blob) => void) | undefined",
             "required": false
+          },
+          "onError": {
+            "type": "((error: unknown) => void) | undefined",
+            "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "hold-to-publish",
@@ -2774,18 +3393,21 @@
           },
           "duration": {
             "type": "number | undefined",
-            "required": false
+            "required": false,
+            "default": "1200"
           },
           "label": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Publish\""
           },
           "onPublish": {
-            "type": "(() => void) | undefined",
+            "type": "(() => void | Promise<void>) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "command-search",
@@ -2812,11 +3434,13 @@
           },
           "label": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Search\""
           },
           "placeholder": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Search project\""
           },
           "onSearch": {
             "type": "((query: string) => void) | undefined",
@@ -2824,10 +3448,12 @@
           },
           "shortcut": {
             "type": "boolean | undefined",
-            "required": false
+            "required": false,
+            "default": "true"
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "swipe-tabs",
@@ -2851,7 +3477,8 @@
           },
           "items": {
             "type": "SwipeTab[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\n  {\n    id: \"overview\",\n    title: \"Overview\",\n    content: (\n      <>\n        <span className=\"text-xs text-muted-foreground\">Views today</span>\n        <strong className=\"block text-3xl tracking-tight\">1 284</strong>\n      </>\n    ),\n  },\n  {\n    id: \"activity\",\n    title: \"Activity\",\n    content: (\n      <>\n        <span className=\"text-xs text-muted-foreground\">\n          Last change\n        </span>\n        <strong className=\"block text-base\">New design published</strong>\n      </>\n    ),\n  },\n  {\n    id: \"team\",\n    title: \"Team\",\n    content: (\n      <>\n        <span className=\"text-xs text-muted-foreground\">Project members</span>\n        <strong className=\"block text-base\">Mira, Dana and Alex</strong>\n      </>\n    ),\n  },\n]"
           },
           "defaultValue": {
             "type": "string | undefined",
@@ -2867,10 +3494,12 @@
           },
           "label": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Project sections\""
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "lesson-outline",
@@ -2892,11 +3521,13 @@
         {
           "title": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Regular expressions\""
           },
           "items": {
             "type": "Lesson[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\n  {\n    id: \"01\",\n    title: \"Characters and classes\",\n    complete: true,\n    excerpt: \"The [0-9] class matches one digit.\",\n  },\n  {\n    id: \"02\",\n    title: \"Repeating a pattern\",\n    excerpt:\n      \"Add + after the class to accept consecutive characters.\",\n  },\n  {\n    id: \"03\",\n    title: \"String boundaries\",\n    excerpt: \"The ^ and $ anchors mark the start and end of a string.\",\n  },\n]"
           },
           "currentId": {
             "type": "string | undefined",
@@ -2911,7 +3542,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "code-exercise",
@@ -2933,31 +3565,38 @@
         {
           "title": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Validate an ID\""
           },
           "instruction": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Match UI- followed by one or more digits.\""
           },
           "filename": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"pattern.regex\""
           },
           "initialSource": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"^UI-[0-9]$\""
           },
           "initialInput": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"UI-42\""
           },
           "tests": {
             "type": "InputCase[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\n  { input: \"UI-7\", expected: true },\n  { input: \"UI-X\", expected: false },\n  { input: \"7\", expected: false },\n  { input: \"UI-\", expected: false },\n  { input: \"UI-42\", expected: true },\n]"
           },
           "onExecute": {
             "type": "Runner | undefined",
-            "required": false
+            "required": false,
+            "default": "(source, inputs, signal, onRunning) =>\n  new Promise((resolve, reject) => {\n    signal.throwIfAborted();\n    const url = URL.createObjectURL(\n      new Blob([workerProgram], { type: \"text/javascript\" }),\n    );\n    let worker: Worker;\n    try {\n      worker = new Worker(url);\n    } finally {\n      URL.revokeObjectURL(url);\n    }\n    function stop() {\n      cleanup();\n      reject(signal.reason);\n    }\n    function cleanup() {\n      worker.terminate();\n      signal.removeEventListener(\"abort\", stop);\n    }\n    signal.addEventListener(\"abort\", stop, { once: true });\n    worker.onmessage = ({ data }) => {\n      if (data.running) {\n        onRunning();\n        return;\n      }\n      cleanup();\n      if (data.error) reject(new Error(data.error));\n      else resolve(data.values);\n    };\n    worker.onerror = (event) => {\n      cleanup();\n      reject(new Error(event.message));\n    };\n    worker.postMessage({ source, inputs: inputs.map((item) => item.input) });\n  })"
           },
           "onAsk": {
             "type": "((question: string, context: string[]) => Promise<TutorAnswer>) | undefined",
@@ -2972,7 +3611,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "run-console",
@@ -3009,7 +3649,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "test-results",
@@ -3031,7 +3672,8 @@
         {
           "results": {
             "type": "ExerciseCase[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\n  { input: \"UI-7\", expected: true, actual: true },\n  { input: \"UI-42\", expected: true, actual: false },\n  { input: \"UI-X\", expected: false, actual: false },\n]"
           },
           "onAsk": {
             "type": "((result: ExerciseCase, trigger: HTMLButtonElement) => void) | undefined",
@@ -3042,7 +3684,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "ask-tutor",
@@ -3064,7 +3707,8 @@
         {
           "context": {
             "type": "string[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\"lesson.md § 2.3\", \"pattern.regex\"]"
           },
           "onAsk": {
             "type": "((question: string, context: string[]) => Promise<TutorAnswer>) | undefined",
@@ -3079,7 +3723,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "lesson-citation",
@@ -3101,18 +3746,39 @@
         {
           "title": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Repeating a pattern\""
           },
           "locator": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"§ 2.3\""
           },
           "excerpt": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"The + quantifier repeats the preceding element one or more times. For example, [a-z]+ matches a whole word of lowercase letters.\""
           },
           "href": {
             "type": "string | undefined",
+            "required": false
+          },
+          "linkLabel": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"Open lesson\""
+          },
+          "open": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultOpen": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
+          },
+          "onOpenChange": {
+            "type": "((open: boolean) => void) | undefined",
             "required": false
           },
           "onReturn": {
@@ -3124,7 +3790,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "predict-output",
@@ -3146,19 +3813,23 @@
         {
           "code": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "'console.log(\"UI-42\".slice(3).length)'"
           },
           "options": {
             "type": "string[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\"2\", \"3\", \"5\"]"
           },
           "answer": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"2\""
           },
           "explanation": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"After slice(3), the remaining string \\\"42\\\" has length 2.\""
           },
           "onAnswer": {
             "type": "((guess: string) => void) | undefined",
@@ -3169,7 +3840,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "execution-trace",
@@ -3191,18 +3863,25 @@
         {
           "code": {
             "type": "string[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\n  \"let total = 0\",\n  \"for (const n of [2, 3]) {\",\n  \"  total += n\",\n  \"}\",\n  \"return total\",\n]"
           },
           "steps": {
             "type": "Frame[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\n  { line: 1, variables: { total: 0 } },\n  { line: 2, variables: { total: 0, n: 2 } },\n  { line: 3, variables: { total: 2, n: 2 } },\n  { line: 2, variables: { total: 2, n: 3 } },\n  { line: 3, variables: { total: 5, n: 3 } },\n  { line: 5, variables: { total: 5 } },\n]"
           },
           "className": {
             "type": "string | undefined",
             "required": false
+          },
+          "onStep": {
+            "type": "((step: number) => void) | undefined",
+            "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "hint-ladder",
@@ -3224,10 +3903,28 @@
         {
           "items": {
             "type": "string[] | undefined",
+            "required": false,
+            "default": "[\n  \"Compare the lengths of UI-7 and UI-42.\",\n  \"Check how many digits [0-9] accepts.\",\n  \"In [a-z]+ the plus allows consecutive letters.\",\n]"
+          },
+          "count": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultCount": {
+            "type": "number | undefined",
+            "required": false,
+            "default": "0"
+          },
+          "onCountChange": {
+            "type": "((count: number) => void) | undefined",
             "required": false
           },
           "onReveal": {
             "type": "((index: number) => void) | undefined",
+            "required": false
+          },
+          "onHide": {
+            "type": "(() => void) | undefined",
             "required": false
           },
           "className": {
@@ -3235,7 +3932,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "channel-list",
@@ -3262,7 +3960,8 @@
           },
           "channels": {
             "type": "ChatChannel[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\n  {\n    id: \"studio\",\n    name: \"design-studio\",\n    kind: \"channel\",\n    topic: \"Interface critiques and course prototypes\",\n  },\n  {\n    id: \"code\",\n    name: \"code-review\",\n    kind: \"channel\",\n    topic: \"Implementation questions and feedback\",\n  },\n  { id: \"maya\", name: \"Maya Lee\", kind: \"direct\", topic: \"Course mentor\" },\n]"
           },
           "value": {
             "type": "string | undefined",
@@ -3274,10 +3973,12 @@
           },
           "workspace": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Design Lab\""
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "chat-composer",
@@ -3305,7 +4006,8 @@
           },
           "pending": {
             "type": "boolean | undefined",
-            "required": false
+            "required": false,
+            "default": "false"
           },
           "value": {
             "type": "string | undefined",
@@ -3321,10 +4023,12 @@
           },
           "placeholder": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Write a message\""
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "message-reactions",
@@ -3359,7 +4063,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "chat-post",
@@ -3395,7 +4100,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "message-thread",
@@ -3429,7 +4135,8 @@
           },
           "parent": {
             "type": "ChatPost | undefined",
-            "required": false
+            "required": false,
+            "default": "{\n  id: \"review\",\n  author: \"Maya Lee\",\n  initials: \"ML\",\n  time: \"09:41\",\n  text: \"Today we’re reviewing the transition between states. Which spring should we use for the panel?\",\n  code: \"spring({ stiffness: 320, damping: 30 })\",\n}"
           },
           "replies": {
             "type": "ChatPost[] | undefined",
@@ -3446,9 +4153,14 @@
           "onReply": {
             "type": "((text: string) => void | Promise<void>) | undefined",
             "required": false
+          },
+          "self": {
+            "type": "{ author: string; initials: string; } | undefined",
+            "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "course-messenger",
@@ -3487,22 +4199,27 @@
           },
           "channels": {
             "type": "ChatChannel[] | undefined",
-            "required": false
+            "required": false,
+            "default": "studioChannels"
           },
           "initialMessages": {
             "type": "Record<string, ConversationPost[]> | undefined",
-            "required": false
+            "required": false,
+            "default": "{\n  studio: [\n    {\n      id: \"welcome\",\n      author: \"Leo Kim\",\n      initials: \"LK\",\n      time: \"09:32\",\n      text: \"I added two transitions to the lesson prototype. Both are ready for review.\",\n      resource: {\n        title: \"Editor exercise\",\n        detail: \"Code Exercise · Takt\",\n        href: \"https://takt-ui.vercel.app/components/code-exercise\",\n      },\n    },\n    { ...studioPost, reactions: studioReactions, replies: [studioReply] },\n  ],\n  code: [\n    {\n      id: \"code-review\",\n      author: \"Leo Kim\",\n      initials: \"LK\",\n      time: \"10:12\",\n      text: \"Can we keep focus in the editor after running the tests?\",\n    },\n  ],\n  maya: [\n    {\n      id: \"hello\",\n      author: \"Maya Lee\",\n      initials: \"ML\",\n      time: \"10:24\",\n      text: \"Hey! You can send me questions here one on one.\",\n    },\n  ],\n}"
           },
           "workspace": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Design Lab\""
           },
           "className": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"h-[31rem]\""
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "latency-chart",
@@ -3530,22 +4247,39 @@
         {
           "samples": {
             "type": "LatencySample[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\n  [84, 142],\n  [79, 137],\n  [93, 156],\n  [88, 149],\n  [104, 196],\n  [117, 232],\n  [97, 178],\n  [91, 160],\n  [94, 169],\n  [83, 150],\n  [78, 136],\n  [81, 144],\n].map(([p50, p95], i) => ({\n  label: \"10:\" + String(i * 5).padStart(2, \"0\"),\n  p50,\n  p95,\n}))"
           },
           "title": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Response time\""
           },
           "unit": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"ms\""
           },
           "className": {
             "type": "string | undefined",
             "required": false
+          },
+          "loading": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
+          },
+          "index": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onIndexChange": {
+            "type": "((index: number) => void) | undefined",
+            "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "conversion-funnel",
@@ -3570,14 +4304,29 @@
         {
           "stages": {
             "type": "FunnelStage[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\n  { id: \"enrolled\", label: \"Enrolled\", count: 1240 },\n  { id: \"started\", label: \"Started a lesson\", count: 986 },\n  { id: \"submitted\", label: \"Submitted an exercise\", count: 735 },\n  { id: \"finished\", label: \"Completed the course\", count: 618 },\n]"
           },
           "title": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Course funnel\""
           },
           "locale": {
             "type": "string | undefined",
+            "required": false,
+            "default": "\"en-US\""
+          },
+          "value": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "onSelect": {
+            "type": "((id: string) => void) | undefined",
             "required": false
           },
           "className": {
@@ -3585,7 +4334,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "cohort-retention",
@@ -3610,18 +4360,26 @@
         {
           "cohorts": {
             "type": "RetentionCohort[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\n  {\n    id: \"april-1\",\n    label: \"Apr 01\",\n    size: 100,\n    retained: [100, 78, 62, 56, 51],\n  },\n  {\n    id: \"april-8\",\n    label: \"Apr 08\",\n    size: 120,\n    retained: [120, 99, 81, 72, null],\n  },\n  {\n    id: \"april-15\",\n    label: \"Apr 15\",\n    size: 110,\n    retained: [110, 89, 73, null, null],\n  },\n  {\n    id: \"april-22\",\n    label: \"Apr 22\",\n    size: 95,\n    retained: [95, 80, null, null, null],\n  },\n]"
           },
           "title": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Cohort retention\""
           },
           "periodLabel": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Week\""
           },
           "locale": {
             "type": "string | undefined",
+            "required": false,
+            "default": "\"en-US\""
+          },
+          "onSelect": {
+            "type": "((id: string, period: number) => void) | undefined",
             "required": false
           },
           "className": {
@@ -3629,7 +4387,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "issue-board",
@@ -3672,10 +4431,12 @@
           },
           "title": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Issue board\""
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "issue-table",
@@ -3718,10 +4479,12 @@
           },
           "title": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Issue database\""
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "cycle-planner",
@@ -3762,18 +4525,22 @@
           },
           "cycleId": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"08\""
           },
           "capacity": {
             "type": "number | undefined",
-            "required": false
+            "required": false,
+            "default": "8"
           },
           "title": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Cycle plan\""
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     }
   ]
 }

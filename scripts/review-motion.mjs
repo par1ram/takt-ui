@@ -307,9 +307,9 @@ const scenarios = {
     await contains(status(s),"UI-42");
   },
   "test-results": async s => {
-    assert.match(await s.locator("dl").innerText(),/false/);
+    assert.match(await s.locator("dl").innerText(),/нет/);
     await s.getByRole("button",{name:/UI-7/}).click();
-    assert.doesNotMatch(await s.locator("dl").innerText(),/false/);
+    assert.doesNotMatch(await s.locator("dl").innerText(),/нет/);
   },
   "ask-tutor": async s => {
     await s.getByRole("button",{name:/Убрать источник.*pattern/}).click();

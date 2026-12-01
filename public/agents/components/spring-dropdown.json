@@ -22,7 +22,21 @@
       },
       "options": {
         "type": "string[] | undefined",
+        "required": false,
+        "default": "[\"In progress\", \"In review\", \"Done\"]"
+      },
+      "value": {
+        "type": "string | undefined",
         "required": false
+      },
+      "defaultValue": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "label": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Status\""
       },
       "onSelect": {
         "type": "((value: string) => void) | undefined",
@@ -30,6 +44,7 @@
       }
     }
   ],
+  "control": "both",
   "locale": "en",
   "task": "Open the list and choose a status",
   "page": "/components/spring-dropdown",

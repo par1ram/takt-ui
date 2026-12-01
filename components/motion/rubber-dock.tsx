@@ -1,37 +1,63 @@
 "use client";
 import { cn } from "@/lib/utils";
 import { useRef, useState } from "react";
-import { House, Folder, Calendar, Image as Picture } from "lucide-react";
+import {
+  House,
+  Folder,
+  Calendar,
+  Image as Picture,
+  type LucideIcon,
+} from "lucide-react";
 import { ElasticIndicator } from "@/lib/takt-indicator";
-const tools = [
-  { name: "Главная", Icon: House },
-  { name: "Файлы", Icon: Folder },
-  { name: "Календарь", Icon: Calendar },
-  { name: "Фото", Icon: Picture },
+
+const defaultItems: { label: string; icon: LucideIcon }[] = [
+  { label: "Главная", icon: House },
+  { label: "Файлы", icon: Folder },
+  { label: "Календарь", icon: Calendar },
+  { label: "Фото", icon: Picture },
 ];
+
+function clampIndex(index: number, count: number) {
+  if (count <= 0) return 0;
+  return Math.max(0, Math.min(count - 1, index));
+}
+
 export function RubberDock({
   className,
+  items = defaultItems,
+  value,
+  defaultIndex = 0,
   onSelect,
 }: {
   className?: string;
+  items?: readonly { label: string; icon: LucideIcon }[];
+  /** Selected slot. Omit it to keep the selection inside the dock. */
+  value?: number;
+  defaultIndex?: number;
   onSelect?: (index: number) => void;
 }) {
-  const [selected, setSelected] = useState(0);
+  const [internal, setInternal] = useState(defaultIndex);
   const [preview, setPreview] = useState<number | null>(null);
   const pointer = useRef<number | null>(null);
   const rail = useRef<HTMLDivElement>(null);
+  const count = items.length;
   function slot(x: number) {
-    const rect = rail.current!.getBoundingClientRect();
-    return Math.max(
-      0,
-      Math.min(3, Math.floor((4 * (x - rect.left)) / rect.width)),
+    const rect = rail.current?.getBoundingClientRect();
+    if (!rect || rect.width <= 0 || count === 0) return 0;
+    return clampIndex(
+      Math.floor((count * (x - rect.left)) / rect.width),
+      count,
     );
   }
   function apply(index: number) {
-    setSelected(index);
-    onSelect?.(index);
+    const next = clampIndex(index, count);
+    if (value === undefined) setInternal(next);
+    onSelect?.(next);
   }
-  const shown = preview ?? selected;
+  if (count === 0) return null;
+  const selected = clampIndex(value ?? internal, count);
+  const shown = preview === null ? selected : clampIndex(preview, count);
+  const current = items[shown];
   return (
     <div className={cn("grid justify-items-center gap-2", className)}>
       <div className="rounded-2xl border border-foreground/10 bg-card p-1.5 text-card-foreground shadow-sm">
@@ -43,13 +69,22 @@ export function RubberDock({
           onPointerDown={(e) => {
             if (e.button !== 0 || !e.isPrimary) return;
             pointer.current = e.pointerId;
-            setPreview(slot(e.clientX));
+            const next = slot(e.clientX);
+            setPreview((currentPreview) =>
+              currentPreview === next ? currentPreview : next,
+            );
           }}
           onPointerMove={(e) => {
-            if (pointer.current === e.pointerId) {
+            if (pointer.current !== e.pointerId) return;
+            try {
               e.currentTarget.setPointerCapture(e.pointerId);
-              setPreview(slot(e.clientX));
+            } catch {
+              // Pointer capture is unavailable in some test environments.
             }
+            const next = slot(e.clientX);
+            setPreview((currentPreview) =>
+              currentPreview === next ? currentPreview : next,
+            );
           }}
           onPointerUp={(e) => {
             if (pointer.current !== e.pointerId) return;
@@ -62,22 +97,22 @@ export function RubberDock({
             setPreview(null);
           }}
           onPointerLeave={(e) => {
-            if (!e.currentTarget.hasPointerCapture(e.pointerId)) {
-              pointer.current = null;
-              setPreview(null);
-            }
+            const captured = e.currentTarget.hasPointerCapture?.(e.pointerId);
+            if (captured) return;
+            pointer.current = null;
+            setPreview(null);
           }}
         >
           <ElasticIndicator
             index={shown}
-            count={tools.length}
+            count={count}
             className="bg-primary shadow-sm"
           />
-          {tools.map(({ name, Icon }, i) => (
+          {items.map(({ label, icon: Icon }, i) => (
             <button
-              key={name}
+              key={label + ":" + i}
               type="button"
-              aria-label={name}
+              aria-label={label}
               aria-pressed={selected === i}
               onClick={(e) => {
                 if (e.detail === 0) apply(i);
@@ -95,7 +130,7 @@ export function RubberDock({
         </div>
       </div>
       <output className="text-xs font-medium text-muted-foreground">
-        {tools[shown].name}
+        {current ? current.label : ""}
       </output>
     </div>
   );

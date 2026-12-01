@@ -22,10 +22,12 @@
       },
       "words": {
         "type": "string[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\"Liquid\", \"Form\", \"Contour\"]"
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Switch the liquid lettering",
   "page": "/components/goo-morph",

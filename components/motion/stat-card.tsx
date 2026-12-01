@@ -5,9 +5,26 @@ import { motion, type MotionValue, useMotionValue, useReducedMotion, useSpring, 
 import { TrendingUp } from "lucide-react";
 import { panel } from "@/lib/takt-surface";
 
-// The horizontal control points of each cubic segment both sit at its midpoint.
+type StatPeriod = "day" | "week";
+
 function curveX(t: number) {
   return t * (1.5 + t * (t - 1.5));
+}
+
+function axisEnds(period: StatPeriod, count: number): [string, string] | null {
+  if (count < 2) return null;
+  switch (period) {
+    case "day": {
+      const end = Math.min(count - 1, 24);
+      return ["00:00", String(end).padStart(2, "0") + ":00"];
+    }
+    case "week":
+      return count === 7 ? ["ПН", "ВС"] : ["1", String(count)];
+    default: {
+      const unreachable: never = period;
+      throw new Error(String(unreachable));
+    }
+  }
 }
 
 function CurveMarker({ points, target }: {
@@ -32,23 +49,25 @@ function CurveMarker({ points, target }: {
   return <motion.ellipse cx={cx} cy={cy} rx="1.25" ry="2.2" fill="currentColor" />;
 }
 
-export function StatCard({
-  className,
-  label = "Просмотры",
-  daily = [12, 17, 9, 24, 16, 29, 21],
-  weekly = [82, 64, 99, 71, 115, 86, 92],
+function StatPlot({
+  data,
+  curve,
+  period,
 }: {
-  className?: string;
-  label?: string;
-  daily?: number[];
-  weekly?: number[];
+  data: number[];
+  curve: boolean;
+  period: StatPeriod;
 }) {
-  const gradientId = useId();
-  const [week, setWeek] = useState(false);
+  const gradientId = "stat" + useId().replace(/:/g, "");
+  const signature = data.join("\0");
+  const [seen, setSeen] = useState(signature);
   const [focused, setFocused] = useState<number | null>(null);
   const [hovered, setHovered] = useState<number | null>(null);
-  const data = week ? weekly : daily;
-  const [curve, setCurve] = useState(true);
+  if (seen !== signature) {
+    setSeen(signature);
+    setFocused(null);
+    setHovered(null);
+  }
   const markerTarget = useMotionValue(0);
   const high = Math.max(1, ...data);
   const points = data.map((v, i) => ({
@@ -64,9 +83,11 @@ export function StatCard({
     })
     .join(" ");
   const sum = data.reduce((a, b) => a + b, 0);
-  const selection = hovered ?? focused;
-  const selected =
-    selection === null ? null : Math.min(data.length - 1, selection);
+  const liveHover = seen === signature ? hovered : null;
+  const liveFocus = seen === signature ? focused : null;
+  const selection = liveHover ?? liveFocus;
+  const selected = selection === null || !data.length ? null : Math.min(data.length - 1, selection);
+  const ends = axisEnds(period, data.length);
   function trackPointer(event: PointerEvent<HTMLDivElement>) {
     if (!data.length) return;
     const bounds = event.currentTarget.getBoundingClientRect();
@@ -77,49 +98,20 @@ export function StatCard({
     if (curve) {
       const segment = Math.floor(index);
       const fraction = index - segment;
-      // Invert the cubic's x coordinate to keep the marker under the pointer.
       let t = fraction;
       for (let step = 0; step < 3; step++) {
-        t -= (curveX(t) - fraction) / (1.5 - 3 * t * (1 - t));
+        const slope = 1.5 - 3 * t * (1 - t);
+        if (slope) t -= (curveX(t) - fraction) / slope;
       }
       markerTarget.set(segment + t);
     }
-    setHovered(Math.round(index));
+    const rounded = Math.round(index);
+    setHovered((current) => (current === rounded ? current : rounded));
   }
   return (
-    <section className={cn(panel + " w-64", className)}>
-      <div className="flex items-center justify-between">
-        <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-          <TrendingUp size={15} />
-          {label}
-        </span>
-        <button
-          type="button"
-          className="ml-auto mr-1 rounded-full border bg-muted px-2 py-1 text-[10px]"
-          title="Линейный график"
-          aria-pressed={curve}
-          onClick={() => setCurve(!curve)}
-        >
-          {curve ? "Линия" : "Столбцы"}
-        </button>
-        <button
-          type="button"
-          aria-pressed={week}
-          title="Недельный период"
-          className="rounded-full border bg-muted px-2 py-1 text-[10px] font-medium"
-          onClick={() => {
-            setWeek(!week);
-            setHovered(null);
-            setFocused(null);
-          }}
-        >
-          {week ? "Неделя" : "День"} ↔
-        </button>
-      </div>
+    <>
       <output className="mt-1 block text-[30px] leading-tight font-semibold tracking-tighter tabular-nums">
-        {(selected === null ? sum : (data[selected] ?? 0)).toLocaleString(
-          "ru-RU",
-        )}
+        {(selected === null ? sum : (data[selected] ?? 0)).toLocaleString("ru-RU")}
       </output>
       <div
         className="relative mt-2 flex h-11 items-end border-b border-foreground/15"
@@ -130,14 +122,14 @@ export function StatCard({
           setHovered(null);
         }}
       >
-        {curve && data.length > 0 && (
+        {curve && data.length > 0 ? (
           <svg
             aria-hidden
             className="pointer-events-none absolute inset-0 h-full w-full overflow-visible text-primary"
             viewBox="0 0 100 40"
             preserveAspectRatio="none"
           >
-            {points.length > 1 && (
+            {points.length > 1 ? (
               <>
                 <defs>
                   <linearGradient
@@ -157,7 +149,7 @@ export function StatCard({
                   d={`${line} V 40 H ${points[0].x} Z`}
                 />
               </>
-            )}
+            ) : null}
             <path
               fill="none"
               stroke="currentColor"
@@ -167,11 +159,11 @@ export function StatCard({
               strokeLinecap="round"
               d={line}
             />
-            {(points.length === 1 || selected !== null) && (
+            {points.length === 1 || selected !== null ? (
               <CurveMarker points={points} target={markerTarget} />
-            )}
+            ) : null}
           </svg>
-        )}
+        ) : null}
         {data.map((v, i) => (
           <button
             type="button"
@@ -187,9 +179,9 @@ export function StatCard({
               markerTarget.set(i);
               setFocused(i);
             }}
-            className="relative h-full min-w-0 flex-1 focus:outline-none!"
+            className="relative h-full min-w-0 flex-1 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
           >
-            {!curve && (
+            {!curve ? (
               <span
                 className={
                   "absolute inset-x-[8%] bottom-0 h-full origin-bottom rounded-t bg-linear-to-b from-primary/55 to-primary motion-safe:transition-[transform,opacity] duration-300 " +
@@ -203,14 +195,65 @@ export function StatCard({
                   transform: "scaleY(" + Math.max(0.025, v / high) + ")",
                 }}
               />
-            )}
+            ) : null}
           </button>
         ))}
       </div>
       <div className="mt-1.5 flex justify-between font-mono text-[9px] text-muted-foreground">
-        <span>{week ? "ПН" : "00:00"}</span>
-        <span>{week ? "ВС" : "24:00"}</span>
+        {ends ? (
+          <>
+            <span>{ends[0]}</span>
+            <span>{ends[1]}</span>
+          </>
+        ) : (
+          <span>{data.length === 1 ? (period === "day" ? "00:00" : "1") : ""}</span>
+        )}
       </div>
+    </>
+  );
+}
+
+export function StatCard({
+  className,
+  label = "Просмотры",
+  daily = [12, 17, 9, 24, 16, 29, 21],
+  weekly = [82, 64, 99, 71, 115, 86, 92],
+}: {
+  className?: string;
+  label?: string;
+  daily?: number[];
+  weekly?: number[];
+}) {
+  const [week, setWeek] = useState(false);
+  const [curve, setCurve] = useState(true);
+  const data = week ? weekly : daily;
+  return (
+    <section className={cn(panel + " w-64", className)}>
+      <div className="flex items-center justify-between">
+        <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+          <TrendingUp size={15} />
+          {label}
+        </span>
+        <button
+          type="button"
+          className="ml-auto mr-1 rounded-full border bg-muted px-2 py-1 text-[10px]"
+          title="Линейный график"
+          aria-pressed={curve}
+          onClick={() => setCurve((current) => !current)}
+        >
+          {curve ? "Линия" : "Столбцы"}
+        </button>
+        <button
+          type="button"
+          aria-pressed={week}
+          title="Недельный период"
+          className="rounded-full border bg-muted px-2 py-1 text-[10px] font-medium"
+          onClick={() => setWeek((current) => !current)}
+        >
+          {week ? "Неделя" : "День"} ↔
+        </button>
+      </div>
+      <StatPlot data={data} curve={curve} period={week ? "week" : "day"} />
     </section>
   );
 }

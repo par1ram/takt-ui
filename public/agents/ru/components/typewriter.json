@@ -20,14 +20,21 @@
       },
       "text": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Движение начинается.\""
       },
       "interval": {
         "type": "number | undefined",
+        "required": false,
+        "default": "45"
+      },
+      "onComplete": {
+        "type": "((text: string) => void) | undefined",
         "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Запустите набор текста",
   "page": "/ru/components/typewriter",

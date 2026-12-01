@@ -1,168 +1,276 @@
 "use client";
 
-import { useState } from "react";
+import { memo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Check, ChevronDown, MessageCircle, UserPlus } from "lucide-react";
 import { teamPortraits } from "@/lib/takt-art-team";
-import { panel } from "@/lib/takt-surface";
+import { panel, secondary } from "@/lib/takt-surface";
 import { cn } from "@/lib/utils";
 
-const before = "12 489";
-const after = "12 490";
+const countFormat = new Intl.NumberFormat("ru-RU");
 const followSpring = { type: "spring", stiffness: 300, damping: 22 } as const;
+const instant = { duration: 0 } as const;
+const portraitEase = { duration: 0.4 } as const;
+const followedPulse = [1, 1.12, 1];
+const pulse = { scale: followedPulse };
+const still = { scale: 1 };
+const settled = { y: 0, opacity: 1 };
+
+type DraftStatus = "idle" | "sending" | "sent" | "error";
+
+function formatCount(value: number) {
+  return countFormat.format(value);
+}
+
+function draftStatusText(status: DraftStatus) {
+  switch (status) {
+    case "idle":
+      return "";
+    case "sending":
+      return "Отправка…";
+    case "sent":
+      return "Отправлено";
+    case "error":
+      return "Не отправилось. Попробуйте ещё раз.";
+    default: {
+      const exhaustive: never = status;
+      return exhaustive;
+    }
+  }
+}
+
+const CountRoll = memo(function CountRoll({
+  idle,
+  active,
+  following,
+}: {
+  idle: string;
+  active: string;
+  following: boolean;
+}) {
+  const shown = following ? active : idle;
+  if (idle.length !== active.length) {
+    return <span className="tabular-nums">{shown}</span>;
+  }
+  return (
+    <span className="inline-flex tabular-nums">
+      {Array.from(idle, (digit, index) =>
+        digit === active[index] ? (
+          <span key={index}>{digit}</span>
+        ) : (
+          <span key={index} className="inline-block h-5 overflow-hidden">
+            <motion.span
+              initial={false}
+              animate={{ y: following ? "-50%" : "0%" }}
+              transition={{
+                type: "spring",
+                stiffness: 260,
+                damping: 22,
+                delay: (idle.length - 1 - index) * 0.06,
+              }}
+              className="grid"
+            >
+              <span>{digit}</span>
+              <span>{active[index]}</span>
+            </motion.span>
+          </span>
+        ),
+      )}
+    </span>
+  );
+});
 
 export function ProfileCard({
   className,
   name = "Алиса Ли",
   role = "Дизайнер",
+  avatar,
+  followers = 12489,
+  following,
+  defaultFollowing = false,
   onFollow,
   onMessage,
 }: {
   className?: string;
   name?: string;
   role?: string;
-  onMessage?: (name: string) => void;
+  avatar?: string;
+  followers?: number;
+  following?: boolean;
+  defaultFollowing?: boolean;
   onFollow?: (value: boolean) => void;
+  onMessage?: (name: string, text: string) => void | Promise<void>;
 }) {
   const [open, setOpen] = useState(true);
-  const [following, setFollowing] = useState(false);
+  const [localFollowing, setLocalFollowing] = useState(defaultFollowing);
   const [writing, setWriting] = useState(false);
   const [draft, setDraft] = useState("");
-  const reduced = useReducedMotion();
-  const transition = reduced ? { duration: 0 } : followSpring;
+  const [status, setStatus] = useState<DraftStatus>("idle");
+  const sending = useRef(false);
+  const reduced = useReducedMotion() === true;
+  const isFollowing = following ?? localFollowing;
+  const base = Number.isFinite(followers) ? Math.max(0, Math.trunc(followers)) : 0;
+  const idle = formatCount(base);
+  const active = formatCount(base + 1);
+  const shown = isFollowing ? active : idle;
+  const portrait = avatar || teamPortraits[0];
+  const labelMotion = reduced ? instant : followSpring;
+
+  function toggleFollow() {
+    const next = !isFollowing;
+    if (following === undefined) setLocalFollowing(next);
+    setWriting(false);
+    setStatus("idle");
+    onFollow?.(next);
+  }
+
+  async function send() {
+    const text = draft.trim();
+    if (!text || sending.current) return;
+    sending.current = true;
+    setStatus("sending");
+    try {
+      await onMessage?.(name, text);
+      setDraft("");
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    } finally {
+      sending.current = false;
+    }
+  }
+
   return (
     <section className={cn(panel, "w-[292px] max-w-full", className)}>
       <button
         type="button"
         aria-expanded={open}
-        onClick={() => setOpen(!open)}
+        onClick={() => setOpen((current) => !current)}
         className="flex w-full items-center gap-3 rounded-xl text-left"
       >
         <motion.span
           aria-hidden
           initial={false}
-          animate={{ scale: following && !reduced ? [1, 1.12, 1] : 1 }}
-          transition={{ duration: reduced ? 0 : 0.4 }}
-          className="size-12 shrink-0 rounded-full bg-muted bg-cover bg-center grayscale ring-1 ring-foreground/10"
-          style={{
-            backgroundImage: "url(" + JSON.stringify(teamPortraits[0]) + ")",
-          }}
-        />
+          animate={isFollowing && !reduced ? pulse : still}
+          transition={reduced ? instant : portraitEase}
+          className="size-12 shrink-0 overflow-hidden rounded-full bg-muted ring-1 ring-foreground/10"
+        >
+          <img
+            alt=""
+            src={portrait}
+            className="size-full object-cover grayscale"
+          />
+        </motion.span>
         <span className="grid min-w-0 flex-1">
           <strong className="truncate text-base tracking-tight">{name}</strong>
           <span className="truncate text-xs text-muted-foreground">{role}</span>
         </span>
-        <ChevronDown
-          size={15}
+        <span
           className={cn(
             "text-muted-foreground motion-safe:transition-transform",
             open && "rotate-180",
           )}
-        />
+        >
+          <ChevronDown size={15} />
+        </span>
       </button>
-      {open && (
+      {open ? (
         <>
           <p className="my-3 flex items-baseline gap-1.5 text-xs text-muted-foreground">
+            <span className="sr-only">
+              {shown} подписчиков
+            </span>
             <strong
               aria-hidden
-              className="inline-flex text-sm leading-5 font-semibold text-foreground tabular-nums"
+              className="inline-flex text-sm leading-5 font-semibold text-foreground"
             >
-              {Array.from(before, (digit, i) =>
-                digit === after[i] ? (
-                  <span key={i}>{digit}</span>
-                ) : (
-                  <span key={i} className="inline-block h-5 overflow-hidden">
-                    <motion.span
-                      initial={false}
-                      animate={{ y: following ? "-50%" : "0%" }}
-                      transition={
-                        reduced
-                          ? { duration: 0 }
-                          : {
-                              type: "spring",
-                              stiffness: 260,
-                              damping: 22,
-                              delay: (before.length - 1 - i) * 0.06,
-                            }
-                      }
-                      className="grid"
-                    >
-                      <span>{digit}</span>
-                      <span>{after[i]}</span>
-                    </motion.span>
-                  </span>
-                ),
+              {reduced ? (
+                <span className="tabular-nums">{shown}</span>
+              ) : (
+                <CountRoll idle={idle} active={active} following={isFollowing} />
               )}
             </strong>
-            <span className="sr-only">{following ? after : before} </span>
-            подписчиков
+            <span aria-hidden>подписчиков</span>
           </p>
-          <div className="relative h-10">
-            <motion.button
+          <div
+            className={cn(
+              "grid h-10 gap-2",
+              isFollowing ? "grid-cols-2" : "grid-cols-1",
+            )}
+          >
+            <button
               type="button"
-              initial={false}
-              animate={{
-                width: following ? "calc(50% - 4px)" : "calc(100% - 0px)",
-              }}
-              transition={transition}
-              aria-pressed={following}
-              aria-label={following ? "Вы подписаны" : "Подписаться"}
-              onClick={() => {
-                setFollowing(!following);
-                setWriting(false);
-                onFollow?.(!following);
-              }}
+              aria-pressed={isFollowing}
+              aria-label={isFollowing ? "Вы подписаны" : "Подписаться"}
+              onClick={toggleFollow}
               className={cn(
-                "relative z-10 h-full overflow-hidden rounded-full text-xs font-semibold motion-safe:transition-colors",
-                following
+                "flex h-full w-full items-center justify-center overflow-hidden rounded-full text-xs font-semibold",
+                isFollowing
                   ? "bg-muted text-foreground"
                   : "bg-primary text-primary-foreground",
               )}
             >
               <motion.span
-                key={String(following)}
-                initial={
-                  reduced ? false : { y: following ? 8 : -8, opacity: 0 }
-                }
-                animate={{ y: 0, opacity: 1 }}
-                transition={transition}
+                key={String(isFollowing)}
+                initial={reduced ? false : { y: isFollowing ? 8 : -8, opacity: 0 }}
+                animate={settled}
+                transition={labelMotion}
                 className="flex items-center justify-center gap-1.5 whitespace-nowrap"
               >
-                {following ? <Check size={14} /> : <UserPlus size={14} />}
-                {following ? "Вы подписаны" : "Подписаться"}
+                {isFollowing ? <Check size={14} /> : <UserPlus size={14} />}
+                {isFollowing ? "Вы подписаны" : "Подписаться"}
               </motion.span>
-            </motion.button>
-            <motion.button
-              type="button"
-              inert={!following}
-              aria-hidden={!following}
-              initial={false}
-              animate={{
-                opacity: following ? 1 : 0,
-                x: following || reduced ? 0 : 14,
-              }}
-              transition={transition}
-              onClick={() =>
-                onMessage ? onMessage(name) : setWriting(!writing)
-              }
-              className="absolute inset-y-0 right-0 flex w-[calc(50%-4px)] items-center justify-center gap-1.5 rounded-full border text-xs font-semibold"
-            >
-              <MessageCircle size={14} /> Сообщение
-            </motion.button>
+            </button>
+            {isFollowing ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setWriting(true);
+                  setStatus("idle");
+                }}
+                className="flex h-full w-full items-center justify-center gap-1.5 rounded-full border text-xs font-semibold"
+              >
+                <MessageCircle size={14} /> Сообщение
+              </button>
+            ) : null}
           </div>
-          {writing && (
-            <label className="mt-3 grid gap-1 text-xs text-muted-foreground">
-              Черновик сообщения
-              <input
-                autoFocus
-                value={draft}
-                onChange={(e) => setDraft(e.target.value)}
-                className="h-9 rounded-lg border bg-transparent px-2.5 text-sm text-foreground"
-              />
-            </label>
-          )}
+          {writing ? (
+            <form
+              className="mt-3 grid gap-2"
+              onSubmit={(event) => {
+                event.preventDefault();
+                void send();
+              }}
+            >
+              <label className="grid gap-1 text-xs text-muted-foreground">
+                Черновик сообщения
+                <input
+                  autoFocus
+                  value={draft}
+                  disabled={status === "sending"}
+                  onChange={(event) => {
+                    setDraft(event.target.value);
+                    if (status === "error" || status === "sent") setStatus("idle");
+                  }}
+                  className="h-9 rounded-lg border bg-transparent px-2.5 text-sm text-foreground"
+                />
+              </label>
+              <button
+                type="submit"
+                className={secondary}
+                disabled={!draft.trim() || status === "sending"}
+              >
+                Отправить
+              </button>
+              {status === "idle" ? null : (
+                <span role="status" className="text-xs text-muted-foreground">
+                  {draftStatusText(status)}
+                </span>
+              )}
+            </form>
+          ) : null}
         </>
-      )}
+      ) : null}
     </section>
   );
 }

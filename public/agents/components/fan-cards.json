@@ -22,10 +22,12 @@
       },
       "cards": {
         "type": "string[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\"♣\", \"♢\", \"♤\"]"
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Fan out the deck and lift the card under your pointer.",
   "page": "/components/fan-cards",

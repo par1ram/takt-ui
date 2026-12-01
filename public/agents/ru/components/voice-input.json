@@ -24,9 +24,14 @@
       "onRecord": {
         "type": "((blob: Blob) => void) | undefined",
         "required": false
+      },
+      "onError": {
+        "type": "((error: unknown) => void) | undefined",
+        "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Запишите и прослушайте голосовую заметку",
   "page": "/ru/components/voice-input",

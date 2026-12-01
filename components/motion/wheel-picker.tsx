@@ -2,37 +2,101 @@
 // Copyright (c) 2025 kokonutUI. Licensed under the MIT License.
 // Full license text: https://github.com/par1ram/takt-ui/blob/main/THIRD_PARTY_NOTICES.md
 "use client";
+import { useLayoutEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { panel as surfacePanel } from "@/lib/takt-surface";
 
-import { useState, useRef } from "react";
+const optionHeight = 32;
+
+function optionKeys(items: readonly string[]) {
+  const seen = new Map<string, number>();
+  return items.map((label) => {
+    const count = seen.get(label) ?? 0;
+    seen.set(label, count + 1);
+    return count === 0 ? label : label + "\0" + count;
+  });
+}
+
+function clampIndex(index: number, count: number) {
+  if (count <= 0) return 0;
+  return Math.min(count - 1, Math.max(0, index));
+}
+
+function keyIndex(key: string, index: number, count: number) {
+  switch (key) {
+    case "ArrowDown":
+      return Math.min(count - 1, index + 1);
+    case "ArrowUp":
+      return Math.max(0, index - 1);
+    case "Home":
+      return 0;
+    case "End":
+      return Math.max(0, count - 1);
+    default:
+      return undefined;
+  }
+}
 
 export function WheelPicker({
   className,
   items = ["08:00", "09:00", "10:00", "11:00", "12:00"],
   label = "Время",
+  value,
+  defaultIndex = 0,
   onChange,
 }: {
   className?: string;
-  items?: string[];
+  items?: readonly string[];
   label?: string;
+  value?: string;
+  defaultIndex?: number;
   onChange?: (value: string) => void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [requested, setActive] = useState(0);
-  const active = Math.min(requested, Math.max(0, items.length - 1));
-  function select(i: number) {
-    if (i !== active && items[i] !== undefined) {
-      setActive(i);
-      onChange?.(items[i]);
-    }
+  const [internalIndex, setInternalIndex] = useState(defaultIndex);
+  const keys = optionKeys(items);
+  const signature = items.join("\0");
+  const stored = clampIndex(internalIndex, items.length);
+  const found = value === undefined ? -1 : items.indexOf(value);
+  const active =
+    value === undefined
+      ? stored
+      : items[stored] === value
+        ? stored
+        : found === -1
+          ? stored
+          : found;
+
+  function select(index: number) {
+    if (!items.length || index === active || items[index] === undefined) return;
+    setInternalIndex(index);
+    onChange?.(items[index]);
   }
-  function focusOption(i: number) {
-    const node = ref.current?.querySelectorAll("button")[i];
-    if (!node) return;
-    select(i);
-    ref.current?.scrollTo({ top: i * node.offsetHeight });
+  function optionAt(index: number) {
+    return ref.current?.querySelectorAll("button")[index] as
+      | HTMLButtonElement
+      | undefined;
   }
+  function focusOption(index: number) {
+    const root = ref.current;
+    const option = optionAt(index);
+    if (!root || !option) return;
+    const top = index * (option.offsetHeight || optionHeight);
+    if (Math.abs(root.scrollTop - top) > 1) root.scrollTop = top;
+    select(index);
+  }
+  useLayoutEffect(() => {
+    const root = ref.current;
+    if (!root || !items.length) return;
+    const option = root.querySelectorAll("button")[active] as
+      | HTMLButtonElement
+      | undefined;
+    if (!option) return;
+    const top = active * (option.offsetHeight || optionHeight);
+    if (Math.abs(root.scrollTop - top) > 1) root.scrollTop = top;
+    if (root.contains(document.activeElement) && document.activeElement !== option)
+      option.focus({ preventScroll: true });
+  }, [active, signature, items.length]);
   if (!items.length) return null;
   return (
     <div
@@ -50,52 +114,44 @@ export function WheelPicker({
         role="group"
         aria-label={label}
         className="relative h-24 snap-y snap-mandatory overflow-y-auto overscroll-contain py-8 text-center [scrollbar-width:none]"
-        onScroll={(e) => {
-          const i = Math.min(
-            items.length - 1,
-            Math.max(
-              0,
-              Math.round(
-                e.currentTarget.scrollTop /
-                  (e.currentTarget.querySelector("button")?.offsetHeight || 32),
-              ),
-            ),
-          );
-          select(i);
+        onScroll={(event) => {
+          const root = event.currentTarget;
+          const height = root.querySelector("button")?.offsetHeight || optionHeight;
+          const index = clampIndex(Math.round(root.scrollTop / height), items.length);
+          const option = root.querySelectorAll("button")[index] as
+            | HTMLButtonElement
+            | undefined;
+          if (
+            option &&
+            root.contains(document.activeElement) &&
+            document.activeElement !== option
+          )
+            option.focus({ preventScroll: true });
+          select(index);
         }}
       >
-        {items.map((v, i) => (
+        {items.map((item, index) => (
           <button
             type="button"
-            key={v}
-            aria-pressed={active === i}
-            tabIndex={active === i ? 0 : -1}
+            key={keys[index]}
+            aria-pressed={active === index}
+            tabIndex={active === index ? 0 : -1}
             className={
               "block h-8 w-full snap-center text-sm " +
-              (active === i
+              (active === index
                 ? "font-semibold tracking-wide"
                 : "scale-95 text-muted-foreground")
             }
-            onKeyDown={(e) => {
-              const next = (
-                {
-                  ArrowDown: Math.min(items.length - 1, i + 1),
-                  ArrowUp: Math.max(0, i - 1),
-                  Home: 0,
-                  End: items.length - 1,
-                } as Record<string, number>
-              )[e.key];
-              if (next !== undefined) {
-                e.preventDefault();
-                ref.current
-                  ?.querySelectorAll("button")
-                  [next]?.focus({ preventScroll: true });
-              }
+            onKeyDown={(event) => {
+              const next = keyIndex(event.key, index, items.length);
+              if (next === undefined) return;
+              event.preventDefault();
+              optionAt(next)?.focus({ preventScroll: true });
             }}
-            onFocus={() => focusOption(i)}
-            onClick={() => focusOption(i)}
+            onFocus={() => focusOption(index)}
+            onClick={() => focusOption(index)}
           >
-            {v}
+            {item}
           </button>
         ))}
       </div>

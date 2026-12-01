@@ -3,13 +3,13 @@
 // Full license text: https://github.com/par1ram/takt-ui/blob/main/THIRD_PARTY_NOTICES.md
 "use client";
 
-import { useEffect, useEffectEvent, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { FileText, LockKeyhole, LockKeyholeOpen } from "lucide-react";
 import { panel } from "@/lib/takt-surface";
 import { cn } from "@/lib/utils";
 
-type ScanState = "idle" | "scanning" | "success" | "error";
+export type ScanState = "idle" | "scanning" | "success" | "error";
 const corners = [
   "M10 25v-6a9 9 0 0 1 9-9h6",
   "M39 10h6a9 9 0 0 1 9 9v6",
@@ -17,39 +17,76 @@ const corners = [
   "M25 54h-6a9 9 0 0 1-9-9v-6",
 ];
 const face = ["M22 25v4", "M42 25v4", "M32 25v10l-3 1", "M24 40q8 7 16 0"];
-const captions = {
-  idle: "Начать сканирование",
-  scanning: "Сканирование…",
-  success: "Готово · Закрыть доступ",
-  error: "Повторить сканирование",
-};
+
+function scanCaption(phase: ScanState, controlled: boolean) {
+  switch (phase) {
+    case "idle":
+      return "Начать сканирование";
+    case "scanning":
+      return "Сканирование…";
+    case "success":
+      return controlled ? "Доступ открыт" : "Готово · Закрыть доступ";
+    case "error":
+      return "Повторить сканирование";
+    default: {
+      const unreachable: never = phase;
+      return unreachable;
+    }
+  }
+}
+
+function fileCaption(phase: ScanState) {
+  switch (phase) {
+    case "success":
+      return "Доступ открыт";
+    case "error":
+      return "Лицо не распознано";
+    case "idle":
+    case "scanning":
+      return "Закрытый файл";
+    default: {
+      const unreachable: never = phase;
+      return unreachable;
+    }
+  }
+}
 
 export function UnlockFaceId({
   className,
   onDemoComplete,
   status,
   onScan,
+  onCancel,
 }: {
   className?: string;
   onDemoComplete?: () => void;
   status?: ScanState;
   onScan?: () => void;
+  onCancel?: () => void;
 }) {
   const [demo, setDemo] = useState<ScanState>("idle");
   const phase = status ?? demo;
   const scanning = phase === "scanning";
   const unlocked = phase === "success";
-  const caption = status !== undefined && unlocked ? "Доступ открыт" : captions[phase];
+  const caption = scanCaption(phase, status !== undefined);
   const reduced = useReducedMotion();
+  const attempt = useRef(0);
   const complete = useEffectEvent(() => onDemoComplete?.());
   useEffect(() => {
     if (status !== undefined || demo !== "scanning") return;
+    const current = attempt.current;
     const timer = setTimeout(() => {
+      if (attempt.current !== current) return;
       setDemo("success");
       complete();
     }, 1800);
     return () => clearTimeout(timer);
   }, [demo, status]);
+  function cancelScan() {
+    attempt.current += 1;
+    if (status === undefined) setDemo("idle");
+    onCancel?.();
+  }
   return (
     <section className={cn(panel, "w-[246px] max-w-full", className)}>
       <button
@@ -142,6 +179,15 @@ export function UnlockFaceId({
           </span>
         </span>
       </button>
+      {scanning ? (
+        <button
+          type="button"
+          className="mt-3 text-xs font-medium text-muted-foreground"
+          onClick={cancelScan}
+        >
+          Отмена
+        </button>
+      ) : null}
       <div className="mt-4 flex items-center gap-2.5 border-t pt-3">
         <span
           aria-hidden
@@ -160,11 +206,7 @@ export function UnlockFaceId({
             Бриф проекта.fig
           </span>
           <span className="text-[10px] text-muted-foreground">
-            {unlocked
-              ? "Доступ открыт"
-              : phase === "error"
-                ? "Лицо не распознано"
-                : "Закрытый файл"}
+            {fileCaption(phase)}
           </span>
         </span>
         {unlocked ? (

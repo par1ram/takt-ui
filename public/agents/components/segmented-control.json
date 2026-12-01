@@ -22,7 +22,21 @@
       },
       "options": {
         "type": "string[] | undefined",
+        "required": false,
+        "default": "[\"Day\", \"Week\", \"Month\"]"
+      },
+      "value": {
+        "type": "string | undefined",
         "required": false
+      },
+      "defaultValue": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "label": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Period\""
       },
       "onChange": {
         "type": "((index: number) => void) | undefined",
@@ -30,6 +44,7 @@
       }
     }
   ],
+  "control": "both",
   "locale": "en",
   "task": "Choose a period",
   "page": "/components/segmented-control",

@@ -18,11 +18,13 @@
     {
       "title": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Regular expressions\""
       },
       "items": {
         "type": "Lesson[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\n  {\n    id: \"01\",\n    title: \"Characters and classes\",\n    complete: true,\n    excerpt: \"The [0-9] class matches one digit.\",\n  },\n  {\n    id: \"02\",\n    title: \"Repeating a pattern\",\n    excerpt:\n      \"Add + after the class to accept consecutive characters.\",\n  },\n  {\n    id: \"03\",\n    title: \"String boundaries\",\n    excerpt: \"The ^ and $ anchors mark the start and end of a string.\",\n  },\n]"
       },
       "currentId": {
         "type": "string | undefined",
@@ -38,6 +40,7 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Browse lessons and resume a course.",
   "page": "/components/lesson-outline",

@@ -22,10 +22,12 @@
       },
       "text": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"В основе интерфейса лежат ритм, контраст и движение.\""
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Покажите ответ по частям",
   "page": "/ru/components/streaming-reply",

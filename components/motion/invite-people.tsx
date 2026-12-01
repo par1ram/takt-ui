@@ -1,10 +1,9 @@
 "use client";
-import { cn } from "@/lib/utils";
 
 import { useId, useRef, useState } from "react";
 import { ArrowUpRight, Check, LoaderCircle, Users } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { action, field, panel } from "@/lib/takt-surface";
-
 import { teamPortraits } from "@/lib/takt-art-team";
 
 export type ProjectMember = { name: string; email: string; avatar?: string };
@@ -19,6 +18,7 @@ const portraits = [
   "from-[#dfe7e3] to-[#8fa99d]",
   "from-[#c4d7ed] to-[#728daa]",
 ];
+const visibleLimit = 5;
 
 export function InvitePeople({
   className,
@@ -34,9 +34,7 @@ export function InvitePeople({
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
   const [inspected, setInspected] = useState<string | null>(null);
-  const shown = members
-    .concat(added)
-    .find((person) => person.email === inspected);
+  const [expanded, setExpanded] = useState(false);
   const pending = useRef(false);
   const messageId = useId();
   const team = [
@@ -44,24 +42,28 @@ export function InvitePeople({
     ...added.filter(
       (member) =>
         !members.some(
-          (m) => m.email.toLowerCase() === member.email.toLowerCase(),
+          (person) => person.email.toLowerCase() === member.email.toLowerCase(),
         ),
     ),
   ];
+  const shown = team.find((person) => person.email === inspected);
+  const overflow = expanded ? 0 : Math.max(0, team.length - visibleLimit);
+  const visible = overflow > 0 ? team.slice(-visibleLimit) : team;
   return (
     <form
+      aria-busy={busy}
       className={cn(panel + " w-72 max-w-full", className)}
-      onSubmit={async (e) => {
-        e.preventDefault();
+      onSubmit={async (event) => {
+        event.preventDefault();
         const address = email.trim().toLowerCase();
         if (pending.current || !address) return;
-        if (team.some((m) => m.email.toLowerCase() === address)) {
+        if (team.some((person) => person.email.toLowerCase() === address)) {
           setStatus("Этот адрес уже есть в команде");
           return;
         }
         pending.current = true;
         setBusy(true);
-        setStatus("");
+        setStatus("Приглашаем " + address + "…");
         try {
           await onInvite?.(address);
           setAdded((list) => [
@@ -87,22 +89,24 @@ export function InvitePeople({
         </span>
       </div>
       <div
-        className="relative my-3 flex min-h-14 items-center -space-x-2 px-0.5"
+        className="relative my-3 flex min-h-14 flex-wrap items-center -space-x-2 px-0.5"
         aria-label="Участники"
       >
-        {team.slice(-5).map((person, i) => (
+        {visible.map((person, index) => (
           <button
             type="button"
             aria-label={person.name}
             aria-pressed={inspected === person.email}
             onClick={() =>
-              setInspected(inspected === person.email ? null : person.email)
+              setInspected((current) =>
+                current === person.email ? null : person.email,
+              )
             }
             key={person.email}
             title={person.name}
             className={
-              "relative inline-grid size-12 overflow-hidden  hover:z-10 motion-safe:hover:rotate-0 motion-safe:transition-transform motion-safe:hover:-translate-y-1 focus-visible:z-10 aria-pressed:z-10 aria-pressed:ring-2 aria-pressed:ring-primary/50 place-items-center rounded-[12px] border-2 border-card bg-linear-145 font-serif text-lg font-semibold text-[#20232d] shadow-sm motion-safe:animate-in motion-safe:zoom-in-75 " +
-              portraits[i % portraits.length]
+              "relative inline-grid size-12 overflow-hidden hover:z-10 motion-safe:hover:rotate-0 motion-safe:transition-transform motion-safe:hover:-translate-y-1 focus-visible:z-10 aria-pressed:z-10 aria-pressed:ring-2 aria-pressed:ring-primary/50 place-items-center rounded-[12px] border-2 border-card bg-linear-145 font-serif text-lg font-semibold text-[#20232d] shadow-sm motion-safe:animate-in motion-safe:zoom-in-75 " +
+              portraits[index % portraits.length]
             }
           >
             {person.avatar ? (
@@ -123,13 +127,23 @@ export function InvitePeople({
             )}
           </button>
         ))}
+        {overflow > 0 ? (
+          <button
+            type="button"
+            className="relative z-10 inline-grid size-12 place-items-center rounded-[12px] border-2 border-card bg-muted text-xs font-semibold"
+            aria-label={"Ещё " + overflow + " участников"}
+            onClick={() => setExpanded(true)}
+          >
+            +{overflow}
+          </button>
+        ) : null}
       </div>
-      {shown && (
+      {shown ? (
         <p role="status" className="-mt-1 mb-2 truncate text-xs font-medium">
           {shown.name}{" "}
           <span className="text-muted-foreground">{shown.email}</span>
         </p>
-      )}
+      ) : null}
       <div className="flex gap-1.5">
         <input
           type="email"
@@ -141,8 +155,8 @@ export function InvitePeople({
           className={field + " flex-1"}
           placeholder="Email коллеги"
           value={email}
-          onChange={(e) => {
-            setEmail(e.target.value);
+          onChange={(event) => {
+            setEmail(event.target.value);
             setStatus("");
           }}
         />
@@ -150,14 +164,19 @@ export function InvitePeople({
           className={action + " size-10 px-0"}
           type="submit"
           disabled={busy}
-          aria-label="Пригласить"
+          aria-busy={busy}
+          aria-label={busy ? "Приглашаем" : "Пригласить"}
         >
           {busy ? (
-            <LoaderCircle size={16} className="motion-safe:animate-spin" />
+            <LoaderCircle
+              aria-hidden
+              size={16}
+              className="motion-safe:animate-spin"
+            />
           ) : status.startsWith("Добавлен") ? (
-            <Check size={17} />
+            <Check aria-hidden size={17} />
           ) : (
-            <ArrowUpRight size={18} />
+            <ArrowUpRight aria-hidden size={18} />
           )}
         </button>
       </div>

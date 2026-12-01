@@ -18,18 +18,39 @@
     {
       "title": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Repeating a pattern\""
       },
       "locator": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"§ 2.3\""
       },
       "excerpt": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"The + quantifier repeats the preceding element one or more times. For example, [a-z]+ matches a whole word of lowercase letters.\""
       },
       "href": {
         "type": "string | undefined",
+        "required": false
+      },
+      "linkLabel": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Open lesson\""
+      },
+      "open": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "defaultOpen": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
+      },
+      "onOpenChange": {
+        "type": "((open: boolean) => void) | undefined",
         "required": false
       },
       "onReturn": {
@@ -42,6 +63,7 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Read a cited lesson passage and return to the exercise.",
   "page": "/components/lesson-citation",

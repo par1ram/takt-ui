@@ -19,7 +19,7 @@ function FileMark({ file }: { file: File }) {
     )
       return;
     const url = URL.createObjectURL(file);
-    el.style.backgroundImage = 'url("' + url + '")';
+    el.style.backgroundImage = "url(" + JSON.stringify(url) + ")";
     return () => {
       el.style.removeProperty("background-image");
       URL.revokeObjectURL(url);
@@ -31,25 +31,53 @@ function FileMark({ file }: { file: File }) {
       aria-hidden
       className="grid size-6 shrink-0 place-items-center rounded-md border bg-muted bg-cover bg-center text-[8px] font-semibold uppercase"
     >
-      {!file.type.startsWith("image/") &&
-        (file.name.split(".").at(-1) ?? "").slice(0, 3)}
+      {file.type.startsWith("image/")
+        ? null
+        : (file.name.split(".").at(-1) ?? "").slice(0, 3)}
     </span>
   );
+}
+function fileMatchesAccept(file: File, accept: string) {
+  const rules = accept
+    .split(",")
+    .map((rule) => rule.trim().toLowerCase())
+    .filter(Boolean);
+  if (rules.length === 0) return true;
+  const name = file.name.toLowerCase();
+  const type = file.type.toLowerCase();
+  return rules.some((rule) => {
+    if (rule.startsWith(".")) return name.endsWith(rule);
+    if (rule.endsWith("/*")) return type.startsWith(rule.slice(0, -1));
+    return type === rule;
+  });
 }
 export function FileDrop({
   className,
   onFiles,
+  files: filesProp,
+  accept,
 }: {
   className?: string;
   onFiles?: (files: File[]) => void;
+  files?: File[];
+  accept?: string;
 }) {
   const { root, focusAfterRender } = useActionFocus<HTMLDivElement>();
-  const [files, setFiles] = useState<File[]>([]);
+  const [internal, setInternal] = useState<File[]>([]);
+  const files = filesProp ?? internal;
   const [over, setOver] = useState(false);
   const depth = useRef(0);
-  function receive(next: File[]) {
-    setFiles(next);
+  function commit(next: File[]) {
+    if (filesProp === undefined) setInternal(next);
     onFiles?.(next);
+  }
+  function receive(incoming: File[]) {
+    const next =
+      accept === undefined
+        ? incoming
+        : incoming.filter((file) => fileMatchesAccept(file, accept));
+    if (incoming.length > 0 && next.length === 0) return;
+    commit(next);
   }
   return (
     <div
@@ -94,7 +122,7 @@ export function FileDrop({
         <strong className="self-end text-sm">
           {over
             ? "Отпустите файлы"
-            : files.length
+            : files.length > 0
               ? "Заменить файлы"
               : "Прикрепить файлы"}
         </strong>
@@ -106,6 +134,7 @@ export function FileDrop({
           aria-label="Выбрать файлы"
           type="file"
           multiple
+          accept={accept}
           className="sr-only"
           onChange={(e) => {
             if (e.target.files?.length) receive(Array.from(e.target.files));
@@ -113,7 +142,7 @@ export function FileDrop({
           }}
         />
       </label>
-      {files.length > 0 && (
+      {files.length > 0 ? (
         <ul
           aria-label="Выбранные файлы"
           className="mt-1.5 max-h-16 space-y-1 overflow-y-auto"
@@ -147,7 +176,7 @@ export function FileDrop({
             </li>
           ))}
         </ul>
-      )}
+      ) : null}
     </div>
   );
 }

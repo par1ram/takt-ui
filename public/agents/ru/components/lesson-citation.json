@@ -18,18 +18,39 @@
     {
       "title": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Повторения в шаблоне\""
       },
       "locator": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"§ 2.3\""
       },
       "excerpt": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Квантификатор + повторяет предыдущий элемент один или несколько раз. Например, [a-z]+ совпадает с целым словом из строчных латинских букв.\""
       },
       "href": {
         "type": "string | undefined",
+        "required": false
+      },
+      "linkLabel": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Открыть урок\""
+      },
+      "open": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "defaultOpen": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
+      },
+      "onOpenChange": {
+        "type": "((open: boolean) => void) | undefined",
         "required": false
       },
       "onReturn": {
@@ -42,6 +63,7 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Ссылка на конкретный фрагмент урока с возвратом к задаче.",
   "page": "/ru/components/lesson-citation",

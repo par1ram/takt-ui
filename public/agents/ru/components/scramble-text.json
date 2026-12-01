@@ -20,10 +20,12 @@
       },
       "text": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"SIGNAL\""
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Расшифруйте строку",
   "page": "/ru/components/scramble-text",

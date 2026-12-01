@@ -139,8 +139,13 @@ export function GlassPlayer({
             className="relative mx-1 h-1 w-full rounded-full bg-foreground/15"
           >
             <i
-              className="absolute inset-y-0 left-0 rounded-full bg-primary"
-              style={{ width: (duration ? (100 * time) / duration : 0) + "%" }}
+              className="absolute inset-y-0 left-0 w-full origin-left rounded-full bg-primary"
+              style={{
+                transform:
+                  "scaleX(" +
+                  (duration > 0 ? Math.min(1, Math.max(0, time / duration)) : 0) +
+                  ")",
+              }}
             />
             <i
               className="absolute top-1/2 size-2.5 -translate-1/2 rounded-full bg-primary"
@@ -205,15 +210,15 @@ export function GlassPlayer({
           setPlaying(false);
           setTime(0);
           setDuration(src ? 0 : 8);
-          setError("");
         }}
-        onLoadedMetadata={(e) =>
+        onLoadedMetadata={(e) => {
           setDuration(
             Number.isFinite(e.currentTarget.duration)
               ? e.currentTarget.duration
               : 0,
-          )
-        }
+          );
+          setError("");
+        }}
         onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
         onPlay={() => {
           setPlaying(true);

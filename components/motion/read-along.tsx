@@ -18,10 +18,16 @@ export function ReadAlong({
   const words = text.trim() ? text.trim().split(/\s+/) : [];
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [source, setSource] = useState(text);
+  if (source !== text) {
+    setSource(text);
+    setIndex(0);
+    setPlaying(false);
+  }
   const last = words.length - 1;
-  const position = Math.min(index, last);
+  const position = words.length === 0 ? -1 : Math.min(index, last);
   useEffect(() => {
-    if (!playing) return;
+    if (!playing || position < 0) return;
     const id = setTimeout(
       () => {
         if (position >= last) setPlaying(false);
@@ -39,46 +45,51 @@ export function ReadAlong({
         aria-label={text}
         className="mb-3 flex max-h-28 flex-wrap gap-x-1 gap-y-0.5 overflow-auto text-lg leading-relaxed font-medium tracking-tight"
       >
-        {words.map((word, i) => (
-          <button
-            type="button"
-            aria-label={"Читать со слова «" + word + "»"}
-            onClick={() => setIndex(i)}
-            key={i}
-            className={
-              "relative isolate rounded px-0.5 motion-safe:transition-colors motion-safe:duration-300 " +
-              (i === position
-                ? "text-foreground"
-                : i < position
-                  ? "text-foreground"
-                  : "text-muted-foreground")
-            }
-          >
-            {i === position && (
-              <motion.span
-                aria-hidden
-                layoutId={highlight}
-                transition={
-                  reduced
-                    ? { duration: 0 }
-                    : { type: "spring", stiffness: 230, damping: 31 }
-                }
-                className="absolute inset-0 -z-10 rounded bg-primary/15"
-              />
-            )}
-            {word}
-          </button>
-        ))}
+        {words.map((word, i) => {
+          const current = i === position;
+          const read = i < position;
+          return (
+            <button
+              type="button"
+              aria-current={current ? "true" : undefined}
+              aria-label={"Читать со слова «" + word + "»"}
+              onClick={() => setIndex(i)}
+              key={word + ":" + i}
+              className={
+                "relative isolate rounded px-0.5 motion-safe:transition-colors motion-safe:duration-300 " +
+                (current
+                  ? "font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-4"
+                  : read
+                    ? "text-foreground/45"
+                    : "text-muted-foreground")
+              }
+            >
+              {current ? (
+                <motion.span
+                  aria-hidden
+                  layoutId={highlight}
+                  transition={
+                    reduced
+                      ? { duration: 0 }
+                      : { type: "spring", stiffness: 230, damping: 31 }
+                  }
+                  className="absolute inset-0 -z-10 rounded bg-primary/15"
+                />
+              ) : null}
+              {word}
+            </button>
+          );
+        })}
       </div>
       <div className="flex items-center gap-1 border-t pt-2">
         <button
           type="button"
           className={control}
-          disabled={!words.length}
+          disabled={words.length === 0}
           aria-label={playing ? "Приостановить чтение" : "Воспроизвести чтение"}
           onClick={() => {
             if (!playing && position === last) setIndex(0);
-            setPlaying(!playing);
+            setPlaying((now) => !now);
           }}
         >
           {playing ? <Pause size={15} /> : <Play size={15} />}
@@ -86,7 +97,7 @@ export function ReadAlong({
         <button
           type="button"
           className={control}
-          disabled={!words.length}
+          disabled={words.length === 0}
           aria-label="Выделить следующее слово"
           onClick={() => {
             setPlaying(false);
@@ -96,7 +107,7 @@ export function ReadAlong({
           <SkipForward size={15} />
         </button>
         <output className="ml-auto font-mono text-xs tabular-nums">
-          {position + 1} / {words.length}
+          {Math.max(0, position + 1)} / {words.length}
         </output>
       </div>
     </section>

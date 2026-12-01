@@ -22,10 +22,12 @@
       },
       "words": {
         "type": "string[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\"Жидкость\", \"Форма\", \"Контур\"]"
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Переключите текучую надпись",
   "page": "/ru/components/goo-morph",

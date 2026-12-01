@@ -23,9 +23,18 @@
       "onFiles": {
         "type": "((files: File[]) => void) | undefined",
         "required": false
+      },
+      "files": {
+        "type": "File[] | undefined",
+        "required": false
+      },
+      "accept": {
+        "type": "string | undefined",
+        "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Drop files into a folder and see their names and sizes.",
   "page": "/components/file-drop",

@@ -22,10 +22,12 @@
       },
       "text": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Rhythm, contrast and motion give an interface its shape.\""
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Reveal the reply in chunks",
   "page": "/components/streaming-reply",

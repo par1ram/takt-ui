@@ -7,13 +7,22 @@ import { Star } from "lucide-react";
 
 export function StarRating({
   className,
+  defaultValue = 0,
+  value,
   onChange,
 }: {
   className?: string;
+  defaultValue?: number;
+  value?: number;
   onChange?: (value: number) => void;
 }) {
-  const [rating, setRating] = useState(0);
+  const [internal, setInternal] = useState(defaultValue);
   const [hover, setHover] = useState(0);
+  const rating = value ?? internal;
+  function choose(next: number) {
+    if (value === undefined) setInternal(next);
+    onChange?.(next);
+  }
   return (
     <div
       className={cn(
@@ -33,10 +42,7 @@ export function StarRating({
           onFocus={() => setHover(i)}
           onBlur={() => setHover(0)}
           onPointerEnter={() => setHover(i)}
-          onClick={() => {
-            setRating(i);
-            onChange?.(i);
-          }}
+          onClick={() => choose(i)}
           className="grid size-8 place-items-center rounded-lg hover:bg-muted motion-safe:transition-colors"
         >
           <Star

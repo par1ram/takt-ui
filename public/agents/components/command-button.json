@@ -22,7 +22,13 @@
       },
       "label": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Run\""
+      },
+      "shortcut": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "true"
       },
       "onExecute": {
         "type": "(() => void) | undefined",
@@ -30,6 +36,7 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Run the command",
   "page": "/components/command-button",

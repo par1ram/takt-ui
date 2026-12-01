@@ -47,17 +47,21 @@ export function ExpandCard({
   body?: string;
   items?: readonly ExpandCardItem[];
 }) {
-  const rows =
-    items ??
-    (title !== undefined || cover !== undefined || body !== undefined
-      ? [
-          {
-            title: title ?? collection[0].title,
-            cover: cover ?? collection[0].cover,
-            body: body ?? collection[0].body,
-          },
-        ]
-      : collection);
+  const single =
+    title !== undefined || cover !== undefined || body !== undefined
+      ? {
+          title: title ?? collection[0].title,
+          cover: cover ?? collection[0].cover,
+          body: body ?? collection[0].body,
+        }
+      : null;
+  const rows = items
+    ? single
+      ? [single, ...items]
+      : items
+    : single
+      ? [single]
+      : collection;
   const [selection, setSelection] = useState<number | null>(null);
   const active =
     selection !== null && selection < rows.length ? selection : null;
@@ -72,10 +76,8 @@ export function ExpandCard({
   if (!rows.length) return null;
   const closedHeight = rows.length * (rowHeight + gap) - gap;
   return (
-    <motion.div
-      initial={false}
-      animate={{ height: active === null ? closedHeight : expandedHeight }}
-      transition={transition}
+    <div
+      style={{ height: active === null ? closedHeight : expandedHeight }}
       className={cn("relative w-[288px] max-w-full", className)}
       onKeyDown={(e) => {
         if (e.key === "Escape") setSelection(null);
@@ -94,12 +96,14 @@ export function ExpandCard({
               y: open
                 ? 0
                 : i * (rowHeight + gap) + (away ? (i < active! ? -20 : 20) : 0),
-              height: open ? expandedHeight : rowHeight,
               opacity: away ? 0 : 1,
               scale: away ? 0.94 : 1,
             }}
             transition={transition}
-            style={{ zIndex: open ? 2 : 1 }}
+            style={{
+              zIndex: open ? 2 : 1,
+              height: open ? expandedHeight : rowHeight,
+            }}
             className="absolute inset-x-0 top-0 overflow-hidden rounded-2xl border bg-card text-card-foreground shadow-sm"
           >
             <button
@@ -112,22 +116,15 @@ export function ExpandCard({
                 open ? "h-[148px]" : "h-full",
               )}
             >
-              <motion.span
+              <span
                 aria-hidden
-                initial={false}
-                animate={{
-                  width: open ? "calc(100% - 16px)" : "calc(0% + 42px)",
+                style={{
+                  width: open ? "calc(100% - 16px)" : 42,
                   height: open ? 100 : 42,
                   borderRadius: open ? 10 : 11,
-                }}
-                transition={transition}
-                style={{
                   backgroundImage: "url(" + JSON.stringify(row.cover) + ")",
                 }}
-                className={cn(
-                  "absolute left-[7px] top-[7px] bg-muted bg-cover bg-center",
-                  row.cover === orbitCover && "grayscale",
-                )}
+                className="absolute left-[7px] top-[7px] bg-muted bg-cover bg-center"
               />
               <motion.span
                 initial={false}
@@ -172,6 +169,6 @@ export function ExpandCard({
           </motion.article>
         );
       })}
-    </motion.div>
+    </div>
   );
 }

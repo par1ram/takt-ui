@@ -20,6 +20,16 @@
       },
       "frames": {
         "type": "number | undefined",
+        "required": false,
+        "default": "60"
+      },
+      "defaultValue": {
+        "type": "number | undefined",
+        "required": false,
+        "default": "0"
+      },
+      "value": {
+        "type": "number | undefined",
         "required": false
       },
       "onChange": {
@@ -28,6 +38,7 @@
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
   "task": "Прокрутите шкалу времени",
   "page": "/ru/components/scrubber",

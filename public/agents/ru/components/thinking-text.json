@@ -20,10 +20,20 @@
       },
       "label": {
         "type": "string | undefined",
+        "required": false,
+        "default": "\"Формирую ответ…\""
+      },
+      "active": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "onActiveChange": {
+        "type": "((active: boolean) => void) | undefined",
         "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Включите текстовый индикатор",
   "page": "/ru/components/thinking-text",

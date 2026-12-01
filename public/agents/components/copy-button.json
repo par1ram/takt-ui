@@ -22,10 +22,31 @@
       },
       "text": {
         "type": "string | undefined",
+        "required": false,
+        "default": "\"Takt Motion\""
+      },
+      "label": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Copy\""
+      },
+      "copiedLabel": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Copied\""
+      },
+      "errorLabel": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Copy unavailable\""
+      },
+      "onCopy": {
+        "type": "((text: string) => void | Promise<void>) | undefined",
         "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Copy the text",
   "page": "/components/copy-button",

@@ -46,6 +46,7 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Ввести тестовый номер карты или подключить платёжное поле Stripe.",
   "page": "/ru/components/card-field",

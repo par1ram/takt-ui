@@ -7,20 +7,36 @@ import { panel } from "@/lib/takt-surface";
 
 const ordinal = (index: number) => String(index + 1).padStart(2, "0");
 
+function stepCounter(current: number, total: number) {
+  return "Шаг {current} из {total}"
+    .replace("{current}", ordinal(current))
+    .replace("{total}", String(total).padStart(2, "0"));
+}
+
 export function StepProgress({
   className,
   steps = ["Данные", "Оформление", "Проверка"],
+  defaultValue = 0,
+  value,
   onChange,
 }: {
   className?: string;
   steps?: string[];
+  defaultValue?: number;
+  value?: number;
   onChange?: (index: number) => void;
 }) {
-  const [requested, setStep] = useState(0);
+  const [internal, setStep] = useState(defaultValue);
+  const requested = Number.isInteger(value ?? internal) ? (value ?? internal) : 0;
+  const step = steps.length ? Math.max(0, Math.min(requested, steps.length - 1)) : 0;
   const [direction, setDirection] = useState(1);
+  const [tracked, setTracked] = useState(step);
+  if (tracked !== step) {
+    setTracked(step);
+    setDirection(step >= tracked ? 1 : -1);
+  }
   const viewport = useRef<HTMLDivElement>(null);
-  const step = Math.min(requested, Math.max(0, steps.length - 1));
-  const last = step === steps.length - 1;
+  const last = steps.length > 0 && step === steps.length - 1;
 
   useEffect(() => {
     const rail = viewport.current;
@@ -33,8 +49,7 @@ export function StepProgress({
   }, [step, steps.length]);
 
   function select(index: number) {
-    setDirection(index >= step ? 1 : -1);
-    setStep(index);
+    if (value === undefined) setStep(index);
     onChange?.(index);
   }
 
@@ -44,11 +59,14 @@ export function StepProgress({
       <div className="flex items-center justify-between gap-3 px-5 pt-5 pb-4">
         <div className="min-w-0" role="status" aria-atomic="true">
           <div className="flex items-baseline gap-2 font-mono text-[10px] leading-4 font-medium tracking-widest text-muted-foreground uppercase">
-            <span>Шаг</span>
-            <span className="tabular-nums">
-              <span className="text-card-foreground">{ordinal(step)}</span>
-              <span className="px-1" aria-hidden="true">/</span>
-              <span className="sr-only"> из </span>{ordinal(steps.length - 1)}
+            <span className="sr-only">{stepCounter(step, steps.length)}</span>
+            <span aria-hidden="true" className="flex items-baseline gap-2">
+              <span>Шаг</span>
+              <span className="tabular-nums">
+                <span className="text-card-foreground">{ordinal(step)}</span>
+                <span className="px-1">/</span>
+                <span>{String(steps.length).padStart(2, "0")}</span>
+              </span>
             </span>
           </div>
           <div className="mt-1 overflow-hidden">

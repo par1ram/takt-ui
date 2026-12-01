@@ -21,7 +21,7 @@
         "required": false
       },
       "state": {
-        "type": "\"idle\" | \"error\" | \"listening\" | \"thinking\" | \"streaming\" | \"done\" | undefined",
+        "type": "\"idle\" | \"error\" | \"thinking\" | \"listening\" | \"streaming\" | \"done\" | undefined",
         "required": false
       },
       "onStateChange": {
@@ -30,7 +30,8 @@
       },
       "amplitude": {
         "type": "number | undefined",
-        "required": false
+        "required": false,
+        "default": "0"
       },
       "onChange": {
         "type": "((active: boolean) => void) | undefined",
@@ -38,16 +39,18 @@
       },
       "showControls": {
         "type": "boolean | undefined",
-        "required": false
+        "required": false,
+        "default": "false"
       }
     }
   ],
+  "control": "both",
   "locale": "en",
   "task": "Switch assistant states",
   "page": "/components/siri-orb",
   "example": "import { AssistantOrb } from \"@/components/ui/siri-orb\";\n\nexport default function Example() {\n  return <AssistantOrb state=\"thinking\" />;\n}",
   "models": {
-    "OrbState": "type OrbState = \"idle\" | \"error\" | \"listening\" | \"thinking\" | \"streaming\" | \"done\";"
+    "OrbState": "type OrbState = \"idle\" | \"error\" | \"thinking\" | \"listening\" | \"streaming\" | \"done\";"
   },
   "behavior": "The named export is AssistantOrb. For external control pass state, normalized audio amplitude and showControls={false}.",
   "parts": [],

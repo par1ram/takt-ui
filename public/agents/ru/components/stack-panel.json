@@ -23,7 +23,8 @@
       },
       "title": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Библиотека\""
       },
       "items": {
         "type": "string[] | undefined",
@@ -39,10 +40,20 @@
       },
       "root": {
         "type": "string | undefined",
+        "required": false,
+        "default": "\"home\""
+      },
+      "path": {
+        "type": "readonly string[] | undefined",
+        "required": false
+      },
+      "onPathChange": {
+        "type": "((path: string[]) => void) | undefined",
         "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Откройте проект и смахните вправо, чтобы вернуться",
   "page": "/ru/components/stack-panel",

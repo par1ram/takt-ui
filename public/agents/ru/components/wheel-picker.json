@@ -19,12 +19,23 @@
         "required": false
       },
       "items": {
-        "type": "string[] | undefined",
-        "required": false
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "default": "[\"08:00\", \"09:00\", \"10:00\", \"11:00\", \"12:00\"]"
       },
       "label": {
         "type": "string | undefined",
+        "required": false,
+        "default": "\"Время\""
+      },
+      "value": {
+        "type": "string | undefined",
         "required": false
+      },
+      "defaultIndex": {
+        "type": "number | undefined",
+        "required": false,
+        "default": "0"
       },
       "onChange": {
         "type": "((value: string) => void) | undefined",
@@ -32,6 +43,7 @@
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
   "task": "Прокрутите список до нужного значения",
   "page": "/ru/components/wheel-picker",

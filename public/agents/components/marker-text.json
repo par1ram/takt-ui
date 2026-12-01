@@ -20,10 +20,20 @@
       },
       "text": {
         "type": "string | undefined",
+        "required": false,
+        "default": "\"A detail worth noticing\""
+      },
+      "pressed": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "onPressedChange": {
+        "type": "((pressed: boolean) => void) | undefined",
         "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Highlight the phrase",
   "page": "/components/marker-text",

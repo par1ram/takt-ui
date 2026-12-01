@@ -22,7 +22,17 @@
       },
       "likes": {
         "type": "number | undefined",
+        "required": false,
+        "default": "24"
+      },
+      "liked": {
+        "type": "boolean | undefined",
         "required": false
+      },
+      "defaultLiked": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
       },
       "onChange": {
         "type": "((liked: boolean) => void) | undefined",
@@ -30,6 +40,7 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Поставьте или снимите отметку",
   "page": "/ru/components/like-burst",

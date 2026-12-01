@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   Hash,
@@ -97,18 +97,35 @@ export function CourseMessenger({
   const [threadId, setThreadId] = useState<string | null>(null);
   const [showNav, setShowNav] = useState(false);
   const stream = useRef<HTMLDivElement>(null);
+  const stickToEnd = useRef(true);
   const threadTrigger = useRef<HTMLButtonElement | null>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const navTrigger = useRef<HTMLButtonElement>(null);
   const backButton = useRef<HTMLButtonElement>(null);
   const channel = channels.find((item) => item.id === channelId) ?? channels[0];
   const id = channel?.id ?? "";
+  const seenChannel = useRef(id);
   const posts = messages[id] ?? [];
   const thread = posts.find((item) => item.id === threadId);
   const lastPost = posts.at(-1)?.id;
-  useLayoutEffect(() => {
+  useEffect(() => {
     const node = stream.current;
-    if (node) node.scrollTop = node.scrollHeight;
+    if (!node) return;
+    const onScroll = () => {
+      stickToEnd.current =
+        node.scrollHeight - node.scrollTop - node.clientHeight <= 32;
+    };
+    node.addEventListener("scroll", onScroll, { passive: true });
+    return () => node.removeEventListener("scroll", onScroll);
+  }, [id]);
+  useLayoutEffect(() => {
+    if (seenChannel.current !== id) {
+      seenChannel.current = id;
+      stickToEnd.current = true;
+    }
+    const node = stream.current;
+    if (!node || !stickToEnd.current) return;
+    node.scrollTop = node.scrollHeight;
   }, [id, lastPost]);
   useLayoutEffect(() => {
     if (threadId) closeButton.current?.focus({ preventScroll: true });
@@ -129,6 +146,7 @@ export function CourseMessenger({
     }));
   }
   async function send(text: string, parentId?: string) {
+    stickToEnd.current = true;
     if (onSend) {
       const key = JSON.stringify(
         parentId === undefined ? [id] : [id, parentId],

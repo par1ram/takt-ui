@@ -3,7 +3,6 @@ import { cn } from "@/lib/utils";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowRight, Search } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
 
 const subscribePlatform = () => () => {};
 const platformKey = () =>
@@ -35,7 +34,8 @@ export function CommandSearch({
     platformKey,
     defaultKey,
   );
-  const reduced = useReducedMotion();
+  const composing = useRef(false);
+  const ignoreSubmit = useRef(false);
 
   useEffect(() => {
     if (!shortcut) return;
@@ -88,19 +88,13 @@ export function CommandSearch({
   }
 
   return (
-    <motion.form
+    <form
       ref={root}
       role="search"
       aria-keyshortcuts={shortcut ? "Meta+K Control+K" : undefined}
-      initial={false}
-      animate={{ width: open ? 264 : 192 }}
-      transition={
-        reduced
-          ? { duration: 0 }
-          : { type: "spring", stiffness: 400, damping: 32 }
-      }
       className={cn(
         "relative flex h-12 max-w-full items-center overflow-hidden rounded-xl border border-foreground/10 bg-card text-sm text-card-foreground shadow-sm focus-within:ring-1 focus-within:ring-foreground/35",
+        open ? "w-[264px]" : "w-48",
         className,
       )}
       onKeyDown={(event) => {
@@ -118,6 +112,7 @@ export function CommandSearch({
       }}
       onSubmit={(event) => {
         event.preventDefault();
+        if (ignoreSubmit.current || composing.current) return;
         const value = query.trim();
         if (!value) return;
         onSearch?.(value);
@@ -155,9 +150,29 @@ export function CommandSearch({
           <input
             ref={input}
             aria-label={placeholder}
-            onKeyDown={(e) => {
-              if (e.key === "ArrowUp" && !query && lastQuery) {
-                e.preventDefault();
+            onCompositionStart={() => {
+              composing.current = true;
+            }}
+            onCompositionEnd={() => {
+              composing.current = false;
+            }}
+            onKeyDown={(event) => {
+              const native = event.nativeEvent;
+              if (
+                event.key === "Enter" &&
+                (composing.current ||
+                  native.isComposing ||
+                  native.keyCode === 229)
+              ) {
+                ignoreSubmit.current = true;
+                event.preventDefault();
+                queueMicrotask(() => {
+                  ignoreSubmit.current = false;
+                });
+                return;
+              }
+              if (event.key === "ArrowUp" && !query && lastQuery) {
+                event.preventDefault();
                 setQuery(lastQuery);
               }
             }}
@@ -176,6 +191,6 @@ export function CommandSearch({
           </button>
         </div>
       )}
-    </motion.form>
+    </form>
   );
 }

@@ -24,18 +24,18 @@ export function DynamicMenu({
   return (
     <div
       ref={root}
-      onKeyDown={(e) => {
-        if (e.key === "Escape") {
-          e.preventDefault();
-          focusAfterRender(
-            view === "more" ? "[data-export]" : "[aria-expanded]",
-          );
-          setView(view === "more" ? "root" : "closed");
-        }
+      onKeyDown={(event) => {
+        if (event.key !== "Escape" || view === "closed") return;
+        event.preventDefault();
+        event.stopPropagation();
+        focusAfterRender(
+          view === "more" ? "[data-export]" : "[aria-expanded]",
+        );
+        setView(view === "more" ? "root" : "closed");
       }}
       className={cn(
         surfacePanel +
-          " grid max-w-full gap-1.5 motion-safe:transition-[width] motion-safe:duration-300 motion-safe:ease-out " +
+          " grid max-w-full gap-1.5 " +
           (view === "more" ? "w-60" : "w-44"),
         className,
       )}

@@ -16,6 +16,19 @@ const sample: ExerciseCase[] = [
   { input: "UI-X", expected: false, actual: false },
 ];
 
+function verdict(value: boolean) {
+  switch (value) {
+    case true:
+      return "да";
+    case false:
+      return "нет";
+    default: {
+      const unreachable: never = value;
+      return unreachable;
+    }
+  }
+}
+
 export function TestResults({
   results = sample,
   onAsk,
@@ -67,11 +80,11 @@ export function TestResults({
           <dl className="grid grid-cols-2 gap-2 text-xs">
             <div>
               <dt className="text-muted-foreground">Ожидалось</dt>
-              <dd className="font-mono">{String(row.expected)}</dd>
+              <dd className="font-mono">{verdict(row.expected)}</dd>
             </div>
             <div>
               <dt className="text-muted-foreground">Получено</dt>
-              <dd className="font-mono">{String(row.actual)}</dd>
+              <dd className="font-mono">{verdict(row.actual)}</dd>
             </div>
           </dl>
           {onAsk && row.actual !== row.expected && (

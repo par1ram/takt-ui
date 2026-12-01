@@ -26,6 +26,7 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Draw a signature and save it",
   "page": "/components/signature-pad",

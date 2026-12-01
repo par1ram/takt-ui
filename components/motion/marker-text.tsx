@@ -9,11 +9,21 @@ import { useState } from "react";
 export function MarkerText({
   className,
   text = "Важная деталь",
+  pressed,
+  onPressedChange,
 }: {
   className?: string;
   text?: string;
+  pressed?: boolean;
+  onPressedChange?: (pressed: boolean) => void;
 }) {
-  const [on, setOn] = useState(false);
+  const [uncontrolled, setUncontrolled] = useState(false);
+  const on = pressed ?? uncontrolled;
+  function toggle() {
+    const next = !on;
+    if (pressed === undefined) setUncontrolled(next);
+    onPressedChange?.(next);
+  }
   return (
     <button
       type="button"
@@ -22,7 +32,7 @@ export function MarkerText({
         "relative isolate rounded px-1.5 font-serif text-[34px] leading-tight tracking-tight italic",
         className,
       )}
-      onClick={() => setOn(!on)}
+      onClick={toggle}
     >
       <i
         aria-hidden

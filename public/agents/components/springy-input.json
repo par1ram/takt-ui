@@ -22,18 +22,29 @@
       },
       "placeholder": {
         "type": "string | undefined",
+        "required": false,
+        "default": "\"Search project\""
+      },
+      "value": {
+        "type": "string | undefined",
         "required": false
+      },
+      "defaultValue": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"\""
       },
       "onChange": {
         "type": "((text: string) => void) | undefined",
         "required": false
       },
       "onSubmit": {
-        "type": "((query: string) => void) | undefined",
+        "type": "((query: string) => void | Promise<void>) | undefined",
         "required": false
       }
     }
   ],
+  "control": "both",
   "locale": "en",
   "task": "Focus the field and start typing",
   "page": "/components/springy-input",

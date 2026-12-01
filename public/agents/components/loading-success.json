@@ -21,11 +21,12 @@
         "required": false
       },
       "onRun": {
-        "type": "(() => Promise<void>) | undefined",
+        "type": "((signal: AbortSignal) => void | Promise<void>) | undefined",
         "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Start the action and wait for the result",
   "page": "/components/loading-success",

@@ -22,6 +22,11 @@
       },
       "label": {
         "type": "string | undefined",
+        "required": false,
+        "default": "\"Черновик\""
+      },
+      "removed": {
+        "type": "boolean | undefined",
         "required": false
       },
       "onChange": {
@@ -30,6 +35,7 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Удалите запись и верните её",
   "page": "/ru/components/undo-button",

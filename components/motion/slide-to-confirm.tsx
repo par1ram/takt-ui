@@ -8,10 +8,16 @@ import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { Check, ChevronsRight, RotateCcw } from "lucide-react";
 export function SlideToConfirm({
   className,
+  label = "Подтверждение",
+  disabled = false,
   onConfirm,
+  onReset,
 }: {
   className?: string;
+  label?: string;
+  disabled?: boolean;
   onConfirm?: () => void;
+  onReset?: () => void;
 }) {
   const { root, focusAfterRender } = useActionFocus<HTMLDivElement>();
   const [progress, setProgress] = useState(0);
@@ -45,7 +51,7 @@ export function SlideToConfirm({
   }, []);
 
   function confirm() {
-    if (confirmed.current) return;
+    if (disabled || confirmed.current) return;
     confirmed.current = true;
     drag.current = null;
     focusAfterRender("button");
@@ -55,7 +61,7 @@ export function SlideToConfirm({
 
   function advance(event: PointerEvent<HTMLDivElement>) {
     const grip = drag.current;
-    if (!grip || grip.id !== event.pointerId) return;
+    if (disabled || !grip || grip.id !== event.pointerId) return;
     const dx = event.clientX - grip.startX;
     if (!grip.moving) {
       if (dx < 5 || dx < Math.abs(event.clientY - grip.startY)) return;
@@ -73,7 +79,8 @@ export function SlideToConfirm({
       <div
         className="relative grid h-[54px] touch-pan-y select-none place-items-center overflow-hidden rounded-full border border-foreground/15 bg-card text-card-foreground shadow-sm focus-within:outline-2 focus-within:outline-offset-4"
         onPointerDown={(e) => {
-          if (!e.isPrimary || e.button !== 0 || done || drag.current) return;
+          if (disabled || !e.isPrimary || e.button !== 0 || done || drag.current)
+            return;
           const knob = thumb.current;
           const track = knob?.parentElement;
           if (!knob || !track) return;
@@ -140,9 +147,9 @@ export function SlideToConfirm({
           type="range"
           min="0"
           max="100"
-          aria-label="Подтверждение"
+          aria-label={label}
           aria-valuetext={done ? "Подтверждено" : progress + "%"}
-          disabled={done}
+          disabled={done || disabled}
           className="pointer-events-none absolute inset-0 h-full w-full opacity-0"
           value={progress}
           onBlur={cancelDrag}
@@ -150,7 +157,7 @@ export function SlideToConfirm({
             if (event.key === "Escape") cancelDrag();
           }}
           onChange={(e) => {
-            if (drag.current) return;
+            if (disabled || drag.current) return;
             const value = Number(e.target.value);
             if (value === 100) confirm();
             else setProgress(value);
@@ -161,11 +168,14 @@ export function SlideToConfirm({
         <button
           type="button"
           aria-label="Сбросить подтверждение"
-          className="absolute top-1/2 left-2 grid size-9 -translate-y-1/2 place-items-center rounded-full text-muted-foreground"
+          disabled={disabled}
+          className="absolute top-1/2 left-2 grid size-9 -translate-y-1/2 place-items-center rounded-full text-muted-foreground disabled:opacity-40"
           onClick={() => {
+            if (disabled) return;
             confirmed.current = false;
             focusAfterRender("input");
             setProgress(0);
+            onReset?.();
           }}
         >
           <RotateCcw size={14} />

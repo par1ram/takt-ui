@@ -23,7 +23,8 @@
       },
       "channels": {
         "type": "ChatChannel[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\n  {\n    id: \"studio\",\n    name: \"дизайн-студия\",\n    kind: \"channel\",\n    topic: \"Разборы интерфейсов и прототипы курса\",\n  },\n  {\n    id: \"code\",\n    name: \"ревью-кода\",\n    kind: \"channel\",\n    topic: \"Вопросы по реализации и обратная связь\",\n  },\n  { id: \"maya\", name: \"Майя Ли\", kind: \"direct\", topic: \"Наставник курса\" },\n]"
       },
       "value": {
         "type": "string | undefined",
@@ -35,16 +36,18 @@
       },
       "workspace": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Design Lab\""
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
   "task": "Список каналов курса и личных диалогов.",
   "page": "/ru/components/channel-list",
   "example": "import { ChannelList } from \"@/components/ui/channel-list\";\n\nexport default function Example() {\n  return <ChannelList workspace=\"Studio\" channels={[{ id: \"design\", name: \"design\", kind: \"channel\", topic: \"Review\" }]} />;\n}",
   "models": {
-    "ChatChannel": "type ChatChannel = {\n  id: string;\n  name: string;\n  kind: \"channel\" | \"direct\";\n  topic: string;\n};"
+    "ChatChannel": "type ChatChannel = {\n  id: string;\n  name: string;\n  kind: \"channel\" | \"direct\";\n  topic?: string;\n};"
   },
   "behavior": "Укажите стабильный id для каждого канала. Передайте value и обновляйте его через onSelect, чтобы связать навигацию с отображаемой перепиской.",
   "parts": [],

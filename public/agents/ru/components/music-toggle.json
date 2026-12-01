@@ -18,18 +18,28 @@
         "type": "string | undefined",
         "required": false
       },
+      "defaultOn": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
+      },
+      "pressed": {
+        "type": "boolean | undefined",
+        "required": false
+      },
       "onChange": {
         "type": "((on: boolean) => void) | undefined",
         "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Переключите анимацию эквалайзера",
   "page": "/ru/components/music-toggle",
   "example": "\"use client\";\n\nimport { MusicToggle } from \"@/components/ui/music-toggle\";\n\nexport default function Example() {\n  return <MusicToggle onChange={enabled => localStorage.setItem(\"music\", String(enabled))} />;\n}",
   "models": {},
-  "behavior": "onChange получает логический флаг. Подключите включение или паузу аудио в этом обработчике.",
+  "behavior": "pressed отдаёт состояние приложению: клик вызывает onChange и не меняет pressed, пока приложение не передаст его снова. defaultOn задаёт только локальный старт. onChange получает следующее логическое значение.",
   "parts": [],
   "related": [],
   "files": [

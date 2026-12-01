@@ -32,9 +32,14 @@
       "onScan": {
         "type": "(() => void) | undefined",
         "required": false
+      },
+      "onCancel": {
+        "type": "(() => void) | undefined",
+        "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Запустите демонстрацию сканирования",
   "page": "/ru/components/unlock-face-id",

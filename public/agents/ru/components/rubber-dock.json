@@ -20,12 +20,27 @@
         "type": "string | undefined",
         "required": false
       },
+      "items": {
+        "type": "readonly { label: string; icon: LucideIcon; }[] | undefined",
+        "required": false,
+        "default": "[\n  { label: \"Главная\", icon: House },\n  { label: \"Файлы\", icon: Folder },\n  { label: \"Календарь\", icon: Calendar },\n  { label: \"Фото\", icon: Picture },\n]"
+      },
+      "value": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "defaultIndex": {
+        "type": "number | undefined",
+        "required": false,
+        "default": "0"
+      },
       "onSelect": {
         "type": "((index: number) => void) | undefined",
         "required": false
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
   "task": "Проведите по иконкам",
   "page": "/ru/components/rubber-dock",

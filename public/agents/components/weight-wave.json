@@ -20,10 +20,12 @@
       },
       "text": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Amplitude\""
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Move across the letters or tap",
   "page": "/components/weight-wave",

@@ -22,30 +22,37 @@
       },
       "from": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"LIS\""
       },
       "to": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"OSL\""
       },
       "flight": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"TK 024\""
       },
       "seat": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"12A\""
       },
       "gate": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"B12\""
       },
       "boarding": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"10:05\""
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "A boarding pass with route, gate and an expandable barcode.",
   "page": "/components/boarding-pass",

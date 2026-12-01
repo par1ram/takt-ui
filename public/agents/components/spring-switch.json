@@ -23,15 +23,22 @@
       },
       "label": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Notifications\""
       },
       "defaultChecked": {
         "type": "boolean | undefined",
-        "required": false
+        "required": false,
+        "default": "true"
       },
       "checked": {
         "type": "boolean | undefined",
         "required": false
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
       },
       "onCheckedChange": {
         "type": "((value: boolean) => void) | undefined",
@@ -39,6 +46,7 @@
       }
     }
   ],
+  "control": "both",
   "locale": "en",
   "task": "A spring-loaded switch for on/off settings.",
   "page": "/components/spring-switch",

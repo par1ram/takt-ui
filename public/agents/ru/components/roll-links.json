@@ -20,14 +20,17 @@
       },
       "label": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"К началу\""
       },
       "href": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"#top\""
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Наведите курсор или сфокусируйте ссылку",
   "page": "/ru/components/roll-links",

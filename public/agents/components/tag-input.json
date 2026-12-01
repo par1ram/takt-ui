@@ -22,12 +22,21 @@
         "type": "string[] | undefined",
         "required": false
       },
+      "defaultValue": {
+        "type": "string[] | undefined",
+        "required": false
+      },
+      "value": {
+        "type": "string[] | undefined",
+        "required": false
+      },
       "onChange": {
         "type": "((tags: string[]) => void) | undefined",
         "required": false
       }
     }
   ],
+  "control": "both",
   "locale": "en",
   "task": "Type a tag and press Enter",
   "page": "/components/tag-input",

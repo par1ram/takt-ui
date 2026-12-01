@@ -21,8 +21,9 @@
         "required": false
       },
       "commands": {
-        "type": "string[] | undefined",
-        "required": false
+        "type": "CommandInput[] | undefined",
+        "required": false,
+        "default": "[\"Новый проект\", \"Найти файл\", \"Настройки\"]"
       },
       "onExecute": {
         "type": "((command: string) => void) | undefined",
@@ -30,11 +31,15 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Найти и выполнить действие из известного списка команд.",
   "page": "/ru/components/command-palette",
   "example": "\"use client\";\n\nimport { CommandPalette } from \"@/components/ui/command-palette\";\n\nexport default function Example() {\n  return <CommandPalette commands={[\"Печать\"]} onExecute={() => window.print()} />;\n}",
-  "models": {},
+  "models": {
+    "CommandInput": "type CommandInput = string | PaletteCommand;",
+    "PaletteCommand": "type PaletteCommand = { id: string; label: string };"
+  },
   "behavior": "Передайте названия действий в commands. onExecute получает выбранное название после подтверждения. Список фильтруется внутри диалога.",
   "parts": [],
   "related": [

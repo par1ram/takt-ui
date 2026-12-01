@@ -26,19 +26,24 @@
       },
       "minutes": {
         "type": "number | undefined",
-        "required": false
+        "required": false,
+        "default": "25"
       },
       "notifications": {
-        "type": "{ title: string; body: string; time: string; }[] | undefined",
-        "required": false
+        "type": "Notice[] | undefined",
+        "required": false,
+        "default": "[\n  {\n    title: \"Мира\",\n    body: \"Оставила комментарий\",\n    time: \"сейчас\",\n    icon: <MessageCircle size={16} />,\n  },\n  {\n    title: \"Календарь\",\n    body: \"Обзор макетов\",\n    time: \"5 мин\",\n    icon: <CalendarDays size={16} />,\n  },\n]"
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Уведомления сворачиваются, пока идёт сессия фокуса.",
   "page": "/ru/components/focus-mode",
   "example": "import { FocusMode } from \"@/components/ui/focus-mode\";\n\nexport default function Example() {\n  return <FocusMode minutes={25} notifications={[{ title: \"Review\", body: \"PR #24\", time: \"10:00\" }]} />;\n}",
-  "models": {},
+  "models": {
+    "Notice": "type Notice = {\n  title: string;\n  body: string;\n  time: string;\n  icon?: ReactNode;\n};"
+  },
   "behavior": "minutes задаёт продолжительность сессии. Синхронизируйте внешние уведомления через onChange, который сообщает о включении и завершении режима.",
   "parts": [],
   "related": [],
