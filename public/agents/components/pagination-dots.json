@@ -41,7 +41,7 @@
   "models": {},
   "behavior": "pages sets the page count. value is the zero-based index owned by the app, so an external swipe moves the dots. Without value the index stays inside. onChange receives the selected index.",
   "a11y": "The dots are Page N buttons, and the current one has aria-current. Left and right arrows, Home and End change the page. An inactive dot uses the foreground color without transparency so its contrast against the card stays at least 3:1.",
-  "motion": "The active dot changes width. With reduced motion the width changes immediately.",
+  "motion": "The active dot stretches with scaleX. With reduced motion the scale changes immediately.",
   "parts": [],
   "related": [],
   "files": [

@@ -12,6 +12,9 @@ test("defaultValue starts the slider and onValueChange reports the next value", 
   render(<JellySlider defaultValue={45} onValueChange={changed} />);
   const slider = screen.getByRole("slider", { name: "Упругость" });
   expect(slider.value).toBe("45");
+  const thumb = document.querySelector("span.rounded-full.bg-primary");
+  expect(thumb?.style.left ?? "").toBe("");
+  expect(thumb?.parentElement?.style.transform).toBe("translateX(45%)");
   expect(document.querySelector("output")?.textContent).toContain("45%");
   fireEvent.change(slider, { target: { value: "70" } });
   expect(changed.mock.calls).toEqual([[70]]);

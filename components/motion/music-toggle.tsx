@@ -37,18 +37,19 @@ export function MusicToggle({
         {bars.map((level, index) => (
           <i
             key={index}
+            aria-hidden
             className={
-              "w-1 origin-bottom rounded bg-current motion-safe:transition-[height] " +
+              "h-5 w-1 origin-bottom rounded bg-current motion-safe:transition-transform " +
               (on ? "motion-safe:animate-pulse" : "")
             }
             style={
               on
                 ? {
-                    height: level * 20,
+                    transform: "scaleY(" + level + ")",
                     animationDelay: index * -110 + "ms",
                     animationDuration: 520 + index * 90 + "ms",
                   }
-                : { height: 4 }
+                : { transform: "scaleY(0.2)" }
             }
           />
         ))}

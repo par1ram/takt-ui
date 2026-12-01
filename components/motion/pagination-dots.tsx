@@ -68,10 +68,12 @@ export function PaginationDots({
               className="grid h-9 min-w-5 place-items-center rounded-full px-1"
             >
               <i
+                aria-hidden
                 className={cn(
-                  "h-2 rounded-full motion-safe:transition-[width] motion-safe:duration-300",
-                  i === index ? "w-6 bg-primary" : "w-2 bg-foreground",
+                  "h-2 w-6 origin-center rounded-full motion-safe:transition-transform motion-safe:duration-300 motion-reduce:transition-none",
+                  i === index ? "bg-primary" : "bg-foreground",
                 )}
+                style={{ transform: i === index ? "scaleX(1)" : "scaleX(0.333)" }}
               />
             </button>
           ),

@@ -52,7 +52,7 @@
   "models": {},
   "behavior": "label задаёт доступное имя. onChange получает числовое значение при перемещении бегунка.",
   "a11y": "Отдельного обработчика клавиш в компоненте нет.",
-  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
+  "motion": "Шкала идёт через scaleX, бегунок через transform. При reduced motion пружина бегунка не включается.",
   "parts": [],
   "related": [
     "/agents/ru/components/wave-slider.json",

@@ -41,7 +41,7 @@
   "models": {},
   "behavior": "pressed gives the state to the app: a click calls onChange and does not change pressed until the app passes it again. defaultOn only sets the local start. onChange receives the next boolean.",
   "a11y": "A button with aria-pressed. The name is Music plus On or Off.",
-  "motion": "The active bars share one pulse duration, set in style. With reduced motion there is no pulse, and the height shows the state immediately.",
+  "motion": "The bars keep their full height and compress with scaleY. The pulse durations are 520, 610, 700, and 790 ms. With reduced motion there is no pulse.",
   "parts": [],
   "related": [],
   "files": [

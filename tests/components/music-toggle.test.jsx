@@ -18,6 +18,13 @@ test("pressed owns the toggle and defaultOn only seeds a local one", () => {
   expect(on.getAttribute("aria-pressed")).toBe("true");
   const durations = [...on.querySelectorAll("i")].map((bar) => bar.style.animationDuration);
   expect(durations).toEqual(["520ms", "610ms", "700ms", "790ms"]);
+  expect([...on.querySelectorAll("i")].map((bar) => bar.style.transform)).toEqual([
+    "scaleY(0.6)",
+    "scaleY(1)",
+    "scaleY(0.4)",
+    "scaleY(0.8)",
+  ]);
+  expect(on.querySelector("i")?.getAttribute("aria-hidden")).toBe("true");
   for (const bar of on.querySelectorAll("i")) {
     expect(bar.className).not.toContain("animation-duration");
   }
