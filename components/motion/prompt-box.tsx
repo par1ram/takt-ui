@@ -1,6 +1,6 @@
 "use client";
 import { cn } from "@/lib/utils";
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { ArrowUp, Check, LoaderCircle, Undo2 } from "lucide-react";
 import { panel } from "@/lib/takt-surface";
 
@@ -43,6 +43,7 @@ export function PromptBox({
   const [last, setLast] = useState("");
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<PromptStatus>("idle");
+  const fieldId = useId();
   const field = useRef<HTMLTextAreaElement>(null);
   const pending = useRef(false);
   const flight = useRef(0);
@@ -59,6 +60,7 @@ export function PromptBox({
     pending.current = false;
     setBusy(false);
     setStatus("cancelled");
+    field.current?.focus();
   }
   async function send() {
     const message = text.trim();
@@ -130,10 +132,13 @@ export function PromptBox({
           ))}
         </div>
       ) : null}
+      <label htmlFor={fieldId} className="text-xs font-medium">
+        Запрос
+      </label>
       <textarea
         ref={field}
+        id={fieldId}
         rows={2}
-        aria-label="Запрос"
         readOnly={busy}
         placeholder="О чём спросить?"
         value={text}

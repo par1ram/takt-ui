@@ -39,6 +39,18 @@ test("a rejected submit stays editable and the send control is really disabled w
   expect(screen.getByRole("alert").textContent).toContain("Не удалось отправить");
 });
 
+test("a click outside closes the panel and returns focus to the trigger", () => {
+  render(<MorphPopover />);
+  const trigger = screen.getByRole("button", { name: "Обратная связь" });
+  fireEvent.click(trigger);
+  expect(screen.getByRole("textbox", { name: "Текст отзыва" })).toBeTruthy();
+  fireEvent.pointerDown(document.body);
+  expect(screen.queryByRole("textbox")).toBeNull();
+  expect(document.activeElement).toBe(
+    screen.getByRole("button", { name: "Обратная связь" }),
+  );
+});
+
 test("closing aborts a hung submit before it can show success", async () => {
   const pending = Promise.withResolvers();
   const submit = mock(() => pending.promise);

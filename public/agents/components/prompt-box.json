@@ -46,7 +46,7 @@
   "example": "\"use client\";\n\nimport { PromptBox } from \"@/components/ui/prompt-box\";\n\nexport default function Example() {\n  return <PromptBox suggestions={[\"Explain this example\"]} onSend={text => localStorage.setItem(\"last-prompt\", text)} />;\n}",
   "models": {},
   "behavior": "Pass suggestions for prompt starters and connect the assistant request through onSend. Return its Promise to reflect submission state.",
-  "a11y": "Keyboard: Enter.",
+  "a11y": "The visible label “Prompt” names the field. Cancel returns focus to that field. Keyboard: Enter.",
   "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [

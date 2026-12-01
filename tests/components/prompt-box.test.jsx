@@ -36,4 +36,5 @@ test("cancel aborts the request and a late success does not clear the draft", as
   expect(screen.queryByRole("button", { name: "Редактировать прошлый запрос" })).toBeNull();
   expect(screen.getByRole("textbox").value).toBe("вопрос");
   expect(screen.getByRole("status").textContent).toContain("Отмена");
+  expect(document.activeElement).toBe(screen.getByRole("textbox", { name: "Запрос" }));
 });

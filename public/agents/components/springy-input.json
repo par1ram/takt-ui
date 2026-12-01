@@ -20,6 +20,11 @@
         "type": "string | undefined",
         "required": false
       },
+      "label": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Search\""
+      },
       "placeholder": {
         "type": "string | undefined",
         "required": false,
@@ -51,7 +56,7 @@
   "example": "\"use client\";\n\nimport { SpringyInput } from \"@/components/ui/springy-input\";\n\nexport default function Example() {\n  return <SpringyInput placeholder=\"Search project\" onSubmit={query => location.assign(\"/search?q=\" + encodeURIComponent(query))} />;\n}",
   "models": {},
   "behavior": "onChange runs during editing. Use onSubmit to run a search with the trimmed query.",
-  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: status, alert.",
+  "a11y": "The visible label “Search” names the field. The placeholder stays an example and does not replace the label.",
   "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [

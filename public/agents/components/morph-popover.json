@@ -43,7 +43,7 @@
   "example": "\"use client\";\n\nimport { MorphPopover } from \"@/components/ui/morph-popover\";\n\nexport default function Example() {\n  return <MorphPopover title=\"Feedback\" onSubmit={text => localStorage.setItem(\"feedback\", text)} />;\n}",
   "models": {},
   "behavior": "onSubmit receives the text and can return a Promise. Reject it on delivery failure to show the retry state.",
-  "a11y": "Keyboard: Enter, Escape. Markup: aria-expanded, status, alert.",
+  "a11y": "The visible label “Review text” names the field. A click outside closes the panel and returns focus to the button. Keyboard: Enter, Escape.",
   "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
