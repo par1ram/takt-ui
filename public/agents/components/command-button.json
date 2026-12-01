@@ -31,7 +31,7 @@
         "default": "true"
       },
       "onExecute": {
-        "type": "(() => void) | undefined",
+        "type": "(() => void | Promise<void>) | undefined",
         "required": false
       }
     }
@@ -42,7 +42,7 @@
   "page": "/components/command-button",
   "example": "\"use client\";\n\nimport { CommandButton } from \"@/components/ui/command-button\";\n\nexport default function Example() {\n  return <CommandButton label=\"Print\" onExecute={() => window.print()} />;\n}",
   "models": {},
-  "behavior": "Set the label and supply the application action in onExecute.",
+  "behavior": "Set the text in label and pass the action to onExecute. If the handler returns a Promise, the counter and the check appear after it succeeds.",
   "a11y": "Keyboard: Enter. Markup: dialog.",
   "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],

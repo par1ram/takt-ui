@@ -17,16 +17,19 @@ export function PlanSwitch({
   options = ["Месяц", "Год"],
   prices = rates,
   currency = "₽",
+  value,
   onChange,
 }: {
   className?: string;
   options?: string[];
   prices?: { monthly: number; total: number }[];
   currency?: string;
+  value?: number;
   onChange?: (index: number) => void;
 }) {
-  const [index, setIndex] = useState(0);
-  const selected = Math.min(index, Math.max(0, options.length - 1));
+  const [internal, setInternal] = useState(0);
+  const index = value ?? internal;
+  const selected = options.length ? Math.min(Math.max(0, index), options.length - 1) : 0;
   const aligned = options.length > 0 && options.length === prices.length;
   const price = aligned ? prices[selected] : undefined;
   const base = aligned ? prices[0]?.monthly : undefined;
@@ -45,6 +48,11 @@ export function PlanSwitch({
           </span>
         ) : null}
       </header>
+      {options.length === 0 ? (
+        <p className="my-3 text-sm text-muted-foreground" role="status">
+          Периодов нет
+        </p>
+      ) : (
       <div
         role="group"
         aria-label="Период оплаты"
@@ -67,7 +75,7 @@ export function PlanSwitch({
               (i === selected ? "font-semibold text-primary" : "text-foreground/75")
             }
             onClick={() => {
-              setIndex(i);
+              if (value === undefined) setInternal(i);
               onChange?.(i);
             }}
           >
@@ -75,6 +83,7 @@ export function PlanSwitch({
           </button>
         ))}
       </div>
+      )}
       {price ? (
         <div aria-live="polite">
           <div

@@ -29,7 +29,13 @@ export function TaskList({
   onChange?: (done: string[]) => void;
 }) {
   const items = tasks.map(asTask);
+  const tasksKey = items.map((task) => task.id + "\0" + task.label).join("\n");
+  const [seen, setSeen] = useState(tasksKey);
   const [internal, setDone] = useState(defaultValue);
+  if (seen !== tasksKey) {
+    setSeen(tasksKey);
+    setDone(defaultValue);
+  }
   const known = new Set(items.map((task) => task.id));
   const done = (value ?? internal).filter((id) => known.has(id));
   function toggle(id: string) {
@@ -53,6 +59,9 @@ export function TaskList({
           }}
         />
       </span>
+      {items.length === 0 ? (
+        <p role="status">Задач нет</p>
+      ) : null}
       {items.map((task) => (
         <button
           type="button"

@@ -1,6 +1,6 @@
 import "@happy-dom/global-registrator/register";
 import { afterEach, expect, mock, test } from "bun:test";
-const { cleanup, fireEvent, render, screen } = await import("@testing-library/react/pure");
+const { act, cleanup, fireEvent, render, screen } = await import("@testing-library/react/pure");
 import { CommandButton } from "../../components/motion/command-button";
 
 afterEach(cleanup);
@@ -34,4 +34,30 @@ test("one page listener runs the first shortcut and leaves shortcut={false} to t
   } finally {
     window.addEventListener = original;
   }
+});
+
+test("the counter waits until the command succeeds", async () => {
+  let finish = () => {};
+  const pending = new Promise((resolve) => {
+    finish = resolve;
+  });
+  render(<CommandButton onExecute={() => pending} />);
+  const button = screen.getByRole("button", { name: /Запустить/ });
+  fireEvent.click(button);
+  expect(button.querySelector("output").textContent).toBe("0");
+  await act(async () => {
+    finish();
+    await pending;
+  });
+  expect(button.querySelector("output").textContent).toBe("1");
+});
+
+test("a rejected command does not advance the counter", async () => {
+  render(<CommandButton onExecute={() => Promise.reject(new Error("нет"))} />);
+  const button = screen.getByRole("button", { name: /Запустить/ });
+  fireEvent.click(button);
+  await act(async () => {
+    await Promise.resolve();
+  });
+  expect(button.querySelector("output").textContent).toBe("0");
 });

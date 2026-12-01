@@ -35,19 +35,23 @@
         "required": false,
         "default": "\"₽\""
       },
+      "value": {
+        "type": "number | undefined",
+        "required": false
+      },
       "onChange": {
         "type": "((index: number) => void) | undefined",
         "required": false
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "en",
   "task": "Switch billing periods to compare the monthly price, total and savings.",
   "page": "/components/plan-switch",
   "example": "import { PlanSwitch } from \"@/components/ui/plan-switch\";\n\nexport default function Example() {\n  return <PlanSwitch options={[\"Monthly\", \"Yearly\"]} prices={[{ monthly: 20, total: 20 }, { monthly: 15, total: 180 }]} />;\n}",
   "models": {},
-  "behavior": "options and prices must be the same length and paired by index, otherwise the price is hidden. currency sets the currency symbol and defaults to ₽. The switch owns the selected index. onChange receives that index.",
+  "behavior": "options and prices must have the same length and line up by index, or the price stays hidden. currency sets the currency mark, ₽ by default. value and onChange hold the selected period. An empty list announces “No periods”.",
   "a11y": "The period is chosen with buttons in the Billing period group. The selected button has aria-pressed. The total is announced in an aria-live region.",
   "motion": "The period indicator slides and the total rises into place. With reduced motion both snap into place.",
   "parts": [],

@@ -197,10 +197,26 @@
             "type": "number[] | undefined",
             "required": false,
             "default": "[82, 64, 99, 71, 115, 86, 92]"
+          },
+          "period": {
+            "type": "StatPeriod | undefined",
+            "required": false
+          },
+          "onPeriodChange": {
+            "type": "((period: StatPeriod) => void) | undefined",
+            "required": false
+          },
+          "index": {
+            "type": "number | null | undefined",
+            "required": false
+          },
+          "onIndexChange": {
+            "type": "((index: number) => void) | undefined",
+            "required": false
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "magnetic-button",
@@ -276,13 +292,17 @@
             "required": false,
             "default": "\"₽\""
           },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
           "onChange": {
             "type": "((index: number) => void) | undefined",
             "required": false
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "wave-slider",
@@ -717,7 +737,7 @@
             "default": "true"
           },
           "onExecute": {
-            "type": "(() => void) | undefined",
+            "type": "(() => void | Promise<void>) | undefined",
             "required": false
           }
         }
@@ -2755,10 +2775,18 @@
             "type": "string[] | undefined",
             "required": false,
             "default": "[\"Liquid\", \"Form\", \"Contour\"]"
+          },
+          "index": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onIndexChange": {
+            "type": "((index: number) => void) | undefined",
+            "required": false
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "scramble-text",
@@ -2784,6 +2812,14 @@
             "type": "string | undefined",
             "required": false,
             "default": "\"SIGNAL\""
+          },
+          "revealed": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onReveal": {
+            "type": "(() => void) | undefined",
+            "required": false
           }
         }
       ],
@@ -2821,10 +2857,18 @@
             "type": "number | undefined",
             "required": false,
             "default": "600"
+          },
+          "index": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onIndexChange": {
+            "type": "((index: number) => void) | undefined",
+            "required": false
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "roll-links",
