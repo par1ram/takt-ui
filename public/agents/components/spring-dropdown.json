@@ -2,7 +2,7 @@
   "name": "spring-dropdown",
   "title": "Spring Dropdown",
   "category": "Inputs",
-  "description": "Open the list and choose a status",
+  "description": "A status list that opens from its button.",
   "export": "SpringDropdown",
   "usage": "<SpringDropdown options={[\"PNG\", \"WebP\", \"SVG\"]} />",
   "useCases": [
@@ -22,7 +22,21 @@
       },
       "options": {
         "type": "string[] | undefined",
+        "required": false,
+        "default": "[\"In progress\", \"In review\", \"Done\"]"
+      },
+      "value": {
+        "type": "string | undefined",
         "required": false
+      },
+      "defaultValue": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "label": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Status\""
       },
       "onSelect": {
         "type": "((value: string) => void) | undefined",
@@ -30,12 +44,15 @@
       }
     }
   ],
+  "control": "both",
   "locale": "en",
-  "task": "Open the list and choose a status",
+  "task": "A status list that opens from its button.",
   "page": "/components/spring-dropdown",
   "example": "import { SpringDropdown } from \"@/components/ui/spring-dropdown\";\n\nexport default function Example() {\n  return <SpringDropdown options={[\"PNG\", \"WebP\", \"SVG\"]} />;\n}",
   "models": {},
   "behavior": "options provides the displayed strings. onSelect receives the selected string.",
+  "a11y": "Keyboard: Escape. Markup: aria-pressed, aria-expanded.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [

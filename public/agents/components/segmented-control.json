@@ -2,7 +2,7 @@
   "name": "segmented-control",
   "title": "Segmented Control",
   "category": "Navigation",
-  "description": "Choose a period",
+  "description": "A period switch that changes the data tied to it.",
   "export": "SegmentedControl",
   "usage": "<SegmentedControl options={[\"p50\", \"p95\", \"p99\"]} />",
   "useCases": [
@@ -22,7 +22,21 @@
       },
       "options": {
         "type": "string[] | undefined",
+        "required": false,
+        "default": "[\"Day\", \"Week\", \"Month\"]"
+      },
+      "value": {
+        "type": "string | undefined",
         "required": false
+      },
+      "defaultValue": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "label": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Period\""
       },
       "onChange": {
         "type": "((index: number) => void) | undefined",
@@ -30,12 +44,15 @@
       }
     }
   ],
+  "control": "both",
   "locale": "en",
-  "task": "Choose a period",
+  "task": "A period switch that changes the data tied to it.",
   "page": "/components/segmented-control",
   "example": "import { SegmentedControl } from \"@/components/ui/segmented-control\";\n\nexport default function Example() {\n  return <SegmentedControl options={[\"p50\", \"p95\", \"p99\"]} />;\n}",
   "models": {},
   "behavior": "Supply options in order. Use the index reported by onChange to switch the application dataset or mode.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-pressed.",
+  "motion": "The highlight moves with layoutId. With prefers-reduced-motion the transition is removed and the action still runs.",
   "parts": [],
   "related": [
     "/agents/components/swipe-tabs.json",

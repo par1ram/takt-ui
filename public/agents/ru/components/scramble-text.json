@@ -2,7 +2,7 @@
   "name": "scramble-text",
   "title": "Scramble Text",
   "category": "Текст",
-  "description": "Расшифруйте строку",
+  "description": "Строка, которая остаётся зашифрованной до раскрытия.",
   "export": "ScrambleText",
   "usage": "<ScrambleText text=\"STUDIO\" />",
   "useCases": [
@@ -20,16 +20,20 @@
       },
       "text": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"SIGNAL\""
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
-  "task": "Расшифруйте строку",
+  "task": "Строка, которая остаётся зашифрованной до раскрытия.",
   "page": "/ru/components/scramble-text",
   "example": "import { ScrambleText } from \"@/components/ui/scramble-text\";\n\nexport default function Example() {\n  return <ScrambleText text=\"STUDIO\" />;\n}",
   "models": {},
   "behavior": "Передайте в text итоговую строку, которую показывает эффект расшифровки.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет.",
+  "motion": "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
   "parts": [],
   "related": [],
   "files": [

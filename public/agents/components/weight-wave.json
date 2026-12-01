@@ -2,7 +2,7 @@
   "name": "weight-wave",
   "title": "Weight Wave",
   "category": "Text",
-  "description": "Move across the letters or tap",
+  "description": "A line of letters whose active character changes weight.",
   "export": "WeightWave",
   "usage": "<WeightWave text=\"Takt Studio\" />",
   "useCases": [
@@ -20,16 +20,20 @@
       },
       "text": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Amplitude\""
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
-  "task": "Move across the letters or tap",
+  "task": "A line of letters whose active character changes weight.",
   "page": "/components/weight-wave",
   "example": "import { WeightWave } from \"@/components/ui/weight-wave\";\n\nexport default function Example() {\n  return <WeightWave text=\"Takt Studio\" />;\n}",
   "models": {},
   "behavior": "text supplies the string for the letter animation. Use className to style the container.",
+  "a11y": "Keyboard: Left, Right.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [

@@ -2,7 +2,7 @@
   "name": "undo-button",
   "title": "Undo Button",
   "category": "Кнопки",
-  "description": "Удалите запись и верните её",
+  "description": "Удаление записи с возвратом и текстом статуса.",
   "export": "UndoButton",
   "usage": "<UndoButton label=\"Черновик\" onChange={(removed) => console.info({ removed })} />",
   "useCases": [
@@ -22,6 +22,11 @@
       },
       "label": {
         "type": "string | undefined",
+        "required": false,
+        "default": "\"Черновик\""
+      },
+      "removed": {
+        "type": "boolean | undefined",
         "required": false
       },
       "onChange": {
@@ -30,12 +35,15 @@
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
-  "task": "Удалите запись и верните её",
+  "task": "Удаление записи с возвратом и текстом статуса.",
   "page": "/ru/components/undo-button",
   "example": "\"use client\";\n\nimport { UndoButton } from \"@/components/ui/undo-button\";\n\nexport default function Example() {\n  return <UndoButton label=\"Черновик\" onChange={(removed) => console.info({ removed })} />;\n}",
   "models": {},
   "behavior": "Используйте onChange для обновления видимости записи. Значение true означает удаление, false — восстановление.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: role=\"status\".",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [],
   "files": [

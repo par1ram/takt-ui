@@ -2,7 +2,7 @@
   "name": "siri-orb",
   "title": "Assistant Orb",
   "category": "AI",
-  "description": "Переключайте состояния ассистента",
+  "description": "Сфера с шестью состояниями ассистента и реакцией на амплитуду.",
   "export": "AssistantOrb",
   "usage": "<AssistantOrb state=\"thinking\" />",
   "useCases": [
@@ -11,7 +11,8 @@
   ],
   "registryItem": "/r/ru/siri-orb.json",
   "dependencies": [
-    "lucide-react"
+    "lucide-react",
+    "motion"
   ],
   "registryDependencies": [],
   "props": [
@@ -21,7 +22,7 @@
         "required": false
       },
       "state": {
-        "type": "\"idle\" | \"error\" | \"listening\" | \"thinking\" | \"streaming\" | \"done\" | undefined",
+        "type": "\"idle\" | \"error\" | \"thinking\" | \"listening\" | \"streaming\" | \"done\" | undefined",
         "required": false
       },
       "onStateChange": {
@@ -30,7 +31,8 @@
       },
       "amplitude": {
         "type": "number | undefined",
-        "required": false
+        "required": false,
+        "default": "0"
       },
       "onChange": {
         "type": "((active: boolean) => void) | undefined",
@@ -38,18 +40,22 @@
       },
       "showControls": {
         "type": "boolean | undefined",
-        "required": false
+        "required": false,
+        "default": "false"
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
-  "task": "Переключайте состояния ассистента",
+  "task": "Сфера с шестью состояниями ассистента и реакцией на амплитуду.",
   "page": "/ru/components/siri-orb",
   "example": "import { AssistantOrb } from \"@/components/ui/siri-orb\";\n\nexport default function Example() {\n  return <AssistantOrb state=\"thinking\" />;\n}",
   "models": {
-    "OrbState": "type OrbState = \"idle\" | \"error\" | \"listening\" | \"thinking\" | \"streaming\" | \"done\";"
+    "OrbState": "type OrbState = \"idle\" | \"error\" | \"thinking\" | \"listening\" | \"streaming\" | \"done\";"
   },
   "behavior": "Именованный экспорт — AssistantOrb. Для внешнего управления передайте state, нормализованную амплитуду звука в amplitude и showControls={false}.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed, role=\"status\".",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/voice-input.json"

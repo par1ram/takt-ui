@@ -39,10 +39,12 @@
       },
       "title": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Issue database\""
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "An inline-editable issue database with sortable priorities.",
   "page": "/components/issue-table",
@@ -53,6 +55,8 @@
     "IssuePriority": "type IssuePriority = \"high\" | \"medium\" | \"low\";"
   },
   "behavior": "In controlled mode onIssuesChange receives the full TrackerIssue array. Pass the updated issues back to the table and related views.",
+  "a11y": "Keyboard: Enter, Escape.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [
     "/agents/components/issue-board.json",

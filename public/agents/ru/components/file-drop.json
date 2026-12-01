@@ -23,15 +23,26 @@
       "onFiles": {
         "type": "((files: File[]) => void) | undefined",
         "required": false
+      },
+      "files": {
+        "type": "File[] | undefined",
+        "required": false
+      },
+      "accept": {
+        "type": "string | undefined",
+        "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Папка принимает файлы и показывает список с размером каждого.",
   "page": "/ru/components/file-drop",
   "example": "\"use client\";\n\nimport { FileDrop } from \"@/components/ui/file-drop\";\n\nexport default function Example() {\n  return <FileDrop onFiles={(files) => console.info(files.map(file => file.name))} />;\n}",
   "models": {},
   "behavior": "onFiles получает текущий список объектов File. Загрузку в хранилище выполняет приложение.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/signature-pad.json"

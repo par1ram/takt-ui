@@ -2,7 +2,7 @@
   "name": "prompt-box",
   "title": "Prompt Box",
   "category": "AI",
-  "description": "Enter a prompt and send it",
+  "description": "A prompt field with send, cancel, and an error message.",
   "export": "PromptBox",
   "usage": "<PromptBox suggestions={[\"Explain this example\"]} onSend={text => localStorage.setItem(\"last-prompt\", text)} />",
   "useCases": [
@@ -22,20 +22,32 @@
       },
       "suggestions": {
         "type": "string[] | undefined",
+        "required": false,
+        "default": "[\"Find an idea\", \"Refine the task\"]"
+      },
+      "value": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "onChange": {
+        "type": "((text: string) => void) | undefined",
         "required": false
       },
       "onSend": {
-        "type": "((text: string) => void | Promise<void>) | undefined",
+        "type": "((text: string, signal: AbortSignal) => void | Promise<void>) | undefined",
         "required": false
       }
     }
   ],
+  "control": "both",
   "locale": "en",
-  "task": "Enter a prompt and send it",
+  "task": "A prompt field with send, cancel, and an error message.",
   "page": "/components/prompt-box",
   "example": "\"use client\";\n\nimport { PromptBox } from \"@/components/ui/prompt-box\";\n\nexport default function Example() {\n  return <PromptBox suggestions={[\"Explain this example\"]} onSend={text => localStorage.setItem(\"last-prompt\", text)} />;\n}",
   "models": {},
   "behavior": "Pass suggestions for prompt starters and connect the assistant request through onSend. Return its Promise to reflect submission state.",
+  "a11y": "Keyboard: Enter.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [
     "/agents/components/chat-composer.json"

@@ -39,10 +39,12 @@
       },
       "title": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Issue board\""
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "A kanban board with status transitions and inline issue creation.",
   "page": "/components/issue-board",
@@ -53,6 +55,8 @@
     "IssuePriority": "type IssuePriority = \"high\" | \"medium\" | \"low\";"
   },
   "behavior": "Use defaultIssues for a local board. To synchronize with the table, give both the same issues array and onIssuesChange handler. Each issue needs a stable ID.",
+  "a11y": "Keyboard: Escape. Markup: aria-pressed, aria-expanded.",
+  "motion": "The highlight moves with layoutId. With prefers-reduced-motion the transition is removed and the action still runs.",
   "parts": [],
   "related": [
     "/agents/components/issue-table.json",

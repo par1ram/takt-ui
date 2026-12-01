@@ -2,7 +2,7 @@
   "name": "bell-button",
   "title": "Bell Button",
   "category": "Кнопки",
-  "description": "Переключите оповещения",
+  "description": "Переключатель оповещений с нажатым состоянием.",
   "export": "BellButton",
   "usage": "<BellButton onChange={(enabled) => localStorage.setItem(\"alerts\", String(enabled))} />",
   "useCases": [
@@ -21,18 +21,30 @@
         "type": "string | undefined",
         "required": false
       },
+      "value": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
+      },
       "onChange": {
         "type": "((on: boolean) => void) | undefined",
         "required": false
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
-  "task": "Переключите оповещения",
+  "task": "Переключатель оповещений с нажатым состоянием.",
   "page": "/ru/components/bell-button",
   "example": "\"use client\";\n\nimport { BellButton } from \"@/components/ui/bell-button\";\n\nexport default function Example() {\n  return <BellButton onChange={(enabled) => localStorage.setItem(\"alerts\", String(enabled))} />;\n}",
   "models": {},
   "behavior": "onChange передаёт новое логическое состояние подписки. Сохранение настройки между сессиями выполняет приложение.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/spring-switch.json"

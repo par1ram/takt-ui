@@ -28,14 +28,16 @@
           },
           "members": {
             "type": "ProjectMember[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\n  { name: \"Mira Lee\", email: \"mira@example.com\", avatar: teamPortraits[0] },\n  { name: \"Alex Kim\", email: \"alex@example.com\", avatar: teamPortraits[1] },\n  { name: \"Dana Yu\", email: \"dana@example.com\", avatar: teamPortraits[2] },\n]"
           },
           "onInvite": {
             "type": "((email: string) => void | Promise<void>) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "focus-mode",
@@ -65,14 +67,17 @@
           },
           "minutes": {
             "type": "number | undefined",
-            "required": false
+            "required": false,
+            "default": "25"
           },
           "notifications": {
-            "type": "{ title: string; body: string; time: string; }[] | undefined",
-            "required": false
+            "type": "Notice[] | undefined",
+            "required": false,
+            "default": "[\n  {\n    title: \"Mira\",\n    body: \"Left a comment\",\n    time: \"now\",\n    icon: <MessageCircle size={16} />,\n  },\n  {\n    title: \"Calendar\",\n    body: \"Design review\",\n    time: \"5 min\",\n    icon: <CalendarDays size={16} />,\n  },\n]"
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "swipe-deck",
@@ -96,14 +101,24 @@
           },
           "cards": {
             "type": "DeckCard[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\n  { title: \"Orbit\", color: \"#b0c2ba\", ink: \"#1f2824\", cover: orbitCover },\n  { title: \"Fold\", color: \"#a6bdd4\", ink: \"#15263c\", cover: foldCover },\n  { title: \"Glass\", color: \"#acd0c4\", ink: \"#15362c\", cover: glassCover },\n]"
           },
           "onSwipe": {
             "type": "((card: DeckCard, direction: \"left\" | \"right\") => void) | undefined",
             "required": false
+          },
+          "index": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onIndexChange": {
+            "type": "((index: number) => void) | undefined",
+            "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "glass-player",
@@ -129,7 +144,8 @@
           },
           "title": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Study\""
           },
           "src": {
             "type": "string | undefined",
@@ -137,10 +153,12 @@
           },
           "cover": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "foldCover"
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "stat-card",
@@ -167,18 +185,22 @@
           },
           "label": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Views\""
           },
           "daily": {
             "type": "number[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[12, 17, 9, 24, 16, 29, 21]"
           },
           "weekly": {
             "type": "number[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[82, 64, 99, 71, 115, 86, 92]"
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "magnetic-button",
@@ -206,14 +228,16 @@
           },
           "children": {
             "type": "ReactNode",
-            "required": false
+            "required": false,
+            "default": "\"Pull me\""
           },
           "onClick": {
             "type": "(() => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "plan-switch",
@@ -239,18 +263,26 @@
           },
           "options": {
             "type": "string[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\"Month\", \"Year\"]"
           },
           "prices": {
             "type": "{ monthly: number; total: number; }[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\n  { monthly: 1200, total: 1200 },\n  { monthly: 1000, total: 12000 },\n]"
+          },
+          "currency": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"₽\""
           },
           "onChange": {
             "type": "((index: number) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "wave-slider",
@@ -276,11 +308,13 @@
           },
           "label": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Volume\""
           },
           "defaultValue": {
             "type": "number | undefined",
-            "required": false
+            "required": false,
+            "default": "60"
           },
           "value": {
             "type": "number | undefined",
@@ -291,7 +325,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "flip-counter",
@@ -315,24 +350,32 @@
             "type": "string | undefined",
             "required": false
           },
-          "defaultValue": {
+          "value": {
             "type": "number | undefined",
             "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false,
+            "default": "12"
           },
           "min": {
             "type": "number | undefined",
-            "required": false
+            "required": false,
+            "default": "0"
           },
           "max": {
             "type": "number | undefined",
-            "required": false
+            "required": false,
+            "default": "99"
           },
           "onValueChange": {
             "type": "((value: number) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "hold-button",
@@ -347,7 +390,8 @@
       ],
       "registryItem": "/r/hold-button.json",
       "dependencies": [
-        "lucide-react"
+        "lucide-react",
+        "motion"
       ],
       "registryDependencies": [],
       "props": [
@@ -356,20 +400,28 @@
             "type": "string | undefined",
             "required": false
           },
+          "label": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"Confirm\""
+          },
           "onConfirm": {
-            "type": "(() => void) | undefined",
+            "type": "(() => void | Promise<void>) | undefined",
             "required": false
           },
           "duration": {
             "type": "number | undefined",
-            "required": false
+            "required": false,
+            "default": "800"
           },
           "resetAfter": {
             "type": "number | undefined",
-            "required": false
+            "required": false,
+            "default": "1400"
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "spring-dock",
@@ -395,15 +447,30 @@
             "required": false
           },
           "items": {
-            "type": "{ label: string; icon: LucideIcon; }[] | undefined",
+            "type": "DockItem[] | undefined",
+            "required": false,
+            "default": "[\n  { label: \"Home\", icon: House },\n  { label: \"Layers\", icon: Layers },\n  { label: \"Favorites\", icon: Heart },\n]"
+          },
+          "value": {
+            "type": "string | undefined",
             "required": false
+          },
+          "defaultValue": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "label": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"Section switcher\""
           },
           "onChange": {
             "type": "((index: number) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "file-drop",
@@ -430,9 +497,18 @@
           "onFiles": {
             "type": "((files: File[]) => void) | undefined",
             "required": false
+          },
+          "files": {
+            "type": "File[] | undefined",
+            "required": false
+          },
+          "accept": {
+            "type": "string | undefined",
+            "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "rolling-text",
@@ -458,11 +534,26 @@
             "required": false
           },
           "words": {
-            "type": "string[] | undefined",
+            "type": "readonly string[] | undefined",
+            "required": false,
+            "default": "[\"Welcome\", \"Bonjour\", \"Hello\"]"
+          },
+          "index": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultIndex": {
+            "type": "number | undefined",
+            "required": false,
+            "default": "0"
+          },
+          "onIndexChange": {
+            "type": "((index: number) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "spring-switch",
@@ -489,22 +580,30 @@
           },
           "label": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Notifications\""
           },
           "defaultChecked": {
             "type": "boolean | undefined",
-            "required": false
+            "required": false,
+            "default": "true"
           },
           "checked": {
             "type": "boolean | undefined",
             "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
           },
           "onCheckedChange": {
             "type": "((value: boolean) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "bloom-menu",
@@ -531,20 +630,22 @@
           },
           "actions": {
             "type": "{ label: string; icon: LucideIcon; }[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\n  { label: \"Photo\", icon: Picture },\n  { label: \"Audio\", icon: Music2 },\n  { label: \"Text\", icon: Type },\n]"
           },
           "onSelect": {
             "type": "((label: string) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "morph-tooltip",
       "title": "Morph Tooltip",
       "category": "Navigation",
-      "description": "Hover or focus with the keyboard",
+      "description": "Action buttons grow out of the tooltip and remember what was pressed.",
       "export": "MorphTooltip",
       "usage": "<MorphTooltip label=\"Article\" onAction={(action) => console.info(action)} />",
       "useCases": [
@@ -564,6 +665,11 @@
           },
           "label": {
             "type": "string | undefined",
+            "required": false,
+            "default": "\"Bookmark\""
+          },
+          "actions": {
+            "type": "readonly MorphAction[] | undefined",
             "required": false
           },
           "onClick": {
@@ -571,11 +677,12 @@
             "required": false
           },
           "onAction": {
-            "type": "((action: \"bookmark\" | \"favorite\" | \"pin\") => void) | undefined",
+            "type": "((id: string) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "command-button",
@@ -601,20 +708,27 @@
           },
           "label": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Run\""
+          },
+          "shortcut": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "true"
           },
           "onExecute": {
             "type": "(() => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "loading-success",
       "title": "Loading Success",
       "category": "Buttons",
-      "description": "Start the action and wait for the result",
+      "description": "A button that waits, succeeds, and can run the same action again.",
       "export": "LoadingSuccess",
       "usage": "<LoadingSuccess onRun={async () => { const response = await fetch(\"/api/status\"); if (!response.ok) throw new Error(\"HTTP \" + response.status); }} />",
       "useCases": [
@@ -633,17 +747,18 @@
             "required": false
           },
           "onRun": {
-            "type": "(() => Promise<void>) | undefined",
+            "type": "((signal: AbortSignal) => void | Promise<void>) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "copy-button",
       "title": "Copy Button",
       "category": "Buttons",
-      "description": "Copy the text",
+      "description": "Copy text, then show confirmation or a clipboard error.",
       "export": "CopyButton",
       "usage": "<CopyButton text=\"bun run build\" />",
       "useCases": [
@@ -663,16 +778,37 @@
           },
           "text": {
             "type": "string | undefined",
+            "required": false,
+            "default": "\"Takt Motion\""
+          },
+          "label": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"Copy\""
+          },
+          "copiedLabel": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"Copied\""
+          },
+          "errorLabel": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"Copy unavailable\""
+          },
+          "onCopy": {
+            "type": "((text: string) => void | Promise<void>) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "like-burst",
       "title": "Like Burst",
       "category": "Buttons",
-      "description": "Add or remove a like",
+      "description": "A like toggle with a count and a burst.",
       "export": "LikeBurst",
       "usage": "<LikeBurst likes={12} />",
       "useCases": [
@@ -692,14 +828,25 @@
           },
           "likes": {
             "type": "number | undefined",
+            "required": false,
+            "default": "24"
+          },
+          "liked": {
+            "type": "boolean | undefined",
             "required": false
+          },
+          "defaultLiked": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
           },
           "onChange": {
             "type": "((liked: boolean) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "slide-to-confirm",
@@ -723,12 +870,27 @@
             "type": "string | undefined",
             "required": false
           },
+          "label": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"Confirmation\""
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
+          },
           "onConfirm": {
+            "type": "(() => void | Promise<void>) | undefined",
+            "required": false
+          },
+          "onReset": {
             "type": "(() => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "cart-button",
@@ -762,24 +924,38 @@
           },
           "title": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Orbit poster\""
           },
           "price": {
             "type": "number | undefined",
-            "required": false
+            "required": false,
+            "default": "1800"
           },
           "cover": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "orbitCover"
+          },
+          "currency": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"RUB\""
+          },
+          "locale": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"en-US\""
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "undo-button",
       "title": "Undo Button",
       "category": "Buttons",
-      "description": "Delete the entry and undo the change",
+      "description": "Delete a record, bring it back, and show the status in text.",
       "export": "UndoButton",
       "usage": "<UndoButton label=\"Draft\" onChange={(removed) => console.info({ removed })} />",
       "useCases": [
@@ -799,6 +975,11 @@
           },
           "label": {
             "type": "string | undefined",
+            "required": false,
+            "default": "\"Draft\""
+          },
+          "removed": {
+            "type": "boolean | undefined",
             "required": false
           },
           "onChange": {
@@ -806,13 +987,14 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "bell-button",
       "title": "Bell Button",
       "category": "Buttons",
-      "description": "Toggle notifications",
+      "description": "A notification toggle that exposes its pressed state.",
       "export": "BellButton",
       "usage": "<BellButton onChange={(enabled) => localStorage.setItem(\"alerts\", String(enabled))} />",
       "useCases": [
@@ -831,18 +1013,28 @@
             "type": "string | undefined",
             "required": false
           },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
+          },
           "onChange": {
             "type": "((on: boolean) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "unlock-face-id",
       "title": "Unlock Face ID",
       "category": "Cards",
-      "description": "Try the scan demo",
+      "description": "A face-scan demonstration with success, error, and cancel.",
       "export": "UnlockFaceId",
       "usage": "<UnlockFaceId onDemoComplete={() => console.info(\"Demo complete\")} />",
       "useCases": [
@@ -872,15 +1064,20 @@
           "onScan": {
             "type": "(() => void) | undefined",
             "required": false
+          },
+          "onCancel": {
+            "type": "(() => void) | undefined",
+            "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "spring-dropdown",
       "title": "Spring Dropdown",
       "category": "Inputs",
-      "description": "Open the list and choose a status",
+      "description": "A status list that opens from its button.",
       "export": "SpringDropdown",
       "usage": "<SpringDropdown options={[\"PNG\", \"WebP\", \"SVG\"]} />",
       "useCases": [
@@ -900,14 +1097,29 @@
           },
           "options": {
             "type": "string[] | undefined",
+            "required": false,
+            "default": "[\"In progress\", \"In review\", \"Done\"]"
+          },
+          "value": {
+            "type": "string | undefined",
             "required": false
+          },
+          "defaultValue": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "label": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"Status\""
           },
           "onSelect": {
             "type": "((value: string) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "morph-island",
@@ -934,20 +1146,22 @@
           },
           "title": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Focus\""
           },
           "onCall": {
             "type": "((accepted: boolean) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "tab-pill",
       "title": "Tab Pill",
       "category": "Navigation",
-      "description": "Switch tabs",
+      "description": "Tabs that share one highlight and show a single panel.",
       "export": "TabPill",
       "usage": "<TabPill options={[\"API\", \"CLI\"]} panels={[\"POST /messages\", \"bun run build\"]} />",
       "useCases": [
@@ -967,6 +1181,16 @@
           },
           "options": {
             "type": "string[] | undefined",
+            "required": false,
+            "default": "[\"Overview\", \"Files\", \"Team\"]"
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false,
+            "default": "0"
+          },
+          "value": {
+            "type": "number | undefined",
             "required": false
           },
           "onChange": {
@@ -975,16 +1199,18 @@
           },
           "panels": {
             "type": "string[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\"Recent changes\", \"Project files\", \"Project members\"]"
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "segmented-control",
       "title": "Segmented Control",
       "category": "Navigation",
-      "description": "Choose a period",
+      "description": "A period switch that changes the data tied to it.",
       "export": "SegmentedControl",
       "usage": "<SegmentedControl options={[\"p50\", \"p95\", \"p99\"]} />",
       "useCases": [
@@ -1004,20 +1230,35 @@
           },
           "options": {
             "type": "string[] | undefined",
+            "required": false,
+            "default": "[\"Day\", \"Week\", \"Month\"]"
+          },
+          "value": {
+            "type": "string | undefined",
             "required": false
+          },
+          "defaultValue": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "label": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"Period\""
           },
           "onChange": {
             "type": "((index: number) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "rubber-dock",
       "title": "Rubber Dock",
       "category": "Navigation",
-      "description": "Move across the icons",
+      "description": "An icon dock that magnifies under the pointer and keeps a selection.",
       "export": "RubberDock",
       "usage": "<RubberDock onSelect={(index) => console.info({ index })} />",
       "useCases": [
@@ -1035,18 +1276,33 @@
             "type": "string | undefined",
             "required": false
           },
+          "items": {
+            "type": "readonly { label: string; icon: LucideIcon; }[] | undefined",
+            "required": false,
+            "default": "[\n  { label: \"Home\", icon: House },\n  { label: \"Files\", icon: Folder },\n  { label: \"Calendar\", icon: Calendar },\n  { label: \"Photo\", icon: Picture },\n]"
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultIndex": {
+            "type": "number | undefined",
+            "required": false,
+            "default": "0"
+          },
           "onSelect": {
             "type": "((index: number) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "dynamic-menu",
       "title": "Dynamic Menu",
       "category": "Navigation",
-      "description": "Open the menu and explore a submenu",
+      "description": "A menu with a nested section and a chosen format.",
       "export": "DynamicMenu",
       "usage": "<DynamicMenu formats={[\"PNG\", \"WebP\"]} />",
       "useCases": [
@@ -1066,14 +1322,16 @@
           },
           "formats": {
             "type": "string[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\"PDF\", \"SVG\"]"
           },
           "onChoose": {
             "type": "((format: string) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "sidebar-collapse",
@@ -1098,7 +1356,11 @@
             "required": false
           },
           "items": {
-            "type": "[string, string] | undefined",
+            "type": "readonly string[] | undefined",
+            "required": false
+          },
+          "sections": {
+            "type": "readonly SidebarSection[] | undefined",
             "required": false
           },
           "onSelect": {
@@ -1106,13 +1368,14 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "pagination-dots",
       "title": "Pagination Dots",
       "category": "Navigation",
-      "description": "Go to another page",
+      "description": "A page indicator with arrows and a current dot.",
       "export": "PaginationDots",
       "usage": "<PaginationDots pages={5} />",
       "useCases": [
@@ -1130,6 +1393,11 @@
           },
           "pages": {
             "type": "number | undefined",
+            "required": false,
+            "default": "5"
+          },
+          "value": {
+            "type": "number | undefined",
             "required": false
           },
           "onChange": {
@@ -1137,13 +1405,14 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "command-palette",
       "title": "Command Palette",
       "category": "Navigation",
-      "description": "Find and run a command",
+      "description": "Find a command and run it from a dialog.",
       "export": "CommandPalette",
       "usage": "<CommandPalette commands={[\"Print\"]} onExecute={() => window.print()} />",
       "useCases": [
@@ -1162,21 +1431,23 @@
             "required": false
           },
           "commands": {
-            "type": "string[] | undefined",
-            "required": false
+            "type": "CommandInput[] | undefined",
+            "required": false,
+            "default": "[\"New project\", \"Find file\", \"Settings\"]"
           },
           "onExecute": {
             "type": "((command: string) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "step-progress",
       "title": "Step Progress",
       "category": "Navigation",
-      "description": "Move to the next step",
+      "description": "A step wizard with a current step and a continue button.",
       "export": "StepProgress",
       "usage": "<StepProgress steps={[\"Draft\", \"Review\", \"Done\"]} />",
       "useCases": [
@@ -1196,6 +1467,16 @@
           },
           "steps": {
             "type": "string[] | undefined",
+            "required": false,
+            "default": "[\"Details\", \"Design\", \"Review\"]"
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false,
+            "default": "0"
+          },
+          "value": {
+            "type": "number | undefined",
             "required": false
           },
           "onChange": {
@@ -1203,13 +1484,14 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "toolbar",
       "title": "Toolbar",
       "category": "Navigation",
-      "description": "Toggle text formatting",
+      "description": "Text styles with more than one button pressed at once.",
       "export": "Toolbar",
       "usage": "<Toolbar text=\"Editor note\" />",
       "useCases": [
@@ -1229,6 +1511,11 @@
           },
           "text": {
             "type": "string | undefined",
+            "required": false,
+            "default": "\"Form\""
+          },
+          "value": {
+            "type": "readonly string[] | undefined",
             "required": false
           },
           "onChange": {
@@ -1236,13 +1523,14 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "morph-popover",
       "title": "Morph Popover",
       "category": "Buttons",
-      "description": "Open the feedback button to leave a comment",
+      "description": "A button that expands into a feedback form.",
       "export": "MorphPopover",
       "usage": "<MorphPopover title=\"Feedback\" onSubmit={text => localStorage.setItem(\"feedback\", text)} />",
       "useCases": [
@@ -1263,24 +1551,26 @@
           },
           "title": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Feedback\""
           },
           "children": {
             "type": "ReactNode",
             "required": false
           },
           "onSubmit": {
-            "type": "((text: string) => void | Promise<void>) | undefined",
+            "type": "((text: string, signal: AbortSignal) => void | Promise<void>) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "letter-limit",
       "title": "Letter Limit",
       "category": "Inputs",
-      "description": "Type until you reach the character limit",
+      "description": "A note field with a character count and a limit.",
       "export": "LetterLimit",
       "usage": "<LetterLimit label=\"Bio\" limit={160} />",
       "useCases": [
@@ -1298,24 +1588,36 @@
           },
           "label": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Note\""
           },
           "limit": {
             "type": "number | undefined",
+            "required": false,
+            "default": "80"
+          },
+          "value": {
+            "type": "string | undefined",
             "required": false
+          },
+          "defaultValue": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"\""
           },
           "onChange": {
             "type": "((text: string) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "springy-input",
       "title": "Springy Input",
       "category": "Inputs",
-      "description": "Focus the field and start typing",
+      "description": "A request field with waiting, success, and error.",
       "export": "SpringyInput",
       "usage": "<SpringyInput placeholder=\"Search project\" onSubmit={query => location.assign(\"/search?q=\" + encodeURIComponent(query))} />",
       "useCases": [
@@ -1335,24 +1637,35 @@
           },
           "placeholder": {
             "type": "string | undefined",
+            "required": false,
+            "default": "\"Search project\""
+          },
+          "value": {
+            "type": "string | undefined",
             "required": false
+          },
+          "defaultValue": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"\""
           },
           "onChange": {
             "type": "((text: string) => void) | undefined",
             "required": false
           },
           "onSubmit": {
-            "type": "((query: string) => void) | undefined",
+            "type": "((query: string) => void | Promise<void>) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "otp-code",
       "title": "OTP Code",
       "category": "Inputs",
-      "description": "Enter or paste a numeric code",
+      "description": "A one-time code field with typing, paste, and an error.",
       "export": "OtpCode",
       "usage": "<OtpCode length={6} />",
       "useCases": [
@@ -1370,6 +1683,34 @@
           },
           "length": {
             "type": "number | undefined",
+            "required": false,
+            "default": "4"
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
+          },
+          "invalid": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
+          },
+          "verified": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
+          },
+          "error": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "value": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "onChange": {
+            "type": "((code: string) => void) | undefined",
             "required": false
           },
           "onComplete": {
@@ -1377,13 +1718,14 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "star-rating",
       "title": "Star Rating",
       "category": "Inputs",
-      "description": "Rate from one to five stars",
+      "description": "A one-to-five star rating that the page can own.",
       "export": "StarRating",
       "usage": "<StarRating onChange={stars => localStorage.setItem(\"rating\", String(stars))} />",
       "useCases": [
@@ -1401,18 +1743,28 @@
             "type": "string | undefined",
             "required": false
           },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false,
+            "default": "0"
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
           "onChange": {
             "type": "((value: number) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "tag-input",
       "title": "Tag Input",
       "category": "Inputs",
-      "description": "Type a tag and press Enter",
+      "description": "A tag list that adds on Enter and removes tags.",
       "export": "TagInput",
       "usage": "<TagInput initial={[\"design\", \"review\"]} />",
       "useCases": [
@@ -1432,18 +1784,27 @@
             "type": "string[] | undefined",
             "required": false
           },
+          "defaultValue": {
+            "type": "string[] | undefined",
+            "required": false
+          },
+          "value": {
+            "type": "string[] | undefined",
+            "required": false
+          },
           "onChange": {
             "type": "((tags: string[]) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "password-strength",
       "title": "Password Strength",
       "category": "Inputs",
-      "description": "Watch the strength indicator as you type",
+      "description": "A password field with a local score and a list of rules.",
       "export": "PasswordStrength",
       "usage": "<PasswordStrength onChange={password => console.info({ length: password.length })} />",
       "useCases": [
@@ -1459,18 +1820,28 @@
             "type": "string | undefined",
             "required": false
           },
+          "value": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"\""
+          },
           "onChange": {
-            "type": "((value: string) => void) | undefined",
+            "type": "((value: string, score: number) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "checkbox-list",
       "title": "Checkbox List",
       "category": "Inputs",
-      "description": "Check off completed items",
+      "description": "Several independent checks with a count.",
       "export": "CheckboxList",
       "usage": "<CheckboxList items={[\"Lint\", \"Build\", \"Review\"]} />",
       "useCases": [
@@ -1487,21 +1858,32 @@
             "required": false
           },
           "items": {
+            "type": "(string | CheckboxItem)[] | undefined",
+            "required": false,
+            "default": "[\"Design\", \"Prototype\", \"Review\"]"
+          },
+          "value": {
             "type": "string[] | undefined",
             "required": false
+          },
+          "defaultValue": {
+            "type": "string[] | undefined",
+            "required": false,
+            "default": "[]"
           },
           "onChange": {
             "type": "((items: string[]) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "jelly-slider",
       "title": "Jelly Slider",
       "category": "Inputs",
-      "description": "Drag the elastic handle",
+      "description": "A slider with a value and a springy thumb.",
       "export": "JellySlider",
       "usage": "<JellySlider label=\"Volume\" />",
       "useCases": [
@@ -1521,6 +1903,20 @@
           },
           "label": {
             "type": "string | undefined",
+            "required": false,
+            "default": "\"Elasticity\""
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false,
+            "default": "45"
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((value: number) => void) | undefined",
             "required": false
           },
           "onChange": {
@@ -1528,13 +1924,14 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "detent-dial",
       "title": "Detent Dial",
       "category": "Inputs",
-      "description": "Turn the dial with the arrow keys or a swipe",
+      "description": "A circular dial with steps and a value the page can set.",
       "export": "DetentDial",
       "usage": "<DetentDial label=\"Brightness\" />",
       "useCases": [
@@ -1552,14 +1949,25 @@
           },
           "label": {
             "type": "string | undefined",
+            "required": false,
+            "default": "\"Level\""
+          },
+          "value": {
+            "type": "number | undefined",
             "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false,
+            "default": "4"
           },
           "onChange": {
             "type": "((value: number) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "exposure-slider",
@@ -1589,16 +1997,37 @@
           },
           "image": {
             "type": "string | undefined",
+            "required": false,
+            "default": "foldCover"
+          },
+          "min": {
+            "type": "number | undefined",
+            "required": false,
+            "default": "-2"
+          },
+          "max": {
+            "type": "number | undefined",
+            "required": false,
+            "default": "2"
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false,
+            "default": "0"
+          },
+          "value": {
+            "type": "number | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "wheel-picker",
       "title": "Wheel Picker",
       "category": "Inputs",
-      "description": "Scroll to a value",
+      "description": "A vertical list that settles on the selected row.",
       "export": "WheelPicker",
       "usage": "<WheelPicker label=\"UTC\" items={[\"UTC−1\", \"UTC\", \"UTC+1\"]} />",
       "useCases": [
@@ -1615,25 +2044,37 @@
             "required": false
           },
           "items": {
-            "type": "string[] | undefined",
-            "required": false
+            "type": "readonly string[] | undefined",
+            "required": false,
+            "default": "[\"08:00\", \"09:00\", \"10:00\", \"11:00\", \"12:00\"]"
           },
           "label": {
             "type": "string | undefined",
+            "required": false,
+            "default": "\"Time\""
+          },
+          "value": {
+            "type": "string | undefined",
             "required": false
+          },
+          "defaultIndex": {
+            "type": "number | undefined",
+            "required": false,
+            "default": "0"
           },
           "onChange": {
             "type": "((value: string) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "scrubber",
       "title": "Scrubber",
       "category": "Inputs",
-      "description": "Scrub the timeline",
+      "description": "A frame scale with a current position.",
       "export": "Scrubber",
       "usage": "<Scrubber frames={24} />",
       "useCases": [
@@ -1651,6 +2092,16 @@
           },
           "frames": {
             "type": "number | undefined",
+            "required": false,
+            "default": "60"
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false,
+            "default": "0"
+          },
+          "value": {
+            "type": "number | undefined",
             "required": false
           },
           "onChange": {
@@ -1658,7 +2109,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "receipt-printer",
@@ -1685,24 +2137,27 @@
           },
           "merchant": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Takt\""
           },
           "order": {
             "type": "ReceiptOrder | undefined",
-            "required": false
+            "required": false,
+            "default": "{\n  description: \"Takt Studio\",\n  amount: 24,\n  currency: \"EUR\",\n}"
           },
           "onPay": {
-            "type": "((order: ReceiptOrder) => Promise<PaymentReceipt>) | undefined",
+            "type": "((order: ReceiptOrder, signal: AbortSignal) => Promise<PaymentReceipt>) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "card-field",
       "title": "Card Field",
       "category": "Inputs",
-      "description": "Try the test card",
+      "description": "A test card number or a payment field.",
       "export": "CardField",
       "usage": "<CardField mode=\"demo\" />",
       "useCases": [
@@ -1745,7 +2200,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "signature-pad",
@@ -1770,17 +2226,36 @@
             "required": false
           },
           "onSave": {
-            "type": "((png: string) => void) | undefined",
+            "type": "((png: string) => void | Promise<void>) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
+          },
+          "value": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"\""
+          },
+          "onValueChange": {
+            "type": "((text: string) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "parallax-ticket",
       "title": "Parallax Ticket",
       "category": "Cards",
-      "description": "Move the pointer to tilt the ticket",
+      "description": "A ticket that tilts and turns over.",
       "export": "ParallaxTicket",
       "usage": "<ParallaxTicket title=\"Studio Night\" date=\"2027-04-17\" />",
       "useCases": [
@@ -1801,18 +2276,22 @@
           },
           "title": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Motion Night\""
           },
           "date": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"18 NOV\""
           },
           "cover": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "orbitCover"
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "glass-lens",
@@ -1838,14 +2317,17 @@
           },
           "label": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Lens ×2\""
           },
           "image": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "glassCover"
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "pull-refresh",
@@ -1870,17 +2352,31 @@
             "required": false
           },
           "onRefresh": {
-            "type": "(() => Promise<void>) | undefined",
+            "type": "(() => void | Promise<void>) | undefined",
             "required": false
+          },
+          "items": {
+            "type": "readonly PullRefreshEntry[] | undefined",
+            "required": false
+          },
+          "children": {
+            "type": "ReactNode",
+            "required": false
+          },
+          "label": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"Refresh\""
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "expand-card",
       "title": "Expand Card",
       "category": "Cards",
-      "description": "Select a collection to reveal its cover and details",
+      "description": "A collection row that opens into a card with a cover.",
       "export": "ExpandCard",
       "usage": "<ExpandCard title=\"Studio\" body=\"Workshop schedule\" />",
       "useCases": [
@@ -1916,7 +2412,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "fan-cards",
@@ -1942,16 +2439,18 @@
           },
           "cards": {
             "type": "string[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\"♣\", \"♢\", \"♤\"]"
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "profile-card",
       "title": "Profile Card",
       "category": "Cards",
-      "description": "Follow the profile to see the count and actions change",
+      "description": "A profile card with a follow state, a counter, and a message.",
       "export": "ProfileCard",
       "usage": "<ProfileCard name=\"Sam Lee\" role=\"Designer\" />",
       "useCases": [
@@ -1972,22 +2471,43 @@
           },
           "name": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Alice Lee\""
           },
           "role": {
             "type": "string | undefined",
+            "required": false,
+            "default": "\"Designer\""
+          },
+          "avatar": {
+            "type": "string | undefined",
             "required": false
           },
-          "onMessage": {
-            "type": "((name: string) => void) | undefined",
+          "followers": {
+            "type": "number | undefined",
+            "required": false,
+            "default": "12489"
+          },
+          "following": {
+            "type": "boolean | undefined",
             "required": false
+          },
+          "defaultFollowing": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
           },
           "onFollow": {
             "type": "((value: boolean) => void) | undefined",
             "required": false
+          },
+          "onMessage": {
+            "type": "((name: string, text: string) => void | Promise<void>) | undefined",
+            "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "boarding-pass",
@@ -2013,36 +2533,43 @@
           },
           "from": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"LIS\""
           },
           "to": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"OSL\""
           },
           "flight": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"TK 024\""
           },
           "seat": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"12A\""
           },
           "gate": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"B12\""
           },
           "boarding": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"10:05\""
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "notification-stack",
       "title": "Notification Stack",
       "category": "Cards",
-      "description": "Expand the stack or swipe a notification away",
+      "description": "A notification stack that expands and dismisses a card.",
       "export": "NotificationStack",
       "usage": "<NotificationStack notifications={[{ id: \"build-24\", title: \"Build finished\", time: \"10:00\" }]} />",
       "useCases": [
@@ -2070,11 +2597,12 @@
             "required": false
           },
           "onDismiss": {
-            "type": "((message: string) => void) | undefined",
+            "type": "((id: string) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "page-flip",
@@ -2100,16 +2628,26 @@
           },
           "pages": {
             "type": "string[] | undefined",
+            "required": false,
+            "default": "[\"Form\", \"Rhythm\", \"Space\"]"
+          },
+          "index": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onIndexChange": {
+            "type": "((index: number) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "stack-panel",
       "title": "Stack Panel",
       "category": "Navigation",
-      "description": "Open a project and swipe right to go back",
+      "description": "Nested project panels with a way back to the previous level.",
       "export": "StackPanel",
       "usage": "<StackPanel title=\"Settings\" items={[\"API\", \"CLI\"]} renderPanel={name => <p>{name}</p>} />",
       "useCases": [
@@ -2130,7 +2668,8 @@
           },
           "title": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Library\""
           },
           "items": {
             "type": "string[] | undefined",
@@ -2146,16 +2685,26 @@
           },
           "root": {
             "type": "string | undefined",
+            "required": false,
+            "default": "\"home\""
+          },
+          "path": {
+            "type": "readonly string[] | undefined",
+            "required": false
+          },
+          "onPathChange": {
+            "type": "((path: string[]) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "weight-wave",
       "title": "Weight Wave",
       "category": "Text",
-      "description": "Move across the letters or tap",
+      "description": "A line of letters whose active character changes weight.",
       "export": "WeightWave",
       "usage": "<WeightWave text=\"Takt Studio\" />",
       "useCases": [
@@ -2173,16 +2722,18 @@
           },
           "text": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Amplitude\""
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "goo-morph",
       "title": "Goo Morph",
       "category": "Text",
-      "description": "Switch the liquid lettering",
+      "description": "A button that cycles one word from a given list.",
       "export": "GooMorph",
       "usage": "<GooMorph words={[\"Design\", \"Build\", \"Ship\"]} />",
       "useCases": [
@@ -2202,16 +2753,18 @@
           },
           "words": {
             "type": "string[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\"Liquid\", \"Form\", \"Contour\"]"
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "scramble-text",
       "title": "Scramble Text",
       "category": "Text",
-      "description": "Reveal the scrambled text",
+      "description": "A line that stays scrambled until it is revealed.",
       "export": "ScrambleText",
       "usage": "<ScrambleText text=\"STUDIO\" />",
       "useCases": [
@@ -2229,10 +2782,12 @@
           },
           "text": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"SIGNAL\""
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "read-along",
@@ -2259,20 +2814,23 @@
           },
           "text": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"It all starts with a simple movement.\""
           },
           "interval": {
             "type": "number | undefined",
-            "required": false
+            "required": false,
+            "default": "600"
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "roll-links",
       "title": "Roll Links",
       "category": "Text",
-      "description": "Hover or focus the link",
+      "description": "A link with two label lines for hover and focus.",
       "export": "RollLinks",
       "usage": "<RollLinks label=\"Documentation\" href=\"/docs\" />",
       "useCases": [
@@ -2290,20 +2848,23 @@
           },
           "label": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Back to top\""
           },
           "href": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"#top\""
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "marker-text",
       "title": "Marker Text",
       "category": "Text",
-      "description": "Highlight the phrase",
+      "description": "A phrase with a marker line that can be turned on.",
       "export": "MarkerText",
       "usage": "<MarkerText text=\"New release\" />",
       "useCases": [
@@ -2321,16 +2882,26 @@
           },
           "text": {
             "type": "string | undefined",
+            "required": false,
+            "default": "\"A detail worth noticing\""
+          },
+          "pressed": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onPressedChange": {
+            "type": "((pressed: boolean) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "dynamic-text",
       "title": "Dynamic Text",
       "category": "Text",
-      "description": "Change the word in the headline",
+      "description": "A heading with a fixed part and a word that changes.",
       "export": "DynamicText",
       "usage": "<DynamicText prefix=\"Takt\" words={[\"Studio\", \"Motion\"]} />",
       "useCases": [
@@ -2350,20 +2921,31 @@
           },
           "prefix": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Create\""
           },
           "words": {
             "type": "string[] | undefined",
+            "required": false,
+            "default": "[\"forms\", \"connections\", \"motion\"]"
+          },
+          "index": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onChange": {
+            "type": "((index: number) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "typewriter",
       "title": "Typewriter",
       "category": "Text",
-      "description": "Start typing the text",
+      "description": "Text that types itself one letter at a time after it starts.",
       "export": "Typewriter",
       "usage": "<Typewriter text=\"Hello, Takt.\" interval={70} />",
       "useCases": [
@@ -2381,20 +2963,27 @@
           },
           "text": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Motion begins.\""
           },
           "interval": {
             "type": "number | undefined",
+            "required": false,
+            "default": "45"
+          },
+          "onComplete": {
+            "type": "((text: string) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "music-toggle",
       "title": "Music Toggle",
       "category": "Buttons",
-      "description": "Toggle the equalizer animation",
+      "description": "A music toggle with an equalizer and an on or off state.",
       "export": "MusicToggle",
       "usage": "<MusicToggle onChange={enabled => localStorage.setItem(\"music\", String(enabled))} />",
       "useCases": [
@@ -2410,18 +2999,28 @@
             "type": "string | undefined",
             "required": false
           },
+          "defaultOn": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
+          },
+          "pressed": {
+            "type": "boolean | undefined",
+            "required": false
+          },
           "onChange": {
             "type": "((on: boolean) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "prompt-box",
       "title": "Prompt Box",
       "category": "AI",
-      "description": "Enter a prompt and send it",
+      "description": "A prompt field with send, cancel, and an error message.",
       "export": "PromptBox",
       "usage": "<PromptBox suggestions={[\"Explain this example\"]} onSend={text => localStorage.setItem(\"last-prompt\", text)} />",
       "useCases": [
@@ -2441,20 +3040,30 @@
           },
           "suggestions": {
             "type": "string[] | undefined",
+            "required": false,
+            "default": "[\"Find an idea\", \"Refine the task\"]"
+          },
+          "value": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "onChange": {
+            "type": "((text: string) => void) | undefined",
             "required": false
           },
           "onSend": {
-            "type": "((text: string) => void | Promise<void>) | undefined",
+            "type": "((text: string, signal: AbortSignal) => void | Promise<void>) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "streaming-reply",
       "title": "Streaming Reply",
       "category": "AI",
-      "description": "Reveal the reply in chunks",
+      "description": "A reply that appears word by word and can pause.",
       "export": "StreamingReply",
       "usage": "<StreamingReply text=\"The draft reply is ready.\" />",
       "useCases": [
@@ -2474,16 +3083,18 @@
           },
           "text": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Rhythm, contrast and motion give an interface its shape.\""
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "ghost-suggestion",
       "title": "Ghost Suggestion",
       "category": "AI",
-      "description": "Start typing and accept the suggestion with the right arrow",
+      "description": "A field with a grey suggestion tail from a word list.",
       "export": "GhostSuggestion",
       "usage": "<GhostSuggestion options={[\"Amsterdam\", \"Athens\", \"Lisbon\"]} />",
       "useCases": [
@@ -2501,20 +3112,22 @@
           },
           "options": {
             "type": "string[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\"Build a catalog\", \"Create a layout\", \"Open a file\"]"
           },
           "onChange": {
             "type": "((value: string) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "goo-thinking",
       "title": "Goo Thinking",
       "category": "AI",
-      "description": "Tap the dots to reveal the answer",
+      "description": "Dots that gather into a finished reply.",
       "export": "GooThinking",
       "usage": "<GooThinking label=\"Analysis\" reply=\"Ready\" />",
       "useCases": [
@@ -2535,20 +3148,31 @@
           },
           "label": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Thinking…\""
           },
           "reply": {
             "type": "string | undefined",
+            "required": false,
+            "default": "\"The layout is ready. You can start prototyping.\""
+          },
+          "phase": {
+            "type": "GooPhase | undefined",
+            "required": false
+          },
+          "onPhaseChange": {
+            "type": "((phase: GooPhase) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "siri-orb",
       "title": "Assistant Orb",
       "category": "AI",
-      "description": "Switch assistant states",
+      "description": "An orb that visualizes six assistant states and responds to audio amplitude.",
       "export": "AssistantOrb",
       "usage": "<AssistantOrb state=\"thinking\" />",
       "useCases": [
@@ -2557,7 +3181,8 @@
       ],
       "registryItem": "/r/siri-orb.json",
       "dependencies": [
-        "lucide-react"
+        "lucide-react",
+        "motion"
       ],
       "registryDependencies": [],
       "props": [
@@ -2567,7 +3192,7 @@
             "required": false
           },
           "state": {
-            "type": "\"idle\" | \"error\" | \"listening\" | \"thinking\" | \"streaming\" | \"done\" | undefined",
+            "type": "\"idle\" | \"error\" | \"thinking\" | \"listening\" | \"streaming\" | \"done\" | undefined",
             "required": false
           },
           "onStateChange": {
@@ -2576,7 +3201,8 @@
           },
           "amplitude": {
             "type": "number | undefined",
-            "required": false
+            "required": false,
+            "default": "0"
           },
           "onChange": {
             "type": "((active: boolean) => void) | undefined",
@@ -2584,16 +3210,18 @@
           },
           "showControls": {
             "type": "boolean | undefined",
-            "required": false
+            "required": false,
+            "default": "false"
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "agent-steps",
       "title": "Agent Steps",
       "category": "AI",
-      "description": "Walk through the agent’s steps",
+      "description": "An agent step list with a counter and a way to advance.",
       "export": "AgentSteps",
       "usage": "<AgentSteps steps={[\"Read\", \"Verify\", \"Save\"]} />",
       "useCases": [
@@ -2613,20 +3241,31 @@
           },
           "steps": {
             "type": "string[] | undefined",
+            "required": false,
+            "default": "[\"Review request\", \"Find references\", \"Compose reply\"]"
+          },
+          "step": {
+            "type": "number | undefined",
             "required": false
+          },
+          "defaultStep": {
+            "type": "number | undefined",
+            "required": false,
+            "default": "0"
           },
           "onStep": {
             "type": "((step: number) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "tool-approval",
       "title": "Tool Approval",
       "category": "AI",
-      "description": "Approve or decline the action",
+      "description": "An action approval with success, rejection, and an error.",
       "export": "ToolApproval",
       "usage": "<ToolApproval action=\"Run build\" resource=\"package.json\" onDecision={allowed => console.info({ allowed })} />",
       "useCases": [
@@ -2646,24 +3285,27 @@
           },
           "action": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Read file?\""
           },
           "resource": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"project/brief.md\""
           },
           "onDecision": {
-            "type": "((allowed: boolean) => void) | undefined",
+            "type": "((allowed: boolean) => void | Promise<void>) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "thinking-text",
       "title": "Thinking Text",
       "category": "AI",
-      "description": "Start the thinking indicator",
+      "description": "A text processing indicator that the page turns on and off.",
       "export": "ThinkingText",
       "usage": "<ThinkingText label=\"Loading context\" />",
       "useCases": [
@@ -2681,16 +3323,26 @@
           },
           "label": {
             "type": "string | undefined",
+            "required": false,
+            "default": "\"Composing a reply…\""
+          },
+          "active": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onActiveChange": {
+            "type": "((active: boolean) => void) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "task-list",
       "title": "Task List",
       "category": "AI",
-      "description": "Work through the task queue",
+      "description": "A task queue with several checks and a count.",
       "export": "TaskList",
       "usage": "<TaskList tasks={[\"Lint\", \"Build\", \"Deploy\"]} />",
       "useCases": [
@@ -2709,6 +3361,16 @@
             "required": false
           },
           "tasks": {
+            "type": "readonly (string | TaskItem)[] | undefined",
+            "required": false,
+            "default": "[\"Collect data\", \"Review answer\", \"Prepare report\"]"
+          },
+          "defaultValue": {
+            "type": "string[] | undefined",
+            "required": false,
+            "default": "[]"
+          },
+          "value": {
             "type": "string[] | undefined",
             "required": false
           },
@@ -2717,13 +3379,14 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "voice-input",
       "title": "Voice Input",
       "category": "AI",
-      "description": "Record and play a voice note",
+      "description": "A voice note with a wave, a stop, and playback.",
       "export": "VoiceInput",
       "usage": "<VoiceInput onRecord={blob => console.info(blob.type, blob.size)} />",
       "useCases": [
@@ -2745,9 +3408,14 @@
           "onRecord": {
             "type": "((blob: Blob) => void) | undefined",
             "required": false
+          },
+          "onError": {
+            "type": "((error: unknown) => void) | undefined",
+            "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "hold-to-publish",
@@ -2774,18 +3442,21 @@
           },
           "duration": {
             "type": "number | undefined",
-            "required": false
+            "required": false,
+            "default": "1200"
           },
           "label": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Publish\""
           },
           "onPublish": {
-            "type": "(() => void) | undefined",
+            "type": "(() => void | Promise<void>) | undefined",
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "command-search",
@@ -2812,11 +3483,13 @@
           },
           "label": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Search\""
           },
           "placeholder": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Search project\""
           },
           "onSearch": {
             "type": "((query: string) => void) | undefined",
@@ -2824,10 +3497,12 @@
           },
           "shortcut": {
             "type": "boolean | undefined",
-            "required": false
+            "required": false,
+            "default": "true"
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "swipe-tabs",
@@ -2851,7 +3526,8 @@
           },
           "items": {
             "type": "SwipeTab[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\n  {\n    id: \"overview\",\n    title: \"Overview\",\n    content: (\n      <>\n        <span className=\"text-xs text-muted-foreground\">Views today</span>\n        <strong className=\"block text-3xl tracking-tight\">1 284</strong>\n      </>\n    ),\n  },\n  {\n    id: \"activity\",\n    title: \"Activity\",\n    content: (\n      <>\n        <span className=\"text-xs text-muted-foreground\">\n          Last change\n        </span>\n        <strong className=\"block text-base\">New design published</strong>\n      </>\n    ),\n  },\n  {\n    id: \"team\",\n    title: \"Team\",\n    content: (\n      <>\n        <span className=\"text-xs text-muted-foreground\">Project members</span>\n        <strong className=\"block text-base\">Mira, Dana and Alex</strong>\n      </>\n    ),\n  },\n]"
           },
           "defaultValue": {
             "type": "string | undefined",
@@ -2867,10 +3543,12 @@
           },
           "label": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Project sections\""
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "lesson-outline",
@@ -2892,11 +3570,13 @@
         {
           "title": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Regular expressions\""
           },
           "items": {
             "type": "Lesson[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\n  {\n    id: \"01\",\n    title: \"Characters and classes\",\n    complete: true,\n    excerpt: \"The [0-9] class matches one digit.\",\n  },\n  {\n    id: \"02\",\n    title: \"Repeating a pattern\",\n    excerpt:\n      \"Add + after the class to accept consecutive characters.\",\n  },\n  {\n    id: \"03\",\n    title: \"String boundaries\",\n    excerpt: \"The ^ and $ anchors mark the start and end of a string.\",\n  },\n]"
           },
           "currentId": {
             "type": "string | undefined",
@@ -2911,7 +3591,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "code-exercise",
@@ -2933,34 +3614,41 @@
         {
           "title": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Validate an ID\""
           },
           "instruction": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Match UI- followed by one or more digits.\""
           },
           "filename": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"pattern.regex\""
           },
           "initialSource": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"^UI-[0-9]$\""
           },
           "initialInput": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"UI-42\""
           },
           "tests": {
             "type": "InputCase[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\n  { input: \"UI-7\", expected: true },\n  { input: \"UI-X\", expected: false },\n  { input: \"7\", expected: false },\n  { input: \"UI-\", expected: false },\n  { input: \"UI-42\", expected: true },\n]"
           },
           "onExecute": {
             "type": "Runner | undefined",
-            "required": false
+            "required": false,
+            "default": "(source, inputs, signal, onRunning) =>\n  new Promise((resolve, reject) => {\n    signal.throwIfAborted();\n    const url = URL.createObjectURL(\n      new Blob([workerProgram], { type: \"text/javascript\" }),\n    );\n    let worker: Worker;\n    try {\n      worker = new Worker(url);\n    } finally {\n      URL.revokeObjectURL(url);\n    }\n    function stop() {\n      cleanup();\n      reject(signal.reason);\n    }\n    function cleanup() {\n      worker.terminate();\n      signal.removeEventListener(\"abort\", stop);\n    }\n    signal.addEventListener(\"abort\", stop, { once: true });\n    worker.onmessage = ({ data }) => {\n      if (data.running) {\n        onRunning();\n        return;\n      }\n      cleanup();\n      if (data.error) reject(new Error(data.error));\n      else resolve(data.values);\n    };\n    worker.onerror = (event) => {\n      cleanup();\n      reject(new Error(event.message));\n    };\n    worker.postMessage({ source, inputs: inputs.map((item) => item.input) });\n  })"
           },
           "onAsk": {
-            "type": "((question: string, context: string[]) => Promise<TutorAnswer>) | undefined",
+            "type": "((question: string, context: string[], signal: AbortSignal) => Promise<TutorAnswer>) | undefined",
             "required": false
           },
           "draftKey": {
@@ -2972,7 +3660,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "run-console",
@@ -3009,7 +3698,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "test-results",
@@ -3031,7 +3721,8 @@
         {
           "results": {
             "type": "ExerciseCase[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\n  { input: \"UI-7\", expected: true, actual: true },\n  { input: \"UI-42\", expected: true, actual: false },\n  { input: \"UI-X\", expected: false, actual: false },\n]"
           },
           "onAsk": {
             "type": "((result: ExerciseCase, trigger: HTMLButtonElement) => void) | undefined",
@@ -3042,7 +3733,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "ask-tutor",
@@ -3064,10 +3756,11 @@
         {
           "context": {
             "type": "string[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\"lesson.md § 2.3\", \"pattern.regex\"]"
           },
           "onAsk": {
-            "type": "((question: string, context: string[]) => Promise<TutorAnswer>) | undefined",
+            "type": "((question: string, context: string[], signal: AbortSignal) => Promise<TutorAnswer>) | undefined",
             "required": false
           },
           "onReturn": {
@@ -3079,7 +3772,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "lesson-citation",
@@ -3101,18 +3795,39 @@
         {
           "title": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Repeating a pattern\""
           },
           "locator": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"§ 2.3\""
           },
           "excerpt": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"The + quantifier repeats the preceding element one or more times. For example, [a-z]+ matches a whole word of lowercase letters.\""
           },
           "href": {
             "type": "string | undefined",
+            "required": false
+          },
+          "linkLabel": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"Open lesson\""
+          },
+          "open": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultOpen": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
+          },
+          "onOpenChange": {
+            "type": "((open: boolean) => void) | undefined",
             "required": false
           },
           "onReturn": {
@@ -3124,7 +3839,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "predict-output",
@@ -3146,19 +3862,23 @@
         {
           "code": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "'console.log(\"UI-42\".slice(3).length)'"
           },
           "options": {
             "type": "string[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\"2\", \"3\", \"5\"]"
           },
           "answer": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"2\""
           },
           "explanation": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"After slice(3), the remaining string \\\"42\\\" has length 2.\""
           },
           "onAnswer": {
             "type": "((guess: string) => void) | undefined",
@@ -3169,7 +3889,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "execution-trace",
@@ -3191,18 +3912,25 @@
         {
           "code": {
             "type": "string[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\n  \"let total = 0\",\n  \"for (const n of [2, 3]) {\",\n  \"  total += n\",\n  \"}\",\n  \"return total\",\n]"
           },
           "steps": {
             "type": "Frame[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\n  { line: 1, variables: { total: 0 } },\n  { line: 2, variables: { total: 0, n: 2 } },\n  { line: 3, variables: { total: 2, n: 2 } },\n  { line: 2, variables: { total: 2, n: 3 } },\n  { line: 3, variables: { total: 5, n: 3 } },\n  { line: 5, variables: { total: 5 } },\n]"
           },
           "className": {
             "type": "string | undefined",
             "required": false
+          },
+          "onStep": {
+            "type": "((step: number) => void) | undefined",
+            "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "hint-ladder",
@@ -3224,10 +3952,28 @@
         {
           "items": {
             "type": "string[] | undefined",
+            "required": false,
+            "default": "[\n  \"Compare the lengths of UI-7 and UI-42.\",\n  \"Check how many digits [0-9] accepts.\",\n  \"In [a-z]+ the plus allows consecutive letters.\",\n]"
+          },
+          "count": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultCount": {
+            "type": "number | undefined",
+            "required": false,
+            "default": "0"
+          },
+          "onCountChange": {
+            "type": "((count: number) => void) | undefined",
             "required": false
           },
           "onReveal": {
             "type": "((index: number) => void) | undefined",
+            "required": false
+          },
+          "onHide": {
+            "type": "(() => void) | undefined",
             "required": false
           },
           "className": {
@@ -3235,7 +3981,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "channel-list",
@@ -3262,7 +4009,8 @@
           },
           "channels": {
             "type": "ChatChannel[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\n  {\n    id: \"studio\",\n    name: \"design-studio\",\n    kind: \"channel\",\n    topic: \"Interface critiques and course prototypes\",\n  },\n  {\n    id: \"code\",\n    name: \"code-review\",\n    kind: \"channel\",\n    topic: \"Implementation questions and feedback\",\n  },\n  { id: \"maya\", name: \"Maya Lee\", kind: \"direct\", topic: \"Course mentor\" },\n]"
           },
           "value": {
             "type": "string | undefined",
@@ -3274,10 +4022,12 @@
           },
           "workspace": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Design Lab\""
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "chat-composer",
@@ -3305,7 +4055,8 @@
           },
           "pending": {
             "type": "boolean | undefined",
-            "required": false
+            "required": false,
+            "default": "false"
           },
           "value": {
             "type": "string | undefined",
@@ -3321,10 +4072,12 @@
           },
           "placeholder": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Write a message\""
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "message-reactions",
@@ -3359,7 +4112,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "chat-post",
@@ -3395,7 +4149,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "message-thread",
@@ -3429,7 +4184,8 @@
           },
           "parent": {
             "type": "ChatPost | undefined",
-            "required": false
+            "required": false,
+            "default": "{\n  id: \"review\",\n  author: \"Maya Lee\",\n  initials: \"ML\",\n  time: \"09:41\",\n  text: \"Today we’re reviewing the transition between states. Which spring should we use for the panel?\",\n  code: \"spring({ stiffness: 320, damping: 30 })\",\n}"
           },
           "replies": {
             "type": "ChatPost[] | undefined",
@@ -3446,9 +4202,14 @@
           "onReply": {
             "type": "((text: string) => void | Promise<void>) | undefined",
             "required": false
+          },
+          "self": {
+            "type": "{ author: string; initials: string; } | undefined",
+            "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "course-messenger",
@@ -3487,22 +4248,27 @@
           },
           "channels": {
             "type": "ChatChannel[] | undefined",
-            "required": false
+            "required": false,
+            "default": "studioChannels"
           },
           "initialMessages": {
             "type": "Record<string, ConversationPost[]> | undefined",
-            "required": false
+            "required": false,
+            "default": "{\n  studio: [\n    {\n      id: \"welcome\",\n      author: \"Leo Kim\",\n      initials: \"LK\",\n      time: \"09:32\",\n      text: \"I added two transitions to the lesson prototype. Both are ready for review.\",\n      resource: {\n        title: \"Editor exercise\",\n        detail: \"Code Exercise · Takt\",\n        href: \"https://takt-ui.vercel.app/components/code-exercise\",\n      },\n    },\n    { ...studioPost, reactions: studioReactions, replies: [studioReply] },\n  ],\n  code: [\n    {\n      id: \"code-review\",\n      author: \"Leo Kim\",\n      initials: \"LK\",\n      time: \"10:12\",\n      text: \"Can we keep focus in the editor after running the tests?\",\n    },\n  ],\n  maya: [\n    {\n      id: \"hello\",\n      author: \"Maya Lee\",\n      initials: \"ML\",\n      time: \"10:24\",\n      text: \"Hey! You can send me questions here one on one.\",\n    },\n  ],\n}"
           },
           "workspace": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Design Lab\""
           },
           "className": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"h-[31rem]\""
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "latency-chart",
@@ -3530,22 +4296,39 @@
         {
           "samples": {
             "type": "LatencySample[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\n  [84, 142],\n  [79, 137],\n  [93, 156],\n  [88, 149],\n  [104, 196],\n  [117, 232],\n  [97, 178],\n  [91, 160],\n  [94, 169],\n  [83, 150],\n  [78, 136],\n  [81, 144],\n].map(([p50, p95], i) => ({\n  label: \"10:\" + String(i * 5).padStart(2, \"0\"),\n  p50,\n  p95,\n}))"
           },
           "title": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Response time\""
           },
           "unit": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"ms\""
           },
           "className": {
             "type": "string | undefined",
             "required": false
+          },
+          "loading": {
+            "type": "boolean | undefined",
+            "required": false,
+            "default": "false"
+          },
+          "index": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onIndexChange": {
+            "type": "((index: number) => void) | undefined",
+            "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "conversion-funnel",
@@ -3570,14 +4353,29 @@
         {
           "stages": {
             "type": "FunnelStage[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\n  { id: \"enrolled\", label: \"Enrolled\", count: 1240 },\n  { id: \"started\", label: \"Started a lesson\", count: 986 },\n  { id: \"submitted\", label: \"Submitted an exercise\", count: 735 },\n  { id: \"finished\", label: \"Completed the course\", count: 618 },\n]"
           },
           "title": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Course funnel\""
           },
           "locale": {
             "type": "string | undefined",
+            "required": false,
+            "default": "\"en-US\""
+          },
+          "value": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "onSelect": {
+            "type": "((id: string) => void) | undefined",
             "required": false
           },
           "className": {
@@ -3585,7 +4383,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "both"
     },
     {
       "name": "cohort-retention",
@@ -3610,18 +4409,26 @@
         {
           "cohorts": {
             "type": "RetentionCohort[] | undefined",
-            "required": false
+            "required": false,
+            "default": "[\n  {\n    id: \"april-1\",\n    label: \"Apr 01\",\n    size: 100,\n    retained: [100, 78, 62, 56, 51],\n  },\n  {\n    id: \"april-8\",\n    label: \"Apr 08\",\n    size: 120,\n    retained: [120, 99, 81, 72, null],\n  },\n  {\n    id: \"april-15\",\n    label: \"Apr 15\",\n    size: 110,\n    retained: [110, 89, 73, null, null],\n  },\n  {\n    id: \"april-22\",\n    label: \"Apr 22\",\n    size: 95,\n    retained: [95, 80, null, null, null],\n  },\n]"
           },
           "title": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Cohort retention\""
           },
           "periodLabel": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Week\""
           },
           "locale": {
             "type": "string | undefined",
+            "required": false,
+            "default": "\"en-US\""
+          },
+          "onSelect": {
+            "type": "((id: string, period: number) => void) | undefined",
             "required": false
           },
           "className": {
@@ -3629,7 +4436,8 @@
             "required": false
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "issue-board",
@@ -3672,10 +4480,12 @@
           },
           "title": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Issue board\""
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "issue-table",
@@ -3718,10 +4528,12 @@
           },
           "title": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Issue database\""
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     },
     {
       "name": "cycle-planner",
@@ -3762,18 +4574,22 @@
           },
           "cycleId": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"08\""
           },
           "capacity": {
             "type": "number | undefined",
-            "required": false
+            "required": false,
+            "default": "8"
           },
           "title": {
             "type": "string | undefined",
-            "required": false
+            "required": false,
+            "default": "\"Cycle plan\""
           }
         }
-      ]
+      ],
+      "control": "uncontrolled"
     }
   ]
 }

@@ -2,7 +2,7 @@
   "name": "toolbar",
   "title": "Toolbar",
   "category": "Navigation",
-  "description": "Toggle text formatting",
+  "description": "Text styles with more than one button pressed at once.",
   "export": "Toolbar",
   "usage": "<Toolbar text=\"Editor note\" />",
   "useCases": [
@@ -22,6 +22,11 @@
       },
       "text": {
         "type": "string | undefined",
+        "required": false,
+        "default": "\"Form\""
+      },
+      "value": {
+        "type": "readonly string[] | undefined",
         "required": false
       },
       "onChange": {
@@ -30,12 +35,15 @@
       }
     }
   ],
+  "control": "both",
   "locale": "en",
-  "task": "Toggle text formatting",
+  "task": "Text styles with more than one button pressed at once.",
   "page": "/components/toolbar",
   "example": "import { Toolbar } from \"@/components/ui/toolbar\";\n\nexport default function Example() {\n  return <Toolbar text=\"Editor note\" />;\n}",
   "models": {},
   "behavior": "text supplies the preview content. onChange reports the list of enabled styles.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-pressed.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [

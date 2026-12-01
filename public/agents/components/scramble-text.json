@@ -2,7 +2,7 @@
   "name": "scramble-text",
   "title": "Scramble Text",
   "category": "Text",
-  "description": "Reveal the scrambled text",
+  "description": "A line that stays scrambled until it is revealed.",
   "export": "ScrambleText",
   "usage": "<ScrambleText text=\"STUDIO\" />",
   "useCases": [
@@ -20,16 +20,20 @@
       },
       "text": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"SIGNAL\""
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
-  "task": "Reveal the scrambled text",
+  "task": "A line that stays scrambled until it is revealed.",
   "page": "/components/scramble-text",
   "example": "import { ScrambleText } from \"@/components/ui/scramble-text\";\n\nexport default function Example() {\n  return <ScrambleText text=\"STUDIO\" />;\n}",
   "models": {},
   "behavior": "Pass the final string to reveal in text.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys.",
+  "motion": "The component does not read prefers-reduced-motion, and the gesture still runs when that setting is on.",
   "parts": [],
   "related": [],
   "files": [

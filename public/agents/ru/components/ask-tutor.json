@@ -18,10 +18,11 @@
     {
       "context": {
         "type": "string[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\"lesson.md § 2.3\", \"pattern.regex\"]"
       },
       "onAsk": {
-        "type": "((question: string, context: string[]) => Promise<TutorAnswer>) | undefined",
+        "type": "((question: string, context: string[], signal: AbortSignal) => Promise<TutorAnswer>) | undefined",
         "required": false
       },
       "onReturn": {
@@ -34,6 +35,7 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Вопрос по материалу урока или ошибке с выбранными источниками.",
   "page": "/ru/components/ask-tutor",
@@ -42,7 +44,9 @@
     "TutorAnswer": "type TutorAnswer = { text: string; citation?: Citation };",
     "Citation": "type Citation = Pick<\n  React.ComponentProps<typeof LessonCitation>,\n  \"title\" | \"locator\" | \"excerpt\" | \"href\"\n>;"
   },
-  "behavior": "onAsk получает вопрос и оставшиеся источники из context. Верните Promise с текстом и необязательной цитатой. Без обработчика отображается демонстрационный ответ.",
+  "behavior": "onAsk получает вопрос, оставшиеся источники из context и AbortSignal. После отмены ответ не записывается. Новый context снова показывает все источники. Без обработчика отображается демонстрационный ответ.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed, aria-live.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [
     "prompt-box",
     "lesson-citation"

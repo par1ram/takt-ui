@@ -54,9 +54,32 @@ async function verify(item) {
   }
   return { ...item, target: local.get(item.id) ?? null };
 }
+// motionTokens stay in the reference archive. Do not copy them into the app theme.
+const themeSurfaces = ["app/globals.css", "components/catalog/catalog.css"];
+async function assertArchivePolicy(items) {
+  const pullCord = items.find((item) => item.id === "db-pull-cord");
+  if (pullCord && pullCord.target !== null)
+    throw new Error("db-pull-cord is not ported and its target must stay null");
+  const readme = await readFile(join(archive, "README.md"), "utf8");
+  if (!readme.includes("motionTokens") || !readme.includes("архив"))
+    throw new Error("motionTokens must stay documented as an archive");
+  if (pullCord?.target == null && !readme.includes("не портируем"))
+    throw new Error("README must say that pull cord is not ported");
+  const tokenNames = new Set(
+    items.flatMap((item) => Object.keys(item.motionTokens ?? {})),
+  );
+  for (const relative of themeSurfaces) {
+    const css = await readFile(join(root, relative), "utf8");
+    for (const name of tokenNames) {
+      if (css.includes(name))
+        throw new Error("Archived motion token " + name + " is in " + relative);
+    }
+  }
+}
 async function verifyAll(items) {
   if (!items.length || new Set(items.map((x) => x.id)).size !== items.length)
     throw new Error("Empty or duplicate inventory");
+  await assertArchivePolicy(items);
   const present = new Set(items.map((x) => x.id));
   const missing = [...local.keys()].filter((id) => !present.has(id));
   if (missing.length)
@@ -355,6 +378,10 @@ async function collect() {
       "Исходники и промты доступны локально после `bun run motion:sync`. Таблица связывает пример с устанавливаемым компонентом Takt.",
       "",
       "Условия использования исходников и правообладатели перечислены в [уведомлениях о третьих сторонах](../../THIRD_PARTY_NOTICES.md). Поле `licenseNotice` в манифесте повторяет пометку из заголовка исходника; пустое значение означает, что автор её не указал.",
+      "",
+      "Поле `motionTokens` — архив значений движения из исходных примеров. Эти токены не подключаются к теме приложения и не оформляют компоненты.",
+      "",
+      "Pull cord (`db-pull-cord`) не портируем: в манифесте у него `target: null`, отдельного компонента Takt нет.",
       "",
       "| Референс | Автор | Формат | Takt | Материалы |",
       "| --- | --- | --- | --- | --- |",

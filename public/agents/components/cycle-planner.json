@@ -37,18 +37,22 @@
       },
       "cycleId": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"08\""
       },
       "capacity": {
         "type": "number | undefined",
-        "required": false
+        "required": false,
+        "default": "8"
       },
       "title": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Cycle plan\""
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Plan cycle scope against capacity using issue estimates.",
   "page": "/components/cycle-planner",
@@ -59,6 +63,8 @@
     "IssuePriority": "type IssuePriority = \"high\" | \"medium\" | \"low\";"
   },
   "behavior": "cycleId associates issues with the cycle and capacity sets its point budget. Share issues and onIssuesChange to synchronize with the board.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-pressed, status.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [
     "/agents/components/issue-table.json",

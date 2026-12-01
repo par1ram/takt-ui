@@ -2,7 +2,7 @@
   "name": "unlock-face-id",
   "title": "Unlock Face ID",
   "category": "Карточки",
-  "description": "Запустите демонстрацию сканирования",
+  "description": "Демонстрация сканирования лица с успехом, ошибкой и отменой.",
   "export": "UnlockFaceId",
   "usage": "<UnlockFaceId onDemoComplete={() => console.info(\"Demo complete\")} />",
   "useCases": [
@@ -32,17 +32,24 @@
       "onScan": {
         "type": "(() => void) | undefined",
         "required": false
+      },
+      "onCancel": {
+        "type": "(() => void) | undefined",
+        "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
-  "task": "Запустите демонстрацию сканирования",
+  "task": "Демонстрация сканирования лица с успехом, ошибкой и отменой.",
   "page": "/ru/components/unlock-face-id",
   "example": "\"use client\";\n\nimport { UnlockFaceId } from \"@/components/ui/unlock-face-id\";\n\nexport default function Example() {\n  return <UnlockFaceId onDemoComplete={() => console.info(\"Demo complete\")} />;\n}",
   "models": {
     "ScanState": "type ScanState = \"idle\" | \"scanning\" | \"success\" | \"error\";"
   },
   "behavior": "Без status компонент моделирует сканирование. Для подключения своего механизма проверки запускайте его в onScan и передавайте фактическое состояние в status.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: role=\"status\".",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/otp-code.json"

@@ -20,7 +20,8 @@
       },
       "items": {
         "type": "SwipeTab[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\n  {\n    id: \"overview\",\n    title: \"Overview\",\n    content: (\n      <>\n        <span className=\"text-xs text-muted-foreground\">Views today</span>\n        <strong className=\"block text-3xl tracking-tight\">1 284</strong>\n      </>\n    ),\n  },\n  {\n    id: \"activity\",\n    title: \"Activity\",\n    content: (\n      <>\n        <span className=\"text-xs text-muted-foreground\">\n          Last change\n        </span>\n        <strong className=\"block text-base\">New design published</strong>\n      </>\n    ),\n  },\n  {\n    id: \"team\",\n    title: \"Team\",\n    content: (\n      <>\n        <span className=\"text-xs text-muted-foreground\">Project members</span>\n        <strong className=\"block text-base\">Mira, Dana and Alex</strong>\n      </>\n    ),\n  },\n]"
       },
       "defaultValue": {
         "type": "string | undefined",
@@ -36,10 +37,12 @@
       },
       "label": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Project sections\""
       }
     }
   ],
+  "control": "both",
   "locale": "en",
   "task": "Swipe horizontally to move between panels and update the active tab.",
   "page": "/components/swipe-tabs",
@@ -48,6 +51,8 @@
     "SwipeTab": "type SwipeTab = { id: string; title: string; content: ReactNode };"
   },
   "behavior": "Each item has a stable id, title and content. Use defaultValue to seed the tab or value and onChange for external control.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [
     "/agents/components/tab-pill.json",

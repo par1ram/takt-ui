@@ -18,18 +18,39 @@
     {
       "title": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Повторения в шаблоне\""
       },
       "locator": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"§ 2.3\""
       },
       "excerpt": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Квантификатор + повторяет предыдущий элемент один или несколько раз. Например, [a-z]+ совпадает с целым словом из строчных латинских букв.\""
       },
       "href": {
         "type": "string | undefined",
+        "required": false
+      },
+      "linkLabel": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Открыть урок\""
+      },
+      "open": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "defaultOpen": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
+      },
+      "onOpenChange": {
+        "type": "((open: boolean) => void) | undefined",
         "required": false
       },
       "onReturn": {
@@ -42,12 +63,15 @@
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
   "task": "Ссылка на конкретный фрагмент урока с возвратом к задаче.",
   "page": "/ru/components/lesson-citation",
   "example": "import { LessonCitation } from \"@/components/ui/lesson-citation\";\n\nexport default function Example() {\n  return <LessonCitation title=\"React\" locator=\"§ 2\" excerpt=\"State\" href=\"/lessons/state\" />;\n}",
   "models": {},
   "behavior": "Передайте название, позицию источника, цитату и ссылку. Используйте onReturn для возврата к нужному месту в приложении.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-expanded.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/ask-tutor.json"

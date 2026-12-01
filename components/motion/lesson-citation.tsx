@@ -9,6 +9,10 @@ export function LessonCitation({
   locator = "§ 2.3",
   excerpt = "Квантификатор + повторяет предыдущий элемент один или несколько раз. Например, [a-z]+ совпадает с целым словом из строчных латинских букв.",
   href,
+  linkLabel = "Открыть урок",
+  open: openProp,
+  defaultOpen = false,
+  onOpenChange,
   onReturn,
   className,
 }: {
@@ -16,12 +20,21 @@ export function LessonCitation({
   locator?: string;
   excerpt?: string;
   href?: string;
+  linkLabel?: string;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
   onReturn?: () => void;
   className?: string;
 }) {
-  const [open, setOpen] = useState(false);
+  const [uncontrolled, setUncontrolled] = useState(defaultOpen);
   const id = useId();
   const button = useRef<HTMLButtonElement>(null);
+  const open = openProp ?? uncontrolled;
+  function setOpen(next: boolean) {
+    if (openProp === undefined) setUncontrolled(next);
+    onOpenChange?.(next);
+  }
   return (
     <div className={cn("w-64 max-w-full text-sm", className)}>
       <button
@@ -45,11 +58,11 @@ export function LessonCitation({
       >
         <blockquote className="text-sm leading-relaxed">{excerpt}</blockquote>
         <div className="mt-3 flex flex-wrap items-center gap-3 text-xs">
-          {href && (
+          {href ? (
             <a className="underline underline-offset-2" href={href}>
-              Открыть урок
+              {linkLabel}
             </a>
-          )}
+          ) : null}
           <button
             type="button"
             className="inline-flex items-center gap-1 font-medium text-primary"

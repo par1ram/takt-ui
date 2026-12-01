@@ -2,7 +2,7 @@
   "name": "otp-code",
   "title": "OTP Code",
   "category": "Inputs",
-  "description": "Enter or paste a numeric code",
+  "description": "A one-time code field with typing, paste, and an error.",
   "export": "OtpCode",
   "usage": "<OtpCode length={6} />",
   "useCases": [
@@ -20,6 +20,34 @@
       },
       "length": {
         "type": "number | undefined",
+        "required": false,
+        "default": "4"
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
+      },
+      "invalid": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
+      },
+      "verified": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
+      },
+      "error": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "value": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "onChange": {
+        "type": "((code: string) => void) | undefined",
         "required": false
       },
       "onComplete": {
@@ -28,12 +56,15 @@
       }
     }
   ],
+  "control": "both",
   "locale": "en",
-  "task": "Enter or paste a numeric code",
+  "task": "A one-time code field with typing, paste, and an error.",
   "page": "/components/otp-code",
   "example": "import { OtpCode } from \"@/components/ui/otp-code\";\n\nexport default function Example() {\n  return <OtpCode length={6} />;\n}",
   "models": {},
-  "behavior": "length sets the number of digits. onComplete receives a string when filled, preserving leading zeroes. The app verifies the code.",
+  "behavior": "length sets the number of digits. value and onChange hold the code, and onComplete receives the full string once, keeping leading zeros. The green border appears only when verified. disabled blocks input. invalid or an error string shows the failure, and the app performs the check.",
+  "a11y": "A single One-time code field. The caret highlight updates on input and on selection. On error the field has aria-invalid, and the error text is associated with it and announced as an alert.",
+  "motion": "A digit enters with a shift and a fade. With reduced motion the digit and the frame change without animation.",
   "parts": [],
   "related": [
     "/agents/components/unlock-face-id.json"

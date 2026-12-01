@@ -23,15 +23,22 @@
       },
       "label": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Notifications\""
       },
       "defaultChecked": {
         "type": "boolean | undefined",
-        "required": false
+        "required": false,
+        "default": "true"
       },
       "checked": {
         "type": "boolean | undefined",
         "required": false
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
       },
       "onCheckedChange": {
         "type": "((value: boolean) => void) | undefined",
@@ -39,12 +46,15 @@
       }
     }
   ],
+  "control": "both",
   "locale": "en",
   "task": "A spring-loaded switch for on/off settings.",
   "page": "/components/spring-switch",
   "example": "\"use client\";\n\nimport { SpringSwitch } from \"@/components/ui/spring-switch\";\n\nexport default function Example() {\n  return <SpringSwitch label=\"Notifications\" onCheckedChange={console.log} />;\n}",
   "models": {},
   "behavior": "Use defaultChecked for a local switch. For an app-owned preference, pass checked and update it from onCheckedChange.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [
     "/agents/components/bell-button.json"

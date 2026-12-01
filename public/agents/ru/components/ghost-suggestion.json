@@ -2,7 +2,7 @@
   "name": "ghost-suggestion",
   "title": "Ghost Suggestion",
   "category": "AI",
-  "description": "Начните ввод и примите подсказку стрелкой вправо",
+  "description": "Поле с серым хвостом подсказки из словаря.",
   "export": "GhostSuggestion",
   "usage": "<GhostSuggestion options={[\"Amsterdam\", \"Athens\", \"Lisbon\"]} />",
   "useCases": [
@@ -20,7 +20,8 @@
       },
       "options": {
         "type": "string[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\"Собрать каталог\", \"Создать макет\", \"Открыть файл\"]"
       },
       "onChange": {
         "type": "((value: string) => void) | undefined",
@@ -28,12 +29,15 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
-  "task": "Начните ввод и примите подсказку стрелкой вправо",
+  "task": "Поле с серым хвостом подсказки из словаря.",
   "page": "/ru/components/ghost-suggestion",
   "example": "import { GhostSuggestion } from \"@/components/ui/ghost-suggestion\";\n\nexport default function Example() {\n  return <GhostSuggestion options={[\"Amsterdam\", \"Athens\", \"Lisbon\"]} />;\n}",
   "models": {},
   "behavior": "Передайте словарь автодополнения в options. onChange сообщает текст поля при вводе или принятии подсказки.",
+  "a11y": "С клавиатуры: ArrowRight, Escape, Tab.",
+  "motion": "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
   "parts": [],
   "related": [],
   "files": [

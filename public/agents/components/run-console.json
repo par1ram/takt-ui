@@ -34,6 +34,7 @@
       }
     }
   ],
+  "control": "both",
   "locale": "en",
   "task": "Follow compilation and execution, inspect output and stop a run.",
   "page": "/components/run-console",
@@ -42,6 +43,8 @@
     "RunState": "type RunState = {\n  phase: \"idle\" | \"compile\" | \"run\" | \"done\" | \"error\" | \"stopped\";\n  output?: string;\n  duration?: number;\n};"
   },
   "behavior": "For an external runner pass state with phase, output and duration in milliseconds. Wire cancellation to onStop and source navigation to onErrorLocation.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: status.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [
     "/agents/components/code-exercise.json",

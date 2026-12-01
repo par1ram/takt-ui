@@ -20,18 +20,35 @@
         "type": "string | undefined",
         "required": false
       },
+      "label": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Confirmation\""
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
+      },
       "onConfirm": {
+        "type": "(() => void | Promise<void>) | undefined",
+        "required": false
+      },
+      "onReset": {
         "type": "(() => void) | undefined",
         "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Slide into the finish zone to confirm. An incomplete swipe returns the handle.",
   "page": "/components/slide-to-confirm",
   "example": "\"use client\";\n\nimport { SlideToConfirm } from \"@/components/ui/slide-to-confirm\";\n\nexport default function Example() {\n  return <SlideToConfirm onConfirm={() => window.print()} />;\n}",
   "models": {},
-  "behavior": "Supply the action in onConfirm. The component owns gesture progress and invokes the handler on confirmation.",
+  "behavior": "onConfirm may return a Promise. Confirmation appears after it resolves. A rejected Promise returns the thumb and shows an error.",
+  "a11y": "Keyboard: Escape. Markup: status.",
+  "motion": "The component does not read prefers-reduced-motion, and the gesture still runs when that setting is on.",
   "parts": [],
   "related": [
     "/agents/components/hold-button.json",

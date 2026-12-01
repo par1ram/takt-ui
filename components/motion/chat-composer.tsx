@@ -3,7 +3,7 @@
 import { cn } from "@/lib/utils";
 
 import { ArrowUp, Check } from "lucide-react";
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 
 export function ChatComposer({
@@ -27,6 +27,7 @@ export function ChatComposer({
   );
   const sending = useRef(false);
   const input = useRef<HTMLTextAreaElement>(null);
+  const errorId = useId();
   const text = value ?? draft;
   const busy = pending || status === "sending";
   function update(next: string) {
@@ -55,6 +56,7 @@ export function ChatComposer({
       }}
       className={cn(
         "w-full min-w-0 rounded-xl border bg-background p-2.5 text-left shadow-xs has-[textarea:focus-visible]:border-ring has-[textarea:focus-visible]:ring-2 has-[textarea:focus-visible]:ring-ring/55 forced-colors:has-[textarea:focus-visible]:outline-2",
+        status === "error" && "border-destructive",
         className,
       )}
     >
@@ -62,6 +64,8 @@ export function ChatComposer({
         ref={input}
         rows={2}
         aria-label={placeholder}
+        aria-invalid={status === "error" ? true : undefined}
+        aria-errormessage={status === "error" ? errorId : undefined}
         placeholder={placeholder}
         value={text}
         readOnly={busy}
@@ -84,6 +88,7 @@ export function ChatComposer({
       />
       <div className="flex items-end justify-between gap-2">
         <span
+          id={errorId}
           role="status"
           className="flex items-center gap-1 px-1 text-[11px] text-muted-foreground"
         >

@@ -1,7 +1,14 @@
 "use client";
 import { cn } from "@/lib/utils";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+
+const steps = 12;
+const glyphs = "◒◇+≋⌁";
+
+function reducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
 
 export function ScrambleText({
   className,
@@ -10,13 +17,20 @@ export function ScrambleText({
   className?: string;
   text?: string;
 }) {
-  const [frame, setFrame] = useState(12);
-
+  const [frame, setFrame] = useState(0);
+  const [running, setRunning] = useState(false);
+  const [seen, setSeen] = useState(text);
+  if (seen !== text) {
+    setSeen(text);
+    setFrame(0);
+    setRunning(false);
+  }
+  const revealed = frame >= steps;
   useEffect(() => {
-    if (frame >= 12) return;
-    const timer = setTimeout(() => setFrame(frame + 1), 32);
+    if (!running || frame >= steps) return;
+    const timer = setTimeout(() => setFrame((current) => current + 1), 32);
     return () => clearTimeout(timer);
-  }, [frame]);
+  }, [running, frame]);
   return (
     <button
       type="button"
@@ -25,26 +39,23 @@ export function ScrambleText({
         className,
       )}
       aria-label={text + " — расшифровать"}
-      onClick={() =>
-        setFrame(
-          window.matchMedia("(prefers-reduced-motion: reduce)").matches
-            ? 12
-            : 0,
-        )
-      }
+      onClick={() => {
+        if (revealed) return;
+        if (reducedMotion()) {
+          setFrame(steps);
+          setRunning(false);
+          return;
+        }
+        setRunning(true);
+      }}
     >
       <span aria-hidden>
-        {Array.from(text).map((v, i, letters) => {
+        {Array.from(text).map((letter, i, letters) => {
           const settled =
-            i < Math.ceil((letters.length * frame) / 12) || /\s/.test(v);
+            i < Math.ceil((letters.length * frame) / steps) || /\s/.test(letter);
           return (
-            <span
-              key={i}
-              className={
-                settled ? "" : "text-primary"
-              }
-            >
-              {settled ? v : "◒◇+≋⌁"[(i + frame) % 5]}
+            <span key={i} className={settled ? "" : "text-primary"}>
+              {settled ? letter : glyphs[(i + frame) % glyphs.length]}
             </span>
           );
         })}

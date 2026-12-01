@@ -2,7 +2,7 @@
   "name": "goo-morph",
   "title": "Goo Morph",
   "category": "Текст",
-  "description": "Переключите текучую надпись",
+  "description": "Кнопка, которая сменяет одно слово из заданного списка.",
   "export": "GooMorph",
   "usage": "<GooMorph words={[\"Design\", \"Build\", \"Ship\"]} />",
   "useCases": [
@@ -22,16 +22,20 @@
       },
       "words": {
         "type": "string[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\"Жидкость\", \"Форма\", \"Контур\"]"
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
-  "task": "Переключите текучую надпись",
+  "task": "Кнопка, которая сменяет одно слово из заданного списка.",
   "page": "/ru/components/goo-morph",
   "example": "import { GooMorph } from \"@/components/ui/goo-morph\";\n\nexport default function Example() {\n  return <GooMorph words={[\"Design\", \"Build\", \"Ship\"]} />;\n}",
   "models": {},
   "behavior": "words задаёт последовательность слов для перехода по нажатию. Пустой массив скрывает управление.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-live.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/rolling-text.json",

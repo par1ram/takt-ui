@@ -10,12 +10,14 @@ export function SpringSwitch({
   label = "Уведомления",
   defaultChecked = true,
   checked,
+  disabled = false,
   onCheckedChange,
 }: {
   className?: string;
   label?: string;
   defaultChecked?: boolean;
   checked?: boolean;
+  disabled?: boolean;
   onCheckedChange?: (value: boolean) => void;
 }) {
   const [internal, setInternal] = useState(defaultChecked);
@@ -27,12 +29,14 @@ export function SpringSwitch({
       type="button"
       role="switch"
       aria-checked={active}
+      disabled={disabled}
       onClick={() => {
-        if (checked === undefined) setInternal(!active);
+        if (disabled) return;
+        if (checked === undefined) setInternal((current) => !current);
         onCheckedChange?.(!active);
       }}
       className={cn(
-        "inline-flex cursor-pointer items-center gap-3 rounded-[20px] border border-foreground/10 bg-card p-3 pr-4 text-sm font-medium text-card-foreground shadow-[0_8px_18px_-10px_#0005]",
+        "inline-flex cursor-pointer items-center gap-3 rounded-[20px] border border-foreground/10 bg-card p-3 pr-4 text-sm font-medium text-card-foreground shadow-[0_8px_18px_-10px_#0005] disabled:cursor-default disabled:opacity-50",
         className,
       )}
     >

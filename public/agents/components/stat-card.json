@@ -23,24 +23,30 @@
       },
       "label": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Views\""
       },
       "daily": {
         "type": "number[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[12, 17, 9, 24, 16, 29, 21]"
       },
       "weekly": {
         "type": "number[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[82, 64, 99, 71, 115, 86, 92]"
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Explore individual data points and switch reporting periods.",
   "page": "/components/stat-card",
   "example": "import { StatCard } from \"@/components/ui/stat-card\";\n\nexport default function Example() {\n  return <StatCard label=\"P95\" daily={[82, 91, 85]} weekly={[88, 84, 82]} />;\n}",
   "models": {},
   "behavior": "Pass two numeric series in daily and weekly. The card owns the selected period and point.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-pressed.",
+  "motion": "A spring drives the gesture. With prefers-reduced-motion the transition is removed and the action still runs.",
   "parts": [],
   "related": [
     "/agents/components/latency-chart.json"

@@ -39,10 +39,12 @@
       },
       "title": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Доска задач\""
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Канбан с переносом задач между статусами и быстрым созданием карточек.",
   "page": "/ru/components/issue-board",
@@ -53,6 +55,8 @@
     "IssuePriority": "type IssuePriority = \"high\" | \"medium\" | \"low\";"
   },
   "behavior": "Передайте defaultIssues для локальной доски. Для синхронизации с таблицей передайте обеим один массив issues и один onIssuesChange. У каждой задачи должен быть стабильный id.",
+  "a11y": "С клавиатуры: Escape. В разметке: aria-pressed, aria-expanded.",
+  "motion": "Подсветка едет через layoutId. При prefers-reduced-motion переход убирается, действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/issue-table.json",

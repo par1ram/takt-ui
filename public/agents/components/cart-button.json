@@ -30,24 +30,40 @@
       },
       "title": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Orbit poster\""
       },
       "price": {
         "type": "number | undefined",
-        "required": false
+        "required": false,
+        "default": "1800"
       },
       "cover": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "orbitCover"
+      },
+      "currency": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"RUB\""
+      },
+      "locale": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"en-US\""
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Expand the cart to adjust quantities and see the total.",
   "page": "/components/cart-button",
   "example": "import { CartButton } from \"@/components/ui/cart-button\";\n\nexport default function Example() {\n  return <CartButton title=\"Studio Print\" price={32} />;\n}",
   "models": {},
   "behavior": "onAdd fires on increments and onQuantityChange receives the resulting total. Use the latter to synchronize the cart.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [

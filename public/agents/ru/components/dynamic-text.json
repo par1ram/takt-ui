@@ -2,7 +2,7 @@
   "name": "dynamic-text",
   "title": "Dynamic Text",
   "category": "Текст",
-  "description": "Смените слово в заголовке",
+  "description": "Заголовок с постоянной частью и сменяемым словом.",
   "export": "DynamicText",
   "usage": "<DynamicText prefix=\"Takt\" words={[\"Studio\", \"Motion\"]} />",
   "useCases": [
@@ -22,20 +22,33 @@
       },
       "prefix": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Создавай\""
       },
       "words": {
         "type": "string[] | undefined",
+        "required": false,
+        "default": "[\"формы\", \"связи\", \"движение\"]"
+      },
+      "index": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "onChange": {
+        "type": "((index: number) => void) | undefined",
         "required": false
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
-  "task": "Смените слово в заголовке",
+  "task": "Заголовок с постоянной частью и сменяемым словом.",
   "page": "/ru/components/dynamic-text",
   "example": "import { DynamicText } from \"@/components/ui/dynamic-text\";\n\nexport default function Example() {\n  return <DynamicText prefix=\"Takt\" words={[\"Studio\", \"Motion\"]} />;\n}",
   "models": {},
   "behavior": "prefix остаётся постоянным. words задаёт варианты второй части надписи, которые сменяются при нажатии.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/rolling-text.json",

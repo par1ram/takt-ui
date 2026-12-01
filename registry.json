@@ -103,7 +103,8 @@
       "title": "Hold to Confirm",
       "description": "Удержание заполняет кнопку и подтверждает действие.",
       "dependencies": [
-        "lucide-react"
+        "lucide-react",
+        "motion"
       ],
       "registryDependencies": [],
       "files": [
@@ -1332,7 +1333,8 @@
         }
       ],
       "dependencies": [
-        "lucide-react"
+        "lucide-react",
+        "motion"
       ]
     },
     {
@@ -1625,6 +1627,10 @@
         },
         {
           "path": "lib/takt-surface.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/takt-focus.ts",
           "type": "registry:lib"
         }
       ]

@@ -26,16 +26,39 @@
       },
       "image": {
         "type": "string | undefined",
+        "required": false,
+        "default": "foldCover"
+      },
+      "min": {
+        "type": "number | undefined",
+        "required": false,
+        "default": "-2"
+      },
+      "max": {
+        "type": "number | undefined",
+        "required": false,
+        "default": "2"
+      },
+      "defaultValue": {
+        "type": "number | undefined",
+        "required": false,
+        "default": "0"
+      },
+      "value": {
+        "type": "number | undefined",
         "required": false
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
   "task": "Шкала в EV управляет яркостью фотографии. Исходную экспозицию можно восстановить.",
   "page": "/ru/components/exposure-slider",
   "example": "import { ExposureSlider } from \"@/components/ui/exposure-slider\";\n\nexport default function Example() {\n  return <ExposureSlider image=\"/photos/portrait.jpg\" />;\n}",
   "models": {},
   "behavior": "Передайте собственную фотографию в image. onChange сообщает поправку экспозиции от −2 до +2.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
+  "motion": "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
   "parts": [],
   "related": [],
   "files": [

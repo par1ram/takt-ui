@@ -2,7 +2,7 @@
   "name": "loading-success",
   "title": "Loading Success",
   "category": "Кнопки",
-  "description": "Запустите действие и дождитесь результата",
+  "description": "Кнопка проходит ожидание, успех и повтор одного действия.",
   "export": "LoadingSuccess",
   "usage": "<LoadingSuccess onRun={async () => { const response = await fetch(\"/api/status\"); if (!response.ok) throw new Error(\"HTTP \" + response.status); }} />",
   "useCases": [
@@ -21,17 +21,20 @@
         "required": false
       },
       "onRun": {
-        "type": "(() => Promise<void>) | undefined",
+        "type": "((signal: AbortSignal) => void | Promise<void>) | undefined",
         "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
-  "task": "Запустите действие и дождитесь результата",
+  "task": "Кнопка проходит ожидание, успех и повтор одного действия.",
   "page": "/ru/components/loading-success",
   "example": "\"use client\";\n\nimport { LoadingSuccess } from \"@/components/ui/loading-success\";\n\nexport default function Example() {\n  return <LoadingSuccess onRun={async () => { const response = await fetch(\"/api/status\"); if (!response.ok) throw new Error(\"HTTP \" + response.status); }} />;\n}",
   "models": {},
   "behavior": "Верните Promise из onRun. Компонент показывает ожидание, успех или возможность повтора по результату операции.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-live.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [],
   "files": [

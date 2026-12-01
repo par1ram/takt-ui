@@ -2,7 +2,7 @@
   "name": "profile-card",
   "title": "Profile Card",
   "category": "Cards",
-  "description": "Follow the profile to see the count and actions change",
+  "description": "A profile card with a follow state, a counter, and a message.",
   "export": "ProfileCard",
   "usage": "<ProfileCard name=\"Sam Lee\" role=\"Designer\" />",
   "useCases": [
@@ -23,28 +23,51 @@
       },
       "name": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Alice Lee\""
       },
       "role": {
         "type": "string | undefined",
+        "required": false,
+        "default": "\"Designer\""
+      },
+      "avatar": {
+        "type": "string | undefined",
         "required": false
       },
-      "onMessage": {
-        "type": "((name: string) => void) | undefined",
+      "followers": {
+        "type": "number | undefined",
+        "required": false,
+        "default": "12489"
+      },
+      "following": {
+        "type": "boolean | undefined",
         "required": false
+      },
+      "defaultFollowing": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
       },
       "onFollow": {
         "type": "((value: boolean) => void) | undefined",
         "required": false
+      },
+      "onMessage": {
+        "type": "((name: string, text: string) => void | Promise<void>) | undefined",
+        "required": false
       }
     }
   ],
+  "control": "both",
   "locale": "en",
-  "task": "Follow the profile to see the count and actions change",
+  "task": "A profile card with a follow state, a counter, and a message.",
   "page": "/components/profile-card",
   "example": "import { ProfileCard } from \"@/components/ui/profile-card\";\n\nexport default function Example() {\n  return <ProfileCard name=\"Sam Lee\" role=\"Designer\" />;\n}",
   "models": {},
-  "behavior": "Supply name and role. onMessage receives the name for opening a conversation and onFollow receives the new follow state.",
+  "behavior": "followers is the count without this follow; an active follow adds one. following gives the subscription to the app, and defaultFollowing only sets the local start. onFollow receives the next value. avatar replaces the portrait. The Message button opens a draft, and onMessage receives the name and text after sending.",
+  "a11y": "The header is a button with aria-expanded. Follow is a button with aria-pressed. The count for reading is a separate line. The draft is sent with the Send button or Enter.",
+  "motion": "The count and the button label shift, and the portrait briefly scales. Button width is not animated: the buttons sit in a grid. With reduced motion the count, label and portrait change immediately.",
   "parts": [],
   "related": [],
   "files": [

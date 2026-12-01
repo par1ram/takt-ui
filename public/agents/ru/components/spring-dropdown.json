@@ -2,7 +2,7 @@
   "name": "spring-dropdown",
   "title": "Spring Dropdown",
   "category": "Ввод",
-  "description": "Раскройте список и выберите статус",
+  "description": "Список статусов, который раскрывается из кнопки.",
   "export": "SpringDropdown",
   "usage": "<SpringDropdown options={[\"PNG\", \"WebP\", \"SVG\"]} />",
   "useCases": [
@@ -22,7 +22,21 @@
       },
       "options": {
         "type": "string[] | undefined",
+        "required": false,
+        "default": "[\"В работе\", \"На проверке\", \"Готово\"]"
+      },
+      "value": {
+        "type": "string | undefined",
         "required": false
+      },
+      "defaultValue": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "label": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Статус\""
       },
       "onSelect": {
         "type": "((value: string) => void) | undefined",
@@ -30,12 +44,15 @@
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
-  "task": "Раскройте список и выберите статус",
+  "task": "Список статусов, который раскрывается из кнопки.",
   "page": "/ru/components/spring-dropdown",
   "example": "import { SpringDropdown } from \"@/components/ui/spring-dropdown\";\n\nexport default function Example() {\n  return <SpringDropdown options={[\"PNG\", \"WebP\", \"SVG\"]} />;\n}",
   "models": {},
   "behavior": "options содержит строки для показа. onSelect получает выбранную строку.",
+  "a11y": "С клавиатуры: Escape. В разметке: aria-pressed, aria-expanded.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [],
   "files": [

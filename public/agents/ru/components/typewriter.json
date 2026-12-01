@@ -2,7 +2,7 @@
   "name": "typewriter",
   "title": "Typewriter",
   "category": "Текст",
-  "description": "Запустите набор текста",
+  "description": "Текст, который набирается по буквам после запуска.",
   "export": "Typewriter",
   "usage": "<Typewriter text=\"Hello, Takt.\" interval={70} />",
   "useCases": [
@@ -20,20 +20,29 @@
       },
       "text": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Движение начинается.\""
       },
       "interval": {
         "type": "number | undefined",
+        "required": false,
+        "default": "45"
+      },
+      "onComplete": {
+        "type": "((text: string) => void) | undefined",
         "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
-  "task": "Запустите набор текста",
+  "task": "Текст, который набирается по буквам после запуска.",
   "page": "/ru/components/typewriter",
   "example": "import { Typewriter } from \"@/components/ui/typewriter\";\n\nexport default function Example() {\n  return <Typewriter text=\"Hello, Takt.\" interval={70} />;\n}",
   "models": {},
   "behavior": "text задаёт строку, а interval — темп печати в миллисекундах.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [],
   "files": [

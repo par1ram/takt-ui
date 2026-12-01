@@ -2,7 +2,7 @@
   "name": "goo-thinking",
   "title": "Goo Thinking",
   "category": "AI",
-  "description": "Нажмите на капли, чтобы раскрыть ответ",
+  "description": "Капли, которые складываются в готовый ответ.",
   "export": "GooThinking",
   "usage": "<GooThinking label=\"Анализ\" reply=\"Готово\" />",
   "useCases": [
@@ -23,20 +23,35 @@
       },
       "label": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Обработка…\""
       },
       "reply": {
         "type": "string | undefined",
+        "required": false,
+        "default": "\"Макет готов. Можно переходить к прототипу.\""
+      },
+      "phase": {
+        "type": "GooPhase | undefined",
+        "required": false
+      },
+      "onPhaseChange": {
+        "type": "((phase: GooPhase) => void) | undefined",
         "required": false
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
-  "task": "Нажмите на капли, чтобы раскрыть ответ",
+  "task": "Капли, которые складываются в готовый ответ.",
   "page": "/ru/components/goo-thinking",
   "example": "import { GooThinking } from \"@/components/ui/goo-thinking\";\n\nexport default function Example() {\n  return <GooThinking label=\"Анализ\" reply=\"Готово\" />;\n}",
-  "models": {},
+  "models": {
+    "GooPhase": "type GooPhase = \"thinking\" | \"merging\" | \"reply\";"
+  },
   "behavior": "label задаёт подпись ожидания, reply — текст демонстрируемого ответа. Для ответа из приложения обновите этот проп.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-expanded.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [],
   "files": [

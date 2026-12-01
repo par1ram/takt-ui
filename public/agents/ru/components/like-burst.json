@@ -2,7 +2,7 @@
   "name": "like-burst",
   "title": "Like Burst",
   "category": "Кнопки",
-  "description": "Поставьте или снимите отметку",
+  "description": "Отметка «нравится» со счётчиком и вспышкой.",
   "export": "LikeBurst",
   "usage": "<LikeBurst likes={12} />",
   "useCases": [
@@ -22,7 +22,17 @@
       },
       "likes": {
         "type": "number | undefined",
+        "required": false,
+        "default": "24"
+      },
+      "liked": {
+        "type": "boolean | undefined",
         "required": false
+      },
+      "defaultLiked": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
       },
       "onChange": {
         "type": "((liked: boolean) => void) | undefined",
@@ -30,12 +40,15 @@
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
-  "task": "Поставьте или снимите отметку",
+  "task": "Отметка «нравится» со счётчиком и вспышкой.",
   "page": "/ru/components/like-burst",
   "example": "import { LikeBurst } from \"@/components/ui/like-burst\";\n\nexport default function Example() {\n  return <LikeBurst likes={12} />;\n}",
   "models": {},
   "behavior": "likes задаёт базовое число отметок. onChange получает новый флаг liked для текущего пользователя.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [],
   "files": [

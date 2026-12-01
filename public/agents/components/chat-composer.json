@@ -24,7 +24,8 @@
       },
       "pending": {
         "type": "boolean | undefined",
-        "required": false
+        "required": false,
+        "default": "false"
       },
       "value": {
         "type": "string | undefined",
@@ -40,16 +41,20 @@
       },
       "placeholder": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Write a message\""
       }
     }
   ],
+  "control": "both",
   "locale": "en",
   "task": "Send a message from an existing page and keep the draft on failure.",
   "page": "/components/chat-composer",
   "example": "\"use client\";\n\nimport { useState } from \"react\";\nimport { ChatComposer } from \"@/components/ui/chat-composer\";\n\nexport default function TeamMessage() {\n  const [draft, setDraft] = useState(\"\");\n\n  async function send(text: string) {\n    const response = await fetch(\"/api/messages\", {\n      method: \"POST\",\n      headers: { \"Content-Type\": \"application/json\" },\n      body: JSON.stringify({ text }),\n    });\n    if (!response.ok) throw new Error(\"HTTP \" + response.status);\n  }\n\n  return <ChatComposer value={draft} onChange={setDraft} onSend={send} />;\n}",
   "models": {},
   "behavior": "Without onSend the form shows a local confirmation. Return a Promise from onSend to persist a message. The editor prevents duplicate sends while pending, clears the text on success and keeps it for retry on error. Supply value and onChange together for a controlled draft. This example expects your application to handle POST /api/messages.",
+  "a11y": "Keyboard: Enter. Markup: aria-invalid, status.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "registryExample": "/r/chat-composer-demo.json",
   "parts": [],
   "related": [

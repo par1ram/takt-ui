@@ -22,17 +22,34 @@
         "required": false
       },
       "words": {
-        "type": "string[] | undefined",
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "default": "[\"Welcome\", \"Bonjour\", \"Hello\"]"
+      },
+      "index": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "defaultIndex": {
+        "type": "number | undefined",
+        "required": false,
+        "default": "0"
+      },
+      "onIndexChange": {
+        "type": "((index: number) => void) | undefined",
         "required": false
       }
     }
   ],
+  "control": "both",
   "locale": "en",
   "task": "Letters roll into place one by one.",
   "page": "/components/rolling-text",
   "example": "import { RollingText } from \"@/components/ui/rolling-text\";\n\nexport default function Example() {\n  return <RollingText words={[\"Welcome\", \"Bonjour\", \"Hello\"]} />;\n}",
   "models": {},
   "behavior": "Pass words in display order. An empty array renders no control.",
+  "a11y": "Keyboard: Left, Right.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [
     "/agents/components/dynamic-text.json",

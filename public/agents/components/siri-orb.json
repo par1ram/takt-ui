@@ -2,7 +2,7 @@
   "name": "siri-orb",
   "title": "Assistant Orb",
   "category": "AI",
-  "description": "Switch assistant states",
+  "description": "An orb that visualizes six assistant states and responds to audio amplitude.",
   "export": "AssistantOrb",
   "usage": "<AssistantOrb state=\"thinking\" />",
   "useCases": [
@@ -11,7 +11,8 @@
   ],
   "registryItem": "/r/siri-orb.json",
   "dependencies": [
-    "lucide-react"
+    "lucide-react",
+    "motion"
   ],
   "registryDependencies": [],
   "props": [
@@ -21,7 +22,7 @@
         "required": false
       },
       "state": {
-        "type": "\"idle\" | \"error\" | \"listening\" | \"thinking\" | \"streaming\" | \"done\" | undefined",
+        "type": "\"idle\" | \"error\" | \"thinking\" | \"listening\" | \"streaming\" | \"done\" | undefined",
         "required": false
       },
       "onStateChange": {
@@ -30,7 +31,8 @@
       },
       "amplitude": {
         "type": "number | undefined",
-        "required": false
+        "required": false,
+        "default": "0"
       },
       "onChange": {
         "type": "((active: boolean) => void) | undefined",
@@ -38,18 +40,22 @@
       },
       "showControls": {
         "type": "boolean | undefined",
-        "required": false
+        "required": false,
+        "default": "false"
       }
     }
   ],
+  "control": "both",
   "locale": "en",
-  "task": "Switch assistant states",
+  "task": "An orb that visualizes six assistant states and responds to audio amplitude.",
   "page": "/components/siri-orb",
   "example": "import { AssistantOrb } from \"@/components/ui/siri-orb\";\n\nexport default function Example() {\n  return <AssistantOrb state=\"thinking\" />;\n}",
   "models": {
-    "OrbState": "type OrbState = \"idle\" | \"error\" | \"listening\" | \"thinking\" | \"streaming\" | \"done\";"
+    "OrbState": "type OrbState = \"idle\" | \"error\" | \"thinking\" | \"listening\" | \"streaming\" | \"done\";"
   },
   "behavior": "The named export is AssistantOrb. For external control pass state, normalized audio amplitude and showControls={false}.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-pressed, status.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [
     "/agents/components/voice-input.json"

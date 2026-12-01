@@ -35,22 +35,27 @@
       },
       "channels": {
         "type": "ChatChannel[] | undefined",
-        "required": false
+        "required": false,
+        "default": "studioChannels"
       },
       "initialMessages": {
         "type": "Record<string, ConversationPost[]> | undefined",
-        "required": false
+        "required": false,
+        "default": "{\n  studio: [\n    {\n      id: \"welcome\",\n      author: \"Лев Ким\",\n      initials: \"LK\",\n      time: \"09:32\",\n      text: \"Добавил два варианта перехода в прототип урока. Можно забирать на ревью.\",\n      resource: {\n        title: \"Практика в редакторе\",\n        detail: \"Code Exercise · Takt\",\n        href: \"https://takt-ui.vercel.app/ru/components/code-exercise\",\n      },\n    },\n    { ...studioPost, reactions: studioReactions, replies: [studioReply] },\n  ],\n  code: [\n    {\n      id: \"code-review\",\n      author: \"Лев Ким\",\n      initials: \"LK\",\n      time: \"10:12\",\n      text: \"Можно ли сохранить фокус в редакторе после запуска тестов?\",\n    },\n  ],\n  maya: [\n    {\n      id: \"hello\",\n      author: \"Майя Ли\",\n      initials: \"ML\",\n      time: \"10:24\",\n      text: \"Привет! Сюда можно присылать вопросы один на один.\",\n    },\n  ],\n}"
       },
       "workspace": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Design Lab\""
       },
       "className": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"h-[31rem]\""
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Собрать рабочее пространство с каналами, личными сообщениями, реакциями и обсуждениями.",
   "page": "/ru/components/course-messenger",
@@ -59,9 +64,11 @@
     "ConversationPost": "type ConversationPost = ChatPost & {\n  reactions?: ChatReaction[];\n  replies?: ChatPost[];\n};",
     "ChatPost": "type ChatPost = {\n  id: string;\n  author: string;\n  initials: string;\n  time: string;\n  text: string;\n  code?: string;\n  resource?: { title: string; detail: string; href: string };\n};",
     "ChatReaction": "type ChatReaction = {\n  emoji: string;\n  label: string;\n  count: number;\n  mine: boolean;\n};",
-    "ChatChannel": "type ChatChannel = {\n  id: string;\n  name: string;\n  kind: \"channel\" | \"direct\";\n  topic: string;\n};"
+    "ChatChannel": "type ChatChannel = {\n  id: string;\n  name: string;\n  kind: \"channel\" | \"direct\";\n  topic?: string;\n};"
   },
   "behavior": "initialMessages задаёт начальные данные локального режима. Для синхронизации с сервером передайте messages по ID канала, сохраняйте ответы через onSend и обновляйте reactions через onToggleReaction. Третий аргумент onSend указывает родительское сообщение в ветке.",
+  "a11y": "С клавиатуры: Escape.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [
     "channel-list",
     "chat-composer",

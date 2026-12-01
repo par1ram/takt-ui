@@ -231,7 +231,12 @@ export function Catalog({ locale = "ru" }: { locale?: "en" | "ru" }) {
               <h1 id="catalog-title">
                 {savedOnly ? "Избранное" : "Компоненты"}
               </h1>
-              <span>{String(visible.length).padStart(2, "0")}</span>
+              <span aria-live="polite" aria-atomic="true">
+                <span className="sr-only">
+                  {(savedOnly ? "Избранное" : "Компоненты") + " "}
+                </span>
+                {String(visible.length).padStart(2, "0")}
+              </span>
             </div>
             <div className="catalog-controls">
               <label className="search">

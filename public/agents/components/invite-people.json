@@ -22,7 +22,8 @@
       },
       "members": {
         "type": "ProjectMember[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\n  { name: \"Mira Lee\", email: \"mira@example.com\", avatar: teamPortraits[0] },\n  { name: \"Alex Kim\", email: \"alex@example.com\", avatar: teamPortraits[1] },\n  { name: \"Dana Yu\", email: \"dana@example.com\", avatar: teamPortraits[2] },\n]"
       },
       "onInvite": {
         "type": "((email: string) => void | Promise<void>) | undefined",
@@ -30,6 +31,7 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Invite a teammate by email, validate the address and update the member list.",
   "page": "/components/invite-people",
@@ -38,6 +40,8 @@
     "ProjectMember": "type ProjectMember = { name: string; email: string; avatar?: string };"
   },
   "behavior": "Supply existing members in members. onInvite receives a normalized email address. Reject its Promise to keep the address available for retry.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-pressed, status.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [

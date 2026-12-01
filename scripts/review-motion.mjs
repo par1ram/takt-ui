@@ -289,7 +289,7 @@ const scenarios = {
     assert(await ask.evaluate(el => el === document.activeElement));
     assert.deepEqual(await geometry(), before);
     await ask.click();
-    await button(s,"Почему тест упал?").click();
+    await button(s,"Как работает повторение?").click();
     await button(s,"Отправить").click();
     await s.getByRole("button",{name:/Повторения в шаблоне/}).click();
     await s.getByRole("blockquote").waitFor();
@@ -307,9 +307,9 @@ const scenarios = {
     await contains(status(s),"UI-42");
   },
   "test-results": async s => {
-    assert.match(await s.locator("dl").innerText(),/false/);
+    assert.match(await s.locator("dl").innerText(),/нет/);
     await s.getByRole("button",{name:/UI-7/}).click();
-    assert.doesNotMatch(await s.locator("dl").innerText(),/false/);
+    assert.doesNotMatch(await s.locator("dl").innerText(),/нет/);
   },
   "ask-tutor": async s => {
     await s.getByRole("button",{name:/Убрать источник.*pattern/}).click();
@@ -363,11 +363,11 @@ const scenarios = {
   "swipe-deck": async (s) => {
     const b = first(s),
       start = await b.getAttribute("aria-label");
-    await b.click();
+    await b.press("ArrowLeft");
     await s
       .getByRole("button", { name: start, exact: true })
       .waitFor({ state: "detached" });
-    await b.press("ArrowLeft");
+    await s.getByRole("button", { name: "Назад" }).click();
     await s.getByRole("button", { name: start, exact: true }).waitFor();
   },
   "spring-dock": selections,
@@ -566,7 +566,7 @@ const scenarios = {
   "command-palette": async (s, p) => {
     await first(s).click();
     const d = p.getByRole("dialog"),
-      input = d.getByRole("textbox");
+      input = d.getByRole("combobox");
     await input.fill("xxxxx");
     await contains(d, "Ничего не найдено");
     await input.fill("файл");

@@ -23,7 +23,8 @@
       },
       "channels": {
         "type": "ChatChannel[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\n  {\n    id: \"studio\",\n    name: \"design-studio\",\n    kind: \"channel\",\n    topic: \"Interface critiques and course prototypes\",\n  },\n  {\n    id: \"code\",\n    name: \"code-review\",\n    kind: \"channel\",\n    topic: \"Implementation questions and feedback\",\n  },\n  { id: \"maya\", name: \"Maya Lee\", kind: \"direct\", topic: \"Course mentor\" },\n]"
       },
       "value": {
         "type": "string | undefined",
@@ -35,18 +36,22 @@
       },
       "workspace": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Design Lab\""
       }
     }
   ],
+  "control": "both",
   "locale": "en",
   "task": "Course channels and direct conversations.",
   "page": "/components/channel-list",
   "example": "import { ChannelList } from \"@/components/ui/channel-list\";\n\nexport default function Example() {\n  return <ChannelList workspace=\"Studio\" channels={[{ id: \"design\", name: \"design\", kind: \"channel\", topic: \"Review\" }]} />;\n}",
   "models": {
-    "ChatChannel": "type ChatChannel = {\n  id: string;\n  name: string;\n  kind: \"channel\" | \"direct\";\n  topic: string;\n};"
+    "ChatChannel": "type ChatChannel = {\n  id: string;\n  name: string;\n  kind: \"channel\" | \"direct\";\n  topic?: string;\n};"
   },
   "behavior": "Use a stable ID per channel. Pass value and update it from onSelect to synchronize navigation with the displayed conversation.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-current.",
+  "motion": "The highlight moves with layoutId. With prefers-reduced-motion the transition is removed and the action still runs.",
   "parts": [],
   "related": [
     "/agents/components/course-messenger.json"

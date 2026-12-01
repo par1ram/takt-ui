@@ -2,7 +2,7 @@
   "name": "letter-limit",
   "title": "Letter Limit",
   "category": "Inputs",
-  "description": "Type until you reach the character limit",
+  "description": "A note field with a character count and a limit.",
   "export": "LetterLimit",
   "usage": "<LetterLimit label=\"Bio\" limit={160} />",
   "useCases": [
@@ -20,11 +20,22 @@
       },
       "label": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Note\""
       },
       "limit": {
         "type": "number | undefined",
+        "required": false,
+        "default": "80"
+      },
+      "value": {
+        "type": "string | undefined",
         "required": false
+      },
+      "defaultValue": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"\""
       },
       "onChange": {
         "type": "((text: string) => void) | undefined",
@@ -32,12 +43,15 @@
       }
     }
   ],
+  "control": "both",
   "locale": "en",
-  "task": "Type until you reach the character limit",
+  "task": "A note field with a character count and a limit.",
   "page": "/components/letter-limit",
   "example": "import { LetterLimit } from \"@/components/ui/letter-limit\";\n\nexport default function Example() {\n  return <LetterLimit label=\"Bio\" limit={160} />;\n}",
   "models": {},
   "behavior": "limit sets the maximum length. onChange receives the truncated text to use as the field value.",
+  "a11y": "The component adds no key handler of its own.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [

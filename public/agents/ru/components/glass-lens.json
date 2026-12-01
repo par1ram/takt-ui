@@ -22,20 +22,25 @@
       },
       "label": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Линза ×2\""
       },
       "image": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "glassCover"
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Перемещайте линзу по рисунку",
   "page": "/ru/components/glass-lens",
   "example": "import { GlassLens } from \"@/components/ui/glass-lens\";\n\nexport default function Example() {\n  return <GlassLens label=\"Orbit\" image=\"/photos/orbit.jpg\" />;\n}",
   "models": {},
   "behavior": "Укажите URL изображения в image. Линза использует то же изображение, а label подписывает управление.",
+  "a11y": "С клавиатуры: Enter, Space. В разметке: aria-pressed.",
+  "motion": "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
   "parts": [],
   "related": [],
   "files": [

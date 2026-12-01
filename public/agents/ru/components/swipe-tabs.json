@@ -20,7 +20,8 @@
       },
       "items": {
         "type": "SwipeTab[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\n  {\n    id: \"overview\",\n    title: \"Обзор\",\n    content: (\n      <>\n        <span className=\"text-xs text-muted-foreground\">Просмотры сегодня</span>\n        <strong className=\"block text-3xl tracking-tight\">1 284</strong>\n      </>\n    ),\n  },\n  {\n    id: \"activity\",\n    title: \"События\",\n    content: (\n      <>\n        <span className=\"text-xs text-muted-foreground\">\n          Последнее изменение\n        </span>\n        <strong className=\"block text-base\">Опубликован новый макет</strong>\n      </>\n    ),\n  },\n  {\n    id: \"team\",\n    title: \"Команда\",\n    content: (\n      <>\n        <span className=\"text-xs text-muted-foreground\">Участники проекта</span>\n        <strong className=\"block text-base\">Мира, Дана и Алекс</strong>\n      </>\n    ),\n  },\n]"
       },
       "defaultValue": {
         "type": "string | undefined",
@@ -36,10 +37,12 @@
       },
       "label": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Разделы проекта\""
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
   "task": "Горизонтальный жест сдвигает панель раздела и активную подложку вкладки.",
   "page": "/ru/components/swipe-tabs",
@@ -48,6 +51,8 @@
     "SwipeTab": "type SwipeTab = { id: string; title: string; content: ReactNode };"
   },
   "behavior": "У каждого элемента есть стабильный id, title и content. Используйте defaultValue для начальной вкладки или value и onChange для управления извне.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/tab-pill.json",

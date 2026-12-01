@@ -2,7 +2,7 @@
   "name": "expand-card",
   "title": "Expand Card",
   "category": "Cards",
-  "description": "Select a collection to reveal its cover and details",
+  "description": "A collection row that opens into a card with a cover.",
   "export": "ExpandCard",
   "usage": "<ExpandCard title=\"Studio\" body=\"Workshop schedule\" />",
   "useCases": [
@@ -39,14 +39,17 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
-  "task": "Select a collection to reveal its cover and details",
+  "task": "A collection row that opens into a card with a cover.",
   "page": "/components/expand-card",
   "example": "import { ExpandCard } from \"@/components/ui/expand-card\";\n\nexport default function Example() {\n  return <ExpandCard title=\"Studio\" body=\"Workshop schedule\" />;\n}",
   "models": {
     "ExpandCardItem": "type ExpandCardItem = {\n  title: string;\n  cover: string;\n  body: string;\n  subtitle?: string;\n};"
   },
   "behavior": "For one card pass title, body and cover. For a collection use items with content for each card.",
+  "a11y": "Keyboard: Escape. Markup: aria-expanded.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [

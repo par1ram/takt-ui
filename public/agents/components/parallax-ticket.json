@@ -2,7 +2,7 @@
   "name": "parallax-ticket",
   "title": "Parallax Ticket",
   "category": "Cards",
-  "description": "Move the pointer to tilt the ticket",
+  "description": "A ticket that tilts and turns over.",
   "export": "ParallaxTicket",
   "usage": "<ParallaxTicket title=\"Studio Night\" date=\"2027-04-17\" />",
   "useCases": [
@@ -23,24 +23,30 @@
       },
       "title": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Motion Night\""
       },
       "date": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"18 NOV\""
       },
       "cover": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "orbitCover"
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
-  "task": "Move the pointer to tilt the ticket",
+  "task": "A ticket that tilts and turns over.",
   "page": "/components/parallax-ticket",
   "example": "import { ParallaxTicket } from \"@/components/ui/parallax-ticket\";\n\nexport default function Example() {\n  return <ParallaxTicket title=\"Studio Night\" date=\"2027-04-17\" />;\n}",
   "models": {},
-  "behavior": "Supply the title, display date and cover image URL. The component handles pointer-driven tilt.",
+  "behavior": "title, date and cover set the label, date and cover address. The ticket itself stores the back. cover is passed as the image src and is not concatenated into a url(\"…\") string.",
+  "a11y": "A button with aria-pressed shows whether the back is open. Its name is the visible title and date.",
+  "motion": "Tilt follows the pointer and the cover frame shifts. With reduced motion tilt and the badge rotation are off, and the frame changes immediately.",
   "parts": [],
   "related": [],
   "files": [

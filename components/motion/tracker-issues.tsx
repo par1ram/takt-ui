@@ -30,6 +30,68 @@ export const priorityNames = {
   medium: "Средний",
   low: "Низкий",
 };
+
+export function isIssueStatus(value: unknown): value is IssueStatus {
+  return typeof value === "string" && matchesStatus(value);
+}
+
+export function isIssuePriority(value: unknown): value is IssuePriority {
+  return typeof value === "string" && matchesPriority(value);
+}
+
+function matchesStatus(value: string): value is IssueStatus {
+  switch (value) {
+    case "backlog":
+    case "active":
+    case "done":
+      return true;
+    default:
+      return false;
+  }
+}
+
+function matchesPriority(value: string): value is IssuePriority {
+  switch (value) {
+    case "high":
+    case "medium":
+    case "low":
+      return true;
+    default:
+      return false;
+  }
+}
+
+function isUsableIssue(issue: TrackerIssue): boolean {
+  return (
+    typeof issue === "object" &&
+    issue !== null &&
+    typeof issue.id === "string" &&
+    issue.id.length > 0 &&
+    isIssueStatus(issue.status) &&
+    isIssuePriority(issue.priority)
+  );
+}
+
+export function visibleTrackerIssues(issues: TrackerIssue[]): TrackerIssue[] {
+  const seen = new Set<string>();
+  let changed = false;
+  for (const issue of issues) {
+    if (!isUsableIssue(issue) || seen.has(issue.id)) {
+      changed = true;
+      break;
+    }
+    seen.add(issue.id);
+  }
+  if (!changed) return issues;
+  const next: TrackerIssue[] = [];
+  const ids = new Set<string>();
+  for (const issue of issues) {
+    if (!isUsableIssue(issue) || ids.has(issue.id)) continue;
+    ids.add(issue.id);
+    next.push(issue);
+  }
+  return next;
+}
 const example: TrackerIssue[] = [
   {
     id: "LAB-24",
@@ -69,12 +131,16 @@ export function useTrackerIssues({
   onIssuesChange,
 }: TrackerProps) {
   const [local, setLocal] = useState(defaultIssues);
-  const rows = issues ?? local;
+  const source = issues ?? local;
+  const rows = visibleTrackerIssues(source);
   function commit(next: TrackerIssue[]) {
-    if (issues === undefined) setLocal(next);
-    onIssuesChange?.(next);
+    const clean = visibleTrackerIssues(next);
+    if (issues === undefined) setLocal(clean);
+    onIssuesChange?.(clean);
   }
   function update(id: string, patch: Partial<Omit<TrackerIssue, "id">>) {
+    if (patch.status !== undefined && !isIssueStatus(patch.status)) return;
+    if (patch.priority !== undefined && !isIssuePriority(patch.priority)) return;
     commit(
       rows.map((issue) => (issue.id === id ? { ...issue, ...patch } : issue)),
     );

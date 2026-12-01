@@ -18,10 +18,28 @@
     {
       "items": {
         "type": "string[] | undefined",
+        "required": false,
+        "default": "[\n  \"Compare the lengths of UI-7 and UI-42.\",\n  \"Check how many digits [0-9] accepts.\",\n  \"In [a-z]+ the plus allows consecutive letters.\",\n]"
+      },
+      "count": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "defaultCount": {
+        "type": "number | undefined",
+        "required": false,
+        "default": "0"
+      },
+      "onCountChange": {
+        "type": "((count: number) => void) | undefined",
         "required": false
       },
       "onReveal": {
         "type": "((index: number) => void) | undefined",
+        "required": false
+      },
+      "onHide": {
+        "type": "(() => void) | undefined",
         "required": false
       },
       "className": {
@@ -30,12 +48,15 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Reveal hints one at a time, from a question to a related example.",
   "page": "/components/hint-ladder",
   "example": "import { HintLadder } from \"@/components/ui/hint-ladder\";\n\nexport default function Example() {\n  return <HintLadder items={[\"Compare the inputs\", \"Check the length\"]} />;\n}",
   "models": {},
   "behavior": "Order hints from general to specific. onReveal receives the zero-based index of the newly revealed hint.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-live.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [

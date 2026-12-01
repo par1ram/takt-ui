@@ -8,17 +8,25 @@ import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { Check, ChevronsRight, RotateCcw } from "lucide-react";
 export function SlideToConfirm({
   className,
+  label = "Подтверждение",
+  disabled = false,
   onConfirm,
+  onReset,
 }: {
   className?: string;
-  onConfirm?: () => void;
+  label?: string;
+  disabled?: boolean;
+  onConfirm?: () => void | Promise<void>;
+  onReset?: () => void;
 }) {
   const { root, focusAfterRender } = useActionFocus<HTMLDivElement>();
   const [progress, setProgress] = useState(0);
+  const [failed, setFailed] = useState(false);
   const done = progress === 100;
   const range = useRef<HTMLInputElement>(null);
   const thumb = useRef<HTMLElement>(null);
   const confirmed = useRef(false);
+  const pending = useRef(false);
   const drag = useRef<{
     id: number;
     startX: number;
@@ -44,18 +52,34 @@ export function SlideToConfirm({
     };
   }, []);
 
-  function confirm() {
-    if (confirmed.current) return;
+  function finish() {
+    pending.current = false;
     confirmed.current = true;
-    drag.current = null;
+    setFailed(false);
     focusAfterRender("button");
     setProgress(100);
-    onConfirm?.();
+  }
+  function fail() {
+    pending.current = false;
+    confirmed.current = false;
+    setProgress(0);
+    setFailed(true);
+  }
+  function confirm() {
+    if (disabled || confirmed.current || pending.current) return;
+    pending.current = true;
+    drag.current = null;
+    const result = onConfirm?.();
+    if (result && typeof result.then === "function") {
+      void result.then(finish, fail);
+      return;
+    }
+    finish();
   }
 
   function advance(event: PointerEvent<HTMLDivElement>) {
     const grip = drag.current;
-    if (!grip || grip.id !== event.pointerId) return;
+    if (disabled || pending.current || !grip || grip.id !== event.pointerId) return;
     const dx = event.clientX - grip.startX;
     if (!grip.moving) {
       if (dx < 5 || dx < Math.abs(event.clientY - grip.startY)) return;
@@ -73,7 +97,8 @@ export function SlideToConfirm({
       <div
         className="relative grid h-[54px] touch-pan-y select-none place-items-center overflow-hidden rounded-full border border-foreground/15 bg-card text-card-foreground shadow-sm focus-within:outline-2 focus-within:outline-offset-4"
         onPointerDown={(e) => {
-          if (!e.isPrimary || e.button !== 0 || done || drag.current) return;
+          if (disabled || !e.isPrimary || e.button !== 0 || done || drag.current)
+            return;
           const knob = thumb.current;
           const track = knob?.parentElement;
           if (!knob || !track) return;
@@ -140,9 +165,9 @@ export function SlideToConfirm({
           type="range"
           min="0"
           max="100"
-          aria-label="Подтверждение"
+          aria-label={label}
           aria-valuetext={done ? "Подтверждено" : progress + "%"}
-          disabled={done}
+          disabled={done || disabled}
           className="pointer-events-none absolute inset-0 h-full w-full opacity-0"
           value={progress}
           onBlur={cancelDrag}
@@ -150,7 +175,7 @@ export function SlideToConfirm({
             if (event.key === "Escape") cancelDrag();
           }}
           onChange={(e) => {
-            if (drag.current) return;
+            if (disabled || drag.current || pending.current) return;
             const value = Number(e.target.value);
             if (value === 100) confirm();
             else setProgress(value);
@@ -161,16 +186,25 @@ export function SlideToConfirm({
         <button
           type="button"
           aria-label="Сбросить подтверждение"
-          className="absolute top-1/2 left-2 grid size-9 -translate-y-1/2 place-items-center rounded-full text-muted-foreground"
+          disabled={disabled}
+          className="absolute top-1/2 left-2 grid size-9 -translate-y-1/2 place-items-center rounded-full text-muted-foreground disabled:opacity-40"
           onClick={() => {
+            if (disabled) return;
             confirmed.current = false;
+            setFailed(false);
             focusAfterRender("input");
             setProgress(0);
+            onReset?.();
           }}
         >
           <RotateCcw size={14} />
         </button>
       )}
+      {failed ? (
+        <p role="alert" className="mt-2 text-center text-xs text-destructive">
+          Не удалось подтвердить
+        </p>
+      ) : null}
     </div>
   );
 }

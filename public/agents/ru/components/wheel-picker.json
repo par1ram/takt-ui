@@ -2,7 +2,7 @@
   "name": "wheel-picker",
   "title": "Wheel Picker",
   "category": "Ввод",
-  "description": "Прокрутите список до нужного значения",
+  "description": "Вертикальный список, который останавливается на выбранной строке.",
   "export": "WheelPicker",
   "usage": "<WheelPicker label=\"UTC\" items={[\"UTC−1\", \"UTC\", \"UTC+1\"]} />",
   "useCases": [
@@ -19,12 +19,23 @@
         "required": false
       },
       "items": {
-        "type": "string[] | undefined",
-        "required": false
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "default": "[\"08:00\", \"09:00\", \"10:00\", \"11:00\", \"12:00\"]"
       },
       "label": {
         "type": "string | undefined",
+        "required": false,
+        "default": "\"Время\""
+      },
+      "value": {
+        "type": "string | undefined",
         "required": false
+      },
+      "defaultIndex": {
+        "type": "number | undefined",
+        "required": false,
+        "default": "0"
       },
       "onChange": {
         "type": "((value: string) => void) | undefined",
@@ -32,12 +43,15 @@
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
-  "task": "Прокрутите список до нужного значения",
+  "task": "Вертикальный список, который останавливается на выбранной строке.",
   "page": "/ru/components/wheel-picker",
   "example": "import { WheelPicker } from \"@/components/ui/wheel-picker\";\n\nexport default function Example() {\n  return <WheelPicker label=\"UTC\" items={[\"UTC−1\", \"UTC\", \"UTC+1\"]} />;\n}",
   "models": {},
   "behavior": "Передайте варианты в items. onChange возвращает выбранную строку, которую можно сохранить в настройках.",
+  "a11y": "С клавиатуры: ArrowUp, ArrowDown, Home, End. В разметке: aria-pressed.",
+  "motion": "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
   "parts": [],
   "related": [],
   "files": [

@@ -2,7 +2,7 @@
   "name": "thinking-text",
   "title": "Thinking Text",
   "category": "AI",
-  "description": "Включите текстовый индикатор",
+  "description": "Текстовый индикатор обработки, который страница включает и выключает.",
   "export": "ThinkingText",
   "usage": "<ThinkingText label=\"Загружаем контекст\" />",
   "useCases": [
@@ -20,16 +20,28 @@
       },
       "label": {
         "type": "string | undefined",
+        "required": false,
+        "default": "\"Формирую ответ…\""
+      },
+      "active": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "onActiveChange": {
+        "type": "((active: boolean) => void) | undefined",
         "required": false
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
-  "task": "Включите текстовый индикатор",
+  "task": "Текстовый индикатор обработки, который страница включает и выключает.",
   "page": "/ru/components/thinking-text",
   "example": "import { ThinkingText } from \"@/components/ui/thinking-text\";\n\nexport default function Example() {\n  return <ThinkingText label=\"Загружаем контекст\" />;\n}",
   "models": {},
   "behavior": "Передайте статус в label и показывайте компонент, пока операция выполняется.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [],
   "files": [

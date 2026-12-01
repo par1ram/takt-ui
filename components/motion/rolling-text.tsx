@@ -5,32 +5,54 @@ import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { RefreshCw } from "lucide-react";
 
+const defaultWords = ["Добро пожаловать", "Bonjour", "Hello"];
+
+function wrap(index: number, count: number) {
+  if (count === 0) return 0;
+  return ((index % count) + count) % count;
+}
+
 export function RollingText({
   className,
-  words = ["Привет", "Bonjour", "Hello"],
+  words = defaultWords,
+  index,
+  defaultIndex = 0,
+  onIndexChange,
 }: {
   className?: string;
-  words?: string[];
+  words?: readonly string[];
+  /** Selected position. Omit it to let the component cycle the list itself. */
+  index?: number;
+  defaultIndex?: number;
+  onIndexChange?: (index: number) => void;
 }) {
-  const [index, setIndex] = useState(0);
+  const [internal, setInternal] = useState(defaultIndex);
   const reduced = useReducedMotion();
-  if (!words.length) return null;
-  const word = words[index % words.length];
+  const count = words.length;
+  const selected = count === 0 ? 0 : wrap(index ?? internal, count);
+  const [revision, setRevision] = useState(0);
+  const [seen, setSeen] = useState(selected);
+  if (seen !== selected) {
+    setSeen(selected);
+    setRevision((current) => current + 1);
+  }
+  if (count === 0) return null;
+  const word = words[selected] ?? "";
+  function show(next: number) {
+    const normalized = wrap(next, count);
+    if (index === undefined) setInternal(normalized);
+    onIndexChange?.(normalized);
+  }
   return (
     <button
       onKeyDown={(e) => {
-        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-          e.preventDefault();
-          setIndex(
-            (i) =>
-              (i + (e.key === "ArrowRight" ? 1 : words.length - 1)) %
-              words.length,
-          );
-        }
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        e.preventDefault();
+        show(selected + (e.key === "ArrowRight" ? 1 : -1));
       }}
       type="button"
       aria-label={word + " — сменить слово"}
-      onClick={() => setIndex((i) => i + 1)}
+      onClick={() => show(selected + 1)}
       className={cn(
         "inline-flex cursor-pointer items-center gap-4 overflow-hidden rounded-md px-2 py-1 text-foreground",
         className,
@@ -42,8 +64,8 @@ export function RollingText({
       >
         {Array.from(word).map((letter, i) => (
           <motion.span
-            key={index + "-" + i}
-            initial={index && !reduced ? { y: "100%" } : false}
+            key={revision + "-" + i}
+            initial={revision !== 0 && !reduced ? { y: "100%" } : false}
             animate={{ y: 0 }}
             transition={{
               duration: reduced ? 0 : 0.46,

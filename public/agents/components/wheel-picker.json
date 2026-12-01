@@ -2,7 +2,7 @@
   "name": "wheel-picker",
   "title": "Wheel Picker",
   "category": "Inputs",
-  "description": "Scroll to a value",
+  "description": "A vertical list that settles on the selected row.",
   "export": "WheelPicker",
   "usage": "<WheelPicker label=\"UTC\" items={[\"UTC−1\", \"UTC\", \"UTC+1\"]} />",
   "useCases": [
@@ -19,12 +19,23 @@
         "required": false
       },
       "items": {
-        "type": "string[] | undefined",
-        "required": false
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "default": "[\"08:00\", \"09:00\", \"10:00\", \"11:00\", \"12:00\"]"
       },
       "label": {
         "type": "string | undefined",
+        "required": false,
+        "default": "\"Time\""
+      },
+      "value": {
+        "type": "string | undefined",
         "required": false
+      },
+      "defaultIndex": {
+        "type": "number | undefined",
+        "required": false,
+        "default": "0"
       },
       "onChange": {
         "type": "((value: string) => void) | undefined",
@@ -32,12 +43,15 @@
       }
     }
   ],
+  "control": "both",
   "locale": "en",
-  "task": "Scroll to a value",
+  "task": "A vertical list that settles on the selected row.",
   "page": "/components/wheel-picker",
   "example": "import { WheelPicker } from \"@/components/ui/wheel-picker\";\n\nexport default function Example() {\n  return <WheelPicker label=\"UTC\" items={[\"UTC−1\", \"UTC\", \"UTC+1\"]} />;\n}",
   "models": {},
   "behavior": "Pass options in items. onChange returns the selected string to store in preferences.",
+  "a11y": "Keyboard: Up, Down, Home, End. Markup: aria-pressed.",
+  "motion": "The component does not read prefers-reduced-motion, and the gesture still runs when that setting is on.",
   "parts": [],
   "related": [],
   "files": [

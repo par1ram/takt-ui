@@ -2,7 +2,7 @@
   "name": "checkbox-list",
   "title": "Checkbox List",
   "category": "Inputs",
-  "description": "Check off completed items",
+  "description": "Several independent checks with a count.",
   "export": "CheckboxList",
   "usage": "<CheckboxList items={[\"Lint\", \"Build\", \"Review\"]} />",
   "useCases": [
@@ -19,8 +19,18 @@
         "required": false
       },
       "items": {
+        "type": "(string | CheckboxItem)[] | undefined",
+        "required": false,
+        "default": "[\"Design\", \"Prototype\", \"Review\"]"
+      },
+      "value": {
         "type": "string[] | undefined",
         "required": false
+      },
+      "defaultValue": {
+        "type": "string[] | undefined",
+        "required": false,
+        "default": "[]"
       },
       "onChange": {
         "type": "((items: string[]) => void) | undefined",
@@ -28,12 +38,17 @@
       }
     }
   ],
+  "control": "both",
   "locale": "en",
-  "task": "Check off completed items",
+  "task": "Several independent checks with a count.",
   "page": "/components/checkbox-list",
   "example": "import { CheckboxList } from \"@/components/ui/checkbox-list\";\n\nexport default function Example() {\n  return <CheckboxList items={[\"Lint\", \"Build\", \"Review\"]} />;\n}",
-  "models": {},
+  "models": {
+    "CheckboxItem": "type CheckboxItem = {\n  id: string;\n  label: string;\n};"
+  },
   "behavior": "items contains the option labels. onChange reports the full list of selected values.",
+  "a11y": "The component adds no key handler of its own.",
+  "motion": "The component does not read prefers-reduced-motion, and the gesture still runs when that setting is on.",
   "parts": [],
   "related": [
     "/agents/components/task-list.json"

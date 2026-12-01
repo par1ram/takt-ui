@@ -2,7 +2,7 @@
   "name": "profile-card",
   "title": "Profile Card",
   "category": "Карточки",
-  "description": "Подпишитесь и посмотрите, как меняются счётчик и кнопки",
+  "description": "Карточка профиля с подпиской, счётчиком и сообщением.",
   "export": "ProfileCard",
   "usage": "<ProfileCard name=\"Sam Lee\" role=\"Designer\" />",
   "useCases": [
@@ -23,28 +23,51 @@
       },
       "name": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Алиса Ли\""
       },
       "role": {
         "type": "string | undefined",
+        "required": false,
+        "default": "\"Дизайнер\""
+      },
+      "avatar": {
+        "type": "string | undefined",
         "required": false
       },
-      "onMessage": {
-        "type": "((name: string) => void) | undefined",
+      "followers": {
+        "type": "number | undefined",
+        "required": false,
+        "default": "12489"
+      },
+      "following": {
+        "type": "boolean | undefined",
         "required": false
+      },
+      "defaultFollowing": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
       },
       "onFollow": {
         "type": "((value: boolean) => void) | undefined",
         "required": false
+      },
+      "onMessage": {
+        "type": "((name: string, text: string) => void | Promise<void>) | undefined",
+        "required": false
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
-  "task": "Подпишитесь и посмотрите, как меняются счётчик и кнопки",
+  "task": "Карточка профиля с подпиской, счётчиком и сообщением.",
   "page": "/ru/components/profile-card",
   "example": "import { ProfileCard } from \"@/components/ui/profile-card\";\n\nexport default function Example() {\n  return <ProfileCard name=\"Sam Lee\" role=\"Designer\" />;\n}",
   "models": {},
-  "behavior": "Передайте имя и роль. onMessage получает имя для открытия диалога, а onFollow — новое состояние подписки.",
+  "behavior": "followers — число подписчиков без этой подписки; включённая подписка прибавляет одного. following отдаёт подписку приложению, defaultFollowing задаёт только локальный старт. onFollow получает следующее значение. avatar подменяет портрет. Кнопка «Сообщение» открывает черновик, onMessage получает имя и текст после отправки.",
+  "a11y": "Шапка — кнопка с aria-expanded. Подписка — кнопка с aria-pressed. Счётчик для чтения — отдельная строка. Черновик отправляется кнопкой «Отправить» или Enter.",
+  "motion": "Счётчик и подпись кнопки сдвигаются, портрет кратко увеличивается. Ширина кнопок не анимируется: они стоят в сетке. При reduced motion счётчик, подпись и портрет меняются сразу.",
   "parts": [],
   "related": [],
   "files": [

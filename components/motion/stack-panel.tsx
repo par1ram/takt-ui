@@ -34,6 +34,118 @@ type Row = {
 };
 export type StackPage = { title: string; rows?: Row[]; content?: ReactNode };
 type Visit = { page: string; opener?: string };
+const studioProjects = ["Коллекция Glass", "Коллекция Orbit"];
+const studioStatuses = ["В работе", "На ревью", "Готово"];
+
+function linkedPages(
+  root: string,
+  title: string,
+  names: readonly string[],
+  renderPanel: ((name: string) => ReactNode) | undefined,
+  open: readonly string[],
+): Record<string, StackPage> {
+  return {
+    [root]: {
+      title,
+      rows: names.map((label, index) => ({
+        id: String(index),
+        label,
+        to: "item-" + index,
+        icon: <Folder />,
+      })),
+    },
+    ...Object.fromEntries(
+      names.map((label, index) => [
+        "item-" + index,
+        {
+          title: label,
+          content: open.includes("item-" + index)
+            ? (renderPanel?.(label) ?? "Раздел «" + label + "»")
+            : null,
+        },
+      ]),
+    ),
+  };
+}
+
+function studioPages(
+  root: string,
+  title: string,
+  view: string,
+  chooseView: (next: string) => void,
+  status: Record<string, string>,
+  chooseStatus: (project: number, next: string) => void,
+): Record<string, StackPage> {
+  return {
+    [root]: {
+      title,
+      rows: [
+        {
+          id: "projects",
+          label: "Проекты",
+          icon: <Folder />,
+          detail: "2",
+          to: "projects",
+        },
+        {
+          id: "archive",
+          label: "Архив",
+          icon: <Archive />,
+          to: "archive",
+        },
+        {
+          id: "view",
+          label: "Вид каталога",
+          icon: <PanelsTopLeft />,
+          detail: view,
+          to: "view",
+        },
+      ],
+    },
+    projects: {
+      title: "Проекты",
+      rows: studioProjects.map((label, index) => ({
+        id: String(index),
+        label,
+        to: "project-" + index,
+        icon: <Layers3 />,
+        detail: status[index] ?? "В работе",
+      })),
+    },
+    ...Object.fromEntries(
+      studioProjects.map((label, index) => [
+        "project-" + index,
+        {
+          title: label,
+          rows: studioStatuses.map((name) => ({
+            id: name,
+            label: name,
+            selected: (status[index] ?? "В работе") === name,
+            onSelect: () => chooseStatus(index, name),
+          })),
+        },
+      ]),
+    ),
+    archive: {
+      title: "Архив",
+      content: (
+        <div className="grid justify-items-center gap-2 py-5 text-xs text-muted-foreground">
+          <Archive size={22} />
+          Архив пока пуст
+        </div>
+      ),
+    },
+    view: {
+      title: "Вид каталога",
+      rows: ["Обложки", "Список"].map((label) => ({
+        id: label,
+        label,
+        selected: view === label,
+        onSelect: () => chooseView(label),
+      })),
+    },
+  };
+}
 
 export function StackPanel({
   className,
@@ -42,6 +154,8 @@ export function StackPanel({
   renderPanel,
   pages,
   root = "home",
+  path: controlledPath,
+  onPathChange,
 }: {
   className?: string;
   title?: string;
@@ -49,112 +163,57 @@ export function StackPanel({
   renderPanel?: (name: string) => ReactNode;
   pages?: Record<string, StackPage>;
   root?: string;
+  path?: readonly string[];
+  onPathChange?: (path: string[]) => void;
 }) {
-  const [path, setPath] = useState<Visit[]>([]);
+  const [trail, setTrail] = useState<Visit[]>([]);
+  const [openers, setOpeners] = useState<Record<string, string>>({});
   const [view, setView] = useState("Обложки");
   const [projectStatus, setProjectStatus] = useState<Record<string, string>>(
     {},
   );
   const custom = items !== undefined || !!renderPanel;
   const names = items ?? ["Проекты", "Архив"];
-  const projects = ["Коллекция Glass", "Коллекция Orbit"];
+  const stack = controlledPath
+    ? controlledPath.map((page) => ({ page, opener: openers[page] }))
+    : trail;
+  function commit(next: Visit[]) {
+    if (controlledPath === undefined) setTrail(next);
+    else
+      setOpeners((current) => {
+        let changed = false;
+        const copy = { ...current };
+        for (const visit of next) {
+          if (visit.opener && copy[visit.page] !== visit.opener) {
+            copy[visit.page] = visit.opener;
+            changed = true;
+          }
+        }
+        return changed ? copy : current;
+      });
+    onPathChange?.(next.map((visit) => visit.page));
+  }
   const book: Record<string, StackPage> =
     pages ??
     (custom
-      ? {
-          [root]: {
-            title,
-            rows: names.map((label, i) => ({
-              id: String(i),
-              label,
-              to: "item-" + i,
-              icon: <Folder />,
-            })),
-          },
-          ...Object.fromEntries(
-            names.map((label, i) => [
-              "item-" + i,
-              {
-                title: label,
-                content: path.some((v) => v.page === "item-" + i)
-                  ? (renderPanel?.(label) ?? "Раздел «" + label + "»")
-                  : null,
-              },
-            ]),
-          ),
-        }
-      : {
-          [root]: {
-            title,
-            rows: [
-              {
-                id: "projects",
-                label: "Проекты",
-                icon: <Folder />,
-                detail: "2",
-                to: "projects",
-              },
-              {
-                id: "archive",
-                label: "Архив",
-                icon: <Archive />,
-                to: "archive",
-              },
-              {
-                id: "view",
-                label: "Вид каталога",
-                icon: <PanelsTopLeft />,
-                detail: view,
-                to: "view",
-              },
-            ],
-          },
-          projects: {
-            title: "Проекты",
-            rows: projects.map((label, i) => ({
-              id: String(i),
-              label,
-              to: "project-" + i,
-              icon: <Layers3 />,
-              detail: projectStatus[i] ?? "В работе",
-            })),
-          },
-          ...Object.fromEntries(
-            projects.map((label, i) => [
-              "project-" + i,
-              {
-                title: label,
-                rows: ["В работе", "На ревью", "Готово"].map((status) => ({
-                  id: status,
-                  label: status,
-                  selected: (projectStatus[i] ?? "В работе") === status,
-                  onSelect: () =>
-                    setProjectStatus((s) => ({ ...s, [i]: status })),
-                })),
-              },
-            ]),
-          ),
-          archive: {
-            title: "Архив",
-            content: (
-              <div className="grid justify-items-center gap-2 py-5 text-xs text-muted-foreground">
-                <Archive size={22} />
-                Архив пока пуст
-              </div>
-            ),
-          },
-          view: {
-            title: "Вид каталога",
-            rows: ["Обложки", "Список"].map((label) => ({
-              id: label,
-              label,
-              selected: view === label,
-              onSelect: () => setView(label),
-            })),
-          },
-        });
+      ? linkedPages(
+          root,
+          title,
+          names,
+          renderPanel,
+          stack.map((visit) => visit.page),
+        )
+      : studioPages(
+          root,
+          title,
+          view,
+          setView,
+          projectStatus,
+          (project, next) =>
+            setProjectStatus((current) => ({ ...current, [project]: next })),
+        ));
   const visits: Visit[] = [{ page: root }];
-  for (const visit of path) {
+  for (const visit of stack) {
     if (!book[visit.page]) break;
     visits.push(visit);
   }
@@ -202,7 +261,7 @@ export function StackPanel({
     const origin = label.getBoundingClientRect();
     x.jump(reduced ? 0 : width.get());
     flushSync(() =>
-      setPath([...visits.slice(1), { page: row.to!, opener: row.id }]),
+      commit([...visits.slice(1), { page: row.to!, opener: row.id }]),
     );
     const target = heading.current;
     if (target && !reduced) {
@@ -240,7 +299,7 @@ export function StackPanel({
       return;
     }
     const restoreFocus = panel.current.contains(document.activeElement);
-    flushSync(() => setPath(visits.slice(1, -1)));
+    flushSync(() => commit(visits.slice(1, -1)));
     x.jump(0);
     popping.current = false;
     if (restoreFocus && top.opener)

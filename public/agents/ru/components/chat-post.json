@@ -33,6 +33,7 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Показать одно сообщение в собственной ленте или обсуждении.",
   "page": "/ru/components/chat-post",
@@ -41,6 +42,8 @@
     "ChatPost": "type ChatPost = {\n  id: string;\n  author: string;\n  initials: string;\n  time: string;\n  text: string;\n  code?: string;\n  resource?: { title: string; detail: string; href: string };\n};"
   },
   "behavior": "Передайте post с автором, временем и текстом. Поля code и resource добавляют фрагмент кода и ссылку. Через children можно подставить действия или реакции под сообщением.",
+  "a11y": "Отдельного обработчика клавиш в компоненте нет.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/message-reactions.json",

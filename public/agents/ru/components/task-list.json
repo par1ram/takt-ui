@@ -2,7 +2,7 @@
   "name": "task-list",
   "title": "Task List",
   "category": "AI",
-  "description": "Пройдите очередь задач",
+  "description": "Очередь задач с несколькими отметками и счётчиком.",
   "export": "TaskList",
   "usage": "<TaskList tasks={[\"Lint\", \"Build\", \"Deploy\"]} />",
   "useCases": [
@@ -21,6 +21,16 @@
         "required": false
       },
       "tasks": {
+        "type": "readonly (string | TaskItem)[] | undefined",
+        "required": false,
+        "default": "[\"Собрать данные\", \"Проверить ответ\", \"Подготовить отчёт\"]"
+      },
+      "defaultValue": {
+        "type": "string[] | undefined",
+        "required": false,
+        "default": "[]"
+      },
+      "value": {
         "type": "string[] | undefined",
         "required": false
       },
@@ -30,12 +40,17 @@
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
-  "task": "Пройдите очередь задач",
+  "task": "Очередь задач с несколькими отметками и счётчиком.",
   "page": "/ru/components/task-list",
   "example": "import { TaskList } from \"@/components/ui/task-list\";\n\nexport default function Example() {\n  return <TaskList tasks={[\"Lint\", \"Build\", \"Deploy\"]} />;\n}",
-  "models": {},
-  "behavior": "tasks задаёт названия задач. onChange передаёт полный массив названий завершённых задач.",
+  "models": {
+    "TaskItem": "type TaskItem = { id: string; label: string };"
+  },
+  "behavior": "tasks принимает строки или объекты { id, label }. onChange передаёт id завершённых задач. У строки id равен её индексу. value и defaultValue принимают те же id.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/checkbox-list.json"

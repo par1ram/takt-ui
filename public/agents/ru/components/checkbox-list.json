@@ -2,7 +2,7 @@
   "name": "checkbox-list",
   "title": "Checkbox List",
   "category": "Ввод",
-  "description": "Отметьте выполненные пункты",
+  "description": "Несколько независимых отметок со счётчиком.",
   "export": "CheckboxList",
   "usage": "<CheckboxList items={[\"Lint\", \"Build\", \"Review\"]} />",
   "useCases": [
@@ -19,8 +19,18 @@
         "required": false
       },
       "items": {
+        "type": "(string | CheckboxItem)[] | undefined",
+        "required": false,
+        "default": "[\"Макет\", \"Прототип\", \"Проверка\"]"
+      },
+      "value": {
         "type": "string[] | undefined",
         "required": false
+      },
+      "defaultValue": {
+        "type": "string[] | undefined",
+        "required": false,
+        "default": "[]"
       },
       "onChange": {
         "type": "((items: string[]) => void) | undefined",
@@ -28,12 +38,17 @@
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
-  "task": "Отметьте выполненные пункты",
+  "task": "Несколько независимых отметок со счётчиком.",
   "page": "/ru/components/checkbox-list",
   "example": "import { CheckboxList } from \"@/components/ui/checkbox-list\";\n\nexport default function Example() {\n  return <CheckboxList items={[\"Lint\", \"Build\", \"Review\"]} />;\n}",
-  "models": {},
+  "models": {
+    "CheckboxItem": "type CheckboxItem = {\n  id: string;\n  label: string;\n};"
+  },
   "behavior": "items содержит подписи вариантов. onChange сообщает весь список выбранных значений.",
+  "a11y": "Отдельного обработчика клавиш в компоненте нет.",
+  "motion": "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
   "parts": [],
   "related": [
     "/agents/ru/components/task-list.json"

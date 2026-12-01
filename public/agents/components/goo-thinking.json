@@ -2,7 +2,7 @@
   "name": "goo-thinking",
   "title": "Goo Thinking",
   "category": "AI",
-  "description": "Tap the dots to reveal the answer",
+  "description": "Dots that gather into a finished reply.",
   "export": "GooThinking",
   "usage": "<GooThinking label=\"Analysis\" reply=\"Ready\" />",
   "useCases": [
@@ -23,20 +23,35 @@
       },
       "label": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Thinking…\""
       },
       "reply": {
         "type": "string | undefined",
+        "required": false,
+        "default": "\"The layout is ready. You can start prototyping.\""
+      },
+      "phase": {
+        "type": "GooPhase | undefined",
+        "required": false
+      },
+      "onPhaseChange": {
+        "type": "((phase: GooPhase) => void) | undefined",
         "required": false
       }
     }
   ],
+  "control": "both",
   "locale": "en",
-  "task": "Tap the dots to reveal the answer",
+  "task": "Dots that gather into a finished reply.",
   "page": "/components/goo-thinking",
   "example": "import { GooThinking } from \"@/components/ui/goo-thinking\";\n\nexport default function Example() {\n  return <GooThinking label=\"Analysis\" reply=\"Ready\" />;\n}",
-  "models": {},
+  "models": {
+    "GooPhase": "type GooPhase = \"thinking\" | \"merging\" | \"reply\";"
+  },
   "behavior": "label supplies the waiting caption and reply supplies the displayed response. Update that prop with application content.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-expanded.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [

@@ -8,6 +8,41 @@ import type { TooltipValueType } from "recharts"
 // Format: { THEME_NAME: CSS_SELECTOR }
 const THEMES = { light: "", dark: ".dark" } as const
 
+function escapeCssIdent(value: string) {
+  return value.replace(/[^a-zA-Z0-9_-]/g, (character) => {
+    const hex = character.codePointAt(0)!.toString(16)
+    return `\\${hex} `
+  })
+}
+
+function escapeCssValue(value: string) {
+  return value.replace(/[<>{};"\\]|[\n\r\f]/g, (character) => {
+    const hex = character.codePointAt(0)!.toString(16)
+    return `\\${hex} `
+  })
+}
+
+function escapeCssString(value: string) {
+  return value.replace(/["\\\n\r\f]/g, (character) => `\\${character}`)
+}
+
+function chartNodes(nodes: React.ReactNode, animate: boolean): React.ReactNode {
+  const mapped = React.Children.map(nodes, (node) => {
+    if (!React.isValidElement(node) || typeof node.type === "string" || node.type === React.Fragment) {
+      return node
+    }
+    const props = node.props as { children?: React.ReactNode }
+    return React.cloneElement(
+      node as React.ReactElement<{ isAnimationActive?: boolean; children?: React.ReactNode }>,
+      {
+        isAnimationActive: animate,
+        children: props.children === undefined ? props.children : chartNodes(props.children, animate),
+      }
+    )
+  })
+  return React.Children.count(nodes) === 1 && Array.isArray(mapped) ? mapped[0] : mapped
+}
+
 const INITIAL_DIMENSION = { width: 320, height: 200 } as const
 type TooltipNameType = number | string
 
@@ -44,6 +79,7 @@ function ChartContainer({
   children,
   config,
   initialDimension = INITIAL_DIMENSION,
+  isAnimationActive,
   ...props
 }: React.ComponentProps<"div"> & {
   config: ChartConfig
@@ -54,6 +90,7 @@ function ChartContainer({
     width: number
     height: number
   }
+  isAnimationActive?: boolean
 }) {
   const uniqueId = React.useId()
   const chartId = `chart-${id ?? uniqueId.replace(/:/g, "")}`
@@ -73,7 +110,7 @@ function ChartContainer({
         <RechartsPrimitive.ResponsiveContainer
           initialDimension={initialDimension}
         >
-          {children}
+          {isAnimationActive === false ? chartNodes(children, false) : children}
         </RechartsPrimitive.ResponsiveContainer>
       </div>
     </ChartContext.Provider>
@@ -89,25 +126,28 @@ const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
     return null
   }
 
-  return (
-    <style
-      dangerouslySetInnerHTML={{
-        __html: Object.entries(THEMES)
-          .map(
-            ([theme, prefix]) => `
-${prefix} [data-chart=${id}] {
+  const css = Object.entries(THEMES)
+    .map(
+      ([theme, prefix]) => `
+${prefix} [data-chart="${escapeCssString(id)}"] {
 ${colorConfig
   .map(([key, itemConfig]) => {
     const color =
       itemConfig.theme?.[theme as keyof typeof itemConfig.theme] ??
       itemConfig.color
-    return color ? `  --color-${key}: ${color};` : null
+    return color ? `  --color-${escapeCssIdent(key)}: ${escapeCssValue(color)};` : null
   })
   .join("\n")}
 }
 `
-          )
-          .join("\n"),
+    )
+    .join("\n")
+    .replace(/</g, "\\3c ")
+
+  return (
+    <style
+      dangerouslySetInnerHTML={{
+        __html: css,
       }}
     />
   )
@@ -232,8 +272,8 @@ function ChartTooltipContent({
                           )}
                           style={
                             {
-                              "--color-bg": indicatorColor,
-                              "--color-border": indicatorColor,
+                              "--color-bg": escapeCssValue(String(indicatorColor ?? "")),
+                              "--color-border": escapeCssValue(String(indicatorColor ?? "")),
                             } as React.CSSProperties
                           }
                         />
@@ -314,7 +354,7 @@ function ChartLegendContent({
                 <div
                   className="h-2 w-2 shrink-0 rounded-[2px]"
                   style={{
-                    backgroundColor: item.color,
+                    backgroundColor: escapeCssValue(String(item.color ?? "")),
                   }}
                 />
               )}

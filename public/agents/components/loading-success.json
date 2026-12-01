@@ -2,7 +2,7 @@
   "name": "loading-success",
   "title": "Loading Success",
   "category": "Buttons",
-  "description": "Start the action and wait for the result",
+  "description": "A button that waits, succeeds, and can run the same action again.",
   "export": "LoadingSuccess",
   "usage": "<LoadingSuccess onRun={async () => { const response = await fetch(\"/api/status\"); if (!response.ok) throw new Error(\"HTTP \" + response.status); }} />",
   "useCases": [
@@ -21,17 +21,20 @@
         "required": false
       },
       "onRun": {
-        "type": "(() => Promise<void>) | undefined",
+        "type": "((signal: AbortSignal) => void | Promise<void>) | undefined",
         "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
-  "task": "Start the action and wait for the result",
+  "task": "A button that waits, succeeds, and can run the same action again.",
   "page": "/components/loading-success",
   "example": "\"use client\";\n\nimport { LoadingSuccess } from \"@/components/ui/loading-success\";\n\nexport default function Example() {\n  return <LoadingSuccess onRun={async () => { const response = await fetch(\"/api/status\"); if (!response.ok) throw new Error(\"HTTP \" + response.status); }} />;\n}",
   "models": {},
   "behavior": "Return a Promise from onRun. The control shows pending, success or retry based on the result.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-live.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [

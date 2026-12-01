@@ -2,25 +2,32 @@
 // Copyright (c) 2025 kokonutUI. Licensed under the MIT License.
 // Full license text: https://github.com/par1ram/takt-ui/blob/main/THIRD_PARTY_NOTICES.md
 "use client";
+import { useState } from "react";
+import { Undo2, Trash2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   panel as surfacePanel,
   secondary as surfaceSecondary,
 } from "@/lib/takt-surface";
 
-import { useState } from "react";
-import { Undo2, Trash2 } from "lucide-react";
-
 export function UndoButton({
   className,
   label = "Черновик",
+  removed,
   onChange,
 }: {
   className?: string;
   label?: string;
+  removed?: boolean;
   onChange?: (removed: boolean) => void;
 }) {
-  const [removed, setRemoved] = useState(false);
+  const [internal, setInternal] = useState(false);
+  const gone = removed ?? internal;
+  function toggle() {
+    const next = !gone;
+    if (removed === undefined) setInternal(next);
+    onChange?.(next);
+  }
   return (
     <div
       className={cn(
@@ -30,26 +37,23 @@ export function UndoButton({
     >
       <span
         role="status"
-        key={String(removed)}
+        key={String(gone)}
         className={
           "text-sm motion-safe:animate-in motion-safe:slide-in-from-bottom-1 " +
-          (removed ? "text-muted-foreground" : "font-medium")
+          (gone ? "text-muted-foreground" : "font-medium")
         }
       >
-        {removed ? "Запись удалена" : label}
+        {gone ? "Запись удалена" : label}
       </span>
       <button
         type="button"
         className={
           surfaceSecondary +
-          (removed ? " bg-primary! text-primary-foreground!" : "")
+          (gone ? " bg-primary! text-primary-foreground!" : "")
         }
-        onClick={() => {
-          setRemoved(!removed);
-          onChange?.(!removed);
-        }}
+        onClick={toggle}
       >
-        {removed ? (
+        {gone ? (
           <>
             <Undo2 size={15} />
             Вернуть

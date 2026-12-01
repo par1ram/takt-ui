@@ -21,7 +21,11 @@
         "required": false
       },
       "items": {
-        "type": "[string, string] | undefined",
+        "type": "readonly string[] | undefined",
+        "required": false
+      },
+      "sections": {
+        "type": "readonly SidebarSection[] | undefined",
         "required": false
       },
       "onSelect": {
@@ -30,12 +34,17 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "A studio sidebar that switches between workspaces.",
   "page": "/components/sidebar-collapse",
   "example": "import { SidebarCollapse } from \"@/components/ui/sidebar-collapse\";\n\nexport default function Example() {\n  return <SidebarCollapse items={[\"Projects\", \"Team\"]} />;\n}",
-  "models": {},
+  "models": {
+    "SidebarSection": "type SidebarSection = {\n  id?: string;\n  label: string;\n  items?: readonly string[];\n};"
+  },
   "behavior": "items takes a pair of labels. onSelect provides the index for switching the application view.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-pressed, aria-expanded.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [

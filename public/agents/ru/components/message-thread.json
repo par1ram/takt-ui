@@ -30,7 +30,8 @@
       },
       "parent": {
         "type": "ChatPost | undefined",
-        "required": false
+        "required": false,
+        "default": "{\n  id: \"review\",\n  author: \"Майя Ли\",\n  initials: \"ML\",\n  time: \"09:41\",\n  text: \"На ревью сегодня смотрим переход между состояниями. Какую пружину оставим для панели?\",\n  code: \"spring({ stiffness: 320, damping: 30 })\",\n}"
       },
       "replies": {
         "type": "ChatPost[] | undefined",
@@ -47,9 +48,14 @@
       "onReply": {
         "type": "((text: string) => void | Promise<void>) | undefined",
         "required": false
+      },
+      "self": {
+        "type": "{ author: string; initials: string; } | undefined",
+        "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Показать исходное сообщение и ответы с отдельным полем ввода.",
   "page": "/ru/components/message-thread",
@@ -58,6 +64,8 @@
     "ChatPost": "type ChatPost = {\n  id: string;\n  author: string;\n  initials: string;\n  time: string;\n  text: string;\n  code?: string;\n  resource?: { title: string; detail: string; href: string };\n};"
   },
   "behavior": "Передайте parent и replies из приложения. При управляемом списке добавляйте ответ в источник данных после onReply. Пара draft и onDraftChange сохраняет черновик при переключении веток.",
+  "a11y": "Отдельного обработчика клавиш в компоненте нет.",
+  "motion": "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
   "parts": [
     "chat-composer",
     "chat-post"

@@ -6,6 +6,7 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
+  type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
 import { ArrowLeft, Code2, MessageCircleQuestion, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -74,6 +75,37 @@ const runPatterns: Runner = (source, inputs, signal, onRunning) =>
     worker.postMessage({ source, inputs: inputs.map((item) => item.input) });
   });
 
+const FOCUSABLE =
+  "a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex='-1'])";
+
+function isFocusable(node: HTMLElement) {
+  if (node.closest("[inert], [hidden]")) return false;
+  if (node.hasAttribute("disabled") || node.getAttribute("aria-hidden") === "true")
+    return false;
+  return node.tabIndex >= 0;
+}
+
+function trapTab(event: ReactKeyboardEvent<HTMLElement>) {
+  if (event.key !== "Tab") return;
+  const items = [
+    ...event.currentTarget.querySelectorAll<HTMLElement>(FOCUSABLE),
+  ].filter(isFocusable);
+  const first = items[0];
+  const last = items[items.length - 1];
+  if (!first || !last) return;
+  const active = document.activeElement;
+  const inside = active instanceof Node && event.currentTarget.contains(active);
+  if (event.shiftKey && (!inside || active === first)) {
+    event.preventDefault();
+    last.focus();
+    return;
+  }
+  if (!event.shiftKey && active === last) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
 function subscribeToDrafts(notify: () => void) {
   window.addEventListener("storage", notify);
   return () => window.removeEventListener("storage", notify);
@@ -98,7 +130,11 @@ export function CodeExercise({
   initialInput?: string;
   tests?: InputCase[];
   onExecute?: Runner;
-  onAsk?: (question: string, context: string[]) => Promise<TutorAnswer>;
+  onAsk?: (
+    question: string,
+    context: string[],
+    signal: AbortSignal,
+  ) => Promise<TutorAnswer>;
   draftKey?: string;
   className?: string;
 }) {
@@ -379,7 +415,11 @@ export function CodeExercise({
         </div>
       </div>
       <div
+        role={tutorOpen ? "dialog" : undefined}
+        aria-modal={tutorOpen ? true : undefined}
+        aria-label={tutorOpen ? "Спросить о коде" : undefined}
         inert={!tutorOpen}
+        onKeyDown={tutorOpen ? trapTab : undefined}
         className={cn(
           "absolute inset-0 z-10 flex min-h-0 flex-col bg-card text-card-foreground motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out",
           tutorOpen ? "translate-x-0" : "translate-x-full",

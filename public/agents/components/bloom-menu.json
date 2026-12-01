@@ -23,7 +23,8 @@
       },
       "actions": {
         "type": "{ label: string; icon: LucideIcon; }[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\n  { label: \"Photo\", icon: Picture },\n  { label: \"Audio\", icon: Music2 },\n  { label: \"Text\", icon: Type },\n]"
       },
       "onSelect": {
         "type": "((label: string) => void) | undefined",
@@ -31,12 +32,15 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Actions fan out around the menu button.",
   "page": "/components/bloom-menu",
   "example": "\"use client\";\n\nimport { BloomMenu } from \"@/components/ui/bloom-menu\";\n\nexport default function Example() {\n  return <BloomMenu onSelect={(action) => console.log(action)} />;\n}",
   "models": {},
   "behavior": "actions contains label and icon pairs. Map the label received by onSelect to an application action.",
+  "a11y": "Keyboard: Left, Right, Up, Down, Escape, Home, End, Tab. Markup: aria-expanded, aria-live.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [

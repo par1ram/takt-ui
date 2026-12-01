@@ -4,7 +4,7 @@
   "category": "Текст",
   "description": "Буквы нового слова по очереди вкатываются в строку.",
   "export": "RollingText",
-  "usage": "<RollingText words={[\"Привет\", \"Bonjour\", \"Hello\"]} />",
+  "usage": "<RollingText words={[\"Добро пожаловать\", \"Bonjour\", \"Hello\"]} />",
   "useCases": [
     "На выставочном стенде посетитель нажимает на приветствие и читает его на следующем языке.",
     "В образце фирменного шрифта дизайнер перелистывает короткие слова стрелками и сравнивает начертание букв."
@@ -22,17 +22,34 @@
         "required": false
       },
       "words": {
-        "type": "string[] | undefined",
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "default": "[\"Добро пожаловать\", \"Bonjour\", \"Hello\"]"
+      },
+      "index": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "defaultIndex": {
+        "type": "number | undefined",
+        "required": false,
+        "default": "0"
+      },
+      "onIndexChange": {
+        "type": "((index: number) => void) | undefined",
         "required": false
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
   "task": "Буквы нового слова по очереди вкатываются в строку.",
   "page": "/ru/components/rolling-text",
-  "example": "import { RollingText } from \"@/components/ui/rolling-text\";\n\nexport default function Example() {\n  return <RollingText words={[\"Привет\", \"Bonjour\", \"Hello\"]} />;\n}",
+  "example": "import { RollingText } from \"@/components/ui/rolling-text\";\n\nexport default function Example() {\n  return <RollingText words={[\"Добро пожаловать\", \"Bonjour\", \"Hello\"]} />;\n}",
   "models": {},
   "behavior": "Передайте непустой массив words в порядке смены надписей. При пустом массиве компонент ничего не отображает.",
+  "a11y": "С клавиатуры: ArrowLeft, ArrowRight.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/dynamic-text.json",

@@ -11,12 +11,54 @@ import { motion, useReducedMotion } from "motion/react";
 const displayTime = (time: number) =>
   Math.floor(time / 60) + ":" + String(Math.floor(time) % 60).padStart(2, "0");
 
+export type VoiceStatus =
+  | "idle"
+  | "waiting"
+  | "recording"
+  | "stopping"
+  | "error";
+
+function voiceGlyph(status: VoiceStatus) {
+  switch (status) {
+    case "waiting":
+    case "stopping":
+      return <LoaderCircle size={16} />;
+    case "recording":
+      return <Square size={13} fill="currentColor" />;
+    case "idle":
+    case "error":
+      return <Mic size={16} />;
+    default: {
+      const unreachable: never = status;
+      return unreachable;
+    }
+  }
+}
+
+function noteTitle(status: VoiceStatus, ready: boolean) {
+  switch (status) {
+    case "recording":
+      return "Идёт запись";
+    case "idle":
+    case "waiting":
+    case "stopping":
+    case "error":
+      return ready ? "Голосовая запись" : "Голосовая заметка";
+    default: {
+      const unreachable: never = status;
+      return unreachable;
+    }
+  }
+}
+
 export function VoiceInput({
   className,
   onRecord,
+  onError,
 }: {
   className?: string;
   onRecord?: (blob: Blob) => void;
+  onError?: (error: unknown) => void;
 }) {
   const reduced = useReducedMotion();
   const [playing, setPlaying] = useState(false);
@@ -27,7 +69,7 @@ export function VoiceInput({
   const recorder = useRef<MediaRecorder | null>(null);
   const session = useRef({ active: false });
   const [recording, setRecording] = useState<Blob | null>(null);
-  const [status, setStatus] = useState("idle");
+  const [status, setStatus] = useState<VoiceStatus>("idle");
   const [seconds, setSeconds] = useState(0);
   useEffect(() => {
     if (status !== "recording") return;
@@ -178,22 +220,31 @@ export function VoiceInput({
         setStatus("idle");
         onRecord?.(blob);
       };
-      r.onerror = () => {
+      r.onerror = (event) => {
         r.stream.getTracks().forEach((t) => t.stop());
         if (!generation.active || recorder.current !== r) return;
         recorder.current = null;
         setStatus("error");
+        const reason =
+          typeof event === "object" &&
+          event !== null &&
+          "error" in event &&
+          event.error
+            ? event.error
+            : event;
+        onError?.(reason);
       };
       playback.current?.pause();
       setPlaying(false);
       setSeconds(0);
       r.start();
       setStatus("recording");
-    } catch {
+    } catch (error) {
       stream?.getTracks().forEach((t) => t.stop());
       if (generation.active) {
         recorder.current = null;
         setStatus("error");
+        onError?.(error);
       }
     } finally {
       if (generation.active) requesting.current = false;
@@ -224,17 +275,9 @@ export function VoiceInput({
       )}
     >
       <div className="mb-2.5 flex items-center justify-between gap-2">
-        <span className="text-xs font-semibold">
-          {capturing
-            ? "Идёт запись"
-            : ready
-              ? "Голосовая запись"
-              : "Голосовая заметка"}
-        </span>
-        <span
-          aria-label="Время записи"
-          className="font-mono text-[11px] text-muted-foreground tabular-nums"
-        >
+        <span className="text-xs font-semibold">{noteTitle(status, ready)}</span>
+        <span className="font-mono text-[11px] text-muted-foreground tabular-nums">
+          <span className="sr-only">Время записи </span>
           {displayTime(
             capturing
               ? seconds
@@ -264,18 +307,13 @@ export function VoiceInput({
             />
           )}
           <motion.span
-            key={status}
             initial={reduced ? false : { scale: 0.72, opacity: 0.5 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ type: "spring", stiffness: 460, damping: 25 }}
           >
-            {busy ? (
-              <LoaderCircle size={16} className="motion-safe:animate-spin" />
-            ) : capturing ? (
-              <Square size={13} fill="currentColor" />
-            ) : (
-              <Mic size={16} />
-            )}
+            <span className={busy ? "grid motion-safe:animate-spin" : "grid"}>
+              {voiceGlyph(status)}
+            </span>
           </motion.span>
         </button>
         <canvas
@@ -304,52 +342,63 @@ export function VoiceInput({
         )}
       </div>
       <div className="mt-2 flex min-h-5 items-center gap-2 text-[11px] text-muted-foreground">
-        {status === "error" ? (
-          <span role="status">Микрофон недоступен</span>
-        ) : busy ? (
-          <span role="status">
-            {status === "waiting"
-              ? "Доступ к микрофону…"
-              : "Сохранение записи…"}
-          </span>
-        ) : capturing ? (
-          <>
-            <i aria-hidden className="size-1.5 rounded-full bg-red-500" />
-            Нажмите квадрат, чтобы закончить
-          </>
-        ) : ready ? (
-          <>
-            <button
-              type="button"
-              aria-label={
-                playing ? "Приостановить запись" : "Прослушать запись"
-              }
-              onClick={togglePlayback}
-              className="grid size-7 place-items-center rounded-full bg-muted text-foreground"
-            >
-              {playing ? <Pause size={13} /> : <Play size={13} />}
-            </button>
-            <input
-              type="range"
-              aria-label="Позиция записи"
-              className="min-w-0 flex-1 accent-emerald-700"
-              min={0}
-              max={duration}
-              step={0.01}
-              value={Math.min(position, duration)}
-              onChange={(e) => {
-                const t = e.currentTarget.valueAsNumber;
-                if (playback.current) {
-                  playback.current.currentTime = t;
-                  setPosition(t);
-                }
-              }}
-            />
-            {playError && <span role="status">Ошибка воспроизведения</span>}
-          </>
-        ) : (
-          <span>Нажмите микрофон для записи</span>
-        )}
+        {(() => {
+          switch (status) {
+            case "error":
+              return <span role="status">Микрофон недоступен</span>;
+            case "waiting":
+              return <span role="status">Доступ к микрофону…</span>;
+            case "stopping":
+              return <span role="status">Сохранение записи…</span>;
+            case "recording":
+              return (
+                <>
+                  <i aria-hidden className="size-1.5 rounded-full bg-red-500" />
+                  Нажмите квадрат, чтобы закончить
+                </>
+              );
+            case "idle":
+              return ready ? (
+                <>
+                  <button
+                    type="button"
+                    aria-label={
+                      playing ? "Приостановить запись" : "Прослушать запись"
+                    }
+                    onClick={togglePlayback}
+                    className="grid size-7 place-items-center rounded-full bg-muted text-foreground"
+                  >
+                    {playing ? <Pause size={13} /> : <Play size={13} />}
+                  </button>
+                  <input
+                    type="range"
+                    aria-label="Позиция записи"
+                    className="min-w-0 flex-1 accent-emerald-700"
+                    min={0}
+                    max={duration}
+                    step={0.01}
+                    value={Math.min(position, duration)}
+                    onChange={(event) => {
+                      const next = event.currentTarget.valueAsNumber;
+                      if (playback.current) {
+                        playback.current.currentTime = next;
+                        setPosition(next);
+                      }
+                    }}
+                  />
+                  {playError ? (
+                    <span role="status">Ошибка воспроизведения</span>
+                  ) : null}
+                </>
+              ) : (
+                <span>Нажмите микрофон для записи</span>
+              );
+            default: {
+              const unreachable: never = status;
+              return unreachable;
+            }
+          }
+        })()}
       </div>
       {recording && (
         <audio

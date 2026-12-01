@@ -22,7 +22,13 @@
       },
       "label": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Run\""
+      },
+      "shortcut": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "true"
       },
       "onExecute": {
         "type": "(() => void) | undefined",
@@ -30,12 +36,15 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Run the command",
   "page": "/components/command-button",
   "example": "\"use client\";\n\nimport { CommandButton } from \"@/components/ui/command-button\";\n\nexport default function Example() {\n  return <CommandButton label=\"Print\" onExecute={() => window.print()} />;\n}",
   "models": {},
   "behavior": "Set the label and supply the application action in onExecute.",
+  "a11y": "Keyboard: Enter. Markup: dialog.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [
     "/agents/components/command-palette.json"

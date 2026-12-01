@@ -18,7 +18,8 @@
     {
       "results": {
         "type": "ExerciseCase[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\n  { input: \"UI-7\", expected: true, actual: true },\n  { input: \"UI-42\", expected: true, actual: false },\n  { input: \"UI-X\", expected: false, actual: false },\n]"
       },
       "onAsk": {
         "type": "((result: ExerciseCase, trigger: HTMLButtonElement) => void) | undefined",
@@ -30,6 +31,7 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Сравнение ожидаемого и полученного результата на конкретном входе.",
   "page": "/ru/components/test-results",
@@ -38,6 +40,8 @@
     "ExerciseCase": "type ExerciseCase = {\n  input: string;\n  expected: boolean;\n  actual: boolean;\n};"
   },
   "behavior": "Каждая запись results содержит input, expected и actual. onAsk получает выбранный тест и кнопку, к которой можно вернуть фокус.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/code-exercise.json",

@@ -2,7 +2,7 @@
   "name": "roll-links",
   "title": "Roll Links",
   "category": "Text",
-  "description": "Hover or focus the link",
+  "description": "A link with two label lines for hover and focus.",
   "export": "RollLinks",
   "usage": "<RollLinks label=\"Documentation\" href=\"/docs\" />",
   "useCases": [
@@ -20,20 +20,25 @@
       },
       "label": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Back to top\""
       },
       "href": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"#top\""
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
-  "task": "Hover or focus the link",
+  "task": "A link with two label lines for hover and focus.",
   "page": "/components/roll-links",
   "example": "import { RollLinks } from \"@/components/ui/roll-links\";\n\nexport default function Example() {\n  return <RollLinks label=\"Documentation\" href=\"/docs\" />;\n}",
   "models": {},
   "behavior": "href is the navigation target. label supplies both visual versions of the link text.",
+  "a11y": "The component adds no key handler of its own.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [

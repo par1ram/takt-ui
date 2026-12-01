@@ -11,43 +11,51 @@ import { Bell } from "lucide-react";
 
 export function BellButton({
   className,
+  value,
+  defaultValue = false,
   onChange,
 }: {
   className?: string;
+  value?: boolean;
+  defaultValue?: boolean;
   onChange?: (on: boolean) => void;
 }) {
-  const [on, setOn] = useState(false);
+  const [internal, setInternal] = useState(defaultValue);
+  const pressed = value ?? internal;
+  const reduced = useReducedMotion();
   return (
     <button
       type="button"
       aria-label="Оповещения"
-      aria-pressed={on}
+      aria-pressed={pressed}
       className={cn(
         surfacePanel + " relative grid size-14 place-items-center rounded-full",
         className,
       )}
       onClick={() => {
-        setOn(!on);
-        onChange?.(!on);
+        const next = !pressed;
+        if (value === undefined) setInternal(next);
+        onChange?.(next);
       }}
     >
       <motion.span
         initial={false}
         animate={{
-          rotate: useReducedMotion() ? 0 : on ? [0, -20, 16, -8, 0] : 0,
+          rotate: reduced || !pressed ? 0 : [0, -20, 16, -8, 0],
         }}
+        transition={{ duration: reduced ? 0 : 0.45 }}
       >
-        <Bell size={22} fill={on ? "currentColor" : "none"} />
+        <Bell size={22} fill={pressed ? "currentColor" : "none"} />
       </motion.span>
-      {on && (
+      {pressed ? (
         <i
           aria-hidden
           className="pointer-events-none absolute inset-2 rounded-full border border-primary/60 opacity-0 motion-safe:animate-ping [animation-iteration-count:1] [animation-duration:700ms]"
         />
-      )}
-      {on && (
+      ) : null}
+      {pressed ? (
         <span className="absolute top-1 right-1 size-3 rounded-full border-2 border-card bg-primary" />
-      )}
+      ) : null}
     </button>
   );
 }

@@ -2,7 +2,7 @@
   "name": "dynamic-menu",
   "title": "Dynamic Menu",
   "category": "Навигация",
-  "description": "Откройте меню и вложенный раздел",
+  "description": "Меню с вложенным разделом и выбранным форматом.",
   "export": "DynamicMenu",
   "usage": "<DynamicMenu formats={[\"PNG\", \"WebP\"]} />",
   "useCases": [
@@ -22,7 +22,8 @@
       },
       "formats": {
         "type": "string[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\"PDF\", \"SVG\"]"
       },
       "onChoose": {
         "type": "((format: string) => void) | undefined",
@@ -30,12 +31,15 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
-  "task": "Откройте меню и вложенный раздел",
+  "task": "Меню с вложенным разделом и выбранным форматом.",
   "page": "/ru/components/dynamic-menu",
   "example": "import { DynamicMenu } from \"@/components/ui/dynamic-menu\";\n\nexport default function Example() {\n  return <DynamicMenu formats={[\"PNG\", \"WebP\"]} />;\n}",
   "models": {},
   "behavior": "Передайте форматы в formats и подключите экспорт через onChoose. Обработчик получает название формата.",
+  "a11y": "С клавиатуры: Escape. В разметке: aria-expanded.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [],
   "files": [

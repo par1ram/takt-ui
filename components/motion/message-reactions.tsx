@@ -55,6 +55,11 @@ export function MessageReactions({
       role="group"
       aria-label="Реакции"
     >
+      {items.length === 0 ? (
+        <p role="status" className="text-xs text-muted-foreground">
+          Реакций нет
+        </p>
+      ) : null}
       {items
         .filter((item) => item.count > 0)
         .map((item) => (

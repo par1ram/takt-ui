@@ -2,7 +2,7 @@
   "name": "tab-pill",
   "title": "Tab Pill",
   "category": "Navigation",
-  "description": "Switch tabs",
+  "description": "Tabs that share one highlight and show a single panel.",
   "export": "TabPill",
   "usage": "<TabPill options={[\"API\", \"CLI\"]} panels={[\"POST /messages\", \"bun run build\"]} />",
   "useCases": [
@@ -22,6 +22,16 @@
       },
       "options": {
         "type": "string[] | undefined",
+        "required": false,
+        "default": "[\"Overview\", \"Files\", \"Team\"]"
+      },
+      "defaultValue": {
+        "type": "number | undefined",
+        "required": false,
+        "default": "0"
+      },
+      "value": {
+        "type": "number | undefined",
         "required": false
       },
       "onChange": {
@@ -30,16 +40,20 @@
       },
       "panels": {
         "type": "string[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\"Recent changes\", \"Project files\", \"Project members\"]"
       }
     }
   ],
+  "control": "both",
   "locale": "en",
-  "task": "Switch tabs",
+  "task": "Tabs that share one highlight and show a single panel.",
   "page": "/components/tab-pill",
   "example": "import { TabPill } from \"@/components/ui/tab-pill\";\n\nexport default function Example() {\n  return <TabPill options={[\"API\", \"CLI\"]} panels={[\"POST /messages\", \"bun run build\"]} />;\n}",
   "models": {},
   "behavior": "options and panels are paired by index. onChange receives the zero-based active tab index.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys.",
+  "motion": "The highlight moves with layoutId. With prefers-reduced-motion the transition is removed and the action still runs.",
   "parts": [],
   "related": [
     "/agents/components/swipe-tabs.json",

@@ -2,7 +2,7 @@
   "name": "springy-input",
   "title": "Springy Input",
   "category": "Inputs",
-  "description": "Focus the field and start typing",
+  "description": "A request field with waiting, success, and error.",
   "export": "SpringyInput",
   "usage": "<SpringyInput placeholder=\"Search project\" onSubmit={query => location.assign(\"/search?q=\" + encodeURIComponent(query))} />",
   "useCases": [
@@ -22,24 +22,37 @@
       },
       "placeholder": {
         "type": "string | undefined",
+        "required": false,
+        "default": "\"Search project\""
+      },
+      "value": {
+        "type": "string | undefined",
         "required": false
+      },
+      "defaultValue": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"\""
       },
       "onChange": {
         "type": "((text: string) => void) | undefined",
         "required": false
       },
       "onSubmit": {
-        "type": "((query: string) => void) | undefined",
+        "type": "((query: string) => void | Promise<void>) | undefined",
         "required": false
       }
     }
   ],
+  "control": "both",
   "locale": "en",
-  "task": "Focus the field and start typing",
+  "task": "A request field with waiting, success, and error.",
   "page": "/components/springy-input",
   "example": "\"use client\";\n\nimport { SpringyInput } from \"@/components/ui/springy-input\";\n\nexport default function Example() {\n  return <SpringyInput placeholder=\"Search project\" onSubmit={query => location.assign(\"/search?q=\" + encodeURIComponent(query))} />;\n}",
   "models": {},
   "behavior": "onChange runs during editing. Use onSubmit to run a search with the trimmed query.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: status, alert.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [
     "/agents/components/command-search.json"

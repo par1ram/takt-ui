@@ -2,7 +2,7 @@
   "name": "unlock-face-id",
   "title": "Unlock Face ID",
   "category": "Cards",
-  "description": "Try the scan demo",
+  "description": "A face-scan demonstration with success, error, and cancel.",
   "export": "UnlockFaceId",
   "usage": "<UnlockFaceId onDemoComplete={() => console.info(\"Demo complete\")} />",
   "useCases": [
@@ -32,17 +32,24 @@
       "onScan": {
         "type": "(() => void) | undefined",
         "required": false
+      },
+      "onCancel": {
+        "type": "(() => void) | undefined",
+        "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
-  "task": "Try the scan demo",
+  "task": "A face-scan demonstration with success, error, and cancel.",
   "page": "/components/unlock-face-id",
   "example": "\"use client\";\n\nimport { UnlockFaceId } from \"@/components/ui/unlock-face-id\";\n\nexport default function Example() {\n  return <UnlockFaceId onDemoComplete={() => console.info(\"Demo complete\")} />;\n}",
   "models": {
     "ScanState": "type ScanState = \"idle\" | \"scanning\" | \"success\" | \"error\";"
   },
   "behavior": "Omitting status enables simulated scanning. Start your verification flow in onScan and pass its actual state in status.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: status.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [
     "/agents/components/otp-code.json"

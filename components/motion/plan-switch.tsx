@@ -1,32 +1,37 @@
 "use client";
-import { cn } from "@/lib/utils";
 
 import { useState } from "react";
 import { Check, Layers2 } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { ElasticIndicator } from "@/lib/takt-indicator";
 import { panel } from "@/lib/takt-surface";
+
 const rates = [
   { monthly: 1200, total: 1200 },
   { monthly: 1000, total: 12000 },
 ];
 const number = new Intl.NumberFormat("ru-RU");
+
 export function PlanSwitch({
   className,
   options = ["Месяц", "Год"],
   prices = rates,
+  currency = "₽",
   onChange,
 }: {
   className?: string;
   options?: string[];
   prices?: { monthly: number; total: number }[];
+  currency?: string;
   onChange?: (index: number) => void;
 }) {
   const [index, setIndex] = useState(0);
   const selected = Math.min(index, Math.max(0, options.length - 1));
-  const price = options.length ? prices[selected] : undefined;
-  const base = prices[0]?.monthly;
+  const aligned = options.length > 0 && options.length === prices.length;
+  const price = aligned ? prices[selected] : undefined;
+  const base = aligned ? prices[0]?.monthly : undefined;
   const saving =
-    price && base > 0 ? Math.round((1 - price.monthly / base) * 100) : 0;
+    price && base && base > 0 ? Math.round((1 - price.monthly / base) * 100) : 0;
   return (
     <section className={cn(panel + " w-64 max-w-full", className)}>
       <header className="flex items-center gap-2">
@@ -34,11 +39,11 @@ export function PlanSwitch({
           <Layers2 size={16} />
         </span>
         <strong className="text-base tracking-tight">Studio</strong>
-        {saving > 0 && (
+        {saving > 0 ? (
           <span className="ml-auto rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary">
             −{saving}%
           </span>
-        )}
+        ) : null}
       </header>
       <div
         role="group"
@@ -54,7 +59,7 @@ export function PlanSwitch({
         </span>
         {options.map((opt, i) => (
           <button
-            key={opt}
+            key={i}
             type="button"
             aria-pressed={selected === i}
             className={
@@ -70,22 +75,22 @@ export function PlanSwitch({
           </button>
         ))}
       </div>
-      {price && (
+      {price ? (
         <div aria-live="polite">
           <div
             key={selected}
             className="motion-safe:animate-in motion-safe:slide-in-from-bottom-1"
           >
             <strong className="text-[28px] leading-tight font-semibold tracking-tight tabular-nums">
-              {number.format(price.monthly)} ₽
+              {number.format(price.monthly)} {currency}
             </strong>
             <span className="ml-1 text-xs text-muted-foreground">/ мес.</span>
           </div>
           <span className="mt-1 flex items-center gap-1.5 text-[11px] text-muted-foreground">
-            <Check size={13} />К оплате {number.format(price.total)} ₽
+            <Check size={13} />К оплате {number.format(price.total)} {currency}
           </span>
         </div>
-      )}
+      ) : null}
     </section>
   );
 }

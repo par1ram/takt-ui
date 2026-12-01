@@ -23,11 +23,13 @@
       },
       "label": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Поиск\""
       },
       "placeholder": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Найти в проекте\""
       },
       "onSearch": {
         "type": "((query: string) => void) | undefined",
@@ -35,16 +37,20 @@
       },
       "shortcut": {
         "type": "boolean | undefined",
-        "required": false
+        "required": false,
+        "default": "true"
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Ввести произвольный поисковый запрос и передать его в поиск приложения.",
   "page": "/ru/components/command-search",
   "example": "\"use client\";\n\nimport { CommandSearch } from \"@/components/ui/command-search\";\n\nexport default function Example() {\n  return <CommandSearch onSearch={query => location.assign(\"/search?q=\" + encodeURIComponent(query))} />;\n}",
   "models": {},
   "behavior": "onSearch получает строку запроса. Маршрут и результаты поиска определяет приложение. Если приложение уже обрабатывает Ctrl/⌘+K, передайте shortcut={false}.",
+  "a11y": "С клавиатуры: ArrowUp, Enter, Escape. В разметке: aria-expanded.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/command-palette.json",

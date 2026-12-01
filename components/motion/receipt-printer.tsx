@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   Check,
   CreditCard,
@@ -29,18 +29,101 @@ type PrintedReceipt = {
   total: string;
   orderId: string;
 };
-const formatAmount = (order: ReceiptOrder) =>
-  new Intl.NumberFormat("ru-RU", {
-    style: "currency",
-    currency: order.currency,
-  }).format(order.amount);
+type Phase = "idle" | "processing" | "printing" | "complete" | "error";
+type Failure = "none" | "rejected" | "cancelled";
+
+function formatAmount(order: ReceiptOrder) {
+  const amount = Number.isFinite(order.amount) ? order.amount : 0;
+  const code = order.currency;
+  try {
+    return new Intl.NumberFormat("ru-RU", {
+      style: "currency",
+      currency: code,
+    }).format(amount);
+  } catch {
+    return amount.toLocaleString("ru-RU") + (code ? " " + code : "");
+  }
+}
+
+function phaseStatus(phase: Phase, total: string): string {
+  switch (phase) {
+    case "idle":
+      return "Оплатить " + total;
+    case "processing":
+      return "Обрабатываем заказ";
+    case "printing":
+      return "Печатаем чек";
+    case "complete":
+      return "Заказ оплачен";
+    case "error":
+      return "Повторить оплату";
+    default: {
+      const unreachable: never = phase;
+      return unreachable;
+    }
+  }
+}
+
+function phaseLocked(phase: Phase): boolean {
+  switch (phase) {
+    case "processing":
+    case "printing":
+    case "complete":
+      return true;
+    case "idle":
+    case "error":
+      return false;
+    default: {
+      const unreachable: never = phase;
+      return unreachable;
+    }
+  }
+}
+
+function phaseIcon(phase: Phase): ReactNode {
+  switch (phase) {
+    case "processing":
+    case "printing":
+      return (
+        <span className="motion-safe:animate-spin">
+          <LoaderCircle size={14} />
+        </span>
+      );
+    case "complete":
+      return (
+        <Check size={14} className="text-emerald-700 dark:text-emerald-300" />
+      );
+    case "idle":
+    case "error":
+      return <CreditCard size={14} />;
+    default: {
+      const unreachable: never = phase;
+      return unreachable;
+    }
+  }
+}
+
+function failureText(failure: Failure): string | null {
+  switch (failure) {
+    case "none":
+      return null;
+    case "rejected":
+      return "Оплата не подтверждена";
+    case "cancelled":
+      return "Отмена";
+    default: {
+      const unreachable: never = failure;
+      return unreachable;
+    }
+  }
+}
 
 type PrinterProps = {
   className?: string;
   merchant?: string;
   order?: ReceiptOrder;
   /** Resolve after confirmation. amount is in major currency units. */
-  onPay?: (order: ReceiptOrder) => Promise<PaymentReceipt>;
+  onPay?: (order: ReceiptOrder, signal: AbortSignal) => Promise<PaymentReceipt>;
 };
 export function ReceiptPrinter(props: PrinterProps) {
   const { order = sample, merchant = "Takt" } = props;
@@ -63,35 +146,56 @@ function PrinterView({
   order = sample,
   onPay,
 }: PrinterProps) {
-  const [phase, setPhase] = useState<
-    "idle" | "processing" | "printing" | "complete" | "error"
-  >("idle");
+  const [phase, setPhase] = useState<Phase>("idle");
+  const [failure, setFailure] = useState<Failure>("none");
   const [receipt, setReceipt] = useState<PrintedReceipt | null>(null);
   const [print, setPrint] = useState(0);
   const pending = useRef(false);
+  const flight = useRef(0);
+  const abort = useRef<AbortController | null>(null);
   const demo = !onPay;
   const reduced = useReducedMotion();
   const total = formatAmount(order);
   // The demo simulates processing. Live checkout waits for the merchant's confirmation.
   useEffect(() => {
     if (phase !== "processing" || !receipt) return;
-    const timer = setTimeout(() => setPhase("printing"), demo ? 1050 : 0);
+    const timer = setTimeout(
+      () =>
+        setPhase((current) => (current === "processing" ? "printing" : current)),
+      demo ? 1050 : 0,
+    );
     return () => clearTimeout(timer);
   }, [phase, receipt, demo]);
+  function cancel() {
+    flight.current += 1;
+    abort.current?.abort();
+    abort.current = null;
+    pending.current = false;
+    setReceipt(null);
+    setFailure("cancelled");
+    setPhase("error");
+  }
   async function pay() {
     if (pending.current || phase === "printing" || phase === "processing")
       return;
-    if (receipt) {
+    if (receipt && phase === "complete") {
       setPrint((n) => n + 1);
       setPhase("printing");
       return;
     }
+    const controller = new AbortController();
+    const id = flight.current + 1;
+    flight.current = id;
+    abort.current = controller;
     pending.current = true;
+    setFailure("none");
+    setReceipt(null);
     setPhase("processing");
     try {
       const result = onPay
-        ? await onPay({ ...order })
+        ? await onPay({ ...order }, controller.signal)
         : { orderId: "DEMO-024" };
+      if (flight.current !== id || controller.signal.aborted) return;
       setReceipt({
         merchant,
         description: order.description,
@@ -99,22 +203,18 @@ function PrinterView({
         orderId: result.orderId,
       });
     } catch {
+      if (flight.current !== id || controller.signal.aborted) return;
+      setFailure("rejected");
       setPhase("error");
     } finally {
-      pending.current = false;
+      if (flight.current === id) {
+        pending.current = false;
+        abort.current = null;
+      }
     }
   }
-  const busy = phase === "processing" || phase === "printing";
-  const status =
-    phase === "processing"
-      ? "Обрабатываем заказ"
-      : phase === "printing"
-        ? "Печатаем чек"
-        : phase === "complete"
-          ? "Заказ оплачен"
-          : phase === "error"
-            ? "Повторить оплату"
-            : "Оплатить " + total;
+  const status = phaseStatus(phase, total);
+  const alert = failureText(failure);
   return (
     <section
       aria-label="Принтер чеков"
@@ -130,11 +230,21 @@ function PrinterView({
             {receipt?.merchant ?? merchant}
           </span>
           <span className="flex items-center gap-1.5">
-            {demo && (
+            {demo ? (
               <span className="rounded-full bg-white/60 dark:bg-white/10 px-2 py-0.5 text-[10px] font-medium">
                 Демо
               </span>
-            )}
+            ) : null}
+            {phase === "processing" ? (
+              <button
+                type="button"
+                aria-label="Отмена"
+                onClick={cancel}
+                className="rounded-full bg-white/70 px-2 py-0.5 text-[10px] font-medium dark:bg-white/10"
+              >
+                Отмена
+              </button>
+            ) : null}
             {phase === "complete" ? (
               <button
                 type="button"
@@ -150,23 +260,20 @@ function PrinterView({
         <button
           type="button"
           aria-label={status}
-          disabled={busy || phase === "complete"}
+          disabled={phaseLocked(phase)}
           onClick={pay}
           className="flex min-h-9 w-full items-center justify-center gap-2 rounded-[9px] bg-[#fafbf8] px-2 text-[12px] font-medium shadow-[inset_0_0_0_1px_#ffffffb0] dark:bg-zinc-800 dark:shadow-[inset_0_0_0_1px_#ffffff25]"
         >
-          {busy ? (
-            <LoaderCircle size={14} className="motion-safe:animate-spin" />
-          ) : phase === "complete" ? (
-            <Check size={14} className="text-emerald-700 dark:text-emerald-300" />
-          ) : (
-            <CreditCard size={14} />
-          )}
+          {phaseIcon(phase)}
           <span role="status">{status}</span>
         </button>
-        <div
-          className="relative mx-1 mt-2 h-[5px] rounded-full bg-[#363d37] shadow-[0_1px_0_#fff9,inset_0_2px_3px_#101510] dark:bg-zinc-950 dark:shadow-[0_1px_0_#ffffff20,inset_0_2px_3px_#000]"
-        >
-          {receipt && (phase === "printing" || phase === "complete") && (
+        {alert !== null ? (
+          <p role="alert" className="mt-2 text-center text-xs text-destructive">
+            {alert}
+          </p>
+        ) : null}
+        <div className="relative mx-1 mt-2 h-[5px] rounded-full bg-[#363d37] shadow-[0_1px_0_#fff9,inset_0_2px_3px_#101510] dark:bg-zinc-950 dark:shadow-[0_1px_0_#ffffff20,inset_0_2px_3px_#000]">
+          {receipt && (phase === "printing" || phase === "complete") ? (
             <div className="pointer-events-none absolute inset-x-1.5 top-1/2 overflow-hidden pb-1.5">
               <motion.div
                 key={print}
@@ -177,12 +284,14 @@ function PrinterView({
                     ? { duration: 0 }
                     : { duration: 1.64, ease: [0.36, 0.02, 0.32, 1] }
                 }
-                onAnimationComplete={() => setPhase("complete")}
+                onAnimationComplete={() =>
+                  setPhase((current) =>
+                    current === "printing" ? "complete" : current,
+                  )
+                }
                 className="pb-[4px]"
               >
-                <div
-                  className="relative min-h-[177px] bg-white px-3.5 pb-8 pt-4 font-mono text-[11px] leading-relaxed text-[#222720] shadow-[0_4px_8px_#0002]"
-                >
+                <div className="relative min-h-[177px] bg-white px-3.5 pb-8 pt-4 font-mono text-[11px] leading-relaxed text-[#222720] shadow-[0_4px_8px_#0002]">
                   <p className="truncate font-sans text-base font-bold tracking-tight">
                     {receipt.merchant}
                   </p>
@@ -190,7 +299,9 @@ function PrinterView({
                     Заказ № {receipt.orderId}
                   </p>
                   <div className="mt-3 flex justify-between gap-2">
-                    <span className="min-w-0 break-words">{receipt.description}</span>
+                    <span className="min-w-0 break-words">
+                      {receipt.description}
+                    </span>
                     <span className="shrink-0">{receipt.total}</span>
                   </div>
                   <div className="mt-2 flex justify-between gap-2 border-t border-dashed border-[#c6c8be] pt-2 font-bold">
@@ -211,17 +322,9 @@ function PrinterView({
                 className="absolute inset-x-0 top-0 h-2 bg-linear-to-b from-black/15 to-transparent"
               />
             </div>
-          )}
+          ) : null}
         </div>
       </div>
-      {phase === "error" && (
-        <p
-          role="alert"
-          className="mx-3 mt-3 text-center text-xs text-destructive"
-        >
-          Оплата не подтверждена
-        </p>
-      )}
     </section>
   );
 }

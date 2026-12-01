@@ -108,7 +108,8 @@
       "title": "Hold to Confirm",
       "description": "Удержание заполняет кнопку и подтверждает действие.",
       "dependencies": [
-        "lucide-react"
+        "lucide-react",
+        "motion"
       ],
       "registryDependencies": [],
       "files": [
@@ -1401,7 +1402,8 @@
       "title": "Assistant Orb",
       "description": "Сфера с шестью состояниями ассистента и реакцией на амплитуду.",
       "dependencies": [
-        "lucide-react"
+        "lucide-react",
+        "motion"
       ],
       "files": [
         {
@@ -1715,6 +1717,10 @@
         },
         {
           "path": "lib/takt-surface.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/takt-focus.ts",
           "type": "registry:lib"
         }
       ],
@@ -2080,6 +2086,7 @@
       "type": "registry:ui"
     },
     {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "takt",
       "title": "Takt",
       "description": "Все компоненты Takt и общие модули.",
@@ -2593,7 +2600,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "message-reactions-demo",
       "title": "Message Reactions · Интеграция",
-      "description": "При переданном reactions список управляется приложением. onToggle получает emoji, а экспорт toggleReaction вычисляет новый массив для обновления состояния.",
+      "description": "При переданном reactions список управляется приложением. onToggle получает emoji, а экспорт toggleReaction вычисляет новый массив для обновления состояния. Пустой список объявляет «Реакций нет».",
       "dependencies": [
         "motion",
         "radix-ui",

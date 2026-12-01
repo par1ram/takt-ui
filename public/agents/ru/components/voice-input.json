@@ -2,7 +2,7 @@
   "name": "voice-input",
   "title": "Voice Input",
   "category": "AI",
-  "description": "Запишите и прослушайте голосовую заметку",
+  "description": "Запись голоса с волной, остановкой и прослушиванием.",
   "export": "VoiceInput",
   "usage": "<VoiceInput onRecord={blob => console.info(blob.type, blob.size)} />",
   "useCases": [
@@ -24,15 +24,22 @@
       "onRecord": {
         "type": "((blob: Blob) => void) | undefined",
         "required": false
+      },
+      "onError": {
+        "type": "((error: unknown) => void) | undefined",
+        "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
-  "task": "Запишите и прослушайте голосовую заметку",
+  "task": "Запись голоса с волной, остановкой и прослушиванием.",
   "page": "/ru/components/voice-input",
   "example": "\"use client\";\n\nimport { VoiceInput } from \"@/components/ui/voice-input\";\n\nexport default function Example() {\n  return <VoiceInput onRecord={blob => console.info(blob.type, blob.size)} />;\n}",
   "models": {},
   "behavior": "Запись запрашивает разрешение на микрофон. После остановки onRecord получает Blob с фактическим MIME-типом записи для сохранения или отправки.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: role=\"status\".",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/siri-orb.json"

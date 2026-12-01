@@ -2,7 +2,7 @@
   "name": "step-progress",
   "title": "Step Progress",
   "category": "Навигация",
-  "description": "Перейдите к следующему этапу",
+  "description": "Мастер этапов с текущим шагом и кнопкой перехода.",
   "export": "StepProgress",
   "usage": "<StepProgress steps={[\"Черновик\", \"Проверка\", \"Готово\"]} />",
   "useCases": [
@@ -22,6 +22,16 @@
       },
       "steps": {
         "type": "string[] | undefined",
+        "required": false,
+        "default": "[\"Данные\", \"Оформление\", \"Проверка\"]"
+      },
+      "defaultValue": {
+        "type": "number | undefined",
+        "required": false,
+        "default": "0"
+      },
+      "value": {
+        "type": "number | undefined",
         "required": false
       },
       "onChange": {
@@ -30,12 +40,15 @@
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
-  "task": "Перейдите к следующему этапу",
+  "task": "Мастер этапов с текущим шагом и кнопкой перехода.",
   "page": "/ru/components/step-progress",
   "example": "import { StepProgress } from \"@/components/ui/step-progress\";\n\nexport default function Example() {\n  return <StepProgress steps={[\"Черновик\", \"Проверка\", \"Готово\"]} />;\n}",
   "models": {},
-  "behavior": "Порядок steps определяет последовательность. onChange сообщает индекс шага, который можно связать с содержимым формы.",
+  "behavior": "Порядок steps определяет последовательность. onChange сообщает индекс шага, который можно связать с содержимым формы. Пустой список объявляет «Шагов нет».",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-current, role=\"status\".",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/agent-steps.json"

@@ -1,7 +1,7 @@
 "use client";
 import { cn } from "@/lib/utils";
 
-import { useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   Plus,
@@ -16,6 +16,26 @@ const defaults = [
   { label: "Звук", icon: Music2 },
   { label: "Текст", icon: Type },
 ];
+
+type MenuMove = "next" | "previous" | "first" | "last";
+
+function menuMove(key: string): MenuMove | null {
+  switch (key) {
+    case "ArrowDown":
+    case "ArrowRight":
+      return "next";
+    case "ArrowUp":
+    case "ArrowLeft":
+      return "previous";
+    case "Home":
+      return "first";
+    case "End":
+      return "last";
+    default:
+      return null;
+  }
+}
+
 export function BloomMenu({
   className,
   actions = defaults,
@@ -29,82 +49,176 @@ export function BloomMenu({
   const [hovered, setHovered] = useState("");
   const [last, setLast] = useState("");
   const trigger = useRef<HTMLButtonElement>(null);
+  const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const focusRequest = useRef<number | null>(null);
+  const menuId = useId();
   const reduced = useReducedMotion();
+  useEffect(() => {
+    if (!open) return;
+    const index = focusRequest.current;
+    focusRequest.current = null;
+    if (index === null) return;
+    itemRefs.current[index]?.focus({ preventScroll: true });
+  }, [open]);
+  function focusAt(index: number) {
+    const count = actions.length;
+    if (count === 0) return;
+    const next = Math.min(count - 1, Math.max(0, index));
+    itemRefs.current[next]?.focus({ preventScroll: true });
+    setHovered(actions[next]?.label ?? "");
+  }
+  function openAt(index: number) {
+    const count = actions.length;
+    if (count === 0) {
+      setOpen(true);
+      return;
+    }
+    const next = Math.min(count - 1, Math.max(0, index));
+    focusRequest.current = next;
+    setHovered(actions[next]?.label ?? "");
+    setOpen(true);
+  }
+  function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.key === "Escape") {
+      if (!open) return;
+      event.preventDefault();
+      setOpen(false);
+      setHovered("");
+      trigger.current?.focus({ preventScroll: true });
+      return;
+    }
+    if (event.key === "Tab") {
+      if (!open) return;
+      setOpen(false);
+      setHovered("");
+      return;
+    }
+    const move = menuMove(event.key);
+    if (!move || actions.length === 0) return;
+    event.preventDefault();
+    if (!open) {
+      openAt(move === "previous" || move === "last" ? actions.length - 1 : 0);
+      return;
+    }
+    const current = itemRefs.current.findIndex(
+      (node) => node === document.activeElement,
+    );
+    switch (move) {
+      case "first":
+        focusAt(0);
+        return;
+      case "last":
+        focusAt(actions.length - 1);
+        return;
+      case "next":
+        focusAt(current < 0 ? 0 : (current + 1) % actions.length);
+        return;
+      case "previous":
+        focusAt(
+          current < 0
+            ? actions.length - 1
+            : (current - 1 + actions.length) % actions.length,
+        );
+        return;
+      default: {
+        const _exhaustive: never = move;
+        return _exhaustive;
+      }
+    }
+  }
   return (
     <div
       className={cn(
         "relative grid h-32 w-48 place-items-center pt-9",
         className,
       )}
-      onKeyDown={(e) => {
-        if (e.key === "Escape") {
-          setOpen(false);
-          trigger.current?.focus();
-        }
-      }}
+      onKeyDown={onKeyDown}
     >
       <motion.button
         type="button"
         ref={trigger}
         aria-label="Действия"
+        aria-haspopup="menu"
+        aria-controls={menuId}
         aria-expanded={open}
         onClick={() => {
-          setHovered("");
-          setOpen((x) => !x);
+          if (open) {
+            setHovered("");
+            setOpen(false);
+            return;
+          }
+          openAt(0);
         }}
-        className="grid size-12 cursor-pointer place-items-center rounded-full border border-white/10 bg-[linear-gradient(150deg,#51635b,#222a26)] text-white shadow-[inset_0_1px_1px_#fffa,0_6px_15px_-5px_#0007]"
+        className="grid size-12 cursor-pointer place-items-center rounded-full border border-white/10 bg-[linear-gradient(150deg,#51635b,#222a26)] text-white shadow-[inset_0_1px_1px_#fffa,0_6px_15px_-5px_#0007] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
         animate={{ rotate: open ? 45 : 0 }}
         transition={{ duration: reduced ? 0 : 0.2 }}
       >
         <Plus size={22} />
       </motion.button>
-      <AnimatePresence>
-        {open &&
-          actions.map(({ label, icon: Icon }, i) => {
-            const angle =
-              actions.length === 1
-                ? Math.PI / 2
-                : Math.PI * (0.14 + (0.72 * i) / (actions.length - 1));
-            return (
-              <motion.button
-                key={label}
-                type="button"
-                aria-label={label}
-                title={label}
-                onFocus={() => setHovered(label)}
-                onPointerEnter={() => setHovered(label)}
-                onPointerLeave={() => setHovered("")}
-                className="absolute top-[calc(50%_-_2px)] left-[calc(50%_-_18px)] grid size-9 cursor-pointer place-items-center rounded-full border border-foreground/10 bg-card text-card-foreground shadow-[0_3px_6px_#0002]"
-                initial={{ opacity: 0, scale: reduced ? 1 : 0.65 }}
-                animate={{
-                  opacity: 1,
-                  scale: 1,
-                  x: Math.cos(angle) * 65,
-                  y: -Math.sin(angle) * 53,
-                }}
-                exit={{ opacity: 0, x: 0, y: 0, scale: reduced ? 1 : 0.7 }}
-                transition={
-                  reduced
-                    ? { duration: 0 }
-                    : {
-                        type: "spring",
-                        stiffness: 230,
-                        damping: 15,
-                        delay: i * 0.025,
-                      }
-                }
-                onClick={() => {
-                  setLast(label);
-                  setOpen(false);
-                  trigger.current?.focus();
-                  onSelect?.(label);
-                }}
-              >
-                <Icon size={16} />
-              </motion.button>
-            );
-          })}
-      </AnimatePresence>
+      <div
+        id={menuId}
+        role="group"
+        aria-label="Действия"
+        aria-hidden={open ? undefined : true}
+      >
+        <AnimatePresence>
+          {open
+            ? actions.map(({ label, icon: Icon }, i) => {
+                const angle =
+                  actions.length === 1
+                    ? Math.PI / 2
+                    : Math.PI * (0.14 + (0.72 * i) / (actions.length - 1));
+                return (
+                  <motion.button
+                    key={label}
+                    type="button"
+                    ref={(node) => {
+                      itemRefs.current[i] = node;
+                    }}
+                    tabIndex={-1}
+                    aria-label={label}
+                    title={label}
+                    onFocus={() => setHovered(label)}
+                    onPointerEnter={() => setHovered(label)}
+                    onPointerLeave={() => setHovered("")}
+                    className="absolute top-[calc(50%_-_2px)] left-[calc(50%_-_18px)] grid size-9 cursor-pointer place-items-center rounded-full border border-foreground/10 bg-card text-card-foreground shadow-[0_3px_6px_#0002] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                    initial={reduced ? false : { opacity: 0, scale: 0.65 }}
+                    animate={{
+                      opacity: 1,
+                      scale: 1,
+                      x: Math.cos(angle) * 65,
+                      y: -Math.sin(angle) * 53,
+                    }}
+                    exit={
+                      reduced
+                        ? { opacity: 1, x: 0, y: 0 }
+                        : { opacity: 0, x: 0, y: 0, scale: 0.7 }
+                    }
+                    transition={
+                      reduced
+                        ? { duration: 0 }
+                        : {
+                            type: "spring",
+                            stiffness: 230,
+                            damping: 15,
+                            delay: i * 0.025,
+                          }
+                    }
+                    onClick={() => {
+                      setLast(label);
+                      setHovered("");
+                      setOpen(false);
+                      trigger.current?.focus({ preventScroll: true });
+                      onSelect?.(label);
+                    }}
+                  >
+                    <Icon size={16} />
+                  </motion.button>
+                );
+              })
+            : null}
+        </AnimatePresence>
+      </div>
       <span
         aria-live="polite"
         className="absolute -bottom-2 text-xs font-medium text-foreground"

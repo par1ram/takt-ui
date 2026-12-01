@@ -3,6 +3,15 @@ import { cn } from "@/lib/utils";
 import { useEffect, useRef, useState } from "react";
 import { Minus, Plus } from "lucide-react";
 
+function clampNumber(value: number, lo: number, hi: number) {
+  if (!Number.isFinite(value)) return lo;
+  return Math.min(hi, Math.max(lo, value));
+}
+
+function digitsOf(value: number) {
+  return (value < 0 ? "−" : "") + String(Math.abs(value)).padStart(2, "0");
+}
+
 function Digit({
   value,
   previous,
@@ -28,6 +37,7 @@ function Digit({
       ],
       { duration: 190, easing: "cubic-bezier(.32,0,.8,.5)", fill: "none" },
     );
+    void anim.finished.catch(() => {});
     return () => anim.cancel();
   }, [previous, value, direction]);
   return (
@@ -55,42 +65,57 @@ function Digit({
 }
 export function FlipCounter({
   className,
+  value,
   defaultValue = 12,
   min = 0,
   max = 99,
   onValueChange,
 }: {
   className?: string;
+  value?: number;
   defaultValue?: number;
   min?: number;
   max?: number;
   onValueChange?: (value: number) => void;
 }) {
+  const lo = Math.min(min, max);
+  const hi = Math.max(min, max);
   const [count, setCount] = useState(() =>
-    Math.min(max, Math.max(min, defaultValue)),
+    clampNumber(defaultValue, Math.min(min, max), Math.max(min, max)),
   );
-  const [before, setBefore] = useState(count);
+  const shown = clampNumber(value ?? count, lo, hi);
+  const [before, setBefore] = useState(shown);
+  const [prevShown, setPrevShown] = useState(shown);
+  const [bounds, setBounds] = useState({ lo, hi });
+  if (bounds.lo !== lo || bounds.hi !== hi) {
+    setBounds({ lo, hi });
+    if (value === undefined) {
+      const next = clampNumber(count, lo, hi);
+      if (next !== count) setCount(next);
+    }
+  }
+  if (prevShown !== shown) {
+    setBefore(prevShown);
+    setPrevShown(shown);
+  }
   function step(delta: number) {
-    const next = Math.min(max, Math.max(min, count + delta));
-    if (next === count) return;
-    setBefore(count);
-    setCount(next);
+    const next = clampNumber(shown + delta, lo, hi);
+    if (next === shown) return;
+    if (value === undefined) setCount(next);
     onValueChange?.(next);
   }
-  const digits =
-    (count < 0 ? "−" : "") + String(Math.abs(count)).padStart(2, "0");
-  const old =
-    (before < 0 ? "−" : "") + String(Math.abs(before)).padStart(2, "0");
+  const digits = digitsOf(shown);
+  const old = digitsOf(before);
   const control =
     "grid size-9 cursor-pointer place-items-center rounded-full border border-foreground/10 bg-card text-card-foreground shadow-sm motion-safe:transition-transform motion-safe:active:scale-90 disabled:opacity-35";
   return (
     <div
       role="group"
       aria-label="Счётчик"
-      onKeyDown={(e) => {
-        if (e.key === "ArrowUp" || e.key === "ArrowDown") {
-          e.preventDefault();
-          step(e.key === "ArrowUp" ? 1 : -1);
+      onKeyDown={(event) => {
+        if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+          event.preventDefault();
+          step(event.key === "ArrowUp" ? 1 : -1);
         }
       }}
       className={cn("flex items-center gap-3", className)}
@@ -99,13 +124,13 @@ export function FlipCounter({
         type="button"
         className={control}
         aria-label="Уменьшить"
-        disabled={count <= min}
+        disabled={shown <= lo}
         onClick={() => step(-1)}
       >
         <Minus size={16} />
       </button>
       <output aria-live="polite">
-        <span className="sr-only">{count}</span>
+        <span className="sr-only">{shown}</span>
         <span
           aria-hidden
           className="flex gap-[3px] rounded-xl border border-black/30 bg-[#191a1d] p-[4px] shadow-[0_9px_16px_-8px_#0007]"
@@ -115,7 +140,7 @@ export function FlipCounter({
               key={digits.length - i}
               value={digit}
               previous={old[old.length - digits.length + i] ?? digit}
-              direction={count >= before ? 1 : -1}
+              direction={shown >= before ? 1 : -1}
             />
           ))}
         </span>
@@ -124,7 +149,7 @@ export function FlipCounter({
         type="button"
         className={control}
         aria-label="Увеличить"
-        disabled={count >= max}
+        disabled={shown >= hi}
         onClick={() => step(1)}
       >
         <Plus size={16} />

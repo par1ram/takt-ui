@@ -10,14 +10,28 @@ export type RunState = {
   output?: string;
   duration?: number;
 };
-const labels = {
-  idle: "Готов к запуску",
-  compile: "Компиляция",
-  run: "Выполнение",
-  done: "Завершено",
-  error: "Ошибка",
-  stopped: "Остановлено",
-};
+
+function phaseLabel(phase: RunState["phase"]): string {
+  switch (phase) {
+    case "idle":
+      return "Готов к запуску";
+    case "compile":
+      return "Компиляция";
+    case "run":
+      return "Выполнение";
+    case "done":
+      return "Завершено";
+    case "error":
+      return "Ошибка";
+    case "stopped":
+      return "Остановлено";
+    default: {
+      const unreachable: never = phase;
+      return unreachable;
+    }
+  }
+}
+
 export function RunConsole({
   state,
   onStop,
@@ -37,14 +51,16 @@ export function RunConsole({
     const started = performance.now();
     const timer = setTimeout(
       () =>
-        setDemo(
-          demo.phase === "compile"
+        setDemo((currentDemo) =>
+          currentDemo.phase === "compile"
             ? { phase: "run" }
-            : {
-                phase: "done",
-                output: 'match("UI-42") → true',
-                duration: Math.round(performance.now() - started),
-              },
+            : currentDemo.phase === "run"
+              ? {
+                  phase: "done",
+                  output: 'match("UI-42") → true',
+                  duration: Math.round(performance.now() - started),
+                }
+              : currentDemo,
         ),
       450,
     );
@@ -60,11 +76,11 @@ export function RunConsole({
       <header className="flex items-center gap-2 text-xs">
         <Terminal size={16} />
         <strong className="mr-auto">Консоль</strong>
-        {current.duration !== undefined && (
+        {current.duration !== undefined ? (
           <span className="font-mono text-muted-foreground">
             {current.duration} ms
           </span>
-        )}
+        ) : null}
       </header>
       <div
         role="status"
@@ -78,16 +94,16 @@ export function RunConsole({
             aria-hidden
             className={cn(
               "size-1.5 rounded-full bg-current",
-              busy && "motion-safe:animate-pulse",
+              busy ? "motion-safe:animate-pulse" : "",
             )}
           />
-          {labels[current.phase]}
+          {phaseLabel(current.phase)}
         </span>
-        {current.output && (
+        {current.output ? (
           <pre className="max-h-28 overflow-auto whitespace-pre-wrap break-all border-t pt-2">
             {current.output}
           </pre>
-        )}
+        ) : null}
       </div>
       {busy && (onStop || !state) ? (
         <button
@@ -98,23 +114,21 @@ export function RunConsole({
           <Square size={12} />
           Остановить
         </button>
-      ) : (
-        !state && (
-          <button
-            type="button"
-            className={secondary}
-            onClick={() => setDemo({ phase: "compile" })}
-          >
-            <Play size={13} />
-            Повторить пример
-          </button>
-        )
-      )}
-      {current.phase === "error" && onErrorLocation && (
+      ) : !state ? (
+        <button
+          type="button"
+          className={secondary}
+          onClick={() => setDemo({ phase: "compile" })}
+        >
+          <Play size={13} />
+          Повторить пример
+        </button>
+      ) : null}
+      {current.phase === "error" && onErrorLocation ? (
         <button type="button" className={secondary} onClick={onErrorLocation}>
           К строке с ошибкой
         </button>
-      )}
+      ) : null}
     </section>
   );
 }

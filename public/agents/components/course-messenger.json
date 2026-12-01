@@ -35,22 +35,27 @@
       },
       "channels": {
         "type": "ChatChannel[] | undefined",
-        "required": false
+        "required": false,
+        "default": "studioChannels"
       },
       "initialMessages": {
         "type": "Record<string, ConversationPost[]> | undefined",
-        "required": false
+        "required": false,
+        "default": "{\n  studio: [\n    {\n      id: \"welcome\",\n      author: \"Leo Kim\",\n      initials: \"LK\",\n      time: \"09:32\",\n      text: \"I added two transitions to the lesson prototype. Both are ready for review.\",\n      resource: {\n        title: \"Editor exercise\",\n        detail: \"Code Exercise · Takt\",\n        href: \"https://takt-ui.vercel.app/components/code-exercise\",\n      },\n    },\n    { ...studioPost, reactions: studioReactions, replies: [studioReply] },\n  ],\n  code: [\n    {\n      id: \"code-review\",\n      author: \"Leo Kim\",\n      initials: \"LK\",\n      time: \"10:12\",\n      text: \"Can we keep focus in the editor after running the tests?\",\n    },\n  ],\n  maya: [\n    {\n      id: \"hello\",\n      author: \"Maya Lee\",\n      initials: \"ML\",\n      time: \"10:24\",\n      text: \"Hey! You can send me questions here one on one.\",\n    },\n  ],\n}"
       },
       "workspace": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Design Lab\""
       },
       "className": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"h-[31rem]\""
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Build a messaging workspace with channels, direct messages, reactions and threads.",
   "page": "/components/course-messenger",
@@ -59,9 +64,11 @@
     "ConversationPost": "type ConversationPost = ChatPost & {\n  reactions?: ChatReaction[];\n  replies?: ChatPost[];\n};",
     "ChatPost": "type ChatPost = {\n  id: string;\n  author: string;\n  initials: string;\n  time: string;\n  text: string;\n  code?: string;\n  resource?: { title: string; detail: string; href: string };\n};",
     "ChatReaction": "type ChatReaction = {\n  emoji: string;\n  label: string;\n  count: number;\n  mine: boolean;\n};",
-    "ChatChannel": "type ChatChannel = {\n  id: string;\n  name: string;\n  kind: \"channel\" | \"direct\";\n  topic: string;\n};"
+    "ChatChannel": "type ChatChannel = {\n  id: string;\n  name: string;\n  kind: \"channel\" | \"direct\";\n  topic?: string;\n};"
   },
   "behavior": "Use initialMessages for local state. For server-backed conversations pass messages keyed by channel ID, persist replies with onSend and update reactions through onToggleReaction. The third onSend argument identifies the parent message in a thread.",
+  "a11y": "Keyboard: Escape.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [
     "channel-list",
     "chat-composer",

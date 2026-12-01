@@ -2,7 +2,7 @@
   "name": "prompt-box",
   "title": "Prompt Box",
   "category": "AI",
-  "description": "Введите запрос и отправьте",
+  "description": "Поле запроса с отправкой, отменой и текстом ошибки.",
   "export": "PromptBox",
   "usage": "<PromptBox suggestions={[\"Объясни этот пример\"]} onSend={text => localStorage.setItem(\"last-prompt\", text)} />",
   "useCases": [
@@ -22,20 +22,32 @@
       },
       "suggestions": {
         "type": "string[] | undefined",
+        "required": false,
+        "default": "[\"Найти идею\", \"Уточнить задачу\"]"
+      },
+      "value": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "onChange": {
+        "type": "((text: string) => void) | undefined",
         "required": false
       },
       "onSend": {
-        "type": "((text: string) => void | Promise<void>) | undefined",
+        "type": "((text: string, signal: AbortSignal) => void | Promise<void>) | undefined",
         "required": false
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
-  "task": "Введите запрос и отправьте",
+  "task": "Поле запроса с отправкой, отменой и текстом ошибки.",
   "page": "/ru/components/prompt-box",
   "example": "\"use client\";\n\nimport { PromptBox } from \"@/components/ui/prompt-box\";\n\nexport default function Example() {\n  return <PromptBox suggestions={[\"Объясни этот пример\"]} onSend={text => localStorage.setItem(\"last-prompt\", text)} />;\n}",
   "models": {},
   "behavior": "Передайте подсказки в suggestions, а отправку запроса ассистенту подключите через onSend. Верните Promise запроса для отображения состояния отправки.",
+  "a11y": "С клавиатуры: Enter.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/chat-composer.json"

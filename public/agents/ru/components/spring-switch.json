@@ -23,15 +23,22 @@
       },
       "label": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Уведомления\""
       },
       "defaultChecked": {
         "type": "boolean | undefined",
-        "required": false
+        "required": false,
+        "default": "true"
       },
       "checked": {
         "type": "boolean | undefined",
         "required": false
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
       },
       "onCheckedChange": {
         "type": "((value: boolean) => void) | undefined",
@@ -39,12 +46,15 @@
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
   "task": "Пружинный переключатель для двоичных настроек.",
   "page": "/ru/components/spring-switch",
   "example": "\"use client\";\n\nimport { SpringSwitch } from \"@/components/ui/spring-switch\";\n\nexport default function Example() {\n  return <SpringSwitch label=\"Уведомления\" onCheckedChange={console.log} />;\n}",
   "models": {},
   "behavior": "Для локального переключателя задайте defaultChecked. Для настройки, которой владеет приложение, передайте checked и обновляйте его через onCheckedChange.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/bell-button.json"

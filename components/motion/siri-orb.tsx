@@ -4,6 +4,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "motion/react";
 import {
   AudioLines,
   Check,
@@ -126,9 +127,11 @@ function drawOrb(
 function OrbSurface({
   state,
   amplitude,
+  reduced,
 }: {
   state: OrbState;
   amplitude: number;
+  reduced: boolean;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const level = useRef(0);
@@ -146,12 +149,14 @@ function OrbSurface({
     const ratio = Math.min(2, window.devicePixelRatio || 1);
     node.width = node.height = Math.round(160 * ratio);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const media = matchMedia("(prefers-reduced-motion: reduce)");
-    let frame = 0,
-      visible = false,
-      previous = 0;
     const paint = () => drawOrb(ctx, state, time.current, level.current);
+    paint();
+    if (reduced || !modes[state].speed) return;
+    let frame = 0;
+    let visible = false;
+    let previous = 0;
     const tick = (now: number) => {
+      if (document.hidden) return;
       if (now - previous >= 32) {
         time.current +=
           (Math.min(64, now - previous) * modes[state].speed) / 1000;
@@ -162,27 +167,23 @@ function OrbSurface({
     };
     const sync = () => {
       cancelAnimationFrame(frame);
+      frame = 0;
       if (!visible || document.hidden) return;
-      paint();
       previous = performance.now();
-      if (!media.matches && modes[state].speed)
-        frame = requestAnimationFrame(tick);
+      frame = requestAnimationFrame(tick);
     };
-    paint();
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       sync();
     });
     observer.observe(node);
-    media.addEventListener("change", sync);
     document.addEventListener("visibilitychange", sync);
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
-      media.removeEventListener("change", sync);
       document.removeEventListener("visibilitychange", sync);
     };
-  }, [state]);
+  }, [reduced, state]);
   return (
     <span aria-hidden className="relative grid size-36 place-items-center">
       <span className="absolute inset-[11%] rounded-full bg-[radial-gradient(ellipse_at_36%_26%,#ccebd3,#418d79_48%,#102e29_88%)] shadow-[0_10px_22px_-10px_#1c514bab]" />
@@ -218,13 +219,16 @@ export function AssistantOrb({
 }) {
   const [local, setLocal] = useState<OrbState>("idle");
   const current = state ?? local;
+  const reduced = useReducedMotion() === true;
   const choose = (next: OrbState) => {
     if (state === undefined) setLocal(next);
     onStateChange?.(next);
     onChange?.(next !== "idle");
   };
   const readonly = state !== undefined && !onStateChange && !onChange;
-  const surface = <OrbSurface state={current} amplitude={amplitude} />;
+  const surface = (
+    <OrbSurface state={current} amplitude={amplitude} reduced={reduced} />
+  );
   return (
     <div
       className={cn(

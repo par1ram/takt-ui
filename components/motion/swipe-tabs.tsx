@@ -63,10 +63,8 @@ export function SwipeTabs({
   label?: string;
 }) {
   const [selected, setSelected] = useState(defaultValue ?? items[0]?.id);
-  const index = Math.max(
-    0,
-    items.findIndex((item) => item.id === (value ?? selected)),
-  );
+  const activeId = value ?? selected;
+  const index = items.findIndex((item) => item.id === activeId);
   const id = useId();
   const root = useRef<HTMLDivElement>(null);
   const drag = useRef<{
@@ -99,7 +97,7 @@ export function SwipeTabs({
         "group/swipe w-68 max-w-full rounded-2xl border border-foreground/10 bg-card p-2 text-card-foreground shadow-sm",
         className,
       )}
-      style={{ "--swipe-index": index } as CSSProperties}
+      style={{ "--swipe-index": Math.max(index, 0) } as CSSProperties}
     >
       <div
         role="tablist"
@@ -107,15 +105,17 @@ export function SwipeTabs({
         className="flex rounded-xl bg-muted p-1"
       >
         <div className="relative flex w-full">
-          <span
-            aria-hidden
-            className="pointer-events-none absolute inset-y-0 left-0 rounded-lg bg-primary motion-safe:transition-transform motion-safe:duration-350 group-data-[dragging]/swipe:transition-none"
-            style={{
-              width: 100 / items.length + "%",
-              transform:
-                "translateX(calc((var(--swipe-index) + var(--swipe-offset, 0)) * 100%))",
-            }}
-          />
+          {index >= 0 ? (
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-y-0 left-0 rounded-lg bg-primary motion-safe:transition-transform motion-safe:duration-[350ms] group-data-[dragging]/swipe:transition-none"
+              style={{
+                width: 100 / items.length + "%",
+                transform:
+                  "translateX(calc((var(--swipe-index) + var(--swipe-offset, 0)) * 100%))",
+              }}
+            />
+          ) : null}
           {items.map((tab, i) => (
             <button
               key={tab.id}
@@ -124,7 +124,7 @@ export function SwipeTabs({
               id={id + "-tab-" + i}
               aria-selected={index === i}
               aria-controls={id + "-panel-" + i}
-              tabIndex={index === i ? 0 : -1}
+              tabIndex={index === i || (index < 0 && i === 0) ? 0 : -1}
               className={
                 "relative min-w-0 flex-1 truncate rounded-lg px-1.5 py-2 text-xs font-medium " +
                 (index === i ? "text-primary-foreground" : "text-foreground/75")
@@ -154,6 +154,7 @@ export function SwipeTabs({
         className="mt-2 touch-pan-y overflow-hidden rounded-xl"
         onPointerDown={(e) => {
           if (
+            index < 0 ||
             items.length < 2 ||
             !e.isPrimary ||
             e.button !== 0 ||
@@ -201,7 +202,10 @@ export function SwipeTabs({
         onPointerCancel={release}
       >
         <div
-          className="flex motion-safe:transition-transform motion-safe:duration-350 group-data-[dragging]/swipe:transition-none"
+          className={
+            "flex motion-safe:transition-transform motion-safe:duration-[350ms] group-data-[dragging]/swipe:transition-none" +
+            (index < 0 ? " invisible" : "")
+          }
           style={{
             transform:
               "translateX(calc((var(--swipe-index) + var(--swipe-offset, 0)) * -100%))",

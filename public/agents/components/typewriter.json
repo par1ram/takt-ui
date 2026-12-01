@@ -2,7 +2,7 @@
   "name": "typewriter",
   "title": "Typewriter",
   "category": "Text",
-  "description": "Start typing the text",
+  "description": "Text that types itself one letter at a time after it starts.",
   "export": "Typewriter",
   "usage": "<Typewriter text=\"Hello, Takt.\" interval={70} />",
   "useCases": [
@@ -20,20 +20,29 @@
       },
       "text": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Motion begins.\""
       },
       "interval": {
         "type": "number | undefined",
+        "required": false,
+        "default": "45"
+      },
+      "onComplete": {
+        "type": "((text: string) => void) | undefined",
         "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
-  "task": "Start typing the text",
+  "task": "Text that types itself one letter at a time after it starts.",
   "page": "/components/typewriter",
   "example": "import { Typewriter } from \"@/components/ui/typewriter\";\n\nexport default function Example() {\n  return <Typewriter text=\"Hello, Takt.\" interval={70} />;\n}",
   "models": {},
   "behavior": "text supplies the string and interval sets the typing cadence in milliseconds.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [

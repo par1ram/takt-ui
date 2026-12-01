@@ -1,11 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   animate,
-  AnimatePresence,
   motion,
   useMotionValue,
+  useMotionValueEvent,
   useReducedMotion,
   useSpring,
   useTransform,
@@ -28,94 +28,118 @@ const activities = [
   { id: "call", label: "Звонок", width: 340, height: 84 },
 ] as const;
 
-function ActivityContent({ index, title }: { index: number; title: string }) {
+type ActivityId = (typeof activities)[number]["id"];
+
+function callInitials(name: string) {
+  return name
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => Array.from(word)[0] ?? "")
+    .join("")
+    .toLocaleUpperCase();
+}
+
+function ActivityContent({ id, title }: { id: ActivityId; title: string }) {
   const [elapsed, setElapsed] = useState(0);
   useEffect(() => {
-    if (index !== 1 && index !== 2) return;
+    if (id !== "timer" && id !== "upload") return;
     const start = performance.now();
-    const end = index === 1 ? 299000 : 2400;
+    const end = id === "timer" ? 299000 : 2400;
     const timer = setInterval(
       () => {
         const ms = Math.min(end, performance.now() - start);
         setElapsed(ms);
         if (ms >= end) clearInterval(timer);
       },
-      index === 1 ? 1000 : 80,
+      id === "timer" ? 1000 : 80,
     );
     return () => clearInterval(timer);
-  }, [index]);
-  if (index === 0)
-    return (
-      <span aria-hidden className="flex items-center justify-center gap-1.5">
-        <i className="size-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
-        <span className="text-xs font-semibold">Takt Studio</span>
-      </span>
-    );
-  if (index === 1) {
-    const seconds = 299 - Math.floor(elapsed / 1000);
-    return (
-      <>
-        <span className="flex items-center gap-2">
-          <Clock3 size={16} />
-          {title}
+  }, [id]);
+  switch (id) {
+    case "idle":
+      return (
+        <span aria-hidden className="flex items-center justify-center gap-1.5">
+          <i className="size-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
+          <span className="text-xs font-semibold">Takt Studio</span>
         </span>
-        <span className="font-mono tabular-nums">
-          {String(Math.floor(seconds / 60)).padStart(2, "0")}:
-          {String(seconds % 60).padStart(2, "0")}
-        </span>
-      </>
-    );
+      );
+    case "timer": {
+      const seconds = 299 - Math.floor(elapsed / 1000);
+      return (
+        <>
+          <span className="flex items-center gap-2">
+            <Clock3 size={16} />
+            Фокус
+          </span>
+          <span className="font-mono tabular-nums">
+            {String(Math.floor(seconds / 60)).padStart(2, "0")}:
+            {String(seconds % 60).padStart(2, "0")}
+          </span>
+        </>
+      );
+    }
+    case "upload": {
+      const progress = Math.round(elapsed / 24);
+      return (
+        <>
+          <div className="size-8 shrink-0 -rotate-90">
+            <svg
+              className="size-full"
+              viewBox="0 0 32 32"
+              fill="none"
+              aria-hidden
+            >
+              <circle
+                cx="16"
+                cy="16"
+                r="12"
+                stroke="currentColor"
+                opacity=".15"
+                strokeWidth="3"
+              />
+              <circle
+                cx="16"
+                cy="16"
+                r="12"
+                pathLength="100"
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeDasharray="100"
+                strokeDashoffset={100 - progress}
+                className="text-emerald-600 dark:text-emerald-400"
+              />
+            </svg>
+          </div>
+          <span className="grid flex-1 text-left">
+            <b>{progress === 100 ? "Экспорт готов" : "Экспорт макета"}</b>
+            <small className="text-muted-foreground">Studio.fig</small>
+          </span>
+          <span className="font-mono tabular-nums">{progress}%</span>
+        </>
+      );
+    }
+    case "call": {
+      const name = title.trim() || "Звонок";
+      return (
+        <>
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-foreground text-sm text-background">
+            {callInitials(name)}
+          </span>
+          <span className="grid flex-1 text-left">
+            <b>{name}</b>
+            <small className="text-muted-foreground">Входящий звонок</small>
+          </span>
+        </>
+      );
+    }
+    default: {
+      const exhaustive: never = id;
+      return exhaustive;
+    }
   }
-  if (index === 2) {
-    const progress = Math.round(elapsed / 24);
-    return (
-      <>
-        <svg
-          className="size-8 shrink-0 -rotate-90"
-          viewBox="0 0 32 32"
-          fill="none"
-          aria-hidden
-        >
-          <circle
-            cx="16"
-            cy="16"
-            r="12"
-            stroke="currentColor"
-            opacity=".15"
-            strokeWidth="3"
-          />
-          <circle
-            cx="16"
-            cy="16"
-            r="12"
-            pathLength="100"
-            stroke="currentColor"
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeDasharray="100"
-            strokeDashoffset={100 - progress}
-            className="text-emerald-600 dark:text-emerald-400"
-          />
-        </svg>
-        <span className="grid flex-1 text-left">
-          <b>{progress === 100 ? "Экспорт готов" : "Экспорт макета"}</b>
-          <small className="text-muted-foreground">Studio.fig</small>
-        </span>
-        <span className="font-mono tabular-nums">{progress}%</span>
-      </>
-    );
-  }
-  return (
-    <>
-      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-foreground text-sm text-background">
-        МЛ
-      </span>
-      <span className="grid flex-1 text-left">
-        <b>Мира Ли</b>
-        <small className="text-muted-foreground">Входящий звонок</small>
-      </span>
-    </>
-  );
 }
 
 export function MorphIsland({
@@ -130,64 +154,66 @@ export function MorphIsland({
   const [index, setIndex] = useState(0);
   const [auto, setAuto] = useState(true);
   const reduced = useReducedMotion();
-  const current = activities[index];
+  const current = activities[index] ?? activities[0];
   const firstCycle = useRef(true);
-  const width = useSpring(126, { stiffness: 380, damping: 24, mass: 1 });
-  const height = useMotionValue(36);
+  const area = useRef(activities[0].width * activities[0].height);
+  const width = useSpring(activities[0].width, {
+    stiffness: 380,
+    damping: 24,
+    mass: 1,
+  });
+  const height = useMotionValue<number>(activities[0].height);
+  const blur = useMotionValue(0);
   const scale = useMotionValue(1);
+  const content = useRef<HTMLDivElement>(null);
   const velocity = useVelocity(height);
   const shapeWidth = useTransform(
-    () =>
-      width.get() *
-      (1 + Math.max(-0.05, Math.min(0.05, -velocity.get() / 7000))),
+    [width, velocity],
+    ([currentWidth, currentVelocity]: number[]) =>
+      currentWidth *
+      (1 + Math.max(-0.05, Math.min(0.05, -currentVelocity / 7000))),
   );
-  const radius = useTransform(height, (h) => Math.min(h / 2, 32));
-  const changeActivity = useCallback(
-    (next: number) => {
-      const target = activities[next];
-      const growing =
-        target.width * target.height > current.width * current.height;
-      if (reduced) {
-        width.jump(target.width);
-        height.jump(target.height);
-        scale.jump(1);
-      } else {
-        animate(scale, 1, {
-          ...pressSpring,
-          velocity:
-            scale.getVelocity() - (next === index ? 2 : growing ? 1.6 : 1),
-        });
-        if (next !== index) {
-          width.set(target.width);
-          animate(height, target.height, {
-            type: "spring",
-            stiffness: growing ? 300 : 390,
-            damping: 22,
-            velocity: height.getVelocity(),
-          });
-        }
-      }
-      setIndex(next);
-    },
-    [current, height, index, reduced, scale, width],
-  );
+  const radius = useTransform(height, (value) => Math.min(value / 2, 32));
+  useMotionValueEvent(blur, "change", (value) => {
+    if (content.current) content.current.style.filter = "blur(" + value + "px)";
+  });
+  useEffect(() => {
+    const target = activities[index] ?? activities[0];
+    const nextArea = target.width * target.height;
+    const growing = nextArea > area.current;
+    area.current = nextArea;
+    if (reduced) {
+      width.jump(target.width);
+      height.jump(target.height);
+      blur.set(0);
+      scale.jump(1);
+      if (content.current) content.current.style.filter = "none";
+      return;
+    }
+    width.set(target.width);
+    animate(height, target.height, {
+      type: "spring",
+      stiffness: growing ? 300 : 390,
+      damping: 22,
+    });
+    blur.set(5);
+    animate(blur, 0, { duration: 0.22, ease: "easeOut" });
+  }, [blur, height, index, reduced, scale, width]);
+  useEffect(() => {
+    if (!auto || reduced) return;
+    const delay = firstCycle.current ? 600 : 2800;
+    const timeout = window.setTimeout(() => {
+      firstCycle.current = false;
+      setIndex((value) => (value + 1) % activities.length);
+    }, delay);
+    return () => window.clearTimeout(timeout);
+  }, [auto, index, reduced]);
   function press(target: number) {
     if (!reduced) animate(scale, target, pressSpring);
   }
-  useEffect(() => {
-    if (!auto || reduced) return;
-    const timeout = setTimeout(
-      () => {
-        firstCycle.current = false;
-        changeActivity((index + 1) % activities.length);
-      },
-      firstCycle.current ? 600 : 2800,
-    );
-    return () => clearTimeout(timeout);
-  }, [auto, changeActivity, index, reduced]);
   function select(next: number) {
     setAuto(false);
-    changeActivity(next);
+    setIndex(next);
   }
   const trigger = useRef<HTMLButtonElement>(null);
   function answer(accepted: boolean) {
@@ -217,34 +243,25 @@ export function MorphIsland({
             ref={trigger}
             type="button"
             aria-label={"Следующее состояние. " + current.label}
-            onClick={() => select((index + 1) % 4)}
+            onClick={() => select((index + 1) % activities.length)}
             onPointerDown={() => press(0.96)}
             onPointerUp={() => press(1)}
             onPointerLeave={() => press(1)}
             onPointerCancel={() => press(1)}
             className="absolute inset-0 rounded-[inherit] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-foreground/60"
           />
-          <AnimatePresence initial={false}>
-            <motion.div
-              key={current.id}
-              className={
-                "pointer-events-none absolute inset-0 flex items-center justify-between gap-2 px-4 text-sm font-medium " +
-                (index === 0 ? "justify-center!" : "") +
-                (index === 3 ? " pr-24" : "")
-              }
-              initial={
-                reduced
-                  ? false
-                  : { opacity: 0, filter: "blur(5px)", scale: 0.94 }
-              }
-              animate={{ opacity: 1, filter: "blur(0px)", scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: reduced ? 0 : 0.22 }}
-            >
-              <ActivityContent index={index} title={title} />
-            </motion.div>
-          </AnimatePresence>
-          {index === 3 && (
+          <div
+            ref={content}
+            key={current.id}
+            className={cn(
+              "pointer-events-none absolute inset-0 flex items-center justify-between gap-2 px-4 text-sm font-medium",
+              current.id === "idle" && "justify-center!",
+              current.id === "call" && "pr-24",
+            )}
+          >
+            <ActivityContent id={current.id} title={title} />
+          </div>
+          {current.id === "call" ? (
             <div className="absolute inset-y-0 right-3 flex items-center gap-1">
               <button
                 type="button"
@@ -263,7 +280,7 @@ export function MorphIsland({
                 <Phone size={16} />
               </button>
             </div>
-          )}
+          ) : null}
         </motion.div>
       </div>
       <div

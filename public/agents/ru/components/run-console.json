@@ -34,6 +34,7 @@
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
   "task": "Состояния компиляции и выполнения с выводом, временем и остановкой.",
   "page": "/ru/components/run-console",
@@ -42,6 +43,8 @@
     "RunState": "type RunState = {\n  phase: \"idle\" | \"compile\" | \"run\" | \"done\" | \"error\" | \"stopped\";\n  output?: string;\n  duration?: number;\n};"
   },
   "behavior": "Для внешнего исполнителя передайте state с phase, output и duration в миллисекундах. Подключите остановку через onStop и переход к ошибке через onErrorLocation.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: role=\"status\".",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/code-exercise.json",

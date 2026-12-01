@@ -2,7 +2,7 @@
   "name": "scrubber",
   "title": "Scrubber",
   "category": "Ввод",
-  "description": "Прокрутите шкалу времени",
+  "description": "Шкала кадров с текущей позицией.",
   "export": "Scrubber",
   "usage": "<Scrubber frames={24} />",
   "useCases": [
@@ -20,6 +20,16 @@
       },
       "frames": {
         "type": "number | undefined",
+        "required": false,
+        "default": "60"
+      },
+      "defaultValue": {
+        "type": "number | undefined",
+        "required": false,
+        "default": "0"
+      },
+      "value": {
+        "type": "number | undefined",
         "required": false
       },
       "onChange": {
@@ -28,12 +38,15 @@
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
-  "task": "Прокрутите шкалу времени",
+  "task": "Шкала кадров с текущей позицией.",
   "page": "/ru/components/scrubber",
   "example": "import { Scrubber } from \"@/components/ui/scrubber\";\n\nexport default function Example() {\n  return <Scrubber frames={24} />;\n}",
   "models": {},
   "behavior": "frames задаёт максимальную позицию. onChange получает целое число от 0 до frames включительно.",
+  "a11y": "Отдельного обработчика клавиш в компоненте нет.",
+  "motion": "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
   "parts": [],
   "related": [],
   "files": [

@@ -18,19 +18,23 @@
     {
       "code": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "'console.log(\"UI-42\".slice(3).length)'"
       },
       "options": {
         "type": "string[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\"2\", \"3\", \"5\"]"
       },
       "answer": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"2\""
       },
       "explanation": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"After slice(3), the remaining string \\\"42\\\" has length 2.\""
       },
       "onAnswer": {
         "type": "((guess: string) => void) | undefined",
@@ -42,16 +46,20 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Predict the output, compare your answer and read the explanation.",
   "page": "/components/predict-output",
   "example": "import { PredictOutput } from \"@/components/ui/predict-output\";\n\nexport default function Example() {\n  return <PredictOutput code=\"2 ** 3\" options={[\"6\", \"8\"]} answer=\"8\" explanation=\"2 × 2 × 2\" />;\n}",
   "models": {},
-  "behavior": "answer should match an entry in options. onAnswer receives the selected answer and explanation describes the result.",
+  "behavior": "The component owns the choice. Changing answer or options clears the choice and the check. onAnswer receives the chosen string when it is checked. explanation describes the result.",
+  "a11y": "The options are buttons with aria-pressed. After the check, focus moves to the result. Try again clears the choice.",
+  "motion": "The result enters from below. With reduced motion it appears immediately.",
   "parts": [],
   "related": [],
   "files": [
     "components/motion/predict-output.tsx",
-    "lib/takt-surface.ts"
+    "lib/takt-surface.ts",
+    "lib/takt-focus.ts"
   ]
 }

@@ -2,7 +2,7 @@
   "name": "tag-input",
   "title": "Tag Input",
   "category": "Ввод",
-  "description": "Введите метку и нажмите Enter",
+  "description": "Список меток с добавлением по Enter и удалением.",
   "export": "TagInput",
   "usage": "<TagInput initial={[\"design\", \"review\"]} />",
   "useCases": [
@@ -22,18 +22,29 @@
         "type": "string[] | undefined",
         "required": false
       },
+      "defaultValue": {
+        "type": "string[] | undefined",
+        "required": false
+      },
+      "value": {
+        "type": "string[] | undefined",
+        "required": false
+      },
       "onChange": {
         "type": "((tags: string[]) => void) | undefined",
         "required": false
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
-  "task": "Введите метку и нажмите Enter",
+  "task": "Список меток с добавлением по Enter и удалением.",
   "page": "/ru/components/tag-input",
   "example": "import { TagInput } from \"@/components/ui/tag-input\";\n\nexport default function Example() {\n  return <TagInput initial={[\"design\", \"review\"]} />;\n}",
   "models": {},
   "behavior": "initial задаёт начальный набор тегов. onChange получает полный обновлённый массив после редактирования.",
+  "a11y": "С клавиатуры: Backspace. В разметке: role=\"status\".",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [],
   "files": [

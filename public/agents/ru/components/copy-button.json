@@ -2,7 +2,7 @@
   "name": "copy-button",
   "title": "Copy Button",
   "category": "Кнопки",
-  "description": "Скопируйте текст",
+  "description": "Копирование текста с подтверждением и ошибкой буфера.",
   "export": "CopyButton",
   "usage": "<CopyButton text=\"bun run build\" />",
   "useCases": [
@@ -22,16 +22,39 @@
       },
       "text": {
         "type": "string | undefined",
+        "required": false,
+        "default": "\"Takt Motion\""
+      },
+      "label": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Скопировать\""
+      },
+      "copiedLabel": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Скопировано\""
+      },
+      "errorLabel": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Копирование недоступно\""
+      },
+      "onCopy": {
+        "type": "((text: string) => void | Promise<void>) | undefined",
         "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
-  "task": "Скопируйте текст",
+  "task": "Копирование текста с подтверждением и ошибкой буфера.",
   "page": "/ru/components/copy-button",
   "example": "import { CopyButton } from \"@/components/ui/copy-button\";\n\nexport default function Example() {\n  return <CopyButton text=\"bun run build\" />;\n}",
   "models": {},
   "behavior": "В text передайте точную строку для буфера обмена. Компонент сам запрашивает запись и сообщает о её результате.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-live.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [],
   "files": [

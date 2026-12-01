@@ -2,7 +2,7 @@
   "name": "weight-wave",
   "title": "Weight Wave",
   "category": "Текст",
-  "description": "Проведите по буквам или нажмите",
+  "description": "Надпись, у которой активная буква меняет насыщенность.",
   "export": "WeightWave",
   "usage": "<WeightWave text=\"Takt Studio\" />",
   "useCases": [
@@ -20,16 +20,20 @@
       },
       "text": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Амплитуда\""
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
-  "task": "Проведите по буквам или нажмите",
+  "task": "Надпись, у которой активная буква меняет насыщенность.",
   "page": "/ru/components/weight-wave",
   "example": "import { WeightWave } from \"@/components/ui/weight-wave\";\n\nexport default function Example() {\n  return <WeightWave text=\"Takt Studio\" />;\n}",
   "models": {},
   "behavior": "text задаёт строку для анимации букв. Стили контейнера можно изменить через className.",
+  "a11y": "С клавиатуры: ArrowLeft, ArrowRight.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [],
   "files": [

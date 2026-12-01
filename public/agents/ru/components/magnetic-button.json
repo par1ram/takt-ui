@@ -24,7 +24,8 @@
       },
       "children": {
         "type": "ReactNode",
-        "required": false
+        "required": false,
+        "default": "\"Притянуть\""
       },
       "onClick": {
         "type": "(() => void) | undefined",
@@ -32,12 +33,15 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Кнопка тянется за курсором и мягко возвращается на место.",
   "page": "/ru/components/magnetic-button",
   "example": "\"use client\";\n\nimport { MagneticButton } from \"@/components/ui/magnetic-button\";\n\nexport default function Example() {\n  return <MagneticButton onClick={() => console.log(\"click\")}>Открыть</MagneticButton>;\n}",
   "models": {},
   "behavior": "children задаёт подпись кнопки. Передайте действие в onClick из клиентского компонента.",
+  "a11y": "Отдельного обработчика клавиш в компоненте нет.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [],
   "files": [

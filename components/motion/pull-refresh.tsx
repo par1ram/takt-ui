@@ -1,15 +1,46 @@
 "use client";
 import { cn } from "@/lib/utils";
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { FileText, RefreshCw } from "lucide-react";
 import { panel } from "@/lib/takt-surface";
+
+const pullThreshold = 88;
+const pullLimit = 96;
+
+export type PullRefreshEntry = {
+  title: string;
+  detail?: string;
+};
+
+function FileRow({ title, detail }: PullRefreshEntry) {
+  return (
+    <span className="flex items-center gap-2.5 border-y py-3">
+      <FileText size={18} className="text-muted-foreground" />
+      <span className="grid gap-0.5">
+        <b className="text-xs">{title}</b>
+        {detail ? (
+          <span className="text-[11px] text-muted-foreground">{detail}</span>
+        ) : null}
+      </span>
+    </span>
+  );
+}
 
 export function PullRefresh({
   className,
   onRefresh,
+  items,
+  children,
+  label = "Обновить",
 }: {
   className?: string;
-  onRefresh?: () => Promise<void>;
+  onRefresh?: () => void | Promise<void>;
+  /** List the parent can replace when onRefresh resolves. */
+  items?: readonly PullRefreshEntry[];
+  /** Custom list slot. Wins over items. */
+  children?: ReactNode;
+  /** Accessible name of the refresh button, separate from any file title. */
+  label?: string;
 }) {
   const [count, setCount] = useState(0),
     [busy, setBusy] = useState(false),
@@ -17,13 +48,25 @@ export function PullRefresh({
   const [armed, setArmed] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const grip = useRef<{ id: number; y: number } | null>(null);
+  const armedRef = useRef(false);
   const pending = useRef(false),
     suppress = useRef(false);
   function release() {
     grip.current = null;
-    root.current?.removeAttribute("data-pulling");
-    root.current?.style.removeProperty("--pull");
+    const node = root.current;
+    if (node) {
+      node.removeAttribute("data-pulling");
+      node.style.removeProperty("--pull");
+    }
+    if (!armedRef.current) return;
+    armedRef.current = false;
     setArmed(false);
+  }
+  function arm(dy: number) {
+    const next = dy >= pullThreshold;
+    if (armedRef.current === next) return;
+    armedRef.current = next;
+    setArmed(next);
   }
   async function refresh() {
     if (pending.current) return;
@@ -40,83 +83,97 @@ export function PullRefresh({
       setBusy(false);
     }
   }
+  const list =
+    children !== undefined ? (
+      children
+    ) : items !== undefined ? (
+      items.length > 0 ? (
+        <span className="grid">
+          {items.map((item, index) => (
+            <FileRow
+              key={item.title + ":" + index}
+              title={item.title}
+              detail={item.detail}
+            />
+          ))}
+        </span>
+      ) : null
+    ) : (
+      <FileRow
+        title="Макет студии.fig"
+        detail={count > 0 ? "Синхронизировано" : "Локальная версия"}
+      />
+    );
   return (
     <div
       ref={root}
-      className={cn(
-        panel + " group grid w-64 max-w-full gap-2 overflow-hidden",
-        className,
-      )}
-    >
-      <button
-        type="button"
-        disabled={busy}
-        className="grid w-full touch-pan-x gap-2 rounded-md py-1 text-left active:cursor-grabbing"
-        onPointerDown={(e) => {
-          if (!e.isPrimary || e.button !== 0) return;
-          grip.current = { id: e.pointerId, y: e.clientY };
-          root.current?.setAttribute("data-pulling", "");
-          suppress.current = false;
+      className={cn(panel + " group grid w-64 max-w-full gap-2", className)}
+      onPointerDown={(e) => {
+        if (!e.isPrimary || e.button !== 0) return;
+        if (e.target instanceof Element && e.target.closest("button")) return;
+        grip.current = { id: e.pointerId, y: e.clientY };
+        e.currentTarget.setAttribute("data-pulling", "");
+        suppress.current = false;
+        try {
           e.currentTarget.setPointerCapture(e.pointerId);
-        }}
-        onPointerMove={(e) => {
-          const g = grip.current;
-          if (!g || g.id !== e.pointerId) return;
-          const dy = e.clientY - g.y;
-          if (Math.abs(dy) > 4) suppress.current = true;
-          setArmed(dy >= 88);
-          root.current?.style.setProperty(
-            "--pull",
-            Math.max(0, Math.min(8, dy * 0.09)) + "px",
-          );
-        }}
-        onPointerUp={(e) => {
-          const g = grip.current;
-          if (!g || g.id !== e.pointerId) return;
-          const ready = e.clientY - g.y >= 88;
-          release();
-          if (ready) {
-            suppress.current = true;
-            void refresh();
-          }
-        }}
-        onPointerCancel={() => {
+        } catch {
+          // Pointer capture is unavailable in some test environments.
+        }
+      }}
+      onPointerMove={(e) => {
+        const g = grip.current;
+        if (!g || g.id !== e.pointerId) return;
+        const dy = e.clientY - g.y;
+        if (Math.abs(dy) > 4) suppress.current = true;
+        arm(dy);
+        e.currentTarget.style.setProperty(
+          "--pull",
+          Math.max(0, Math.min(pullLimit, dy)) + "px",
+        );
+      }}
+      onPointerUp={(e) => {
+        const g = grip.current;
+        if (!g || g.id !== e.pointerId) return;
+        const ready = e.clientY - g.y >= pullThreshold;
+        release();
+        if (ready) {
           suppress.current = true;
-          release();
-        }}
-        onLostPointerCapture={() => {
-          if (grip.current) release();
-        }}
-        onClick={(e) => {
-          if (e.detail === 0 || !suppress.current) void refresh();
-          suppress.current = false;
-        }}
-      >
-        <span className="sr-only">Обновить</span>
-        <span className="flex items-center justify-between gap-2">
-          <strong className="text-sm">Недавние файлы</strong>
-          <span
-            className={
-              "grid size-8 place-items-center rounded-full " +
-              (armed ? "bg-primary text-primary-foreground" : "bg-muted")
-            }
-          >
-            <RefreshCw
-              size={14}
-              className={busy ? "motion-safe:animate-spin" : ""}
-            />
+          void refresh();
+        }
+      }}
+      onPointerCancel={() => {
+        suppress.current = true;
+        release();
+      }}
+      onLostPointerCapture={() => {
+        if (grip.current) release();
+      }}
+    >
+      <span className="flex items-center justify-between gap-2">
+        <strong className="text-sm">Недавние файлы</strong>
+        <button
+          type="button"
+          aria-label={label}
+          disabled={busy}
+          className={
+            "grid size-8 place-items-center rounded-full " +
+            (armed
+              ? "bg-primary text-primary-foreground"
+              : "bg-muted")
+          }
+          onClick={(e) => {
+            if (e.detail === 0 || !suppress.current) void refresh();
+            suppress.current = false;
+          }}
+        >
+          <span className={busy ? "motion-safe:animate-spin" : ""}>
+            <RefreshCw size={14} />
           </span>
-        </span>
-        <span className="flex items-center gap-2.5 border-y py-3 motion-safe:translate-y-[var(--pull,0px)] motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out group-data-[pulling]:transition-none">
-          <FileText size={18} className="text-muted-foreground" />
-          <span className="grid gap-0.5">
-            <b className="text-xs">Макет студии.fig</b>
-            <span className="text-[11px] text-muted-foreground">
-              {count ? "Синхронизировано" : "Локальная версия"}
-            </span>
-          </span>
-        </span>
-      </button>
+        </button>
+      </span>
+      <div className="touch-pan-x motion-safe:translate-y-[var(--pull,0px)] motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out group-data-[pulling]:transition-none">
+        {list}
+      </div>
       <output className="text-[11px] text-muted-foreground">
         {error
           ? "Попробуйте ещё раз"
@@ -124,7 +181,7 @@ export function PullRefresh({
             ? "Обновление…"
             : armed
               ? "Отпустите для обновления"
-              : count
+              : count > 0
                 ? "Версия " + (count + 1)
                 : "Потяните вниз для синхронизации"}
       </output>

@@ -2,7 +2,7 @@
   "name": "stack-panel",
   "title": "Stack Panel",
   "category": "Navigation",
-  "description": "Open a project and swipe right to go back",
+  "description": "Nested project panels with a way back to the previous level.",
   "export": "StackPanel",
   "usage": "<StackPanel title=\"Settings\" items={[\"API\", \"CLI\"]} renderPanel={name => <p>{name}</p>} />",
   "useCases": [
@@ -23,7 +23,8 @@
       },
       "title": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Library\""
       },
       "items": {
         "type": "string[] | undefined",
@@ -39,12 +40,22 @@
       },
       "root": {
         "type": "string | undefined",
+        "required": false,
+        "default": "\"home\""
+      },
+      "path": {
+        "type": "readonly string[] | undefined",
+        "required": false
+      },
+      "onPathChange": {
+        "type": "((path: string[]) => void) | undefined",
         "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
-  "task": "Open a project and swipe right to go back",
+  "task": "Nested project panels with a way back to the previous level.",
   "page": "/components/stack-panel",
   "example": "\"use client\";\n\nimport { StackPanel } from \"@/components/ui/stack-panel\";\n\nexport default function Example() {\n  return <StackPanel title=\"Settings\" items={[\"API\", \"CLI\"]} renderPanel={name => <p>{name}</p>} />;\n}",
   "models": {
@@ -52,6 +63,8 @@
     "Row": "type Row = {\n  id: string;\n  label: string;\n  to?: string;\n  detail?: string;\n  icon?: ReactNode;\n  selected?: boolean;\n  onSelect?: () => void;\n};"
   },
   "behavior": "Use items and renderPanel for a flat menu. For nested navigation pass a pages map and the initial root key.",
+  "a11y": "Keyboard: Escape. Markup: aria-pressed.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [

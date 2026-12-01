@@ -5,26 +5,55 @@
 import { cn } from "@/lib/utils";
 import { panel as surfacePanel } from "@/lib/takt-surface";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+function upperBound(frames: number) {
+  return Math.max(0, Math.floor(Number.isFinite(frames) ? frames : 0));
+}
+
+function clampFrame(value: number, max: number) {
+  if (!Number.isFinite(value)) return 0;
+  return Math.min(max, Math.max(0, value));
+}
 
 export function Scrubber({
   className,
   frames = 60,
+  defaultValue = 0,
+  value,
   onChange,
 }: {
   className?: string;
   frames?: number;
+  defaultValue?: number;
+  value?: number;
   onChange?: (frame: number) => void;
 }) {
-  const end = Math.max(0, Math.floor(frames) || 0);
-  const [position, setFrame] = useState(12);
-  const frame = Math.min(position, end);
+  const max = upperBound(frames);
+  const [internal, setInternal] = useState(defaultValue);
+  const requested = value ?? internal;
+  const frame = clampFrame(requested, max);
+  const notified = useRef<number | null>(null);
+  useEffect(() => {
+    if (requested === frame) {
+      notified.current = null;
+      return;
+    }
+    if (notified.current === frame) return;
+    notified.current = frame;
+    onChange?.(frame);
+  }, [requested, frame, onChange]);
+  function commit(next: number) {
+    const clamped = clampFrame(next, max);
+    if (value === undefined) setInternal(clamped);
+    onChange?.(clamped);
+  }
   return (
     <label className={cn(surfacePanel + " grid w-56 gap-2", className)}>
       <span className="flex justify-between text-xs">
         Кадр{" "}
         <output className="font-mono">
-          {frame} / {frames}
+          {frame} / {max}
         </output>
       </span>
       <span
@@ -36,19 +65,16 @@ export function Scrubber({
       >
         <i
           className="absolute -top-1 h-9 w-[2px] -translate-x-1/2 rounded bg-primary before:absolute before:-left-1 before:h-2 before:w-2.5 before:rounded-sm before:bg-primary"
-          style={{ left: (frame / Math.max(1, end)) * 100 + "%" }}
+          style={{ left: (frame / Math.max(1, max)) * 100 + "%" }}
         />
         <input
           className="absolute inset-0 w-full cursor-ew-resize opacity-0"
           aria-label="Кадр"
           type="range"
           min={0}
-          max={end}
+          max={max}
           value={frame}
-          onChange={(e) => {
-            setFrame(+e.target.value);
-            onChange?.(+e.target.value);
-          }}
+          onChange={(e) => commit(Number(e.target.value))}
         />
       </span>
     </label>

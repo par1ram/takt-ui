@@ -23,18 +23,21 @@
       },
       "merchant": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Takt\""
       },
       "order": {
         "type": "ReceiptOrder | undefined",
-        "required": false
+        "required": false,
+        "default": "{\n  description: \"Takt Studio\",\n  amount: 24,\n  currency: \"EUR\",\n}"
       },
       "onPay": {
-        "type": "((order: ReceiptOrder) => Promise<PaymentReceipt>) | undefined",
+        "type": "((order: ReceiptOrder, signal: AbortSignal) => Promise<PaymentReceipt>) | undefined",
         "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Напечатать чек после подтверждения оплаты.",
   "page": "/ru/components/receipt-printer",
@@ -44,6 +47,8 @@
     "PaymentReceipt": "type PaymentReceipt = { orderId: string };"
   },
   "behavior": "Без onPay используется демонстрационная оплата. Передайте order.amount в основных единицах валюты. Возвращайте { orderId } из onPay после подтверждения на сервере. Отклонённый Promise позволяет повторить оплату. Повторная печать использует сохранённый чек.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: role=\"status\", role=\"alert\".",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/card-field.json"

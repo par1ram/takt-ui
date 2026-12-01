@@ -1,24 +1,31 @@
 "use client";
-import { cn } from "@/lib/utils";
+
 import { useState } from "react";
+import { cn } from "@/lib/utils";
 import { panel } from "@/lib/takt-surface";
+
 export function PaginationDots({
   className,
   pages = 5,
+  value,
   onChange,
 }: {
   className?: string;
   pages?: number;
+  value?: number;
   onChange?: (index: number) => void;
 }) {
   const [selected, setSelected] = useState(0);
   const total = Number.isFinite(pages) ? Math.max(0, Math.floor(pages)) : 0;
-  const index = Math.max(0, Math.min(total - 1, selected));
+  const requested = value ?? selected;
+  const index = total
+    ? Math.max(0, Math.min(total - 1, Number.isFinite(requested) ? requested : 0))
+    : 0;
   const start = Math.max(0, Math.min(index - 2, total - 5));
-  function select(i: number) {
-    if (i < 0 || i >= total) return;
-    setSelected(i);
-    onChange?.(i);
+  function select(next: number) {
+    if (next < 0 || next >= total) return;
+    if (value === undefined) setSelected(next);
+    onChange?.(next);
   }
   return (
     <div className={cn(panel + " grid justify-items-center gap-2", className)}>
@@ -28,19 +35,19 @@ export function PaginationDots({
       </output>
       <div
         className="flex items-center gap-1"
-        onKeyDown={(e) => {
-          const n = (
+        onKeyDown={(event) => {
+          const next = (
             {
               Home: 0,
               End: total - 1,
               ArrowRight: Math.min(index + 1, total - 1),
               ArrowLeft: Math.max(0, index - 1),
             } as Record<string, number>
-          )[e.key];
-          if (n !== undefined && total) {
-            e.preventDefault();
-            select(n);
-            const node = e.currentTarget;
+          )[event.key];
+          if (next !== undefined && total) {
+            event.preventDefault();
+            select(next);
+            const node = event.currentTarget;
             requestAnimationFrame(() =>
               node
                 .querySelector<HTMLButtonElement>('[aria-current="page"]')
@@ -61,10 +68,10 @@ export function PaginationDots({
               className="grid h-9 min-w-5 place-items-center rounded-full px-1"
             >
               <i
-                className={
-                  "h-2 rounded-full bg-primary motion-safe:transition-[width,opacity] motion-safe:duration-300 " +
-                  (i === index ? "w-6" : "w-2 opacity-35")
-                }
+                className={cn(
+                  "h-2 rounded-full motion-safe:transition-[width] motion-safe:duration-300",
+                  i === index ? "w-6 bg-primary" : "w-2 bg-foreground",
+                )}
               />
             </button>
           ),

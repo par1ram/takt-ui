@@ -2,42 +2,54 @@
 // Copyright (c) 2024 Eduardo Calvo. Licensed under the MIT License.
 // Full license text: https://github.com/par1ram/takt-ui/blob/main/THIRD_PARTY_NOTICES.md
 "use client";
+
+import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { action as surfaceAction } from "@/lib/takt-surface";
 
-import { useState } from "react";
+const bars = [0.6, 1, 0.4, 0.8];
 
 export function MusicToggle({
   className,
+  defaultOn = false,
+  pressed,
   onChange,
 }: {
   className?: string;
+  defaultOn?: boolean;
+  pressed?: boolean;
   onChange?: (on: boolean) => void;
 }) {
-  const [on, setOn] = useState(false);
+  const [internal, setInternal] = useState(defaultOn);
+  const on = pressed ?? internal;
   return (
     <button
       type="button"
       aria-pressed={on}
       className={cn(surfaceAction + " h-11", className)}
       onClick={() => {
-        setOn(!on);
-        onChange?.(!on);
+        const next = !on;
+        if (pressed === undefined) setInternal(next);
+        onChange?.(next);
       }}
     >
       <span className="flex h-5 items-center gap-[3px]">
-        {[0.6, 1, 0.4, 0.8].map((v, i) => (
+        {bars.map((level, index) => (
           <i
-            key={i}
+            key={index}
             className={
               "w-1 origin-bottom rounded bg-current motion-safe:transition-[height] " +
-              (on ? "motion-safe:animate-pulse [animation-duration:1.2s]" : "")
+              (on ? "motion-safe:animate-pulse" : "")
             }
-            style={{
-              height: on ? v * 20 : 4,
-              animationDelay: i * -110 + "ms",
-              animationDuration: 520 + i * 90 + "ms",
-            }}
+            style={
+              on
+                ? {
+                    height: level * 20,
+                    animationDelay: index * -110 + "ms",
+                    animationDuration: 520 + index * 90 + "ms",
+                  }
+                : { height: 4 }
+            }
           />
         ))}
       </span>

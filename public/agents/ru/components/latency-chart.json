@@ -24,22 +24,39 @@
     {
       "samples": {
         "type": "LatencySample[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\n  [84, 142],\n  [79, 137],\n  [93, 156],\n  [88, 149],\n  [104, 196],\n  [117, 232],\n  [97, 178],\n  [91, 160],\n  [94, 169],\n  [83, 150],\n  [78, 136],\n  [81, 144],\n].map(([p50, p95], i) => ({\n  label: \"10:\" + String(i * 5).padStart(2, \"0\"),\n  p50,\n  p95,\n}))"
       },
       "title": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Время ответа\""
       },
       "unit": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"мс\""
       },
       "className": {
         "type": "string | undefined",
         "required": false
+      },
+      "loading": {
+        "type": "boolean | undefined",
+        "required": false,
+        "default": "false"
+      },
+      "index": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "onIndexChange": {
+        "type": "((index: number) => void) | undefined",
+        "required": false
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
   "task": "Сравнить задержку p50 и p95 по времени.",
   "page": "/ru/components/latency-chart",
@@ -48,6 +65,8 @@
     "LatencySample": "type LatencySample = {\n  label: string;\n  p50: number | null;\n  p95: number | null;\n};"
   },
   "behavior": "Передайте samples в хронологическом порядке. null означает отсутствие замера, а 0 отображается как измеренное значение.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed, role=\"status\".",
+  "motion": "Подсветка едет через layoutId. При prefers-reduced-motion переход убирается, действие остаётся.",
   "parts": [],
   "related": [
     "/agents/ru/components/conversion-funnel.json",

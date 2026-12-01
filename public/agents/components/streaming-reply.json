@@ -2,7 +2,7 @@
   "name": "streaming-reply",
   "title": "Streaming Reply",
   "category": "AI",
-  "description": "Reveal the reply in chunks",
+  "description": "A reply that appears word by word and can pause.",
   "export": "StreamingReply",
   "usage": "<StreamingReply text=\"The draft reply is ready.\" />",
   "useCases": [
@@ -22,16 +22,20 @@
       },
       "text": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Rhythm, contrast and motion give an interface its shape.\""
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
-  "task": "Reveal the reply in chunks",
+  "task": "A reply that appears word by word and can pause.",
   "page": "/components/streaming-reply",
   "example": "import { StreamingReply } from \"@/components/ui/streaming-reply\";\n\nexport default function Example() {\n  return <StreamingReply text=\"The draft reply is ready.\" />;\n}",
   "models": {},
   "behavior": "text contains the reply to reveal progressively. The application retrieves the model response.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-live.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [

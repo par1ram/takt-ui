@@ -2,7 +2,7 @@
   "name": "rubber-dock",
   "title": "Rubber Dock",
   "category": "Навигация",
-  "description": "Проведите по иконкам",
+  "description": "Панель иконок с увеличением под курсором и выбранным пунктом.",
   "export": "RubberDock",
   "usage": "<RubberDock onSelect={(index) => console.info({ index })} />",
   "useCases": [
@@ -20,18 +20,35 @@
         "type": "string | undefined",
         "required": false
       },
+      "items": {
+        "type": "readonly { label: string; icon: LucideIcon; }[] | undefined",
+        "required": false,
+        "default": "[\n  { label: \"Главная\", icon: House },\n  { label: \"Файлы\", icon: Folder },\n  { label: \"Календарь\", icon: Calendar },\n  { label: \"Фото\", icon: Picture },\n]"
+      },
+      "value": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "defaultIndex": {
+        "type": "number | undefined",
+        "required": false,
+        "default": "0"
+      },
       "onSelect": {
         "type": "((index: number) => void) | undefined",
         "required": false
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
-  "task": "Проведите по иконкам",
+  "task": "Панель иконок с увеличением под курсором и выбранным пунктом.",
   "page": "/ru/components/rubber-dock",
   "example": "\"use client\";\n\nimport { RubberDock } from \"@/components/ui/rubber-dock\";\n\nexport default function Example() {\n  return <RubberDock onSelect={(index) => console.info({ index })} />;\n}",
   "models": {},
   "behavior": "onSelect передаёт индекс выбранной кнопки встроенной панели. Для собственного набора пунктов и иконок используйте Spring Dock.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed.",
+  "motion": "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
   "parts": [],
   "related": [
     "/agents/ru/components/spring-dock.json"

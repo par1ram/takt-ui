@@ -2,7 +2,7 @@
   "name": "rubber-dock",
   "title": "Rubber Dock",
   "category": "Navigation",
-  "description": "Move across the icons",
+  "description": "An icon dock that magnifies under the pointer and keeps a selection.",
   "export": "RubberDock",
   "usage": "<RubberDock onSelect={(index) => console.info({ index })} />",
   "useCases": [
@@ -20,18 +20,35 @@
         "type": "string | undefined",
         "required": false
       },
+      "items": {
+        "type": "readonly { label: string; icon: LucideIcon; }[] | undefined",
+        "required": false,
+        "default": "[\n  { label: \"Home\", icon: House },\n  { label: \"Files\", icon: Folder },\n  { label: \"Calendar\", icon: Calendar },\n  { label: \"Photo\", icon: Picture },\n]"
+      },
+      "value": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "defaultIndex": {
+        "type": "number | undefined",
+        "required": false,
+        "default": "0"
+      },
       "onSelect": {
         "type": "((index: number) => void) | undefined",
         "required": false
       }
     }
   ],
+  "control": "both",
   "locale": "en",
-  "task": "Move across the icons",
+  "task": "An icon dock that magnifies under the pointer and keeps a selection.",
   "page": "/components/rubber-dock",
   "example": "\"use client\";\n\nimport { RubberDock } from \"@/components/ui/rubber-dock\";\n\nexport default function Example() {\n  return <RubberDock onSelect={(index) => console.info({ index })} />;\n}",
   "models": {},
   "behavior": "onSelect reports the selected index in the built-in dock. Spring Dock accepts a custom list of items and icons.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-pressed.",
+  "motion": "The component does not read prefers-reduced-motion, and the gesture still runs when that setting is on.",
   "parts": [],
   "related": [
     "/agents/components/spring-dock.json"

@@ -1,9 +1,49 @@
 "use client";
-import { cn } from "@/lib/utils";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Check, Upload } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+type Phase = "idle" | "holding" | "pending" | "published" | "error";
+
+function accessibleName(phase: Phase, label: string) {
+  switch (phase) {
+    case "idle":
+    case "holding":
+      return label + " Удерживайте";
+    case "pending":
+      return "Публикуем";
+    case "published":
+      return "Опубликовано";
+    case "error":
+      return "Не удалось опубликовать";
+    default: {
+      const unexpected: never = phase;
+      void unexpected;
+      return label;
+    }
+  }
+}
+
+function instruction(phase: Phase, label: string) {
+  switch (phase) {
+    case "idle":
+    case "holding":
+      return "Удерживайте";
+    case "pending":
+      return "Публикуем";
+    case "published":
+      return "Опубликовано";
+    case "error":
+      return "Не удалось опубликовать";
+    default: {
+      const unexpected: never = phase;
+      void unexpected;
+      return label;
+    }
+  }
+}
 
 export function HoldToPublish({
   className,
@@ -14,74 +54,165 @@ export function HoldToPublish({
   className?: string;
   duration?: number;
   label?: string;
-  onPublish?: () => void;
+  onPublish?: () => void | Promise<void>;
 }) {
-  const [phase, setPhase] = useState<"idle" | "holding" | "published">("idle");
+  const [phase, setPhase] = useState<Phase>("idle");
   const timeout = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const tick = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
   const phaseRef = useRef(phase);
-  const reduced = useReducedMotion();
+  const attempt = useRef(0);
+  const started = useRef(0);
+  const progressNode = useRef<HTMLSpanElement>(null);
+  const publishRef = useRef(onPublish);
+  const reducedMotion = useReducedMotion() === true;
   const holdMs = Number.isFinite(duration) ? Math.max(0, duration) : 1200;
+  useEffect(() => {
+    publishRef.current = onPublish;
+  });
 
-  const change = useCallback((next: typeof phase) => {
+  function paint(ratio: number | null) {
+    const node = progressNode.current;
+    if (!node) return;
+    if (ratio === null) {
+      node.textContent = "";
+      node.setAttribute("aria-valuenow", "0");
+      node.setAttribute("aria-valuetext", "0%");
+      return;
+    }
+    const percent = Math.max(0, Math.min(100, Math.round(ratio * 100)));
+    node.textContent = percent + "%";
+    node.setAttribute("aria-valuenow", String(percent));
+    node.setAttribute("aria-valuetext", percent + "%");
+  }
+  function stopTick() {
+    if (tick.current !== undefined) clearInterval(tick.current);
+    tick.current = undefined;
+  }
+  function clearTimer() {
+    clearTimeout(timeout.current);
+    timeout.current = undefined;
+  }
+  function change(next: Phase) {
     phaseRef.current = next;
     setPhase(next);
-  }, []);
-  const cancel = useCallback(() => {
-    if (phaseRef.current !== "holding") return;
-    clearTimeout(timeout.current);
-    change("idle");
-  }, [change]);
+  }
+  useEffect(() => {
+    if (phase === "holding") {
+      const ratio =
+        holdMs === 0
+          ? 1
+          : Math.min(1, (performance.now() - started.current) / holdMs);
+      paint(ratio);
+      return;
+    }
+    if (phase === "pending" || phase === "published") {
+      paint(1);
+      return;
+    }
+    paint(null);
+  }, [phase, holdMs]);
   useEffect(() => {
     function visibility() {
-      if (document.hidden) cancel();
+      if (document.hidden && phaseRef.current === "holding") {
+        attempt.current += 1;
+        clearTimer();
+        stopTick();
+        phaseRef.current = "idle";
+        setPhase("idle");
+      }
     }
-    window.addEventListener("blur", cancel);
+    function blur() {
+      if (phaseRef.current !== "holding") return;
+      attempt.current += 1;
+      clearTimer();
+      stopTick();
+      phaseRef.current = "idle";
+      setPhase("idle");
+    }
+    window.addEventListener("blur", blur);
     document.addEventListener("visibilitychange", visibility);
     return () => {
-      window.removeEventListener("blur", cancel);
+      attempt.current += 1;
+      window.removeEventListener("blur", blur);
       document.removeEventListener("visibilitychange", visibility);
-      clearTimeout(timeout.current);
+      clearTimer();
+      stopTick();
       phaseRef.current = "idle";
       setPhase("idle");
     };
-  }, [cancel]);
+  }, []);
+  async function finish(id: number) {
+    change("pending");
+    try {
+      await publishRef.current?.();
+      if (attempt.current !== id || phaseRef.current !== "pending") return;
+      change("published");
+      timeout.current = setTimeout(() => {
+        if (attempt.current !== id) return;
+        change("idle");
+      }, 1700);
+    } catch {
+      if (attempt.current !== id || phaseRef.current !== "pending") return;
+      change("error");
+      timeout.current = setTimeout(() => {
+        if (attempt.current !== id) return;
+        change("idle");
+      }, 2200);
+    }
+  }
   function begin() {
     if (phaseRef.current !== "idle") return;
+    const id = attempt.current;
+    started.current = performance.now();
     change("holding");
+    paint(0);
+    stopTick();
+    tick.current = setInterval(() => {
+      const ratio =
+        holdMs === 0
+          ? 1
+          : Math.min(1, (performance.now() - started.current) / holdMs);
+      paint(ratio);
+    }, 50);
     timeout.current = setTimeout(() => {
-      change("published");
-      timeout.current = setTimeout(() => change("idle"), 1700);
-      onPublish?.();
+      stopTick();
+      paint(1);
+      void finish(id);
     }, holdMs);
   }
+  function cancel() {
+    if (phaseRef.current !== "holding") return;
+    attempt.current += 1;
+    clearTimer();
+    stopTick();
+    change("idle");
+  }
   const published = phase === "published";
+  const covered =
+    phase === "pending" ||
+    phase === "published" ||
+    (phase === "holding" && !reducedMotion);
   return (
     <motion.button
       type="button"
       initial={false}
-      aria-label={published ? "Опубликовано" : label}
-      aria-description={
-        label === "Опубликовать"
-            ? "Удерживать для публикации"
-            : "Удерживать для действия «" + label + "»"
-      }
+      aria-label={accessibleName(phase, label)}
       animate={{
-        width: published ? 56 : 220,
-        scale: phase === "holding" && !reduced ? 0.97 : 1,
+        scale: phase === "holding" && !reducedMotion ? 0.97 : 1,
       }}
       transition={
-        reduced
+        reducedMotion
           ? { duration: 0 }
           : { type: "spring", stiffness: 240, damping: 27 }
       }
       className={cn(
         "relative grid h-14 max-w-full touch-none place-items-center overflow-hidden rounded-full border border-foreground/10 bg-card font-medium text-card-foreground shadow-md select-none",
-        published && "bg-primary",
+        published ? "w-14 bg-primary text-primary-foreground" : "w-[220px]",
         className,
       )}
-      onPointerDown={(e) => {
-        if (e.isPrimary && e.button === 0) {
-          e.currentTarget.setPointerCapture(e.pointerId);
+      onPointerDown={(event) => {
+        if (event.isPrimary && event.button === 0) {
+          event.currentTarget.setPointerCapture(event.pointerId);
           begin();
         }
       }}
@@ -89,52 +220,64 @@ export function HoldToPublish({
       onLostPointerCapture={cancel}
       onPointerUp={cancel}
       onBlur={cancel}
-      onContextMenu={(e) => e.preventDefault()}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          if (!e.repeat) begin();
+      onContextMenu={(event) => event.preventDefault()}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          if (!event.repeat) begin();
         }
       }}
-      onKeyUp={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
+      onKeyUp={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
           cancel();
         }
       }}
     >
       {published ? (
-        <Check
-          aria-hidden
-          size={21}
-          className="relative text-primary-foreground"
-        />
+        <Check aria-hidden size={21} className="relative text-primary-foreground" />
       ) : (
-        <>
+        <span className="relative z-10 flex items-center gap-2 whitespace-nowrap px-4">
+          {phase === "error" ? null : <Upload size={16} aria-hidden />}
           <span
-            aria-hidden
-            className="absolute flex items-center gap-2 whitespace-nowrap"
+            className={cn(
+              "grid text-left leading-tight",
+              covered && "text-primary-foreground",
+            )}
           >
-            <Upload size={16} />
-            {label}
+            <span>
+              {phase === "idle" || phase === "holding" ? label : instruction(phase, label)}
+            </span>
+            {phase === "idle" || phase === "holding" ? (
+              <span className="text-[10px] font-normal">Удерживайте</span>
+            ) : null}
           </span>
           <span
-            aria-hidden
-            data-label={label}
-            className="absolute inset-0 flex items-center justify-center gap-2 whitespace-nowrap after:content-[attr(data-label)] bg-primary text-primary-foreground motion-safe:transition-[clip-path] motion-reduce:duration-0! motion-reduce:transition-none!"
-            style={{
-              clipPath: phase === "holding" ? "inset(0)" : "inset(0 100% 0 0)",
-              transitionDuration: (phase === "holding" ? holdMs : 180) + "ms",
-              transitionTimingFunction: "linear",
-            }}
-          >
-            <Upload size={16} />
-          </span>
-        </>
+            ref={progressNode}
+            role="progressbar"
+            aria-label="Прогресс"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={0}
+            aria-valuetext="0%"
+            className="min-w-8 text-right font-mono text-[10px] tabular-nums"
+          />
+        </span>
       )}
-      <span className="sr-only" role="status">
-        {published ? "Опубликовано" : ""}
-      </span>
+      <span
+        aria-hidden
+        data-fill={covered ? "full" : "empty"}
+        className={cn(
+          "absolute inset-y-0 left-0 bg-primary motion-safe:transition-[clip-path] motion-reduce:transition-none! motion-reduce:duration-0!",
+          covered ? "w-full" : "w-0",
+        )}
+        style={{
+          clipPath: covered ? "inset(0)" : "inset(0 100% 0 0)",
+          transitionDuration:
+            phase === "holding" && !reducedMotion ? holdMs + "ms" : "0ms",
+          transitionTimingFunction: "linear",
+        }}
+      />
     </motion.button>
   );
 }

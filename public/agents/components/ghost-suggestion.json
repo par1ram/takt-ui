@@ -2,7 +2,7 @@
   "name": "ghost-suggestion",
   "title": "Ghost Suggestion",
   "category": "AI",
-  "description": "Start typing and accept the suggestion with the right arrow",
+  "description": "A field with a grey suggestion tail from a word list.",
   "export": "GhostSuggestion",
   "usage": "<GhostSuggestion options={[\"Amsterdam\", \"Athens\", \"Lisbon\"]} />",
   "useCases": [
@@ -20,7 +20,8 @@
       },
       "options": {
         "type": "string[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\"Build a catalog\", \"Create a layout\", \"Open a file\"]"
       },
       "onChange": {
         "type": "((value: string) => void) | undefined",
@@ -28,12 +29,15 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
-  "task": "Start typing and accept the suggestion with the right arrow",
+  "task": "A field with a grey suggestion tail from a word list.",
   "page": "/components/ghost-suggestion",
   "example": "import { GhostSuggestion } from \"@/components/ui/ghost-suggestion\";\n\nexport default function Example() {\n  return <GhostSuggestion options={[\"Amsterdam\", \"Athens\", \"Lisbon\"]} />;\n}",
   "models": {},
   "behavior": "Pass completion candidates in options. onChange reports the field text after typing or accepting a suggestion.",
+  "a11y": "Keyboard: Right, Escape, Tab.",
+  "motion": "The component does not read prefers-reduced-motion, and the gesture still runs when that setting is on.",
   "parts": [],
   "related": [],
   "files": [

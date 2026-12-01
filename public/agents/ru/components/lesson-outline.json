@@ -18,11 +18,13 @@
     {
       "title": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Регулярные выражения\""
       },
       "items": {
         "type": "Lesson[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\n  {\n    id: \"01\",\n    title: \"Символы и классы\",\n    complete: true,\n    excerpt: \"Класс [0-9] совпадает с одной цифрой.\",\n  },\n  {\n    id: \"02\",\n    title: \"Повторения в шаблоне\",\n    excerpt:\n      \"Добавьте + после класса, чтобы принять несколько символов подряд.\",\n  },\n  {\n    id: \"03\",\n    title: \"Границы строки\",\n    excerpt: \"Якоря ^ и $ задают начало и конец строки.\",\n  },\n]"
       },
       "currentId": {
         "type": "string | undefined",
@@ -38,6 +40,7 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
   "task": "Программа курса с выбором урока и возвратом к обучению.",
   "page": "/ru/components/lesson-outline",
@@ -46,6 +49,8 @@
     "Lesson": "type Lesson = {\n  id: string;\n  title: string;\n  complete?: boolean;\n  href?: string;\n  excerpt?: string;\n};"
   },
   "behavior": "Укажите currentId и список уроков с id. onResume получает идентификатор урока для открытия в приложении.",
+  "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-current, role=\"status\".",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [],
   "files": [

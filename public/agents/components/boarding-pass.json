@@ -22,36 +22,45 @@
       },
       "from": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"LIS\""
       },
       "to": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"OSL\""
       },
       "flight": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"TK 024\""
       },
       "seat": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"12A\""
       },
       "gate": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"B12\""
       },
       "boarding": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"10:05\""
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "A boarding pass with route, gate and an expandable barcode.",
   "page": "/components/boarding-pass",
   "example": "import { BoardingPass } from \"@/components/ui/boarding-pass\";\n\nexport default function Example() {\n  return <BoardingPass from=\"LIS\" to=\"AMS\" flight=\"TK 204\" seat=\"12A\" />;\n}",
   "models": {},
   "behavior": "Provide display-ready airport, flight, seat and gate labels. boarding holds the displayed boarding time.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-expanded.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [

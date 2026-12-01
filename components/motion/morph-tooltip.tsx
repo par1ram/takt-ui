@@ -1,26 +1,46 @@
 "use client";
 import { cn } from "@/lib/utils";
-import { useId, useState } from "react";
+import { useId, useState, type ComponentType } from "react";
 import { Bookmark, Pin, Star } from "lucide-react";
+
+type MorphAction = {
+  id: string;
+  label: string;
+  icon?: ComponentType<{ size?: number }>;
+};
+
+const builtin: readonly MorphAction[] = [
+  { id: "bookmark", label: "", icon: Bookmark },
+  { id: "favorite", label: "В избранное", icon: Star },
+  { id: "pin", label: "Закрепить", icon: Pin },
+];
+
 export function MorphTooltip({
   className,
   label = "В закладки",
+  actions,
   onClick,
   onAction,
 }: {
   className?: string;
   label?: string;
+  actions?: readonly MorphAction[];
   onClick?: () => void;
-  onAction?: (action: "bookmark" | "favorite" | "pin") => void;
+  onAction?: (id: string) => void;
 }) {
   const [active, setActive] = useState<number | null>(null),
     [pressed, setPressed] = useState<string[]>([]);
   const id = useId();
-  const actions = [
-    { id: "bookmark", label, Icon: Bookmark },
-    { id: "favorite", label: "В избранное", Icon: Star },
-    { id: "pin", label: "Закрепить", Icon: Pin },
-  ] as const;
+  const items =
+    actions ??
+    builtin.map((item, index) =>
+      index === 0 ? { ...item, label } : item,
+    );
+  function notify(actionId: string) {
+    if (onAction) onAction(actionId);
+    else if (actionId === "bookmark") onClick?.();
+  }
+  const current = active === null ? items[0] : items[active];
   return (
     <div
       className={cn(
@@ -37,25 +57,30 @@ export function MorphTooltip({
         if (!e.currentTarget.contains(e.relatedTarget)) setActive(null);
       }}
     >
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-x-1.5 bottom-full mb-2 h-7"
-      >
+      {current ? (
         <span
-          className="absolute top-0 w-1/3 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out"
-          style={{ transform: "translateX(" + (active ?? 0) * 100 + "%)" }}
+          aria-hidden
+          className="pointer-events-none absolute inset-x-1.5 bottom-full mb-2 h-7"
         >
           <span
-            className={
-              "absolute left-1/2 -translate-x-1/2 rounded-lg bg-primary px-2.5 py-1 text-xs whitespace-nowrap text-primary-foreground shadow-sm motion-safe:transition-opacity " +
-              (active === null ? "opacity-0" : "opacity-100")
-            }
+            className="absolute top-0 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out"
+            style={{
+              width: items.length > 0 ? 100 / items.length + "%" : "100%",
+              transform: "translateX(" + (active ?? 0) * 100 + "%)",
+            }}
           >
-            {actions[active ?? 0].label}
+            <span
+              className={
+                "absolute left-1/2 -translate-x-1/2 rounded-lg bg-primary px-2.5 py-1 text-xs whitespace-nowrap text-primary-foreground shadow-sm motion-safe:transition-opacity " +
+                (active === null ? "opacity-0" : "opacity-100")
+              }
+            >
+              {current.label}
+            </span>
           </span>
         </span>
-      </span>
-      {actions.map(({ id: key, label: name, Icon }, i) => (
+      ) : null}
+      {items.map(({ id: key, label: name, icon: Icon }, i) => (
         <button
           key={key}
           type="button"
@@ -75,18 +100,17 @@ export function MorphTooltip({
                 ? list.filter((value) => value !== key)
                 : [...list, key],
             );
-            if (i === 0) onClick?.();
-            onAction?.(key);
+            notify(key);
           }}
         >
-          <Icon size={17} />
+          {Icon ? <Icon size={17} /> : null}
         </button>
       ))}
-      {active !== null && (
+      {active !== null && items[active] ? (
         <span id={id} role="tooltip" className="sr-only">
-          {actions[active].label}
+          {items[active].label}
         </span>
-      )}
+      ) : null}
     </div>
   );
 }

@@ -22,11 +22,18 @@
       },
       "options": {
         "type": "string[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\"Month\", \"Year\"]"
       },
       "prices": {
         "type": "{ monthly: number; total: number; }[] | undefined",
-        "required": false
+        "required": false,
+        "default": "[\n  { monthly: 1200, total: 1200 },\n  { monthly: 1000, total: 12000 },\n]"
+      },
+      "currency": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"₽\""
       },
       "onChange": {
         "type": "((index: number) => void) | undefined",
@@ -34,12 +41,15 @@
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Switch billing periods to compare the monthly price, total and savings.",
   "page": "/components/plan-switch",
   "example": "import { PlanSwitch } from \"@/components/ui/plan-switch\";\n\nexport default function Example() {\n  return <PlanSwitch options={[\"Monthly\", \"Yearly\"]} prices={[{ monthly: 20, total: 20 }, { monthly: 15, total: 180 }]} />;\n}",
   "models": {},
-  "behavior": "Pair every options entry with a prices object at the same position. onChange returns the selected billing period index.",
+  "behavior": "options and prices must be the same length and paired by index, otherwise the price is hidden. currency sets the currency symbol and defaults to ₽. The switch owns the selected index. onChange receives that index.",
+  "a11y": "The period is chosen with buttons in the Billing period group. The selected button has aria-pressed. The total is announced in an aria-live region.",
+  "motion": "The period indicator slides and the total rises into place. With reduced motion both snap into place.",
   "parts": [],
   "related": [],
   "files": [

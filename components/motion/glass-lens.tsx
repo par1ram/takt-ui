@@ -1,8 +1,38 @@
 "use client";
 import { cn } from "@/lib/utils";
-import { useId, useRef, useState } from "react";
+import { useId, useLayoutEffect, useRef, useState } from "react";
 import { ScanSearch } from "lucide-react";
 import { glassCover } from "@/lib/takt-art-glass";
+
+const lensSpot = { x: 0.58, y: 0.52 };
+const lensFrame = 180;
+const lensRadius = 32;
+
+function coverImage(src: string) {
+  return "url(" + JSON.stringify(src) + ")";
+}
+
+function lensPaint(
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  zoom: number,
+  radius: number,
+) {
+  const px = Math.max(0, Math.min(width, x));
+  const py = Math.max(0, Math.min(height, y));
+  return {
+    left: (100 * px) / width + "%",
+    top: (100 * py) / height + "%",
+    backgroundSize: width * zoom + "px " + height * zoom + "px",
+    backgroundPosition:
+      radius - zoom * px + "px " + (radius - zoom * py) + "px",
+    x: width > 0 ? px / width : 0,
+    y: height > 0 ? py / height : 0,
+  };
+}
+
 export function GlassLens({
   className,
   label = "Линза ×2",
@@ -12,58 +42,83 @@ export function GlassLens({
   label?: string;
   image?: string;
 }) {
+  const labelId = useId();
   const instructionsId = useId();
   const lens = useRef<HTMLSpanElement>(null);
-  const pos = useRef({ x: 0.58, y: 0.52 });
+  const spot = useRef(lensSpot);
+  const frame = useRef({
+    width: lensFrame,
+    height: lensFrame,
+    radius: lensRadius,
+  });
   const [zoomed, setZoomed] = useState(false);
-  function position(
+  const zoom = zoomed ? 3 : 2;
+  function paint(
     x: number,
     y: number,
-    w: number,
-    h: number,
-    zoom = zoomed ? 3 : 2,
+    width: number,
+    height: number,
+    nextZoom = zoom,
   ) {
     const node = lens.current;
-    if (!node) return;
-    const radius = node.offsetWidth / 2;
-    const px = Math.max(0, Math.min(w, x));
-    const py = Math.max(0, Math.min(h, y));
-    pos.current = { x: px / w, y: py / h };
-    node.style.left = (100 * px) / w + "%";
-    node.style.top = (100 * py) / h + "%";
-    node.style.backgroundSize = w * zoom + "px " + h * zoom + "px";
-    node.style.backgroundPosition =
-      radius - zoom * px + "px " + (radius - zoom * py) + "px";
+    if (!node || width <= 0 || height <= 0) return;
+    const radius = node.offsetWidth / 2 || frame.current.radius;
+    const next = lensPaint(x, y, width, height, nextZoom, radius);
+    spot.current = { x: next.x, y: next.y };
+    frame.current = { width, height, radius };
+    node.style.left = next.left;
+    node.style.top = next.top;
+    node.style.backgroundSize = next.backgroundSize;
+    node.style.backgroundPosition = next.backgroundPosition;
   }
+  useLayoutEffect(() => {
+    const node = lens.current;
+    const root = node?.parentElement;
+    if (!node || !root) return;
+    const width = root.clientWidth || lensFrame;
+    const height = root.clientHeight || lensFrame;
+    const radius = node.offsetWidth / 2 || lensRadius;
+    const next = lensPaint(
+      spot.current.x * width,
+      spot.current.y * height,
+      width,
+      height,
+      zoom,
+      radius,
+    );
+    spot.current = { x: next.x, y: next.y };
+    frame.current = { width, height, radius };
+    node.style.left = next.left;
+    node.style.top = next.top;
+    node.style.backgroundSize = next.backgroundSize;
+    node.style.backgroundPosition = next.backgroundPosition;
+  }, [zoom]);
   return (
     <div
       role="button"
       aria-pressed={zoomed}
-      onClick={(e) => {
-        setZoomed(!zoomed);
-        const { clientWidth: w, clientHeight: h } = e.currentTarget;
-        position(pos.current.x * w, pos.current.y * h, w, h, zoomed ? 2 : 3);
-      }}
+      aria-labelledby={labelId}
+      onClick={() => setZoomed((current) => !current)}
       tabIndex={0}
       aria-describedby={instructionsId}
       className={cn(
         "relative aspect-square w-[180px] touch-pan-y overflow-hidden rounded-2xl border border-white/20 bg-cover shadow-[0_12px_24px_-9px_#17372c80] outline-offset-4",
         className,
       )}
-      style={{ backgroundImage: 'url("' + image + '")' }}
-      onPointerMove={(e) => {
-        const r = e.currentTarget.getBoundingClientRect();
-        position(
-          e.clientX - r.left,
-          e.clientY - r.top,
-          e.currentTarget.clientWidth,
-          e.currentTarget.clientHeight,
+      style={{ backgroundImage: coverImage(image) }}
+      onPointerMove={(event) => {
+        const rect = event.currentTarget.getBoundingClientRect();
+        paint(
+          event.clientX - rect.left,
+          event.clientY - rect.top,
+          event.currentTarget.clientWidth,
+          event.currentTarget.clientHeight,
         );
       }}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          e.currentTarget.click();
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          event.currentTarget.click();
           return;
         }
         const keys: Record<string, [number, number]> = {
@@ -72,34 +127,33 @@ export function GlassLens({
           ArrowUp: [0, -1],
           ArrowDown: [0, 1],
         };
-        const delta = keys[e.key];
+        const delta = keys[event.key];
         if (!delta) return;
-        e.preventDefault();
-        const { clientWidth: w, clientHeight: h } = e.currentTarget;
-        position(
-          pos.current.x * w + delta[0] * 8,
-          pos.current.y * h + delta[1] * 8,
-          w,
-          h,
+        event.preventDefault();
+        const { clientWidth: width, clientHeight: height } = event.currentTarget;
+        paint(
+          spot.current.x * width + delta[0] * 8,
+          spot.current.y * height + delta[1] * 8,
+          width,
+          height,
         );
       }}
     >
-      <span id={instructionsId} hidden>Лупа: перемещайте указателем или стрелками. Нажмите для смены увеличения</span>
-      <span className="absolute top-2 left-2 flex items-center gap-1 rounded-full bg-black/70 px-2 py-1 text-[9px] font-medium text-white">
-        <ScanSearch size={11} />
-        {zoomed ? "Линза ×3" : label}
+      <span id={instructionsId} className="sr-only">
+        Лупа: перемещайте указателем или стрелками. Нажмите для смены увеличения
+      </span>
+      <span
+        id={labelId}
+        className="absolute top-2 left-2 flex items-center gap-1 rounded-full bg-black/70 px-2 py-1 text-[9px] font-medium text-white"
+      >
+        <ScanSearch aria-hidden size={11} />
+        {label}
       </span>
       <span
         ref={lens}
         aria-hidden
         className="pointer-events-none absolute size-16 -translate-1/2 rounded-full border border-white/75 shadow-[inset_2px_3px_5px_#ffffff77,inset_-2px_-3px_5px_#0004,0_4px_10px_#0005]"
-        style={{
-          left: "58%",
-          top: "52%",
-          backgroundImage: 'url("' + image + '")',
-          backgroundSize: "320px 320px",
-          backgroundPosition: "-154px -134px",
-        }}
+        style={{ backgroundImage: coverImage(image) }}
       />
     </div>
   );

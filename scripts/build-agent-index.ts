@@ -2,7 +2,7 @@ import ts from "typescript";
 import { mkdir, writeFile } from "node:fs/promises";
 import { entries, taskFor } from "../lib/catalog";
 import { guideFor, usageExample } from "../lib/component-guides";
-import { english } from "./localize";
+import { english, englishSource } from "./localize";
 import registry from "../registry.json";
 
 const config = ts.readConfigFile("tsconfig.json", ts.sys.readFile);
@@ -10,6 +10,92 @@ const { options } = ts.parseJsonConfigFileContent(config.config, ts.sys, process
 const items = new Map(registry.items.map(item => [item.name, item]));
 const program = ts.createProgram(registry.items.map(item => item.files[0].path), options);
 const checker = program.getTypeChecker();
+const controlProps = new Set([
+  "value", "checked", "state", "index",
+  "pressed", "following", "open", "notifications",
+  "liked", "removed", "active", "phase", "confirmed",
+]);
+
+function expressionText(expression: ts.Expression, depth = 0): string {
+  if (ts.isIdentifier(expression) && depth < 4) {
+    const declaration = checker.getSymbolAtLocation(expression)?.valueDeclaration;
+    if (declaration && ts.isVariableDeclaration(declaration) && declaration.initializer) {
+      return expressionText(declaration.initializer, depth + 1);
+    }
+  }
+  const text = expression.getText();
+  return text.length > 1600 ? text.slice(0, 1600) : text;
+}
+
+function readBinding(pattern: ts.ObjectBindingPattern, found: Map<string, string>) {
+  for (const element of pattern.elements) {
+    if (!element.initializer || element.dotDotDotToken) continue;
+    const property = element.propertyName ?? element.name;
+    if (!ts.isIdentifier(property)) continue;
+    found.set(property.text, expressionText(element.initializer));
+  }
+}
+
+function exportedFunction(symbol: ts.Symbol) {
+  for (const node of symbol.declarations ?? []) {
+    if (ts.isFunctionDeclaration(node) && node.body) return node;
+    if (
+      ts.isVariableDeclaration(node) && node.initializer &&
+      (ts.isArrowFunction(node.initializer) || ts.isFunctionExpression(node.initializer)) &&
+      node.initializer.body
+    ) return node.initializer;
+  }
+  return undefined;
+}
+
+function parameterDefaults(symbol: ts.Symbol) {
+  const found = new Map<string, string>();
+  const func = exportedFunction(symbol);
+  const param = func?.parameters[0];
+  if (!func || !param) return found;
+  if (ts.isObjectBindingPattern(param.name)) readBinding(param.name, found);
+  if (ts.isIdentifier(param.name) && func.body && ts.isBlock(func.body)) {
+    for (const statement of func.body.statements) {
+      if (!ts.isVariableStatement(statement)) continue;
+      for (const declaration of statement.declarationList.declarations) {
+        if (!ts.isObjectBindingPattern(declaration.name) || !declaration.initializer) continue;
+        if (!ts.isIdentifier(declaration.initializer) || declaration.initializer.text !== param.name.text) continue;
+        readBinding(declaration.name, found);
+      }
+    }
+  }
+  return found;
+}
+
+function controlMode(
+  variants: Record<string, { required: boolean }>[],
+): "uncontrolled" | "controlled" | "both" {
+  let present = false;
+  let alwaysRequired = variants.length > 0;
+  for (const variant of variants) {
+    const controls = [...controlProps].filter(name => Object.hasOwn(variant, name));
+    if (controls.length === 0) {
+      alwaysRequired = false;
+      continue;
+    }
+    present = true;
+    if (controls.some(name => !variant[name].required)) alwaysRequired = false;
+  }
+  if (!present) return "uncontrolled";
+  return alwaysRequired ? "controlled" : "both";
+}
+
+function localizedDefault(text: string, locale: "en" | "ru") {
+  if (locale === "ru") return text;
+  try {
+    const marker = "export const value = ";
+    const wrapped = englishSource("default.tsx", marker + text + ";\n");
+    if (!wrapped.startsWith(marker) || !wrapped.endsWith(";\n")) return text;
+    return wrapped.slice(marker.length, -2);
+  } catch {
+    return text;
+  }
+}
 
 function componentApi(item: typeof registry.items[number], name: string) {
   const source = program.getSourceFile(item.files[0].path)!;
@@ -44,6 +130,7 @@ function componentApi(item: typeof registry.items[number], name: string) {
     }
   }
 
+  const defaults = parameterDefaults(symbol);
   const propVariants = variants.map(variant => Object.fromEntries(
     checker.getPropertiesOfType(variant).map(property => {
       const location = property.valueDeclaration ?? source;
@@ -51,10 +138,24 @@ function componentApi(item: typeof registry.items[number], name: string) {
       const typeText = checker.typeToString(propType, location, ts.TypeFormatFlags.NoTruncation);
       if (typeText.includes(process.cwd())) throw new Error("Non-portable prop type: " + name + "." + property.name);
       includeModels(typeText);
-      return [property.name, { type: typeText, required: !(property.flags & ts.SymbolFlags.Optional) }];
+      const record: { type: string; required: boolean; default?: string } = {
+        type: typeText, required: !(property.flags & ts.SymbolFlags.Optional),
+      };
+      const fallback = defaults.get(property.name);
+      if (fallback !== undefined) record.default = fallback;
+      return [property.name, record];
     }),
   ));
-  return { props: propVariants, models };
+  return { props: propVariants, models, control: controlMode(propVariants) };
+}
+
+function propsForLocale(props: ReturnType<typeof componentApi>["props"], locale: "en" | "ru") {
+  return props.map(variant => Object.fromEntries(
+    Object.entries(variant).map(([name, prop]) => [
+      name,
+      prop.default === undefined ? prop : { ...prop, default: localizedDefault(prop.default, locale) },
+    ]),
+  ));
 }
 
 const json = (path: string, value: unknown) => writeFile("public" + path, JSON.stringify(value, null, 2) + "\n");
@@ -63,51 +164,66 @@ const catalog = entries.map(entry => {
   if (!item) throw new Error("Registry entry missing for " + entry.slug);
   return { entry, item, api: componentApi(item, entry.symbol) };
 });
-await mkdir("docs", { recursive: true });
-for (const locale of ["en", "ru"] as const) {
-  const translate = locale === "en" ? english : (value: string) => value;
-  const root = locale === "en" ? "/agents" : "/agents/ru";
-  const packages = locale === "en" ? "/r" : "/r/ru";
-  const pages = locale === "en" ? "/components" : "/ru/components";
-  await mkdir("public" + root + "/components", { recursive: true });
-  const handbook = new Map<string, string[]>();
-  const search = [];
-  const components = [];
-  for (const { entry, item, api } of catalog) {
-    const guide = guideFor(entry.slug);
-    const summary = {
-      name: entry.slug, title: entry.title, category: translate(entry.category),
-      task: translate(taskFor(entry)), useCases: entry.useCases.map(translate),
-      guide: root + "/components/" + entry.slug + ".json",
-    };
-    search.push(summary);
-    const section = handbook.get(summary.category) ?? [];
-    section.push("### [" + entry.title + "](../" + item.files[0].path + ")", "", ...summary.useCases.map(scenario => "- " + scenario), "");
-    handbook.set(summary.category, section);
-    const usage = translate(entry.usage);
-    const component = {
-      name: entry.slug, title: entry.title, category: summary.category, description: translate(entry.description),
-      export: entry.symbol, usage, useCases: summary.useCases, registryItem: packages + "/" + entry.slug + ".json",
-      dependencies: item.dependencies ?? [], registryDependencies: item.registryDependencies ?? [], props: api.props,
-    };
-    components.push(component);
-    const parts = catalog.filter(other => other.item !== item && item.files.some(file => file.path === other.item.files[0].path));
-    await json(summary.guide, {
-      ...component, locale, task: summary.task, page: pages + "/" + entry.slug,
-      example: usageExample({ ...entry, usage }), models: api.models,
-      behavior: translate(guide.behavior),
-      ...(guide.example && { registryExample: packages + "/" + entry.slug + "-demo.json" }),
-      parts: parts.map(part => part.entry.slug),
-      related: (guide.related ?? []).map(slug => root + "/components/" + slug + ".json"),
-      files: item.files.map(file => file.path),
-    });
-  }
-  const heading = locale === "ru" ? "Сценарии использования компонентов Takt" : "Takt component use cases";
-  const sections = Array.from(handbook, ([category, items]) => ["## " + category, "", ...items].join("\n"));
-  await writeFile("docs/use-cases." + locale + ".md", ["# " + heading, "", ...sections].join("\n"));
-  await json(root + "/search.json", { version: 1, locale, components: search });
-  if (locale === "en") {
-    await json(root + "/components.json", { version: 1, locale, registry: "/r/registry.json", fullLibrary: "/r/takt.json", components });
-  }
+export function agentContract(locale: "en" | "ru") {
+  return catalog.map(({ entry, api }) => ({
+    name: entry.slug,
+    control: api.control,
+    props: propsForLocale(api.props, locale),
+  }));
 }
-console.log("Generated agent guides and search indexes for " + catalog.length + " components in both languages.");
+
+async function publish() {
+  await mkdir("docs", { recursive: true });
+  for (const locale of ["en", "ru"] as const) {
+    const translate = locale === "en" ? english : (value: string) => value;
+    const root = locale === "en" ? "/agents" : "/agents/ru";
+    const packages = locale === "en" ? "/r" : "/r/ru";
+    const pages = locale === "en" ? "/components" : "/ru/components";
+    await mkdir("public" + root + "/components", { recursive: true });
+    const handbook = new Map<string, string[]>();
+    const search = [];
+    const components = [];
+    for (const { entry, item, api } of catalog) {
+      const guide = guideFor(entry.slug);
+      const summary = {
+        name: entry.slug, title: entry.title, category: translate(entry.category),
+        task: translate(taskFor(entry)), useCases: entry.useCases.map(translate),
+        guide: root + "/components/" + entry.slug + ".json",
+      };
+      search.push(summary);
+      const section = handbook.get(summary.category) ?? [];
+      section.push("### [" + entry.title + "](../" + item.files[0].path + ")", "", ...summary.useCases.map(scenario => "- " + scenario), "");
+      handbook.set(summary.category, section);
+      const usage = translate(entry.usage);
+      const component = {
+        name: entry.slug, title: entry.title, category: summary.category, description: translate(entry.description),
+        export: entry.symbol, usage, useCases: summary.useCases, registryItem: packages + "/" + entry.slug + ".json",
+        dependencies: item.dependencies ?? [], registryDependencies: item.registryDependencies ?? [],
+        props: propsForLocale(api.props, locale), control: api.control,
+      };
+      components.push(component);
+      const parts = catalog.filter(other => other.item !== item && item.files.some(file => file.path === other.item.files[0].path));
+      await json(summary.guide, {
+        ...component, locale, task: summary.task, page: pages + "/" + entry.slug,
+        example: usageExample({ ...entry, usage }), models: api.models,
+        behavior: translate(guide.behavior),
+        ...(guide.a11y ? { a11y: translate(guide.a11y) } : {}),
+        ...(guide.motion ? { motion: translate(guide.motion) } : {}),
+        ...(guide.example && { registryExample: packages + "/" + entry.slug + "-demo.json" }),
+        parts: parts.map(part => part.entry.slug),
+        related: (guide.related ?? []).map(slug => root + "/components/" + slug + ".json"),
+        files: item.files.map(file => file.path),
+      });
+    }
+    const heading = locale === "ru" ? "Сценарии использования компонентов Takt" : "Takt component use cases";
+    const sections = Array.from(handbook, ([category, items]) => ["## " + category, "", ...items].join("\n"));
+    await writeFile("docs/use-cases." + locale + ".md", ["# " + heading, "", ...sections].join("\n"));
+    await json(root + "/search.json", { version: 1, locale, components: search });
+    if (locale === "en") {
+      await json(root + "/components.json", { version: 1, locale, registry: "/r/registry.json", fullLibrary: "/r/takt.json", components });
+    }
+  }
+  console.log("Generated agent guides and search indexes for " + catalog.length + " components in both languages.");
+}
+
+await publish();

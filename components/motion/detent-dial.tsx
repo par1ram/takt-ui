@@ -3,31 +3,96 @@
 // Full license text: https://github.com/par1ram/takt-ui/blob/main/THIRD_PARTY_NOTICES.md
 "use client";
 import { cn } from "@/lib/utils";
-import { useRef, useState, type PointerEvent } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
+
+const MIN = 0;
+const MAX = 10;
+const RESET = 4;
+const STEP = 27;
+const CENTER = 12;
+// A single sample larger than this is a jump across the hub, not a turn along the rim.
+const MAX_STEP = 90;
+
+function clamp(value: number) {
+  return Math.min(MAX, Math.max(MIN, value));
+}
+
+function snap(value: number) {
+  return clamp(Math.round(value));
+}
+
+function rotation(notch: number) {
+  return -135 + notch * STEP;
+}
+
+function pointerAngle(event: ReactPointerEvent<HTMLInputElement>) {
+  const box = event.currentTarget.getBoundingClientRect();
+  const x = event.clientX - box.left - box.width / 2;
+  const y = event.clientY - box.top - box.height / 2;
+  if (Math.hypot(x, y) < CENTER) return null;
+  return (Math.atan2(x, -y) * 180) / Math.PI;
+}
+
 export function DetentDial({
   className,
   label = "Уровень",
+  value,
+  defaultValue = RESET,
   onChange,
 }: {
   className?: string;
   label?: string;
+  value?: number;
+  defaultValue?: number;
   onChange?: (value: number) => void;
 }) {
-  const [level, setLevel] = useState(4);
+  const [uncontrolled, setUncontrolled] = useState(() => snap(defaultValue));
+  const level = snap(value ?? uncontrolled);
+  const announced = useRef(level);
+  const arrow = useRef<HTMLSpanElement>(null);
   const grip = useRef<{ id: number; angle: number; notch: number } | null>(
     null,
   );
-  function angle(event: PointerEvent<HTMLInputElement>) {
-    const box = event.currentTarget.getBoundingClientRect();
-    const x = event.clientX - box.left - box.width / 2,
-      y = event.clientY - box.top - box.height / 2;
-    return Math.hypot(x, y) < 12 ? null : (Math.atan2(x, -y) * 180) / Math.PI;
+
+  useEffect(() => {
+    if (value !== undefined) announced.current = level;
+  }, [value, level]);
+
+  function paint(notch: number, dragging: boolean) {
+    const node = arrow.current;
+    if (!node) return;
+    node.style.transitionProperty = dragging ? "none" : "";
+    node.style.transform = "rotate(" + rotation(notch) + "deg)";
   }
-  function change(next: number) {
-    if (next === level) return;
-    setLevel(next);
-    onChange?.(next);
+
+  useLayoutEffect(() => {
+    const drag = grip.current;
+    if (drag) paint(drag.notch, true);
+    else paint(level, false);
+  }, [level]);
+
+  function commit(next: number) {
+    const rounded = snap(next);
+    if (rounded === announced.current) return;
+    announced.current = rounded;
+    if (value === undefined) setUncontrolled(rounded);
+    onChange?.(rounded);
   }
+
+  function release() {
+    const drag = grip.current;
+    if (!drag) return;
+    grip.current = null;
+    commit(drag.notch);
+    paint(value === undefined ? snap(drag.notch) : level, false);
+  }
+
   return (
     <label
       className={cn(
@@ -36,24 +101,24 @@ export function DetentDial({
       )}
     >
       <span className="relative grid size-[116px] place-items-center rounded-full group-focus-within:ring-1">
-        {Array.from({ length: 31 }, (_, i) => (
+        {Array.from({ length: 31 }, (_, index) => (
           <i
-            key={i}
+            key={index}
             aria-hidden
             className="pointer-events-none absolute inset-1"
-            style={{ transform: "rotate(" + (-135 + i * 9) + "deg)" }}
+            style={{ transform: "rotate(" + (-135 + index * 9) + "deg)" }}
           >
             <i
               className={
                 "mx-auto block w-[2px] rounded-full " +
-                (i % 3 ? "h-[4px]" : "h-2")
+                (index % 3 ? "h-[4px]" : "h-2")
               }
               style={{
                 backgroundColor:
-                  i <= level * 3
+                  index <= level * 3
                     ? "var(--foreground)"
                     : "var(--muted-foreground)",
-                opacity: i <= level * 3 ? 0.85 : 0.32,
+                opacity: index <= level * 3 ? 0.85 : 0.32,
               }}
             />
           </i>
@@ -61,9 +126,10 @@ export function DetentDial({
         <span className="relative grid size-[76px] place-items-center rounded-full border border-neutral-500 bg-[linear-gradient(145deg,#575a60,#272a2f_60%,#1c1d21)] font-mono text-2xl text-white shadow-[inset_0_1px_2px_#ffffff50,0_3px_5px_#0004,0_7px_11px_-5px_#0006]">
           {level}
           <span
+            ref={arrow}
             aria-hidden
             className="absolute inset-1.5 rounded-full motion-safe:transition-transform"
-            style={{ transform: "rotate(" + (-135 + level * 27) + "deg)" }}
+            style={{ transform: "rotate(" + rotation(level) + "deg)" }}
           >
             <i className="mx-auto block h-2 w-[3px] rounded bg-[#e4eae7]" />
           </span>
@@ -73,42 +139,52 @@ export function DetentDial({
       <input
         type="range"
         aria-label={label}
-        min={0}
-        max={10}
+        min={MIN}
+        max={MAX}
         step={1}
         value={level}
         className="absolute top-0 left-1/2 size-[116px] -translate-x-1/2 touch-none cursor-grab opacity-0 active:cursor-grabbing"
-        onPointerDown={(e) => {
-          if (!e.isPrimary || e.button !== 0) return;
-          e.preventDefault();
-          e.currentTarget.focus();
-          const a = angle(e);
-          grip.current = { id: e.pointerId, angle: a ?? NaN, notch: level };
-          e.currentTarget.setPointerCapture(e.pointerId);
+        onPointerDown={(event) => {
+          if (!event.isPrimary || event.button !== 0) return;
+          event.preventDefault();
+          event.currentTarget.focus();
+          const angle = pointerAngle(event);
+          grip.current = {
+            id: event.pointerId,
+            angle: angle ?? Number.NaN,
+            notch: level,
+          };
+          paint(level, true);
+          event.currentTarget.setPointerCapture(event.pointerId);
         }}
-        onPointerMove={(e) => {
-          const g = grip.current,
-            a = angle(e);
-          if (!g || g.id !== e.pointerId || a === null) return;
-          if (Number.isFinite(g.angle)) {
-            const turn = ((a - g.angle + 540) % 360) - 180;
-            g.notch = Math.min(10, Math.max(0, g.notch + turn / 27));
-            change(Math.round(g.notch));
+        onPointerMove={(event) => {
+          const drag = grip.current;
+          if (!drag || drag.id !== event.pointerId) return;
+          const angle = pointerAngle(event);
+          if (angle === null) {
+            drag.angle = Number.NaN;
+            return;
           }
-          g.angle = a;
+          if (Number.isFinite(drag.angle)) {
+            const turn = ((angle - drag.angle + 540) % 360) - 180;
+            if (Math.abs(turn) <= MAX_STEP) {
+              drag.notch = clamp(drag.notch + turn / STEP);
+              commit(drag.notch);
+            }
+          }
+          drag.angle = angle;
+          paint(drag.notch, true);
         }}
-        onPointerUp={() => {
+        onPointerUp={release}
+        onPointerCancel={release}
+        onLostPointerCapture={release}
+        onDoubleClick={() => {
           grip.current = null;
+          commit(defaultValue);
         }}
-        onPointerCancel={() => {
-          grip.current = null;
-        }}
-        onLostPointerCapture={() => {
-          grip.current = null;
-        }}
-        onDoubleClick={() => change(4)}
-        onChange={(e) => {
-          change(+e.target.value);
+        onChange={(event) => {
+          if (grip.current) return;
+          commit(Number(event.target.value));
         }}
       />
     </label>

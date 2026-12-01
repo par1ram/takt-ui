@@ -2,7 +2,7 @@
   "name": "morph-tooltip",
   "title": "Morph Tooltip",
   "category": "Навигация",
-  "description": "Наведите курсор или переведите фокус",
+  "description": "Кнопки действий появляются из подсказки и запоминают нажатие.",
   "export": "MorphTooltip",
   "usage": "<MorphTooltip label=\"Статья\" onAction={(action) => console.info(action)} />",
   "useCases": [
@@ -22,6 +22,11 @@
       },
       "label": {
         "type": "string | undefined",
+        "required": false,
+        "default": "\"В закладки\""
+      },
+      "actions": {
+        "type": "readonly MorphAction[] | undefined",
         "required": false
       },
       "onClick": {
@@ -29,17 +34,22 @@
         "required": false
       },
       "onAction": {
-        "type": "((action: \"bookmark\" | \"favorite\" | \"pin\") => void) | undefined",
+        "type": "((id: string) => void) | undefined",
         "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "ru",
-  "task": "Наведите курсор или переведите фокус",
+  "task": "Кнопки действий появляются из подсказки и запоминают нажатие.",
   "page": "/ru/components/morph-tooltip",
   "example": "\"use client\";\n\nimport { MorphTooltip } from \"@/components/ui/morph-tooltip\";\n\nexport default function Example() {\n  return <MorphTooltip label=\"Статья\" onAction={(action) => console.info(action)} />;\n}",
-  "models": {},
-  "behavior": "onAction сообщает bookmark, favorite или pin. Для первого действия также вызывается onClick, поэтому оформите побочный эффект в одном обработчике.",
+  "models": {
+    "MorphAction": "type MorphAction = {\n  id: string;\n  label: string;\n  icon?: ComponentType<{ size?: number }>;\n};"
+  },
+  "behavior": "onAction получает bookmark, favorite или pin. onClick вызывается только для bookmark, если onAction не передан.",
+  "a11y": "С клавиатуры: Escape. В разметке: aria-pressed.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [],
   "files": [

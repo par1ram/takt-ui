@@ -2,7 +2,7 @@
   "name": "morph-popover",
   "title": "Morph Popover",
   "category": "Buttons",
-  "description": "Open the feedback button to leave a comment",
+  "description": "A button that expands into a feedback form.",
   "export": "MorphPopover",
   "usage": "<MorphPopover title=\"Feedback\" onSubmit={text => localStorage.setItem(\"feedback\", text)} />",
   "useCases": [
@@ -23,24 +23,28 @@
       },
       "title": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Feedback\""
       },
       "children": {
         "type": "ReactNode",
         "required": false
       },
       "onSubmit": {
-        "type": "((text: string) => void | Promise<void>) | undefined",
+        "type": "((text: string, signal: AbortSignal) => void | Promise<void>) | undefined",
         "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
-  "task": "Open the feedback button to leave a comment",
+  "task": "A button that expands into a feedback form.",
   "page": "/components/morph-popover",
   "example": "\"use client\";\n\nimport { MorphPopover } from \"@/components/ui/morph-popover\";\n\nexport default function Example() {\n  return <MorphPopover title=\"Feedback\" onSubmit={text => localStorage.setItem(\"feedback\", text)} />;\n}",
   "models": {},
   "behavior": "onSubmit receives the text and can return a Promise. Reject it on delivery failure to show the retry state.",
+  "a11y": "Keyboard: Enter, Escape. Markup: aria-expanded, status, alert.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [

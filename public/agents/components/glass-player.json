@@ -22,7 +22,8 @@
       },
       "title": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Study\""
       },
       "src": {
         "type": "string | undefined",
@@ -30,16 +31,20 @@
       },
       "cover": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "foldCover"
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "An audio player with cover art, seeking, repeat and mute.",
   "page": "/components/glass-player",
   "example": "import { GlassPlayer } from \"@/components/ui/glass-player\";\n\nexport default function Example() {\n  return <GlassPlayer src=\"/audio/intro.mp3\" title=\"Introduction\" />;\n}",
   "models": {},
   "behavior": "Set src to a browser-accessible audio file and cover to an image. Replace /audio/intro.mp3 in the example with your recording.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-pressed, status.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [

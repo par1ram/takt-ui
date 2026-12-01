@@ -2,7 +2,7 @@
   "name": "marker-text",
   "title": "Marker Text",
   "category": "Text",
-  "description": "Highlight the phrase",
+  "description": "A phrase with a marker line that can be turned on.",
   "export": "MarkerText",
   "usage": "<MarkerText text=\"New release\" />",
   "useCases": [
@@ -20,16 +20,28 @@
       },
       "text": {
         "type": "string | undefined",
+        "required": false,
+        "default": "\"A detail worth noticing\""
+      },
+      "pressed": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "onPressedChange": {
+        "type": "((pressed: boolean) => void) | undefined",
         "required": false
       }
     }
   ],
+  "control": "both",
   "locale": "en",
-  "task": "Highlight the phrase",
+  "task": "A phrase with a marker line that can be turned on.",
   "page": "/components/marker-text",
   "example": "import { MarkerText } from \"@/components/ui/marker-text\";\n\nexport default function Example() {\n  return <MarkerText text=\"New release\" />;\n}",
   "models": {},
   "behavior": "Pass the phrase to highlight in text. The component manages the highlight state.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-pressed.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [],
   "files": [

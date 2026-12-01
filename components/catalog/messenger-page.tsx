@@ -67,7 +67,8 @@ export function MessengerPage({ lang }: { lang: "ru" | "en" }) {
       </h2>
       <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {parts.map(({ slug, icon: Icon }) => {
-          const entry = entries.find((item) => item.slug === slug)!;
+          const entry = entries.find((item) => item.slug === slug);
+          if (!entry) return null;
           return (
             <Link
               key={slug}

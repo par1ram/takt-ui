@@ -23,24 +23,29 @@
       },
       "duration": {
         "type": "number | undefined",
-        "required": false
+        "required": false,
+        "default": "1200"
       },
       "label": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Publish\""
       },
       "onPublish": {
-        "type": "(() => void) | undefined",
+        "type": "(() => void | Promise<void>) | undefined",
         "required": false
       }
     }
   ],
+  "control": "uncontrolled",
   "locale": "en",
   "task": "Hold to fill the publish button. A checkmark appears when it completes.",
   "page": "/components/hold-to-publish",
   "example": "\"use client\";\n\nimport { HoldToPublish } from \"@/components/ui/hold-to-publish\";\n\nexport default function Example() {\n  return <HoldToPublish onPublish={() => console.log('published')} />;\n}",
   "models": {},
   "behavior": "duration sets the hold time in milliseconds. Connect publishing to onPublish, invoked after a completed hold.",
+  "a11y": "Keyboard: Enter, Space. Markup: progressbar.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [
     "/agents/components/hold-button.json",

@@ -2,7 +2,7 @@
   "name": "letter-limit",
   "title": "Letter Limit",
   "category": "Ввод",
-  "description": "Введите текст до лимита",
+  "description": "Поле заметки со счётчиком символов и лимитом.",
   "export": "LetterLimit",
   "usage": "<LetterLimit label=\"Bio\" limit={160} />",
   "useCases": [
@@ -20,11 +20,22 @@
       },
       "label": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Заметка\""
       },
       "limit": {
         "type": "number | undefined",
+        "required": false,
+        "default": "80"
+      },
+      "value": {
+        "type": "string | undefined",
         "required": false
+      },
+      "defaultValue": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"\""
       },
       "onChange": {
         "type": "((text: string) => void) | undefined",
@@ -32,12 +43,15 @@
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
-  "task": "Введите текст до лимита",
+  "task": "Поле заметки со счётчиком символов и лимитом.",
   "page": "/ru/components/letter-limit",
   "example": "import { LetterLimit } from \"@/components/ui/letter-limit\";\n\nexport default function Example() {\n  return <LetterLimit label=\"Bio\" limit={160} />;\n}",
   "models": {},
   "behavior": "limit задаёт максимальную длину. onChange получает уже ограниченный текст, который можно сохранить как значение поля.",
+  "a11y": "Отдельного обработчика клавиш в компоненте нет.",
+  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
   "related": [],
   "files": [

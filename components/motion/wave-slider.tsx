@@ -1,8 +1,14 @@
 "use client";
-import { cn } from "@/lib/utils";
 import { useRef, useState } from "react";
 import { Volume2, VolumeX } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { panel } from "@/lib/takt-surface";
+
+function clamp(level: number) {
+  if (!Number.isFinite(level)) return 0;
+  return Math.min(100, Math.max(0, level));
+}
+
 export function WaveSlider({
   className,
   label = "Громкость",
@@ -17,11 +23,14 @@ export function WaveSlider({
   onValueChange?: (value: number) => void;
 }) {
   const [internal, setInternal] = useState(defaultValue);
-  const level = Math.max(0, Math.min(100, value ?? internal));
-  const remembered = useRef(level || 60);
-  function setVolume(n: number) {
-    if (value === undefined) setInternal(n);
-    onValueChange?.(n);
+  const level = clamp(value ?? internal);
+  const remembered = useRef(level > 0 ? level : 60);
+  function setVolume(next: number) {
+    const clamped = clamp(next);
+    if (clamped > 0) remembered.current = clamped;
+    else if (level > 0) remembered.current = level;
+    if (value === undefined) setInternal(clamped);
+    onValueChange?.(clamped);
   }
   return (
     <div
@@ -38,10 +47,8 @@ export function WaveSlider({
           aria-pressed={level === 0}
           className="grid size-9 place-items-center rounded-full bg-muted"
           onClick={() => {
-            if (level) {
-              remembered.current = level;
-              setVolume(0);
-            } else setVolume(remembered.current);
+            if (level > 0) setVolume(0);
+            else setVolume(remembered.current > 0 ? remembered.current : 60);
           }}
         >
           {level === 0 ? <VolumeX size={15} /> : <Volume2 size={15} />}
@@ -63,14 +70,13 @@ export function WaveSlider({
         </span>
         <input
           type="range"
+          min={0}
+          max={100}
           aria-label={label}
           aria-valuetext={level + "%"}
           value={level}
           className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
-          onChange={(e) => {
-            const n = +e.target.value;
-            setVolume(n);
-          }}
+          onChange={(event) => setVolume(event.currentTarget.valueAsNumber)}
         />
       </span>
       <output className="w-9 text-right font-mono text-xs tabular-nums">

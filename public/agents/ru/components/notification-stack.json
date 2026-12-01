@@ -2,7 +2,7 @@
   "name": "notification-stack",
   "title": "Notification Stack",
   "category": "Карточки",
-  "description": "Раскройте стопку или смахните уведомление",
+  "description": "Стопка уведомлений с раскрытием и скрытием карточки.",
   "export": "NotificationStack",
   "usage": "<NotificationStack notifications={[{ id: \"build-24\", title: \"Сборка завершена\", time: \"10:00\" }]} />",
   "useCases": [
@@ -30,19 +30,22 @@
         "required": false
       },
       "onDismiss": {
-        "type": "((message: string) => void) | undefined",
+        "type": "((id: string) => void) | undefined",
         "required": false
       }
     }
   ],
+  "control": "both",
   "locale": "ru",
-  "task": "Раскройте стопку или смахните уведомление",
+  "task": "Стопка уведомлений с раскрытием и скрытием карточки.",
   "page": "/ru/components/notification-stack",
   "example": "import { NotificationStack } from \"@/components/ui/notification-stack\";\n\nexport default function Example() {\n  return <NotificationStack notifications={[{ id: \"build-24\", title: \"Сборка завершена\", time: \"10:00\" }]} />;\n}",
   "models": {
     "StackNotification": "type StackNotification = {\n  id: string;\n  title: string;\n  body?: string;\n  time?: string;\n  icon?: ReactNode;\n};"
   },
-  "behavior": "Для уведомлений с данными передайте notifications со стабильными id. onDismiss получает заголовок закрытого уведомления.",
+  "behavior": "Если передан notifications, видимость равна этому массиву: onDismiss получает id, карточка остаётся, пока приложение не уберёт id, и снова видна, если id возвращается. Без notifications стопка сама скрывает id, пока он есть в источнике, и показывает его снова, когда id уходил и вернулся.",
+  "a11y": "Список называется «Уведомления». Кнопка «Скрыть», а также Delete и Backspace, запрашивают скрытие карточки в фокусе. «Показать все» раскрывает стопку.",
+  "motion": "Карточки раскладываются пружиной и уезжают в сторону. При reduced motion позиция и скрытие происходят без сдвига.",
   "parts": [],
   "related": [],
   "files": [

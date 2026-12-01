@@ -2,7 +2,7 @@
   "name": "dynamic-text",
   "title": "Dynamic Text",
   "category": "Text",
-  "description": "Change the word in the headline",
+  "description": "A heading with a fixed part and a word that changes.",
   "export": "DynamicText",
   "usage": "<DynamicText prefix=\"Takt\" words={[\"Studio\", \"Motion\"]} />",
   "useCases": [
@@ -22,20 +22,33 @@
       },
       "prefix": {
         "type": "string | undefined",
-        "required": false
+        "required": false,
+        "default": "\"Create\""
       },
       "words": {
         "type": "string[] | undefined",
+        "required": false,
+        "default": "[\"forms\", \"connections\", \"motion\"]"
+      },
+      "index": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "onChange": {
+        "type": "((index: number) => void) | undefined",
         "required": false
       }
     }
   ],
+  "control": "both",
   "locale": "en",
-  "task": "Change the word in the headline",
+  "task": "A heading with a fixed part and a word that changes.",
   "page": "/components/dynamic-text",
   "example": "import { DynamicText } from \"@/components/ui/dynamic-text\";\n\nexport default function Example() {\n  return <DynamicText prefix=\"Takt\" words={[\"Studio\", \"Motion\"]} />;\n}",
   "models": {},
   "behavior": "prefix remains fixed. words supplies alternatives for the second part, cycled on click.",
+  "a11y": "The button answers Enter and Space. The source adds no arrow keys.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [
     "/agents/components/rolling-text.json",

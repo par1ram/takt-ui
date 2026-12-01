@@ -2,7 +2,7 @@
   "name": "detent-dial",
   "title": "Detent Dial",
   "category": "Inputs",
-  "description": "Turn the dial with the arrow keys or a swipe",
+  "description": "A circular dial with steps and a value the page can set.",
   "export": "DetentDial",
   "usage": "<DetentDial label=\"Brightness\" />",
   "useCases": [
@@ -20,7 +20,17 @@
       },
       "label": {
         "type": "string | undefined",
+        "required": false,
+        "default": "\"Level\""
+      },
+      "value": {
+        "type": "number | undefined",
         "required": false
+      },
+      "defaultValue": {
+        "type": "number | undefined",
+        "required": false,
+        "default": "4"
       },
       "onChange": {
         "type": "((value: number) => void) | undefined",
@@ -28,12 +38,15 @@
       }
     }
   ],
+  "control": "both",
   "locale": "en",
-  "task": "Turn the dial with the arrow keys or a swipe",
+  "task": "A circular dial with steps and a value the page can set.",
   "page": "/components/detent-dial",
   "example": "import { DetentDial } from \"@/components/ui/detent-dial\";\n\nexport default function Example() {\n  return <DetentDial label=\"Brightness\" />;\n}",
   "models": {},
   "behavior": "The dial selects a value from 0 to 10. Convert the position into application units in onChange.",
+  "a11y": "The component adds no key handler of its own.",
+  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
   "related": [
     "/agents/components/jelly-slider.json",

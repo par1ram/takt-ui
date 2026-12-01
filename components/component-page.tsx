@@ -63,7 +63,8 @@ export function ComponentPage({ lang, slug }: { lang: Locale; slug: string }) {
           <h2 className="mb-2 text-xl font-semibold">{en ? "Related components" : "Связанные компоненты"}</h2>
           <ul className="grid gap-2 text-sm">
             {guide.related.map(slug => {
-              const other = catalogs[lang].find(entry => entry.slug === slug)!;
+              const other = catalogs[lang].find(entry => entry.slug === slug);
+              if (!other) return null;
               return <li key={slug}><a className="underline" href={pagePath(lang, slug)}>{other.title}</a> · {taskFor(other)}</li>;
             })}
           </ul>

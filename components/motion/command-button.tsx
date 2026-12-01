@@ -8,62 +8,106 @@ import { Check, Terminal } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { panel } from "@/lib/takt-surface";
 
+type Binding = { press: () => void; release: () => void };
+
+const bindings = new Set<Binding>();
+let onKeyDown: ((event: KeyboardEvent) => void) | null = null;
+let onKeyUp: (() => void) | null = null;
+let onBlur: (() => void) | null = null;
+
+function isCommandShortcut(event: KeyboardEvent) {
+  if (
+    event.defaultPrevented ||
+    event.isComposing ||
+    event.altKey ||
+    event.shiftKey ||
+    !(event.metaKey || event.ctrlKey) ||
+    event.key !== "Enter"
+  )
+    return false;
+  if (
+    document.querySelector('[role="dialog"], dialog[open]') ||
+    (event.target instanceof HTMLElement &&
+      event.target.closest("input, textarea, [contenteditable=true]"))
+  )
+    return false;
+  return true;
+}
+
+function ensureShortcutListener() {
+  if (onKeyDown || typeof window === "undefined") return;
+  onKeyDown = (event: KeyboardEvent) => {
+    if (!isCommandShortcut(event)) return;
+    const [binding] = bindings;
+    if (!binding) return;
+    event.preventDefault();
+    if (!event.repeat) binding.press();
+  };
+  onKeyUp = () => {
+    for (const binding of bindings) binding.release();
+  };
+  onBlur = onKeyUp;
+  window.addEventListener("keydown", onKeyDown);
+  window.addEventListener("keyup", onKeyUp);
+  window.addEventListener("blur", onBlur);
+}
+
+function syncShortcutListener() {
+  if (bindings.size > 0) {
+    ensureShortcutListener();
+    return;
+  }
+  if (!onKeyDown || typeof window === "undefined") return;
+  window.removeEventListener("keydown", onKeyDown);
+  if (onKeyUp) window.removeEventListener("keyup", onKeyUp);
+  if (onBlur) window.removeEventListener("blur", onBlur);
+  onKeyDown = null;
+  onKeyUp = null;
+  onBlur = null;
+}
+
 export function CommandButton({
   className,
   label = "Запустить",
+  shortcut = true,
   onExecute,
 }: {
   className?: string;
   label?: string;
+  shortcut?: boolean;
   onExecute?: () => void;
 }) {
-  const button = useRef<HTMLButtonElement>(null);
+  const onExecuteRef = useRef(onExecute);
   const [count, setCount] = useState(0);
   const [held, setHeld] = useState(false);
   useEffect(() => {
-    function down(event: KeyboardEvent) {
-      if (
-        event.defaultPrevented ||
-        event.isComposing ||
-        event.altKey ||
-        event.shiftKey ||
-        !(event.metaKey || event.ctrlKey) ||
-        event.key !== "Enter"
-      )
-        return;
-      if (
-        document.querySelector('[role="dialog"], dialog[open]') ||
-        (event.target instanceof HTMLElement &&
-          event.target.closest("input,textarea,[contenteditable=true]"))
-      )
-        return;
-      event.preventDefault();
-      if (!event.repeat) {
+    onExecuteRef.current = onExecute;
+  }, [onExecute]);
+  useEffect(() => {
+    if (!shortcut) return;
+    const binding: Binding = {
+      press: () => {
         setHeld(true);
-        button.current?.click();
-      }
-    }
-    function release() {
-      setHeld(false);
-    }
-    window.addEventListener("keydown", down);
-    window.addEventListener("keyup", release);
-    window.addEventListener("blur", release);
-    return () => {
-      window.removeEventListener("keydown", down);
-      window.removeEventListener("keyup", release);
-      window.removeEventListener("blur", release);
+        setCount((current) => current + 1);
+        onExecuteRef.current?.();
+      },
+      release: () => setHeld(false),
     };
-  }, []);
+    bindings.add(binding);
+    syncShortcutListener();
+    return () => {
+      bindings.delete(binding);
+      syncShortcutListener();
+    };
+  }, [shortcut]);
   return (
     <button
-      ref={button}
       type="button"
-      aria-keyshortcuts="Meta+Enter Control+Enter"
-      title="⌘ / Ctrl + Enter"
+      aria-keyshortcuts={shortcut ? "Meta+Enter Control+Enter" : undefined}
+      title={shortcut ? "⌘ / Ctrl + Enter" : undefined}
       data-held={held}
       onClick={() => {
-        setCount((n) => n + 1);
+        setCount((current) => current + 1);
         onExecute?.();
       }}
       className={cn(
@@ -78,12 +122,14 @@ export function CommandButton({
         {count ? <Check size={15} /> : <Terminal size={15} />}
       </span>
       <span className="font-medium">{label}</span>
-      <kbd
-        aria-hidden
-        className="rounded-md border border-foreground/15 border-b-2 bg-muted px-2 py-1 font-mono text-[11px] text-foreground/75 group-active:border-b group-data-[held=true]:border-b motion-safe:transition-transform motion-safe:group-active:translate-y-px motion-safe:group-data-[held=true]:translate-y-px"
-      >
-        ⌘/Ctrl ↵
-      </kbd>
+      {shortcut ? (
+        <kbd
+          aria-hidden
+          className="rounded-md border border-foreground/15 border-b-2 bg-muted px-2 py-1 font-mono text-[11px] text-foreground/75 group-active:border-b group-data-[held=true]:border-b motion-safe:transition-transform motion-safe:group-active:translate-y-px motion-safe:group-data-[held=true]:translate-y-px"
+        >
+          ⌘/Ctrl ↵
+        </kbd>
+      ) : null}
       <output
         aria-label="Число запусков"
         className="min-w-3 font-mono text-[10px] tabular-nums text-muted-foreground"

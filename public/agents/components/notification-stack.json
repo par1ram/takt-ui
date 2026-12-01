@@ -2,7 +2,7 @@
   "name": "notification-stack",
   "title": "Notification Stack",
   "category": "Cards",
-  "description": "Expand the stack or swipe a notification away",
+  "description": "A notification stack that expands and dismisses a card.",
   "export": "NotificationStack",
   "usage": "<NotificationStack notifications={[{ id: \"build-24\", title: \"Build finished\", time: \"10:00\" }]} />",
   "useCases": [
@@ -30,19 +30,22 @@
         "required": false
       },
       "onDismiss": {
-        "type": "((message: string) => void) | undefined",
+        "type": "((id: string) => void) | undefined",
         "required": false
       }
     }
   ],
+  "control": "both",
   "locale": "en",
-  "task": "Expand the stack or swipe a notification away",
+  "task": "A notification stack that expands and dismisses a card.",
   "page": "/components/notification-stack",
   "example": "import { NotificationStack } from \"@/components/ui/notification-stack\";\n\nexport default function Example() {\n  return <NotificationStack notifications={[{ id: \"build-24\", title: \"Build finished\", time: \"10:00\" }]} />;\n}",
   "models": {
     "StackNotification": "type StackNotification = {\n  id: string;\n  title: string;\n  body?: string;\n  time?: string;\n  icon?: ReactNode;\n};"
   },
-  "behavior": "For structured notifications, pass notifications with stable IDs. onDismiss receives the dismissed title.",
+  "behavior": "When notifications is passed, visibility matches that array: onDismiss receives the id, the card stays until the app removes the id, and it is visible again if the id returns. Without notifications the stack hides an id while it is in the source and shows it again after the id leaves and comes back.",
+  "a11y": "The list is named Notifications. Dismiss, Delete and Backspace request hiding the focused card. Show all expands the stack.",
+  "motion": "Cards fan out on a spring and slide aside. With reduced motion position and dismissal happen without a slide.",
   "parts": [],
   "related": [],
   "files": [

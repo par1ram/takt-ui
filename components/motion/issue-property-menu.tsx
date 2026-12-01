@@ -1,4 +1,6 @@
 "use client";
+
+import type { ReactNode } from "react";
 import {
   Check,
   Circle,
@@ -10,58 +12,94 @@ import {
 } from "lucide-react";
 import { DropdownMenu } from "radix-ui";
 import { Button } from "@/components/ui/button";
-
 import {
-  issueStatuses,
+  isIssuePriority,
+  isIssueStatus,
   issuePriorities,
-  statusNames,
+  issueStatuses,
   priorityNames,
-  type TrackerIssue,
-  type IssueStatus,
+  statusNames,
   type IssuePriority,
+  type IssueStatus,
+  type TrackerIssue,
 } from "./tracker-issues";
+
 export const statusIcons = {
   backlog: Circle,
   active: CircleDot,
   done: CircleCheck,
 };
-const priorityIcons = {
-  high: SignalHigh,
-  medium: SignalMedium,
-  low: SignalLow,
-};
 
-export function IssueProperty({
-  issue,
-  field,
+function statusMark(status: IssueStatus, className: string): ReactNode {
+  switch (status) {
+    case "backlog":
+      return <Circle className={className} />;
+    case "active":
+      return <CircleDot className={className} />;
+    case "done":
+      return <CircleCheck className={className} />;
+    default: {
+      const unexpected: never = status;
+      return unexpected;
+    }
+  }
+}
+
+function priorityMark(priority: IssuePriority, className: string): ReactNode {
+  switch (priority) {
+    case "high":
+      return <SignalHigh className={className} />;
+    case "medium":
+      return <SignalMedium className={className} />;
+    case "low":
+      return <SignalLow className={className} />;
+    default: {
+      const unexpected: never = priority;
+      return unexpected;
+    }
+  }
+}
+
+function Unavailable({ label }: { label: string }) {
+  return (
+    <span className="px-1.5 text-[11px] text-muted-foreground">{label}</span>
+  );
+}
+
+function PropertyMenu<T extends string>({
+  caption,
+  issueId,
+  value,
+  valueLabel,
+  options,
+  labelFor,
+  mark,
+  markFor,
+  accept,
   onChange,
 }: {
-  issue: TrackerIssue;
-} & (
-  | { field: "status"; onChange: (value: IssueStatus) => void }
-  | { field: "priority"; onChange: (value: IssuePriority) => void }
-)) {
-  const status = field === "status";
-  const options = status ? issueStatuses : issuePriorities;
-  const labels = { ...statusNames, ...priorityNames };
-  const icons = { ...statusIcons, ...priorityIcons };
-  const value = issue[field];
-  const Icon = icons[value];
+  caption: string;
+  issueId: string;
+  value: T;
+  valueLabel: string;
+  options: readonly T[];
+  labelFor: (option: T) => string;
+  mark: ReactNode;
+  markFor: (option: T) => ReactNode;
+  accept: (value: string) => value is T;
+  onChange: (value: T) => void;
+}) {
   return (
     <DropdownMenu.Root modal={false}>
       <DropdownMenu.Trigger asChild>
         <Button
           size="sm"
           variant="ghost"
-          aria-label={[
-            status ? "Статус" : "Приоритет",
-            issue.id,
-            labels[value],
-          ].join(" · ")}
+          aria-label={[caption, issueId, valueLabel].join(" · ")}
           className="h-8 max-w-full justify-start gap-1 rounded-md px-1.5 text-[11px] font-medium"
         >
-          <Icon className="size-3.5 shrink-0 text-primary" />
-          <span className="truncate">{labels[value]}</span>
+          {mark}
+          <span className="truncate">{valueLabel}</span>
         </Button>
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
@@ -74,29 +112,98 @@ export function IssueProperty({
           <DropdownMenu.RadioGroup
             value={value}
             onValueChange={(next) => {
-              if (status) onChange(next as IssueStatus);
-              else onChange(next as IssuePriority);
+              if (accept(next)) onChange(next);
             }}
           >
-            {options.map((option) => {
-              const Mark = icons[option];
-              return (
-                <DropdownMenu.RadioItem
-                  key={option}
-                  value={option}
-                  className="flex min-h-9 cursor-pointer items-center gap-2 rounded-lg px-2 text-xs outline-none data-highlighted:bg-muted"
-                >
-                  <Mark size={14} />
-                  {labels[option]}
-                  <DropdownMenu.ItemIndicator className="ml-auto">
-                    <Check size={13} />
-                  </DropdownMenu.ItemIndicator>
-                </DropdownMenu.RadioItem>
-              );
-            })}
+            {options.map((option) => (
+              <DropdownMenu.RadioItem
+                key={option}
+                value={option}
+                className="flex min-h-9 cursor-pointer items-center gap-2 rounded-lg px-2 text-xs outline-none data-highlighted:bg-muted"
+              >
+                {markFor(option)}
+                {labelFor(option)}
+                <DropdownMenu.ItemIndicator className="ml-auto">
+                  <Check size={13} />
+                </DropdownMenu.ItemIndicator>
+              </DropdownMenu.RadioItem>
+            ))}
           </DropdownMenu.RadioGroup>
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
     </DropdownMenu.Root>
   );
+}
+
+function StatusProperty({
+  issue,
+  onChange,
+}: {
+  issue: TrackerIssue;
+  onChange: (value: IssueStatus) => void;
+}) {
+  if (!isIssueStatus(issue.status))
+    return <Unavailable label="Неизвестный статус" />;
+  const value = issue.status;
+  return (
+    <PropertyMenu
+      caption="Статус"
+      issueId={issue.id}
+      value={value}
+      valueLabel={statusNames[value]}
+      options={issueStatuses}
+      labelFor={(option) => statusNames[option]}
+      mark={statusMark(value, "size-3.5 shrink-0 text-primary")}
+      markFor={(option) => statusMark(option, "size-3.5")}
+      accept={isIssueStatus}
+      onChange={onChange}
+    />
+  );
+}
+
+function PriorityProperty({
+  issue,
+  onChange,
+}: {
+  issue: TrackerIssue;
+  onChange: (value: IssuePriority) => void;
+}) {
+  if (!isIssuePriority(issue.priority))
+    return <Unavailable label="Неизвестный приоритет" />;
+  const value = issue.priority;
+  return (
+    <PropertyMenu
+      caption="Приоритет"
+      issueId={issue.id}
+      value={value}
+      valueLabel={priorityNames[value]}
+      options={issuePriorities}
+      labelFor={(option) => priorityNames[option]}
+      mark={priorityMark(value, "size-3.5 shrink-0 text-primary")}
+      markFor={(option) => priorityMark(option, "size-3.5")}
+      accept={isIssuePriority}
+      onChange={onChange}
+    />
+  );
+}
+
+export function IssueProperty(
+  props: { issue: TrackerIssue } & (
+    | { field: "status"; onChange: (value: IssueStatus) => void }
+    | { field: "priority"; onChange: (value: IssuePriority) => void }
+  ),
+) {
+  switch (props.field) {
+    case "status":
+      return <StatusProperty issue={props.issue} onChange={props.onChange} />;
+    case "priority":
+      return (
+        <PriorityProperty issue={props.issue} onChange={props.onChange} />
+      );
+    default: {
+      const unexpected: never = props;
+      void unexpected;
+      return <Unavailable label="Неизвестное поле" />;
+    }
+  }
 }

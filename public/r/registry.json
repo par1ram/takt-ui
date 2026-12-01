@@ -108,7 +108,8 @@
       "title": "Hold to Confirm",
       "description": "Hold to fill the button and confirm the action.",
       "dependencies": [
-        "lucide-react"
+        "lucide-react",
+        "motion"
       ],
       "registryDependencies": [],
       "files": [
@@ -1401,7 +1402,8 @@
       "title": "Assistant Orb",
       "description": "An orb that visualizes six assistant states and responds to audio amplitude.",
       "dependencies": [
-        "lucide-react"
+        "lucide-react",
+        "motion"
       ],
       "files": [
         {
@@ -1715,6 +1717,10 @@
         },
         {
           "path": "lib/takt-surface.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/takt-focus.ts",
           "type": "registry:lib"
         }
       ],
@@ -2080,6 +2086,7 @@
       "type": "registry:ui"
     },
     {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "takt",
       "title": "Takt",
       "description": "All Takt motion components and their shared helpers.",
@@ -2593,7 +2600,7 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "message-reactions-demo",
       "title": "Message Reactions · Integration",
-      "description": "Supplying reactions makes the list controlled. onToggle receives the emoji and the exported toggleReaction helper computes the next array for state updates.",
+      "description": "When reactions is passed, the app owns the list. onToggle receives the emoji, and the exported toggleReaction computes the next array. An empty list announces “No reactions”.",
       "dependencies": [
         "motion",
         "radix-ui",

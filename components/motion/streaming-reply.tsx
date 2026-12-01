@@ -15,8 +15,14 @@ export function StreamingReply({
   className?: string;
   text?: string;
 }) {
+  const [source, setSource] = useState(text);
   const [revealed, setCount] = useState(0);
   const [running, setRunning] = useState(false);
+  if (source !== text) {
+    setSource(text);
+    setCount(0);
+    setRunning(false);
+  }
   const words = text.trim() ? text.trim().split(/\s+/) : [];
   const count = Math.min(revealed, words.length);
   const reduced = useReducedMotion();
@@ -27,8 +33,11 @@ export function StreamingReply({
   }, [running, count, words.length]);
   return (
     <div className={cn(surfacePanel + " grid w-56 gap-2", className)}>
-      <p className="min-h-16 rounded-lg bg-muted px-3 py-2.5 text-sm leading-relaxed">
-        {count
+      <p
+        aria-live="polite"
+        className="min-h-16 rounded-lg bg-muted px-3 py-2.5 text-sm leading-relaxed"
+      >
+        {count > 0
           ? words.slice(0, count).map((word, i) => (
               <span
                 key={i}

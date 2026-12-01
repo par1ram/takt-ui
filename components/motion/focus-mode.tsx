@@ -1,12 +1,39 @@
 "use client";
 import { cn } from "@/lib/utils";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { CalendarDays, MessageCircle, Moon, Waves } from "lucide-react";
-const inbox = [
-  { title: "Мира", body: "Оставила комментарий", time: "сейчас" },
-  { title: "Календарь", body: "Обзор макетов", time: "5 мин" },
+
+type Notice = {
+  title: string;
+  body: string;
+  time: string;
+  icon?: ReactNode;
+};
+const tones = [
+  "bg-[#d1dcd7] text-[#4c6258]",
+  "bg-[#b4d7ca] text-[#38574e]",
 ];
+const inbox: Notice[] = [
+  {
+    title: "Мира",
+    body: "Оставила комментарий",
+    time: "сейчас",
+    icon: <MessageCircle size={16} />,
+  },
+  {
+    title: "Календарь",
+    body: "Обзор макетов",
+    time: "5 мин",
+    icon: <CalendarDays size={16} />,
+  },
+];
+
+function sessionSeconds(minutes: number) {
+  if (!Number.isFinite(minutes) || minutes <= 0) return 0;
+  return Math.round(minutes * 60);
+}
+
 export function FocusMode({
   className,
   onChange,
@@ -16,7 +43,7 @@ export function FocusMode({
   className?: string;
   onChange?: (active: boolean) => void;
   minutes?: number;
-  notifications?: { title: string; body: string; time: string }[];
+  notifications?: Notice[];
 }) {
   const [deadline, setDeadline] = useState<number | null>(null);
   const [remaining, setRemaining] = useState(0);
@@ -37,6 +64,8 @@ export function FocusMode({
   }, [deadline, onChange]);
   const clock =
     Math.floor(remaining / 60) + ":" + String(remaining % 60).padStart(2, "0");
+  const total = sessionSeconds(minutes);
+  const lit = total > 0 ? Math.ceil((24 * remaining) / total) : 0;
   return (
     <div
       className={cn(
@@ -44,22 +73,20 @@ export function FocusMode({
         className,
       )}
     >
-      {active && (
+      {active ? (
         <div aria-hidden className="mx-3 my-2 flex h-1 gap-[2px]">
           {Array.from({ length: 24 }, (_, i) => (
             <span
               key={i}
               className={
                 "flex-1 rounded-sm " +
-                (i < Math.ceil((24 * remaining) / Math.max(1, minutes * 60))
-                  ? "bg-[#d6dfdb]"
-                  : "bg-white/15")
+                (i < lit ? "bg-[#d6dfdb]" : "bg-white/15")
               }
             />
           ))}
         </div>
-      )}
-      <div className="relative h-[112px] overflow-hidden rounded-[18px]">
+      ) : null}
+      <div className="relative min-h-[112px] overflow-hidden rounded-[18px]">
         <div
           aria-hidden={active}
           className={
@@ -67,33 +94,27 @@ export function FocusMode({
             (active ? "-translate-y-5 scale-90 opacity-0" : "")
           }
         >
-          {notifications.slice(0, 2).map((n, i) => (
+          {notifications.map((notice, i) => (
             <div
-              key={n.title + i}
+              key={notice.title + i}
               className="flex h-[53px] items-center gap-2.5 rounded-2xl border border-white/5 bg-white/[.065] px-3"
             >
               <span
                 className={
                   "grid size-8 shrink-0 place-items-center rounded-xl " +
-                  (i === 0
-                    ? "bg-[#d1dcd7] text-[#4c6258]"
-                    : "bg-[#b4d7ca] text-[#38574e]")
+                  tones[i % tones.length]
                 }
               >
-                {i === 0 ? (
-                  <MessageCircle size={16} />
-                ) : (
-                  <CalendarDays size={16} />
-                )}
+                {notice.icon}
               </span>
               <span className="min-w-0 flex-1">
-                <strong className="block text-xs">{n.title}</strong>
+                <strong className="block text-xs">{notice.title}</strong>
                 <span className="block truncate text-[11px] text-white/65">
-                  {n.body}
+                  {notice.body}
                 </span>
               </span>
               <small className="self-start pt-2 text-[9px] text-white/55">
-                {n.time}
+                {notice.time}
               </small>
             </div>
           ))}
@@ -120,10 +141,20 @@ export function FocusMode({
         aria-pressed={active}
         className="mt-2 flex h-11 w-full items-center gap-2 rounded-[15px] bg-white/10 px-3 text-sm font-medium"
         onClick={() => {
-          const seconds = Math.max(1, Math.round(minutes * 60));
+          if (active) {
+            setDeadline(null);
+            setRemaining(0);
+            onChange?.(false);
+            return;
+          }
+          const seconds = sessionSeconds(minutes);
+          if (seconds === 0) {
+            setRemaining(0);
+            return;
+          }
           setRemaining(seconds);
-          setDeadline(active ? null : Date.now() + seconds * 1000);
-          onChange?.(!active);
+          setDeadline(Date.now() + seconds * 1000);
+          onChange?.(true);
         }}
       >
         <Moon size={16} />
