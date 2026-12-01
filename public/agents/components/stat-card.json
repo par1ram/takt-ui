@@ -35,16 +35,34 @@
         "type": "number[] | undefined",
         "required": false,
         "default": "[82, 64, 99, 71, 115, 86, 92]"
+      },
+      "period": {
+        "type": "StatPeriod | undefined",
+        "required": false
+      },
+      "onPeriodChange": {
+        "type": "((period: StatPeriod) => void) | undefined",
+        "required": false
+      },
+      "index": {
+        "type": "number | null | undefined",
+        "required": false
+      },
+      "onIndexChange": {
+        "type": "((index: number) => void) | undefined",
+        "required": false
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "en",
   "task": "Explore individual data points and switch reporting periods.",
   "page": "/components/stat-card",
   "example": "import { StatCard } from \"@/components/ui/stat-card\";\n\nexport default function Example() {\n  return <StatCard label=\"P95\" daily={[82, 91, 85]} weekly={[88, 84, 82]} />;\n}",
-  "models": {},
-  "behavior": "Pass two numeric series in daily and weekly. The card owns the selected period and point.",
+  "models": {
+    "StatPeriod": "type StatPeriod = \"day\" | \"week\";"
+  },
+  "behavior": "Pass two number series in daily and weekly. period and onPeriodChange hold the day or the week, and index and onIndexChange hold the selected point. An empty series announces “No data”.",
   "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-pressed.",
   "motion": "A spring drives the gesture. With prefers-reduced-motion the transition is removed and the action still runs.",
   "parts": [],

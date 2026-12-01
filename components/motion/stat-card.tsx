@@ -53,10 +53,14 @@ function StatPlot({
   data,
   curve,
   period,
+  index,
+  onIndexChange,
 }: {
   data: number[];
   curve: boolean;
   period: StatPeriod;
+  index?: number | null;
+  onIndexChange?: (index: number) => void;
 }) {
   const gradientId = "stat" + useId().replace(/:/g, "");
   const signature = data.join("\0");
@@ -85,7 +89,8 @@ function StatPlot({
   const sum = data.reduce((a, b) => a + b, 0);
   const liveHover = seen === signature ? hovered : null;
   const liveFocus = seen === signature ? focused : null;
-  const selection = liveHover ?? liveFocus;
+  const owned = index !== undefined ? index : liveFocus;
+  const selection = liveHover ?? owned;
   const selected = selection === null || !data.length ? null : Math.min(data.length - 1, selection);
   const ends = axisEnds(period, data.length);
   function trackPointer(event: PointerEvent<HTMLDivElement>) {
@@ -110,9 +115,15 @@ function StatPlot({
   }
   return (
     <>
-      <output className="mt-1 block text-[30px] leading-tight font-semibold tracking-tighter tabular-nums">
-        {(selected === null ? sum : (data[selected] ?? 0)).toLocaleString("ru-RU")}
-      </output>
+      {data.length === 0 ? (
+        <p className="mt-1 text-sm text-muted-foreground" role="status">
+          Нет данных
+        </p>
+      ) : (
+        <output className="mt-1 block text-[30px] leading-tight font-semibold tracking-tighter tabular-nums">
+          {(selected === null ? sum : (data[selected] ?? 0)).toLocaleString("ru-RU")}
+        </output>
+      )}
       <div
         className="relative mt-2 flex h-11 items-end border-b border-foreground/15"
         onPointerEnter={trackPointer}
@@ -172,12 +183,16 @@ function StatPlot({
             onFocus={() => {
               markerTarget.set(i);
               setHovered(null);
-              setFocused(i);
+              if (index === undefined) setFocused(i);
+              onIndexChange?.(i);
             }}
-            onBlur={() => setFocused(null)}
+            onBlur={() => {
+              if (index === undefined) setFocused(null);
+            }}
             onClick={() => {
               markerTarget.set(i);
-              setFocused(i);
+              if (index === undefined) setFocused(i);
+              onIndexChange?.(i);
             }}
             className="relative h-full min-w-0 flex-1 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
           >
@@ -218,15 +233,28 @@ export function StatCard({
   label = "Просмотры",
   daily = [12, 17, 9, 24, 16, 29, 21],
   weekly = [82, 64, 99, 71, 115, 86, 92],
+  period,
+  onPeriodChange,
+  index,
+  onIndexChange,
 }: {
   className?: string;
   label?: string;
   daily?: number[];
   weekly?: number[];
+  period?: StatPeriod;
+  onPeriodChange?: (period: StatPeriod) => void;
+  index?: number | null;
+  onIndexChange?: (index: number) => void;
 }) {
   const [week, setWeek] = useState(false);
   const [curve, setCurve] = useState(true);
-  const data = week ? weekly : daily;
+  const shown: StatPeriod = period ?? (week ? "week" : "day");
+  const data = shown === "week" ? weekly : daily;
+  function choosePeriod(next: StatPeriod) {
+    if (period === undefined) setWeek(next === "week");
+    onPeriodChange?.(next);
+  }
   return (
     <section className={cn(panel + " w-64", className)}>
       <div className="flex items-center justify-between">
@@ -245,15 +273,21 @@ export function StatCard({
         </button>
         <button
           type="button"
-          aria-pressed={week}
+          aria-pressed={shown === "week"}
           title="Недельный период"
           className="rounded-full border bg-muted px-2 py-1 text-[10px] font-medium"
-          onClick={() => setWeek((current) => !current)}
+          onClick={() => choosePeriod(shown === "week" ? "day" : "week")}
         >
-          {week ? "Неделя" : "День"} ↔
+          {shown === "week" ? "Неделя" : "День"} ↔
         </button>
       </div>
-      <StatPlot data={data} curve={curve} period={week ? "week" : "day"} />
+      <StatPlot
+        data={data}
+        curve={curve}
+        period={shown}
+        index={index}
+        onIndexChange={onIndexChange}
+      />
     </section>
   );
 }

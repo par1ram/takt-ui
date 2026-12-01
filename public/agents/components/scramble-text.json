@@ -22,6 +22,14 @@
         "type": "string | undefined",
         "required": false,
         "default": "\"SIGNAL\""
+      },
+      "revealed": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "onReveal": {
+        "type": "(() => void) | undefined",
+        "required": false
       }
     }
   ],
@@ -31,7 +39,7 @@
   "page": "/components/scramble-text",
   "example": "import { ScrambleText } from \"@/components/ui/scramble-text\";\n\nexport default function Example() {\n  return <ScrambleText text=\"STUDIO\" />;\n}",
   "models": {},
-  "behavior": "Pass the final string to reveal in text.",
+  "behavior": "Pass the final string in text. revealed shows it immediately, and onReveal runs when the decode finishes.",
   "a11y": "The button answers Enter and Space. The source adds no arrow keys.",
   "motion": "The component does not read prefers-reduced-motion, and the gesture still runs when that setting is on.",
   "parts": [],

@@ -18,3 +18,15 @@ test("the word stays readable without a stand-in variable font", () => {
   expect(first?.getAttribute("style")).not.toBe(before);
   expect(button.textContent).toBe("Такт");
 });
+
+test("a new string clears the letter, and an empty string keeps the button", () => {
+  const view = render(<WeightWave text="Такт" />);
+  const button = screen.getByRole("button", { name: "Такт" });
+  button.focus();
+  fireEvent.keyDown(button, { key: "ArrowRight" });
+  view.rerender(<WeightWave text="" />);
+  const empty = screen.getByRole("button", { name: "Текста нет" });
+  expect(empty).toBe(button);
+  expect(document.activeElement).toBe(button);
+  expect(empty.textContent).toBe("Текста нет");
+});

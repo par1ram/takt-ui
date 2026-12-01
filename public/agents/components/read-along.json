@@ -30,16 +30,24 @@
         "type": "number | undefined",
         "required": false,
         "default": "600"
+      },
+      "index": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "onIndexChange": {
+        "type": "((index: number) => void) | undefined",
+        "required": false
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "en",
   "task": "Words light up at reading speed. Pause or step through them individually.",
   "page": "/components/read-along",
   "example": "import { ReadAlong } from \"@/components/ui/read-along\";\n\nexport default function Example() {\n  return <ReadAlong text=\"Follow the highlighted text\" interval={300} />;\n}",
   "models": {},
-  "behavior": "Pass the full passage. interval sets the delay between words in milliseconds, with a minimum of 120.",
+  "behavior": "Pass the whole text. interval sets the delay between words in milliseconds, at least 120. index and onIndexChange hold the word number. Empty text announces “No text”.",
   "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-current.",
   "motion": "The highlight moves with layoutId. With prefers-reduced-motion the transition is removed and the action still runs.",
   "parts": [],

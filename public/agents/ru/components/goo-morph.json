@@ -24,16 +24,24 @@
         "type": "string[] | undefined",
         "required": false,
         "default": "[\"Жидкость\", \"Форма\", \"Контур\"]"
+      },
+      "index": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "onIndexChange": {
+        "type": "((index: number) => void) | undefined",
+        "required": false
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "ru",
   "task": "Кнопка, которая сменяет одно слово из заданного списка.",
   "page": "/ru/components/goo-morph",
   "example": "import { GooMorph } from \"@/components/ui/goo-morph\";\n\nexport default function Example() {\n  return <GooMorph words={[\"Design\", \"Build\", \"Ship\"]} />;\n}",
   "models": {},
-  "behavior": "words задаёт последовательность слов для перехода по нажатию. Пустой массив скрывает управление.",
+  "behavior": "words задаёт последовательность слов для перехода по нажатию. index и onIndexChange держат номер слова. Пустой список объявляет «Надписей нет».",
   "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-live.",
   "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],

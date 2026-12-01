@@ -10,6 +10,23 @@ import { panel } from "@/lib/takt-surface";
 
 type Binding = { press: () => void; release: () => void };
 
+function settle(
+  action: (() => void | Promise<void>) | undefined,
+  commit: () => void,
+) {
+  let result: void | Promise<void>;
+  try {
+    result = action?.();
+  } catch {
+    return;
+  }
+  if (result && typeof result.then === "function") {
+    void result.then(commit, () => undefined);
+    return;
+  }
+  commit();
+}
+
 const bindings = new Set<Binding>();
 let onKeyDown: ((event: KeyboardEvent) => void) | null = null;
 let onKeyUp: (() => void) | null = null;
@@ -75,7 +92,7 @@ export function CommandButton({
   className?: string;
   label?: string;
   shortcut?: boolean;
-  onExecute?: () => void;
+  onExecute?: () => void | Promise<void>;
 }) {
   const onExecuteRef = useRef(onExecute);
   const [count, setCount] = useState(0);
@@ -83,13 +100,15 @@ export function CommandButton({
   useEffect(() => {
     onExecuteRef.current = onExecute;
   }, [onExecute]);
+  function commit() {
+    setCount((current) => current + 1);
+  }
   useEffect(() => {
     if (!shortcut) return;
     const binding: Binding = {
       press: () => {
         setHeld(true);
-        setCount((current) => current + 1);
-        onExecuteRef.current?.();
+        settle(onExecuteRef.current, () => setCount((current) => current + 1));
       },
       release: () => setHeld(false),
     };
@@ -106,10 +125,7 @@ export function CommandButton({
       aria-keyshortcuts={shortcut ? "Meta+Enter Control+Enter" : undefined}
       title={shortcut ? "⌘ / Ctrl + Enter" : undefined}
       data-held={held}
-      onClick={() => {
-        setCount((current) => current + 1);
-        onExecute?.();
-      }}
+      onClick={() => settle(onExecute, commit)}
       className={cn(
         panel + " group inline-flex items-center gap-2.5 py-2.5",
         className,

@@ -39,7 +39,7 @@
   "models": {
     "ProjectMember": "type ProjectMember = { name: string; email: string; avatar?: string };"
   },
-  "behavior": "Передайте участников в members. onInvite получает нормализованный email. При отклонении Promise форма сохраняет адрес для повторной попытки.",
+  "behavior": "Передайте участников в members. Новый список заменяет людей, добавленных в форме. onInvite получает нормализованный email. При отклонении Promise форма сохраняет адрес для повторной попытки.",
   "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-pressed, role=\"status\".",
   "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],

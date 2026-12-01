@@ -39,11 +39,11 @@ function Sheet({
       }
     >
       <span className="font-mono text-[9px] tabular-nums">
-        {illustrated ? index + 1 + " / " + total : "TAKT"}
+        {(illustrated ? index + 1 + " / " + total : "TAKT") + " "}
       </span>
       {illustrated ? (
         <strong className="line-clamp-2 font-serif text-lg leading-tight">
-          {title}
+          {title + " "}
         </strong>
       ) : (
         <span aria-hidden className="grid aspect-square place-items-center">
@@ -112,7 +112,8 @@ export function PageFlip({
   const moving = state.turning && !reduced;
   const spoken =
     "Страница " + (idx + 1) + " из " + total + ", " + pages[idx];
-  const label = spoken + ", " + (idx + 1) + " / " + total + ", TAKT";
+  const label =
+    "TAKT " + (idx + 1) + " / " + total + " " + pages[idx] + ", " + spoken;
   function nextSheet(current: FlipState, direction: number, queued: number): FlipState {
     const from = Math.min(current.index, total - 1);
     return {

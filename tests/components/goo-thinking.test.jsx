@@ -21,11 +21,10 @@ test("the demo stays in thinking until activated and does not claim an applicati
   expect(screen.getByText("Демоответ")).toBeTruthy();
   expect(screen.getByText("Секретный ответ")).toBeTruthy();
   expect(screen.queryByText("Ответ готов")).toBeNull();
-  expect(
-    screen.getByRole("button", { name: "Повторить обработку" }).getAttribute(
-      "aria-expanded",
-    ),
-  ).toBe("true");
+  const answer = screen.getByRole("button", { name: /Демоответ/ });
+  expect(answer.getAttribute("aria-expanded")).toBe("true");
+  expect(answer.getAttribute("aria-label")).toBeNull();
+  expect(answer.textContent).toContain("Секретный ответ");
 });
 
 test("an application phase stays on thinking until the host supplies the reply", () => {

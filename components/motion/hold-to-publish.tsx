@@ -207,7 +207,7 @@ export function HoldToPublish({
       }
       className={cn(
         "relative grid h-14 max-w-full touch-none place-items-center overflow-hidden rounded-full border border-foreground/10 bg-card font-medium text-card-foreground shadow-md select-none",
-        published ? "w-14 bg-primary text-primary-foreground" : "w-[220px]",
+        published ? "bg-primary px-5 text-primary-foreground" : "w-[220px]",
         className,
       )}
       onPointerDown={(event) => {
@@ -235,7 +235,10 @@ export function HoldToPublish({
       }}
     >
       {published ? (
-        <Check aria-hidden size={21} className="relative text-primary-foreground" />
+        <span className="relative z-10 flex items-center gap-2">
+          <Check aria-hidden size={18} />
+          Опубликовано
+        </span>
       ) : (
         <span className="relative z-10 flex items-center gap-2 whitespace-nowrap px-4">
           {phase === "error" ? null : <Upload size={16} aria-hidden />}
@@ -246,7 +249,9 @@ export function HoldToPublish({
             )}
           >
             <span>
-              {phase === "idle" || phase === "holding" ? label : instruction(phase, label)}
+              {phase === "idle" || phase === "holding"
+                ? label + " "
+                : instruction(phase, label)}
             </span>
             {phase === "idle" || phase === "holding" ? (
               <span className="text-[10px] font-normal">Удерживайте</span>

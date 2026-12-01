@@ -23,6 +23,17 @@ test("tasks with the same label toggle by id, and value restores that id", () =>
   expect(second.getAttribute("aria-pressed")).toBe("true");
 });
 
+test("a new list clears local checks, and an empty list announces itself", () => {
+  const view = render(<TaskList tasks={["а", "б"]} />);
+  fireEvent.click(screen.getAllByRole("button")[0]);
+  expect(screen.getAllByRole("button")[0].getAttribute("aria-pressed")).toBe("true");
+  view.rerender(<TaskList tasks={["в"]} />);
+  expect(screen.getByRole("button", { name: "в" }).getAttribute("aria-pressed")).toBe("false");
+  view.rerender(<TaskList tasks={[]} />);
+  expect(screen.getByText("Задач нет")).toBeTruthy();
+  expect(screen.queryByRole("button")).toBeNull();
+});
+
 test("defaultValue checks a saved id while string tasks stay addressable by position", () => {
   render(<TaskList defaultValue={["1"]} />);
   const buttons = screen.getAllByRole("button");

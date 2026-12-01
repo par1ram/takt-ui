@@ -49,7 +49,7 @@
   "page": "/components/wheel-picker",
   "example": "import { WheelPicker } from \"@/components/ui/wheel-picker\";\n\nexport default function Example() {\n  return <WheelPicker label=\"UTC\" items={[\"UTC−1\", \"UTC\", \"UTC+1\"]} />;\n}",
   "models": {},
-  "behavior": "Pass options in items. onChange returns the selected string to store in preferences.",
+  "behavior": "Pass the choices in items. value and onChange hold the selected string. An empty list keeps focus and announces “No choices”.",
   "a11y": "Keyboard: Up, Down, Home, End. Markup: aria-pressed.",
   "motion": "The component does not read prefers-reduced-motion, and the gesture still runs when that setting is on.",
   "parts": [],

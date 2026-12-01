@@ -35,3 +35,16 @@ test("a currency prop replaces the rouble sign and a length mismatch hides the p
   expect(change.mock.calls).toEqual([[1]]);
   expect(screen.getByText("15 €")).toBeTruthy();
 });
+
+test("a controlled period stays until the parent updates, and an empty list announces itself", () => {
+  const change = mock();
+  const view = render(<PlanSwitch value={1} onChange={change} />);
+  expect(screen.getByRole("button", { name: "Год" }).getAttribute("aria-pressed")).toBe("true");
+  fireEvent.click(screen.getByRole("button", { name: "Месяц" }));
+  expect(change.mock.calls).toEqual([[0]]);
+  expect(screen.getByRole("button", { name: "Год" }).getAttribute("aria-pressed")).toBe("true");
+  view.rerender(<PlanSwitch value={0} onChange={change} />);
+  expect(screen.getByRole("button", { name: "Месяц" }).getAttribute("aria-pressed")).toBe("true");
+  view.rerender(<PlanSwitch options={[]} />);
+  expect(screen.getByRole("status").textContent).toBe("Периодов нет");
+});

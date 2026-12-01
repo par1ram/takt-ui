@@ -30,19 +30,29 @@
         "required": false,
         "default": "\"project/brief.md\""
       },
+      "phase": {
+        "type": "ApprovalPhase | undefined",
+        "required": false
+      },
+      "onPhaseChange": {
+        "type": "((phase: ApprovalPhase) => void) | undefined",
+        "required": false
+      },
       "onDecision": {
         "type": "((allowed: boolean) => void | Promise<void>) | undefined",
         "required": false
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "en",
   "task": "An action approval with success, rejection, and an error.",
   "page": "/components/tool-approval",
   "example": "\"use client\";\n\nimport { ToolApproval } from \"@/components/ui/tool-approval\";\n\nexport default function Example() {\n  return <ToolApproval action=\"Run build\" resource=\"package.json\" onDecision={allowed => console.info({ allowed })} />;\n}",
-  "models": {},
-  "behavior": "Supply the action and resource labels. onDecision reports the user choice. The application executes the operation and enforces permissions.",
+  "models": {
+    "ApprovalPhase": "type ApprovalPhase =\n  | { kind: \"prompt\" }\n  | { kind: \"waiting\"; allowed: boolean }\n  | { kind: \"done\"; allowed: boolean }\n  | { kind: \"error\"; allowed: boolean };"
+  },
+  "behavior": "Pass the action and the resource. phase and onPhaseChange hold the prompt, the wait, the result or the error. onDecision reports the choice. The app still performs the operation and checks permission.",
   "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: status.",
   "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],

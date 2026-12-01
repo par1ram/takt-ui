@@ -40,11 +40,19 @@ export function SidebarCollapse({
   className,
   items,
   sections,
+  open: openProp,
+  onOpenChange,
+  index: indexProp,
+  onIndexChange,
   onSelect,
 }: {
   className?: string;
   items?: readonly string[];
   sections?: readonly SidebarSection[];
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  index?: number;
+  onIndexChange?: (index: number) => void;
   onSelect?: (index: number) => void;
 }) {
   const resolved: readonly SidebarSection[] =
@@ -52,9 +60,14 @@ export function SidebarCollapse({
     (items
       ? items.map((label) => ({ label, items: [] as readonly string[] }))
       : demoSections);
-  const [open, setOpen] = useState(true);
+  const [openState, setOpenState] = useState(true);
   const [requested, setActive] = useState(0);
-  const active = Math.min(requested, Math.max(0, resolved.length - 1));
+  const open = openProp ?? openState;
+  const requestedIndex = indexProp ?? requested;
+  const active = Math.min(
+    Math.max(0, requestedIndex),
+    Math.max(0, resolved.length - 1),
+  );
   const current = resolved[active];
   const files = current?.items ?? [];
   const keys = new Map<string, number>();
@@ -76,7 +89,11 @@ export function SidebarCollapse({
           type="button"
           aria-label={"Студия" + " · " + "Боковая панель"}
           aria-expanded={open}
-          onClick={() => setOpen((value) => !value)}
+          onClick={() => {
+            const next = !open;
+            if (openProp === undefined) setOpenState(next);
+            onOpenChange?.(next);
+          }}
           className="mb-3 flex h-8 w-full items-center gap-2 overflow-hidden rounded-md px-2 hover:bg-muted"
         >
           <PanelLeft size={15} className="shrink-0" />
@@ -90,18 +107,19 @@ export function SidebarCollapse({
             Студия
           </span>
         </button>
-        {resolved.map((section, index) => {
-          const Icon = sectionIcons[index] ?? Folder;
+        {resolved.map((section, sectionIndex) => {
+          const Icon = sectionIcons[sectionIndex] ?? Folder;
           return (
             <button
               type="button"
               key={sectionKey(section, keys)}
               title={section.label}
               aria-label={section.label}
-              aria-pressed={active === index}
+              aria-pressed={active === sectionIndex}
               onClick={() => {
-                setActive(index);
-                onSelect?.(index);
+                if (indexProp === undefined) setActive(sectionIndex);
+                onIndexChange?.(sectionIndex);
+                onSelect?.(sectionIndex);
               }}
               className="mb-1 flex h-8 w-full items-center gap-2 overflow-hidden rounded-md px-2 text-left text-xs text-muted-foreground hover:bg-muted aria-pressed:bg-card aria-pressed:font-semibold aria-pressed:text-card-foreground aria-pressed:shadow-sm"
             >

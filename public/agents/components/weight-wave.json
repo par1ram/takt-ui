@@ -31,7 +31,7 @@
   "page": "/components/weight-wave",
   "example": "import { WeightWave } from \"@/components/ui/weight-wave\";\n\nexport default function Example() {\n  return <WeightWave text=\"Takt Studio\" />;\n}",
   "models": {},
-  "behavior": "text supplies the string for the letter animation. Use className to style the container.",
+  "behavior": "text sets the string whose letters animate. A new string clears the selected letter. An empty string keeps the button and announces “No text”.",
   "a11y": "Keyboard: Left, Right.",
   "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],

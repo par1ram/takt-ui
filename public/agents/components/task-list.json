@@ -48,7 +48,7 @@
   "models": {
     "TaskItem": "type TaskItem = { id: string; label: string };"
   },
-  "behavior": "tasks takes strings or { id, label } objects. onChange reports the ids of completed tasks. A string's id is its index. value and defaultValue take those same ids.",
+  "behavior": "tasks takes strings or { id, label } objects. onChange reports the ids of completed tasks. A string’s id is its index. value and defaultValue take those same ids. A new list clears the local checks. An empty list announces “No tasks”.",
   "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-pressed.",
   "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],

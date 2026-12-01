@@ -145,16 +145,25 @@ function ActivityContent({ id, title }: { id: ActivityId; title: string }) {
 export function MorphIsland({
   className,
   title = "Фокус",
+  index: indexProp,
+  onIndexChange,
   onCall,
 }: {
   className?: string;
   title?: string;
+  index?: number;
+  onIndexChange?: (index: number) => void;
   onCall?: (accepted: boolean) => void;
 }) {
+  const onIndexChangeRef = useRef(onIndexChange);
   const [index, setIndex] = useState(0);
   const [auto, setAuto] = useState(true);
   const reduced = useReducedMotion();
-  const current = activities[index] ?? activities[0];
+  const shown = indexProp ?? index;
+  const current = activities[shown] ?? activities[0];
+  useEffect(() => {
+    onIndexChangeRef.current = onIndexChange;
+  }, [onIndexChange]);
   const firstCycle = useRef(true);
   const area = useRef(activities[0].width * activities[0].height);
   const width = useSpring(activities[0].width, {
@@ -178,7 +187,7 @@ export function MorphIsland({
     if (content.current) content.current.style.filter = "blur(" + value + "px)";
   });
   useEffect(() => {
-    const target = activities[index] ?? activities[0];
+    const target = activities[shown] ?? activities[0];
     const nextArea = target.width * target.height;
     const growing = nextArea > area.current;
     area.current = nextArea;
@@ -198,22 +207,25 @@ export function MorphIsland({
     });
     blur.set(5);
     animate(blur, 0, { duration: 0.22, ease: "easeOut" });
-  }, [blur, height, index, reduced, scale, width]);
+  }, [blur, height, reduced, scale, shown, width]);
   useEffect(() => {
     if (!auto || reduced) return;
     const delay = firstCycle.current ? 600 : 2800;
     const timeout = window.setTimeout(() => {
       firstCycle.current = false;
-      setIndex((value) => (value + 1) % activities.length);
+      const next = (shown + 1) % activities.length;
+      if (indexProp === undefined) setIndex(next);
+      onIndexChangeRef.current?.(next);
     }, delay);
     return () => window.clearTimeout(timeout);
-  }, [auto, index, reduced]);
+  }, [auto, indexProp, reduced, shown]);
   function press(target: number) {
     if (!reduced) animate(scale, target, pressSpring);
   }
   function select(next: number) {
     setAuto(false);
-    setIndex(next);
+    if (indexProp === undefined) setIndex(next);
+    onIndexChange?.(next);
   }
   const trigger = useRef<HTMLButtonElement>(null);
   function answer(accepted: boolean) {
@@ -243,7 +255,7 @@ export function MorphIsland({
             ref={trigger}
             type="button"
             aria-label={"Следующее состояние. " + current.label}
-            onClick={() => select((index + 1) % activities.length)}
+            onClick={() => select((shown + 1) % activities.length)}
             onPointerDown={() => press(0.96)}
             onPointerUp={() => press(1)}
             onPointerLeave={() => press(1)}
@@ -292,7 +304,7 @@ export function MorphIsland({
           <button
             type="button"
             key={item.id}
-            aria-pressed={i === index}
+            aria-pressed={i === shown}
             onClick={() => select(i)}
             className="rounded-full px-2.5 py-1.5 text-xs font-medium text-foreground/70 aria-pressed:bg-card aria-pressed:text-card-foreground aria-pressed:shadow-sm"
           >

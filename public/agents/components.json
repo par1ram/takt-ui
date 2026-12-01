@@ -155,6 +155,38 @@
             "type": "string | undefined",
             "required": false,
             "default": "foldCover"
+          },
+          "playing": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onPlayingChange": {
+            "type": "((playing: boolean) => void) | undefined",
+            "required": false
+          },
+          "time": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onTimeChange": {
+            "type": "((time: number) => void) | undefined",
+            "required": false
+          },
+          "loop": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onLoopChange": {
+            "type": "((loop: boolean) => void) | undefined",
+            "required": false
+          },
+          "muted": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onMutedChange": {
+            "type": "((muted: boolean) => void) | undefined",
+            "required": false
           }
         }
       ],
@@ -197,10 +229,26 @@
             "type": "number[] | undefined",
             "required": false,
             "default": "[82, 64, 99, 71, 115, 86, 92]"
+          },
+          "period": {
+            "type": "StatPeriod | undefined",
+            "required": false
+          },
+          "onPeriodChange": {
+            "type": "((period: StatPeriod) => void) | undefined",
+            "required": false
+          },
+          "index": {
+            "type": "number | null | undefined",
+            "required": false
+          },
+          "onIndexChange": {
+            "type": "((index: number) => void) | undefined",
+            "required": false
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "magnetic-button",
@@ -276,13 +324,17 @@
             "required": false,
             "default": "\"₽\""
           },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
           "onChange": {
             "type": "((index: number) => void) | undefined",
             "required": false
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "wave-slider",
@@ -717,7 +769,7 @@
             "default": "true"
           },
           "onExecute": {
-            "type": "(() => void) | undefined",
+            "type": "(() => void | Promise<void>) | undefined",
             "required": false
           }
         }
@@ -1149,13 +1201,21 @@
             "required": false,
             "default": "\"Focus\""
           },
+          "index": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onIndexChange": {
+            "type": "((index: number) => void) | undefined",
+            "required": false
+          },
           "onCall": {
             "type": "((accepted: boolean) => void) | undefined",
             "required": false
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "tab-pill",
@@ -1363,13 +1423,29 @@
             "type": "readonly SidebarSection[] | undefined",
             "required": false
           },
+          "open": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onOpenChange": {
+            "type": "((open: boolean) => void) | undefined",
+            "required": false
+          },
+          "index": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onIndexChange": {
+            "type": "((index: number) => void) | undefined",
+            "required": false
+          },
           "onSelect": {
             "type": "((index: number) => void) | undefined",
             "required": false
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "pagination-dots",
@@ -2763,10 +2839,18 @@
             "type": "string[] | undefined",
             "required": false,
             "default": "[\"Liquid\", \"Form\", \"Contour\"]"
+          },
+          "index": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onIndexChange": {
+            "type": "((index: number) => void) | undefined",
+            "required": false
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "scramble-text",
@@ -2792,6 +2876,14 @@
             "type": "string | undefined",
             "required": false,
             "default": "\"SIGNAL\""
+          },
+          "revealed": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onReveal": {
+            "type": "(() => void) | undefined",
+            "required": false
           }
         }
       ],
@@ -2829,10 +2921,18 @@
             "type": "number | undefined",
             "required": false,
             "default": "600"
+          },
+          "index": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onIndexChange": {
+            "type": "((index: number) => void) | undefined",
+            "required": false
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "roll-links",
@@ -3310,13 +3410,21 @@
             "required": false,
             "default": "\"project/brief.md\""
           },
+          "phase": {
+            "type": "ApprovalPhase | undefined",
+            "required": false
+          },
+          "onPhaseChange": {
+            "type": "((phase: ApprovalPhase) => void) | undefined",
+            "required": false
+          },
           "onDecision": {
             "type": "((allowed: boolean) => void | Promise<void>) | undefined",
             "required": false
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "thinking-text",
@@ -3422,6 +3530,10 @@
             "type": "string | undefined",
             "required": false
           },
+          "value": {
+            "type": "Blob | null | undefined",
+            "required": false
+          },
           "onRecord": {
             "type": "((blob: Blob) => void) | undefined",
             "required": false
@@ -3432,7 +3544,7 @@
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "hold-to-publish",
