@@ -1,5 +1,5 @@
 import "@happy-dom/global-registrator/register";
-import { afterEach, expect, test } from "bun:test";
+import { afterEach, expect, mock, test } from "bun:test";
 const animate = Element.prototype.animate;
 Element.prototype.animate = function settledAnimate(...args) {
   const animation = animate.apply(this, args);
@@ -34,6 +34,18 @@ test("title, cover and body stay present beside items", () => {
   const image = [...article.querySelectorAll("[aria-hidden]")].find((node) => node.style.backgroundImage);
   expect(image.style.height).toBe("100px");
   expect(image.style.backgroundImage).toBe("url(" + JSON.stringify(cover) + ")");
+});
+
+test("a controlled card stays closed until the parent opens it, and an empty list announces itself", () => {
+  const changed = mock();
+  const view = render(<ExpandCard open={null} onOpenChange={changed} />);
+  fireEvent.click(screen.getByRole("button", { name: /^Коллекция Glass/ }));
+  expect(changed.mock.calls).toEqual([[0]]);
+  expect(screen.getByRole("button", { name: /^Коллекция Glass/ }).getAttribute("aria-expanded")).toBe("false");
+  view.rerender(<ExpandCard open={0} onOpenChange={changed} />);
+  expect(screen.getByRole("button", { name: /^Коллекция Glass/ }).getAttribute("aria-expanded")).toBe("true");
+  view.rerender(<ExpandCard items={[]} />);
+  expect(screen.getByRole("status").textContent).toBe("Карточек нет");
 });
 
 test("the default collection does not special-case one cover", () => {

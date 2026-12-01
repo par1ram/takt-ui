@@ -36,10 +36,18 @@
       "items": {
         "type": "readonly ExpandCardItem[] | undefined",
         "required": false
+      },
+      "open": {
+        "type": "number | null | undefined",
+        "required": false
+      },
+      "onOpenChange": {
+        "type": "((index: number | null) => void) | undefined",
+        "required": false
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
   "locale": "ru",
   "task": "Коллекция, которая раскрывается в карточку с обложкой.",
   "page": "/ru/components/expand-card",
@@ -47,7 +55,7 @@
   "models": {
     "ExpandCardItem": "type ExpandCardItem = {\n  title: string;\n  cover: string;\n  body: string;\n  subtitle?: string;\n};"
   },
-  "behavior": "Для одной карточки передайте title, body и cover. Для нескольких используйте items с содержимым каждой карточки.",
+  "behavior": "Для одной карточки передайте title, body и cover. Для нескольких используйте items. open и onOpenChange держат номер открытой карточки, null закрывает все. Пустой список объявляет «Карточек нет».",
   "a11y": "С клавиатуры: Escape. В разметке: aria-expanded.",
   "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],

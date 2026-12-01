@@ -26,6 +26,10 @@
         "required": false,
         "default": "[\n  { line: 1, variables: { total: 0 } },\n  { line: 2, variables: { total: 0, n: 2 } },\n  { line: 3, variables: { total: 2, n: 2 } },\n  { line: 2, variables: { total: 2, n: 3 } },\n  { line: 3, variables: { total: 5, n: 3 } },\n  { line: 5, variables: { total: 5 } },\n]"
       },
+      "step": {
+        "type": "number | undefined",
+        "required": false
+      },
       "className": {
         "type": "string | undefined",
         "required": false
@@ -44,7 +48,7 @@
   "models": {
     "Frame": "type Frame = { line: number; variables: Record<string, string | number> };"
   },
-  "behavior": "code contains the source lines. Each step uses a one-based line number and a variables snapshot for that step.",
+  "behavior": "code holds the program lines. Each step's line is numbered from one, and variables holds the values for that step. step and onStep hold the step number. A new trace resets the local step. Empty steps announce “No steps”.",
   "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-current, aria-live.",
   "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],

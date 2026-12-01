@@ -10,13 +10,18 @@ import { useLayoutEffect, useRef, useState } from "react";
 export function GhostSuggestion({
   className,
   options = ["Собрать каталог", "Создать макет", "Открыть файл"],
+  value: valueProp,
+  defaultValue = "",
   onChange,
 }: {
   className?: string;
   options?: string[];
+  value?: string;
+  defaultValue?: string;
   onChange?: (value: string) => void;
 }) {
-  const [value, setValue] = useState("");
+  const [internal, setInternal] = useState(defaultValue);
+  const value = valueProp ?? internal;
   const [dismissed, setDismissed] = useState(false);
   const [atEnd, setAtEnd] = useState(true);
   const field = useRef<HTMLInputElement>(null);
@@ -31,7 +36,7 @@ export function GhostSuggestion({
         option.toLowerCase() !== value.toLowerCase(),
     );
   function update(next: string) {
-    setValue(next);
+    if (valueProp === undefined) setInternal(next);
     setDismissed(false);
     onChange?.(next);
   }

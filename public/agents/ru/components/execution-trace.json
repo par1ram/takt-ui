@@ -26,6 +26,10 @@
         "required": false,
         "default": "[\n  { line: 1, variables: { total: 0 } },\n  { line: 2, variables: { total: 0, n: 2 } },\n  { line: 3, variables: { total: 2, n: 2 } },\n  { line: 2, variables: { total: 2, n: 3 } },\n  { line: 3, variables: { total: 5, n: 3 } },\n  { line: 5, variables: { total: 5 } },\n]"
       },
+      "step": {
+        "type": "number | undefined",
+        "required": false
+      },
       "className": {
         "type": "string | undefined",
         "required": false
@@ -44,7 +48,7 @@
   "models": {
     "Frame": "type Frame = { line: number; variables: Record<string, string | number> };"
   },
-  "behavior": "code содержит строки программы. В каждом шаге line нумеруется с единицы, а variables задаёт значения для этого шага.",
+  "behavior": "code содержит строки программы. В каждом шаге line нумеруется с единицы, а variables задаёт значения для этого шага. step и onStep держат номер шага. Новая трасса сбрасывает локальный шаг. Пустой steps объявляет «Шагов нет».",
   "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-current, aria-live.",
   "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],

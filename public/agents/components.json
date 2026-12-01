@@ -2491,10 +2491,18 @@
           "items": {
             "type": "readonly ExpandCardItem[] | undefined",
             "required": false
+          },
+          "open": {
+            "type": "number | null | undefined",
+            "required": false
+          },
+          "onOpenChange": {
+            "type": "((index: number | null) => void) | undefined",
+            "required": false
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "fan-cards",
@@ -3220,13 +3228,22 @@
             "required": false,
             "default": "[\"Build a catalog\", \"Create a layout\", \"Open a file\"]"
           },
+          "value": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "string | undefined",
+            "required": false,
+            "default": "\"\""
+          },
           "onChange": {
             "type": "((value: string) => void) | undefined",
             "required": false
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "goo-thinking",
@@ -3841,6 +3858,14 @@
             "required": false,
             "default": "[\n  { input: \"UI-7\", expected: true, actual: true },\n  { input: \"UI-42\", expected: true, actual: false },\n  { input: \"UI-X\", expected: false, actual: false },\n]"
           },
+          "value": {
+            "type": "number | null | undefined",
+            "required": false
+          },
+          "onChange": {
+            "type": "((index: number) => void) | undefined",
+            "required": false
+          },
           "onAsk": {
             "type": "((result: ExerciseCase, trigger: HTMLButtonElement) => void) | undefined",
             "required": false
@@ -3851,7 +3876,7 @@
           }
         }
       ],
-      "control": "uncontrolled"
+      "control": "both"
     },
     {
       "name": "ask-tutor",
@@ -4036,6 +4061,10 @@
             "type": "Frame[] | undefined",
             "required": false,
             "default": "[\n  { line: 1, variables: { total: 0 } },\n  { line: 2, variables: { total: 0, n: 2 } },\n  { line: 3, variables: { total: 2, n: 2 } },\n  { line: 2, variables: { total: 2, n: 3 } },\n  { line: 3, variables: { total: 5, n: 3 } },\n  { line: 5, variables: { total: 5 } },\n]"
+          },
+          "step": {
+            "type": "number | undefined",
+            "required": false
           },
           "className": {
             "type": "string | undefined",

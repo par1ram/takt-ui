@@ -40,12 +40,16 @@ export function ExpandCard({
   cover,
   body,
   items,
+  open,
+  onOpenChange,
 }: {
   className?: string;
   title?: string;
   cover?: string;
   body?: string;
   items?: readonly ExpandCardItem[];
+  open?: number | null;
+  onOpenChange?: (index: number | null) => void;
 }) {
   const single: ExpandCardItem | null =
     title !== undefined || cover !== undefined || body !== undefined
@@ -63,8 +67,13 @@ export function ExpandCard({
       ? [single]
       : collection;
   const [selection, setSelection] = useState<number | null>(null);
+  const requested = open !== undefined ? open : selection;
   const active =
-    selection !== null && selection < rows.length ? selection : null;
+    requested !== null && requested < rows.length ? requested : null;
+  function choose(next: number | null) {
+    if (open === undefined) setSelection(next);
+    onOpenChange?.(next);
+  }
   const id = useId();
   const reduced = useReducedMotion();
   const transition = reduced
@@ -73,14 +82,20 @@ export function ExpandCard({
   const rowHeight = 58,
     gap = 7,
     expandedHeight = 208;
-  if (!rows.length) return null;
+  if (!rows.length) {
+    return (
+      <p className={cn("text-sm text-muted-foreground", className)} role="status">
+        Карточек нет
+      </p>
+    );
+  }
   const closedHeight = rows.length * (rowHeight + gap) - gap;
   return (
     <div
       style={{ height: active === null ? closedHeight : expandedHeight }}
       className={cn("relative w-[288px] max-w-full", className)}
       onKeyDown={(e) => {
-        if (e.key === "Escape") setSelection(null);
+        if (e.key === "Escape") choose(null);
       }}
     >
       {rows.map((row, i) => {
@@ -110,7 +125,7 @@ export function ExpandCard({
               type="button"
               aria-expanded={open}
               aria-controls={id + "-" + i}
-              onClick={() => setSelection(open ? null : i)}
+              onClick={() => choose(open ? null : i)}
               className={cn(
                 "absolute inset-x-0 top-0 rounded-[inherit] text-left focus-visible:outline-offset-[-3px]!",
                 open ? "h-[148px]" : "h-full",
