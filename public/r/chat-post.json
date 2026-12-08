@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "chat-post",
   "title": "Chat Post",
-  "description": "Render one message in your own feed or discussion.",
+  "description": "Render a chat message or a live streamed assistant reply.",
   "dependencies": [
     "lucide-react",
     "motion"

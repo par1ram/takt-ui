@@ -7,7 +7,7 @@
   "usage": "<ToolApproval action=\"Run build\" resource=\"package.json\" onDecision={allowed => console.info({ allowed })} />",
   "useCases": [
     "Before creating an event, an assistant shows the calendar and proposed action. The user approves or declines, and the app handles the decision.",
-    "In a workspace, an agent proposes changing a specific file. The editor checks the resource name before approving the write."
+    "An agent proposes several tool actions in sequence. The same card shows the current action and the approval decision from the server."
   ],
   "registryItem": "/r/tool-approval.json",
   "dependencies": [
@@ -30,6 +30,10 @@
         "required": false,
         "default": "\"project/brief.md\""
       },
+      "requestId": {
+        "type": "string | undefined",
+        "required": false
+      },
       "phase": {
         "type": "ApprovalPhase | undefined",
         "required": false
@@ -48,13 +52,14 @@
   "locale": "en",
   "task": "An action approval with success, rejection, and an error.",
   "page": "/components/tool-approval",
-  "example": "\"use client\";\n\nimport { ToolApproval } from \"@/components/ui/tool-approval\";\n\nexport default function Example() {\n  return <ToolApproval action=\"Run build\" resource=\"package.json\" onDecision={allowed => console.info({ allowed })} />;\n}",
+  "example": "\"use client\";\n\nimport { useState } from \"react\";\nimport { ToolApproval, type ApprovalPhase } from \"@/components/ui/tool-approval\";\n\ntype ApprovalRequest = {\n  id: string;\n  action: string;\n  resource: string;\n  phase: Extract<ApprovalPhase, { kind: \"prompt\" | \"done\" }>;\n};\n\nexport default function ApprovalCard({ request }: { request: ApprovalRequest }) {\n  const [attempt, setAttempt] = useState<{ id: string; phase: ApprovalPhase }>();\n  const phase = request.phase.kind === \"prompt\" && attempt?.id === request.id\n    ? attempt.phase\n    : request.phase;\n\n  async function decide(allowed: boolean) {\n    const id = request.id;\n    const pending = { id, phase: { kind: \"waiting\", allowed } } as const;\n    setAttempt(pending);\n    try {\n      const response = await fetch(\"/api/tool-approvals/\" + encodeURIComponent(id), {\n        method: \"POST\",\n        headers: { \"Content-Type\": \"application/json\" },\n        body: JSON.stringify({ allowed }),\n      });\n      if (!response.ok) throw new Error(\"HTTP \" + response.status);\n      const { allowed: confirmed } = await response.json();\n      if (typeof confirmed !== \"boolean\") throw new Error(\"Missing confirmed decision\");\n      setAttempt((current) => current === pending ? { id, phase: { kind: \"done\", allowed: confirmed } } : current);\n    } catch (error) {\n      setAttempt((current) => current === pending ? { id, phase: { kind: \"error\", allowed } } : current);\n      throw error;\n    }\n  }\n\n  return (\n    <ToolApproval\n      requestId={request.id}\n      action={request.action}\n      resource={request.resource}\n      phase={phase}\n      onDecision={decide}\n    />\n  );\n}",
   "models": {
     "ApprovalPhase": "type ApprovalPhase =\n  | { kind: \"prompt\" }\n  | { kind: \"waiting\"; allowed: boolean }\n  | { kind: \"done\"; allowed: boolean }\n  | { kind: \"error\"; allowed: boolean };"
   },
-  "behavior": "Pass the action and the resource. phase and onPhaseChange hold the prompt, the wait, the result or the error. onDecision reports the choice. The app still performs the operation and checks permission.",
+  "behavior": "Pass action, resource, and a stable requestId. Changing the ID resets local state and discards completion of the previous onDecision. Pass phase to display server state. onPhaseChange reports local transitions. Omitting it hides Reset when phase is external. The example posts the choice to /api/tool-approvals/:id and uses the server’s confirmed allowed field. The app checks permission and performs the operation.",
   "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: status.",
   "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
+  "registryExample": "/r/tool-approval-demo.json",
   "parts": [],
   "related": [],
   "files": [

@@ -226,10 +226,10 @@
       "name": "slide-to-confirm",
       "title": "Slide To Confirm",
       "category": "Buttons",
-      "task": "Slide into the finish zone to confirm. An incomplete swipe returns the handle.",
+      "task": "Confirm an action by releasing the thumb at the end of the slider or by pressing two buttons in sequence.",
       "useCases": [
         "At a packing station, a worker slides to confirm after inspecting a parcel. The app marks it ready to ship.",
-        "On a mobile terminal, an operator ends a shift with a deliberate slide so a stray tap cannot close the shift."
+        "On a mobile terminal, an operator prepares to close a shift with one tap and confirms or cancels with a second tap."
       ],
       "guide": "/agents/components/slide-to-confirm.json"
     },
@@ -798,7 +798,7 @@
       "name": "streaming-reply",
       "title": "Streaming Reply",
       "category": "AI",
-      "task": "A reply that appears word by word and can pause.",
+      "task": "Play back a completed reply word by word with pause.",
       "useCases": [
         "In a chatbot demo, a visitor starts the gradual reveal of a prepared reply and watches the words appear.",
         "In a worked example, a learner reads an explanation in stages. The app supplies the completed text for playback."
@@ -856,7 +856,7 @@
       "task": "An action approval with success, rejection, and an error.",
       "useCases": [
         "Before creating an event, an assistant shows the calendar and proposed action. The user approves or declines, and the app handles the decision.",
-        "In a workspace, an agent proposes changing a specific file. The editor checks the resource name before approving the write."
+        "An agent proposes several tool actions in sequence. The same card shows the current action and the approval decision from the server."
       ],
       "guide": "/agents/components/tool-approval.json"
     },
@@ -1062,10 +1062,11 @@
       "name": "chat-post",
       "title": "Chat Post",
       "category": "Messenger",
-      "task": "Render one message in your own feed or discussion.",
+      "task": "Render a chat message or a live streamed assistant reply.",
       "useCases": [
         "In a support log, a reader sees a single message with its author, time and code snippet, even on a page without a reply editor.",
-        "In a course feed, an instructor shares a workbook link. The card shows the resource below the text, and the app adds reactions through children."
+        "In a course feed, an instructor shares a workbook link. The card shows the resource below the text, and the app adds reactions through children.",
+        "In an assistant chat, the reply appears as chunks of text arrive from the server. The app updates the text in the same message card."
       ],
       "guide": "/agents/components/chat-post.json"
     },

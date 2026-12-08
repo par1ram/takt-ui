@@ -1,5 +1,6 @@
 import ts from "typescript";
 import { mkdir, writeFile } from "node:fs/promises";
+import { agentDocsPath, featuredAgentGuides } from "../lib/agent-docs";
 import { entries, taskFor } from "../lib/catalog";
 import { guideFor, usageExample } from "../lib/component-guides";
 import { english, englishSource } from "./localize";
@@ -181,6 +182,11 @@ async function publish() {
     const pages = locale === "en" ? "/components" : "/ru/components";
     await mkdir("public" + root + "/components", { recursive: true });
     const handbook = new Map<string, string[]>();
+    const tasks = new Map<string, string[]>();
+    const featured = new Map<string, string>();
+    const labels = locale === "ru"
+      ? { tasks: "Задачи, для которых подходит Takt", start: "Примеры интеграции", install: "Установка", example: "Пример", demo: "Устанавливаемый пример", api: "Типы, доступность и альтернативы" }
+      : { tasks: "Find a Takt component by task", start: "Integration examples", install: "Install", example: "Example", demo: "Installable example", api: "Types, accessibility and alternatives" };
     const search = [];
     const components = [];
     for (const { entry, item, api } of catalog) {
@@ -191,6 +197,12 @@ async function publish() {
         guide: root + "/components/" + entry.slug + ".json",
       };
       search.push(summary);
+      const doc = agentDocsPath(locale, entry.slug);
+      const row = "- [" + entry.title + "](" + doc + ") — " + summary.task;
+      if (featuredAgentGuides.includes(entry.slug)) featured.set(entry.slug, row);
+      const taskRows = tasks.get(summary.category) ?? [];
+      taskRows.push(row);
+      tasks.set(summary.category, taskRows);
       const section = handbook.get(summary.category) ?? [];
       section.push("### [" + entry.title + "](../" + item.files[0].path + ")", "", ...summary.useCases.map(scenario => "- " + scenario), "");
       handbook.set(summary.category, section);
@@ -203,9 +215,10 @@ async function publish() {
       };
       components.push(component);
       const parts = catalog.filter(other => other.item !== item && item.files.some(file => file.path === other.item.files[0].path));
+      const example = usageExample({ ...entry, usage });
       await json(summary.guide, {
         ...component, locale, task: summary.task, page: pages + "/" + entry.slug,
-        example: usageExample({ ...entry, usage }), models: api.models,
+        example, models: api.models,
         behavior: translate(guide.behavior),
         ...(guide.a11y ? { a11y: translate(guide.a11y) } : {}),
         ...(guide.motion ? { motion: translate(guide.motion) } : {}),
@@ -214,10 +227,31 @@ async function publish() {
         related: (guide.related ?? []).map(slug => root + "/components/" + slug + ".json"),
         files: item.files.map(file => file.path),
       });
+      if (featuredAgentGuides.includes(entry.slug)) {
+        const links = [
+          "[" + labels.api + "](" + summary.guide + ")",
+          ...(guide.example ? ["[" + labels.demo + "](" + packages + "/" + entry.slug + "-demo.json)"] : []),
+        ];
+        await writeFile("public" + doc, [
+          "# " + entry.title, "", summary.task, "", translate(guide.behavior), "",
+          "## " + labels.install, "",
+          "[shadcn registry item](" + component.registryItem + ")", "",
+          "## " + labels.example, "",
+          "```tsx", example, "```", "",
+          links.join(" · "), "",
+        ].join("\n"));
+      }
     }
     const heading = locale === "ru" ? "Сценарии использования компонентов Takt" : "Takt component use cases";
     const sections = Array.from(handbook, ([category, items]) => ["## " + category, "", ...items].join("\n"));
     await writeFile("docs/use-cases." + locale + ".md", ["# " + heading, "", ...sections].join("\n"));
+    const taskSections = Array.from(tasks, ([category, rows]) => ["## " + category, "", ...rows, ""].join("\n"));
+    await writeFile("public" + agentDocsPath(locale), [
+      "# " + labels.tasks, "",
+      "## " + labels.start, "",
+      ...featuredAgentGuides.map(slug => featured.get(slug)!), "",
+      ...taskSections,
+    ].join("\n"));
     await json(root + "/search.json", { version: 1, locale, components: search });
     if (locale === "en") {
       await json(root + "/components.json", { version: 1, locale, registry: "/r/registry.json", fullLibrary: "/r/takt.json", components });

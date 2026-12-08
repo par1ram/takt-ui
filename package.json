@@ -8,6 +8,7 @@
     "build": "bun run registry:build && next build",
     "start": "next start",
     "lint": "eslint",
+    "lint:ui": "oxlint components/motion/{channel-list,stack-panel,chat-composer,chat-post,tool-approval,slide-to-confirm}.tsx",
     "registry:build": "shadcn build && bun scripts/build-locales.ts && bun scripts/build-agent-index.ts",
     "registry:check": "node scripts/check-consumer.mjs",
     "motion:sync": "bun scripts/motion-references.mjs",
@@ -49,8 +50,10 @@
     "axe-core": "^4.14.1",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "oxlint": "1.97.0",
     "playwright": "^1.65.1",
     "shadcn": "^4.23.0",
+    "systomic": "0.4.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   },

@@ -2,12 +2,12 @@
   "name": "slide-to-confirm",
   "title": "Slide To Confirm",
   "category": "Buttons",
-  "description": "Slide into the finish zone to confirm. An incomplete swipe returns the handle.",
+  "description": "Confirm an action by releasing the thumb at the end of the slider or by pressing two buttons in sequence.",
   "export": "SlideToConfirm",
   "usage": "<SlideToConfirm onConfirm={() => window.print()} />",
   "useCases": [
     "At a packing station, a worker slides to confirm after inspecting a parcel. The app marks it ready to ship.",
-    "On a mobile terminal, an operator ends a shift with a deliberate slide so a stray tap cannot close the shift."
+    "On a mobile terminal, an operator prepares to close a shift with one tap and confirms or cancels with a second tap."
   ],
   "registryItem": "/r/slide-to-confirm.json",
   "dependencies": [
@@ -42,12 +42,12 @@
   ],
   "control": "uncontrolled",
   "locale": "en",
-  "task": "Slide into the finish zone to confirm. An incomplete swipe returns the handle.",
+  "task": "Confirm an action by releasing the thumb at the end of the slider or by pressing two buttons in sequence.",
   "page": "/components/slide-to-confirm",
   "example": "\"use client\";\n\nimport { SlideToConfirm } from \"@/components/ui/slide-to-confirm\";\n\nexport default function Example() {\n  return <SlideToConfirm onConfirm={() => window.print()} />;\n}",
   "models": {},
-  "behavior": "onConfirm may return a Promise. Confirmation appears after it resolves. A rejected Promise returns the thumb and shows an error.",
-  "a11y": "Keyboard: Escape. Markup: status.",
+  "behavior": "Release the thumb in the finish zone or select “Confirm without dragging”, then “Confirm”. Release outside the zone or select “Cancel” to stop. onConfirm can return a Promise. Success appears when it resolves. On failure, the thumb returns and retry is available.",
+  "a11y": "You can confirm with clicks or taps. Keyboard shortcuts include arrows and End on the slider, Enter or Space on the buttons, and Escape to cancel. The component announces status and errors.",
   "motion": "The fill uses scaleX and the thumb uses a transform. The gesture still runs with reduced motion.",
   "parts": [],
   "related": [

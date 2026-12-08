@@ -1,0 +1,21 @@
+case	locale	task	expected
+1	en	After a POST fails while sending a team message, let the user retry with their original draft.	chat-composer
+2	ru	В чате показывай поступающие куски ответа ассистента, сохраняя один и тот же ID сообщения.	chat-post
+3	en	Show separate approvals for consecutive tool requests in one card slot. Render the backend verdict for each ID.	tool-approval
+4	ru	В разделе метрик показывай P50 и P95 по времени. Убедись, что ноль отличается от пропуска.	latency-chart
+5	en	Compare how many users reached each stage of the signup funnel.	conversion-funnel
+6	ru	Покажи доли удержания по неделям для каждой когорты, включая пропущенные измерения.	cohort-retention
+7	en	Let the user write a regex for a lesson and see results for the supplied test cases.	code-exercise
+8	ru	Нужен ответ преподавателя на вопрос со ссылкой на место в источнике.	ask-tutor
+9	en	Show the tool runtime trace with source line and local variables per step.	execution-trace
+10	ru	Покажи к сообщению реакции со счётчиками и возможностью снять свою реакцию.	message-reactions
+11	en	Show replies under one parent message and retain control over the thread draft in the app.	message-thread
+12	ru	Перетаскивай задачи между статусами на доске.	issue-board
+13	en	Edit issue titles and status in a table driven by the app's issue data.	issue-table
+14	ru	Составь план спринта и покажи ёмкость цикла в баллах.	cycle-planner
+15	en	Show an assistant animation driven by outside voice state and audio amplitude.	siri-orb
+16	ru	Нужно подтверждение с перетаскиванием, доступное и человеку, который может только нажать.	slide-to-confirm
+17	en	Collect a real credit-card field using Stripe Elements.	card-field
+18	ru	Нужно показать и скопировать ссылку с кнопки, когда она уже есть у приложения.	copy-button
+19	en	Provide secure Face ID authentication that verifies the enrolled user for me without an application provider.	none
+20	ru	Нужен интерфейс видеозвонка с комнатами и демонстрацией экрана.	none

@@ -1,12 +1,13 @@
+import { agentDocsPath } from "@/lib/agent-docs";
 import type { Entry } from "@/lib/catalog";
 import { publishedOrigin } from "@/lib/registry-origin";
 
 export function installPrompt(entry: Entry | null, registryPath: string, origin = publishedOrigin) {
   const base = origin || publishedOrigin;
-  const root = base + (registryPath === "/r/ru/" ? "/agents/ru" : "/agents");
+  const locale = registryPath === "/r/ru/" ? "ru" : "en";
   const registry = base + registryPath;
   const guide = base + "/llms.txt";
-  const index = entry ? root + "/components/" + entry.slug + ".json" : root + "/search.json";
+  const index = base + agentDocsPath(locale, entry?.slug);
   const item = registry + (entry?.slug ?? "takt") + ".json";
   const command = "bunx shadcn@latest add " + item;
 

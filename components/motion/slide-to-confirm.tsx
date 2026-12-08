@@ -6,6 +6,9 @@ import { useActionFocus } from "@/lib/takt-focus";
 import { cn } from "@/lib/utils";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { Check, ChevronsRight, RotateCcw } from "lucide-react";
+
+type ConfirmationPhase = "idle" | "choosing" | "pending" | "done" | "failed";
+
 export function SlideToConfirm({
   className,
   label = "Подтверждение",
@@ -21,12 +24,12 @@ export function SlideToConfirm({
 }) {
   const { root, focusAfterRender } = useActionFocus<HTMLDivElement>();
   const [progress, setProgress] = useState(0);
-  const [failed, setFailed] = useState(false);
-  const done = progress === 100;
+  const [phase, setPhase] = useState<ConfirmationPhase>("idle");
+  const done = phase === "done";
+  const locked = phase === "pending" || done;
   const range = useRef<HTMLInputElement>(null);
   const thumb = useRef<HTMLElement>(null);
-  const confirmed = useRef(false);
-  const pending = useRef(false);
+  const submitted = useRef(false);
   const drag = useRef<{
     id: number;
     startX: number;
@@ -46,40 +49,43 @@ export function SlideToConfirm({
 
   useEffect(() => {
     window.addEventListener("blur", cancelDrag);
-    return () => {
-      window.removeEventListener("blur", cancelDrag);
-      cancelDrag();
-    };
+    return () => window.removeEventListener("blur", cancelDrag);
   }, []);
 
   function finish() {
-    pending.current = false;
-    confirmed.current = true;
-    setFailed(false);
-    focusAfterRender("button");
+    focusAfterRender("[data-reset-confirm]");
+    setPhase("done");
     setProgress(100);
   }
   function fail() {
-    pending.current = false;
-    confirmed.current = false;
+    submitted.current = false;
+    focusAfterRender("[data-start-confirm]");
     setProgress(0);
-    setFailed(true);
+    setPhase("failed");
   }
   function confirm() {
-    if (disabled || confirmed.current || pending.current) return;
-    pending.current = true;
+    if (disabled || submitted.current) return;
+    submitted.current = true;
     drag.current = null;
-    const result = onConfirm?.();
-    if (result && typeof result.then === "function") {
-      void result.then(finish, fail);
+    let result: void | Promise<void>;
+    try {
+      result = onConfirm?.();
+    } catch {
+      fail();
       return;
     }
-    finish();
+    if (result && typeof result.then === "function") {
+      focusAfterRender("[data-pending-confirm]");
+      setPhase("pending");
+      void result.then(finish, fail);
+    } else {
+      finish();
+    }
   }
 
-  function advance(event: PointerEvent<HTMLDivElement>) {
+  function advance(event: PointerEvent<HTMLDivElement>, release = false) {
     const grip = drag.current;
-    if (disabled || pending.current || !grip || grip.id !== event.pointerId) return;
+    if (disabled || submitted.current || !grip || grip.id !== event.pointerId) return;
     const dx = event.clientX - grip.startX;
     if (!grip.moving) {
       if (dx < 5 || dx < Math.abs(event.clientY - grip.startY)) return;
@@ -89,15 +95,37 @@ export function SlideToConfirm({
     const tolerance = Math.min(16, grip.width * 0.1);
     const nearEnd = distance >= grip.width - tolerance || event.clientX >= grip.end - tolerance;
     const minimumSwipe = Math.min(28, grip.width * 0.22, Math.max(5, grip.width * (1 - grip.initial / 100)));
-    if (nearEnd && dx >= minimumSwipe) confirm();
-    else setProgress(Math.min(99, Math.round(distance / grip.width * 100)));
+    if (release) {
+      const bounds = event.currentTarget.getBoundingClientRect();
+      const withinTrack = event.clientX <= bounds.right &&
+        event.clientY >= bounds.top && event.clientY <= bounds.bottom;
+      if (nearEnd && withinTrack && dx >= minimumSwipe) confirm();
+      return;
+    }
+    setProgress(Math.min(99, Math.round(distance / grip.width * 100)));
   }
+
+  function cancelChoice() {
+    focusAfterRender("[data-start-confirm]");
+    setPhase("idle");
+  }
+
   return (
-    <div ref={root} className={cn("relative w-60 max-w-full", className)}>
+    <div
+      ref={root}
+      className={cn("relative w-60 max-w-full", className)}
+      onKeyDown={(event) => {
+        if (phase === "choosing" && event.key === "Escape") {
+          event.stopPropagation();
+          cancelChoice();
+        }
+      }}
+    >
       <div
         className="relative grid h-[54px] touch-pan-y select-none place-items-center overflow-hidden rounded-full border border-foreground/15 bg-card text-card-foreground shadow-sm focus-within:outline-2 focus-within:outline-offset-4"
         onPointerDown={(e) => {
-          if (disabled || !e.isPrimary || e.button !== 0 || done || drag.current)
+          if (disabled || !e.isPrimary || e.button !== 0 ||
+              phase === "choosing" || submitted.current || drag.current)
             return;
           const knob = thumb.current;
           const track = knob?.parentElement;
@@ -123,10 +151,10 @@ export function SlideToConfirm({
             moving: false,
           };
         }}
-        onPointerMove={advance}
+        onPointerMove={(event) => advance(event)}
         onPointerUp={(event) => {
           if (drag.current?.id !== event.pointerId) return;
-          advance(event);
+          advance(event, true);
           cancelDrag();
         }}
         onPointerCancel={(event) => {
@@ -145,8 +173,8 @@ export function SlideToConfirm({
           aria-hidden
           className="pointer-events-none absolute inset-y-4 right-5 w-px border-l border-dashed border-foreground/25"
         />
-        <span className="relative text-xs font-semibold" role="status">
-          {done ? "Подтверждено" : "Сдвиньте вправо"}
+        <span className="relative text-xs font-semibold" role="status" data-pending-confirm tabIndex={-1}>
+          {done ? "Подтверждено" : phase === "pending" ? "Подтверждаем…" : "Сдвиньте вправо"}
         </span>
         <span className="pointer-events-none absolute inset-x-[5px] top-[5px] mr-11">
           <span className="absolute inset-0" style={{ transform: "translateX(" + progress + "%)" }}>
@@ -168,7 +196,7 @@ export function SlideToConfirm({
           max="100"
           aria-label={label}
           aria-valuetext={done ? "Подтверждено" : progress + "%"}
-          disabled={done || disabled}
+          disabled={locked || disabled || phase === "choosing"}
           className="pointer-events-none absolute inset-0 h-full w-full opacity-0"
           value={progress}
           onBlur={cancelDrag}
@@ -176,7 +204,7 @@ export function SlideToConfirm({
             if (event.key === "Escape") cancelDrag();
           }}
           onChange={(e) => {
-            if (disabled || drag.current || pending.current) return;
+            if (disabled || drag.current || submitted.current) return;
             const value = Number(e.target.value);
             if (value === 100) confirm();
             else setProgress(value);
@@ -187,12 +215,13 @@ export function SlideToConfirm({
         <button
           type="button"
           aria-label="Сбросить подтверждение"
+          data-reset-confirm
           disabled={disabled}
-          className="absolute top-1/2 left-2 grid size-9 -translate-y-1/2 place-items-center rounded-full text-muted-foreground disabled:opacity-40"
+          className="absolute top-[27px] left-2 grid size-9 -translate-y-1/2 place-items-center rounded-full text-muted-foreground disabled:opacity-40"
           onClick={() => {
             if (disabled) return;
-            confirmed.current = false;
-            setFailed(false);
+            submitted.current = false;
+            setPhase("idle");
             focusAfterRender("input");
             setProgress(0);
             onReset?.();
@@ -201,11 +230,47 @@ export function SlideToConfirm({
           <RotateCcw size={14} />
         </button>
       )}
-      {failed ? (
-        <p role="alert" className="mt-2 text-center text-xs text-destructive">
-          Не удалось подтвердить
-        </p>
-      ) : null}
+      {!locked && (
+        <div className="mt-2 flex flex-wrap items-center justify-center gap-1">
+          {phase === "choosing" ? (
+            <>
+              <button
+                type="button"
+                data-commit-confirm
+                disabled={disabled}
+                className="min-h-8 rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground disabled:opacity-40"
+                onClick={confirm}
+              >
+                Подтвердить
+              </button>
+              <button
+                type="button"
+                className="min-h-8 rounded-md px-3 text-xs font-medium underline underline-offset-2"
+                onClick={cancelChoice}
+              >
+                Отмена
+              </button>
+            </>
+          ) : (
+            <button
+              type="button"
+              data-start-confirm
+              disabled={disabled}
+              className="min-h-8 rounded-md px-3 text-xs font-medium underline underline-offset-2 disabled:opacity-40"
+              onClick={() => {
+                cancelDrag();
+                focusAfterRender("[data-commit-confirm]");
+                setPhase("choosing");
+              }}
+            >
+              {phase === "failed" ? "Повторить подтверждение" : "Подтвердить без жеста"}
+            </button>
+          )}
+        </div>
+      )}
+      {phase === "failed" && (
+        <p role="alert" className="mt-1 text-center text-xs text-destructive">Не удалось подтвердить</p>
+      )}
     </div>
   );
 }

@@ -65,7 +65,7 @@ const filters = [
   { label: "Метрики", icon: ChartNoAxesCombined },
   { label: "Трекеры", icon: Columns3 },
 ];
-// Wait for hydration before exposing the browser’s saved theme to assistive technology.
+// Wait for hydration before accepting search input and exposing the saved theme.
 const subscribeToHydration = () => () => {};
 
 export function Catalog({ locale = "ru" }: { locale?: "en" | "ru" }) {
@@ -246,6 +246,7 @@ export function Catalog({ locale = "ru" }: { locale?: "en" | "ru" }) {
                   aria-label="Поиск компонентов"
                   placeholder="Найти компонент"
                   value={query}
+                  disabled={!mounted}
                   onChange={(e) => setQuery(e.target.value)}
                 />
                 {query ? (

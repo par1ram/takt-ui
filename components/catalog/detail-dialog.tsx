@@ -1,5 +1,6 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
+import { agentDocsPath } from "@/lib/agent-docs";
 import { guideFor, usageExample } from "@/lib/component-guides";
 import { installPrompt } from "./install-prompt";
 import { registryOrigin } from "@/lib/registry-origin";
@@ -114,7 +115,7 @@ function Detail({
           <div className="whitespace-pre-wrap [&_pre]:whitespace-pre-wrap [&_pre]:wrap-anywhere">
             <CopyCode value={installPrompt(entry, registryPath, publicOrigin)} />
           </div>
-          <a href={(locale === "ru" ? "/agents/ru" : "/agents") + (entry ? "/components/" + entry.slug + ".json" : "/search.json")} className="underline">
+          <a href={agentDocsPath(locale, entry?.slug)} className="underline">
             {entry ? "Карточка компонента для агента" : "Каталог компонентов для агента"}
           </a>
         </>

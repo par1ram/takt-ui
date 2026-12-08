@@ -234,7 +234,7 @@
 ### [Slide To Confirm](../components/motion/slide-to-confirm.tsx)
 
 - At a packing station, a worker slides to confirm after inspecting a parcel. The app marks it ready to ship.
-- On a mobile terminal, an operator ends a shift with a deliberate slide so a stray tap cannot close the shift.
+- On a mobile terminal, an operator prepares to close a shift with one tap and confirms or cancels with a second tap.
 
 ### [Undo Button](../components/motion/undo-button.tsx)
 
@@ -415,7 +415,7 @@
 ### [Tool Approval](../components/motion/tool-approval.tsx)
 
 - Before creating an event, an assistant shows the calendar and proposed action. The user approves or declines, and the app handles the decision.
-- In a workspace, an agent proposes changing a specific file. The editor checks the resource name before approving the write.
+- An agent proposes several tool actions in sequence. The same card shows the current action and the approval decision from the server.
 
 ### [Thinking Text](../components/motion/thinking-text.tsx)
 
@@ -500,6 +500,7 @@
 
 - In a support log, a reader sees a single message with its author, time and code snippet, even on a page without a reply editor.
 - In a course feed, an instructor shares a workbook link. The card shows the resource below the text, and the app adds reactions through children.
+- In an assistant chat, the reply appears as chunks of text arrive from the server. The app updates the text in the same message card.
 
 ### [Message Thread](../components/motion/message-thread.tsx)
 

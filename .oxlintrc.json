@@ -1,0 +1,15 @@
+{
+  "categories": { "correctness": "off" },
+  "jsPlugins": ["systomic"],
+  "settings": {
+    "systomic": {
+      "alias": { "@/": "./" }
+    }
+  },
+  "rules": {
+    "systomic/animation-duration": "warn",
+    "systomic/component-overrides": "warn",
+    "systomic/focus-visible": "warn",
+    "systomic/no-hardcoded-values": "warn"
+  }
+}

@@ -29,15 +29,17 @@
   ],
   "control": "uncontrolled",
   "locale": "en",
-  "task": "A reply that appears word by word and can pause.",
+  "task": "Play back a completed reply word by word with pause.",
   "page": "/components/streaming-reply",
   "example": "import { StreamingReply } from \"@/components/ui/streaming-reply\";\n\nexport default function Example() {\n  return <StreamingReply text=\"The draft reply is ready.\" />;\n}",
   "models": {},
-  "behavior": "text contains the reply to reveal progressively. The application retrieves the model response.",
+  "behavior": "Pass the complete reply in text for word-by-word playback. Changing text resets playback. To show a reply as chunks arrive from the server, update post.text in ChatPostBody.",
   "a11y": "The button answers Enter and Space. The source adds no arrow keys. Markup: aria-live.",
   "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [],
-  "related": [],
+  "related": [
+    "/agents/components/chat-post.json"
+  ],
   "files": [
     "components/motion/streaming-reply.tsx",
     "lib/takt-surface.ts"

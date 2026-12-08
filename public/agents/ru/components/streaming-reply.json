@@ -29,15 +29,17 @@
   ],
   "control": "uncontrolled",
   "locale": "ru",
-  "task": "Ответ, который появляется по словам и умеет встать на паузу.",
+  "task": "Воспроизвести готовый ответ по словам с паузой.",
   "page": "/ru/components/streaming-reply",
   "example": "import { StreamingReply } from \"@/components/ui/streaming-reply\";\n\nexport default function Example() {\n  return <StreamingReply text=\"Черновик ответа готов.\" />;\n}",
   "models": {},
-  "behavior": "text содержит ответ для постепенного показа. Получение ответа от модели выполняется в приложении.",
+  "behavior": "Передайте готовый текст в text для воспроизведения по словам. Изменение text сбрасывает воспроизведение. Чтобы показывать ответ по мере прихода фрагментов от сервера, обновляйте post.text в ChatPostBody.",
   "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-live.",
   "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],
-  "related": [],
+  "related": [
+    "/agents/ru/components/chat-post.json"
+  ],
   "files": [
     "components/motion/streaming-reply.tsx",
     "lib/takt-surface.ts"

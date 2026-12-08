@@ -442,8 +442,8 @@ html.dark .dark-choice {
 .code-box {
   position: relative;
   font-size: 12px;
-  background: #202020;
-  color: #fafafa;
+  background: var(--muted);
+  color: var(--foreground);
   border-radius: 8px;
   padding: 13px 42px 13px 13px;
 }
@@ -459,13 +459,22 @@ html.dark .dark-choice {
   padding: 5px;
   border-radius: 4px;
 }
-.code-box button:hover {
-  background: #404040;
+@media (hover: hover) {
+  .detail-tabs button:hover:not([aria-pressed="true"]),
+  .code-box button:hover {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+}
+.detail-tabs button:focus-visible,
+.code-box button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
 }
 .code-box [role="status"]:not(:empty) {
   display: block;
   margin-top: 6px;
-  color: #e5e5e5;
+  color: var(--foreground);
 }
 @media (max-width: 900px) {
   .specimen-grid {

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "chat-post",
   "title": "Chat Post",
-  "description": "Показать одно сообщение в собственной ленте или обсуждении.",
+  "description": "Показать сообщение в ленте или живой потоковый ответ ассистента.",
   "dependencies": [
     "lucide-react",
     "motion"

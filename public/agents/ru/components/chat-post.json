@@ -7,7 +7,8 @@
   "usage": "<ChatPostBody post={{ id: \"release\", author: \"Sam\", initials: \"S\", time: \"10:00\", text: \"v2.0\" }} />",
   "useCases": [
     "В журнале поддержки читатель видит одно сообщение с автором, временем и фрагментом кода, даже если на странице нет редактора ответа.",
-    "В ленте курса преподаватель прикладывает ссылку на методичку. Карточка показывает ресурс под текстом, а приложение добавляет реакции через children."
+    "В ленте курса преподаватель прикладывает ссылку на методичку. Карточка показывает ресурс под текстом, а приложение добавляет реакции через children.",
+    "В чате с ассистентом ответ появляется по мере прихода фрагментов текста из серверного потока. Приложение обновляет текст в той же карточке сообщения."
   ],
   "registryItem": "/r/ru/chat-post.json",
   "dependencies": [
@@ -35,17 +36,19 @@
   ],
   "control": "uncontrolled",
   "locale": "ru",
-  "task": "Показать одно сообщение в собственной ленте или обсуждении.",
+  "task": "Показать сообщение в ленте или живой потоковый ответ ассистента.",
   "page": "/ru/components/chat-post",
-  "example": "import { ChatPostBody } from \"@/components/ui/chat-post\";\n\nexport default function Example() {\n  return <ChatPostBody post={{ id: \"release\", author: \"Sam\", initials: \"S\", time: \"10:00\", text: \"v2.0\" }} />;\n}",
+  "example": "\"use client\";\n\nimport { useEffect, useState } from \"react\";\nimport { ChatPostBody } from \"@/components/ui/chat-post\";\n\ntype Reply = { id: string; time: string };\n\nexport default function AssistantMessage({ reply }: { reply: Reply }) {\n  return <StreamedMessage key={reply.id} reply={reply} />;\n}\n\nfunction StreamedMessage({ reply }: { reply: Reply }) {\n  const [text, setText] = useState(\"\");\n  const [failed, setFailed] = useState(false);\n\n  useEffect(() => {\n    const controller = new AbortController();\n    const { signal } = controller;\n\n    async function readReply() {\n      try {\n        const response = await fetch(\"/api/chat/replies/\" + encodeURIComponent(reply.id), { signal });\n        if (!response.ok || !response.body) throw new Error(\"Missing reply stream\");\n        const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();\n        try {\n          while (!signal.aborted) {\n            const { value, done } = await reader.read();\n            if (done || signal.aborted) break;\n            setText((current) => current + value);\n          }\n        } finally {\n          reader.releaseLock();\n        }\n      } catch {\n        if (!signal.aborted) setFailed(true);\n      }\n    }\n\n    void readReply();\n    return () => controller.abort();\n  }, [reply.id]);\n\n  return (\n    <>\n      <ChatPostBody post={{ ...reply, author: \"Assistant\", initials: \"A\", text }} />\n      {failed ? <p role=\"status\">Could not finish loading the reply.</p> : null}\n    </>\n  );\n}",
   "models": {
     "ChatPost": "type ChatPost = {\n  id: string;\n  author: string;\n  initials: string;\n  time: string;\n  text: string;\n  code?: string;\n  resource?: { title: string; detail: string; href: string };\n};"
   },
-  "behavior": "Передайте post с автором, временем и текстом. Поля code и resource добавляют фрагмент кода и ссылку. Через children можно подставить действия или реакции под сообщением.",
+  "behavior": "Передайте post с автором, временем и текстом. Поля code и resource добавляют фрагмент кода и ссылку. Через children можно подставить действия или реакции. Для потокового ответа читайте фрагменты в приложении и обновляйте post.text с прежним post.id. Пример читает UTF-8 текст из GET /api/chat/replies/:id в вашем приложении.",
   "a11y": "Отдельного обработчика клавиш в компоненте нет.",
   "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
+  "registryExample": "/r/ru/chat-post-demo.json",
   "parts": [],
   "related": [
+    "/agents/ru/components/streaming-reply.json",
     "/agents/ru/components/message-reactions.json",
     "/agents/ru/components/message-thread.json"
   ],

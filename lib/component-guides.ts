@@ -35,10 +35,59 @@ export default function TeamMessage() {
 }`,
   },
   "chat-post": {
-    behavior: "Передайте post с автором, временем и текстом. Поля code и resource добавляют фрагмент кода и ссылку. Через children можно подставить действия или реакции под сообщением.",
+    behavior: "Передайте post с автором, временем и текстом. Поля code и resource добавляют фрагмент кода и ссылку. Через children можно подставить действия или реакции. Для потокового ответа читайте фрагменты в приложении и обновляйте post.text с прежним post.id. Пример читает UTF-8 текст из GET /api/chat/replies/:id в вашем приложении.",
     a11y: "Отдельного обработчика клавиш в компоненте нет.",
     motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
-    related: ["message-reactions", "message-thread"],
+    related: ["streaming-reply", "message-reactions", "message-thread"],
+    example: `"use client";
+
+import { useEffect, useState } from "react";
+import { ChatPostBody } from "@/components/ui/chat-post";
+
+type Reply = { id: string; time: string };
+
+export default function AssistantMessage({ reply }: { reply: Reply }) {
+  return <StreamedMessage key={reply.id} reply={reply} />;
+}
+
+function StreamedMessage({ reply }: { reply: Reply }) {
+  const [text, setText] = useState("");
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    async function readReply() {
+      try {
+        const response = await fetch("/api/chat/replies/" + encodeURIComponent(reply.id), { signal });
+        if (!response.ok || !response.body) throw new Error("Missing reply stream");
+        const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+        try {
+          while (!signal.aborted) {
+            const { value, done } = await reader.read();
+            if (done || signal.aborted) break;
+            setText((current) => current + value);
+          }
+        } finally {
+          reader.releaseLock();
+        }
+      } catch {
+        if (!signal.aborted) setFailed(true);
+      }
+    }
+
+    void readReply();
+    return () => controller.abort();
+  }, [reply.id]);
+
+  return (
+    <>
+      <ChatPostBody post={{ ...reply, author: "Assistant", initials: "A", text }} />
+      {failed ? <p role="status">Could not finish loading the reply.</p> : null}
+    </>
+  );
+}`,
   },
   "message-thread": {
     behavior: "Передайте parent и replies из приложения. При управляемом списке добавляйте ответ в источник данных после onReply. Смена parent.id сбрасывает локальные ответы и статус отправки. Пара draft и onDraftChange сохраняет черновик при переключении веток.",
@@ -203,8 +252,8 @@ export default function TeamMessage() {
     motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "slide-to-confirm": {
-    behavior: "onConfirm может вернуть Promise. Подтверждение появляется после resolve. Отклонённый Promise возвращает бегунок и показывает ошибку.",
-    a11y: "С клавиатуры: Escape. В разметке: role=\"status\".",
+    behavior: "Отпустите бегунок в конце шкалы или нажмите «Подтвердить без жеста», затем «Подтвердить». Отпускание вне зоны или «Отмена» прерывает подтверждение. onConfirm может вернуть Promise. Успех отображается после его завершения, а при ошибке бегунок возвращается и доступна повторная попытка.",
+    a11y: "Для подтверждения подходят щелчки или касания. С клавиатуры: стрелки и End на шкале, Enter или Space на кнопках, Escape для отмены. Компонент объявляет статус и ошибку.",
     motion: "Заливка идёт через scaleX, бегунок через transform. Жест выполняется и при reduced motion.",
     related: ["hold-button", "hold-to-publish"],
   },
@@ -464,9 +513,10 @@ export default function TeamMessage() {
     related: ["chat-composer"],
   },
   "streaming-reply": {
-    behavior: "text содержит ответ для постепенного показа. Получение ответа от модели выполняется в приложении.",
+    behavior: "Передайте готовый текст в text для воспроизведения по словам. Изменение text сбрасывает воспроизведение. Чтобы показывать ответ по мере прихода фрагментов от сервера, обновляйте post.text в ChatPostBody.",
     a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: aria-live.",
     motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
+    related: ["chat-post"],
   },
   "ghost-suggestion": {
     behavior: "Передайте словарь автодополнения в options. value и onChange держат текст поля при вводе или принятии подсказки.",
@@ -491,9 +541,57 @@ export default function TeamMessage() {
     related: ["step-progress"],
   },
   "tool-approval": {
-    behavior: "Передайте описание действия и ресурса. phase и onPhaseChange держат приглашение, ожидание, результат или ошибку. onDecision сообщает выбор. Выполнение операции и проверка полномочий остаются в приложении.",
+    behavior: "Передайте action, resource и стабильный requestId. Смена ID сбрасывает локальную фазу и игнорирует ответ старого onDecision. Для серверного состояния передайте phase. onPhaseChange сообщает локальные переходы, а без него управляемая карточка скрывает «Сброс». В примере POST /api/tool-approvals/:id принимает выбор и возвращает подтверждённое сервером поле allowed. Приложение проверяет полномочия и выполняет операцию.",
     a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: role=\"status\".",
     motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
+    example: `"use client";
+
+import { useState } from "react";
+import { ToolApproval, type ApprovalPhase } from "@/components/ui/tool-approval";
+
+type ApprovalRequest = {
+  id: string;
+  action: string;
+  resource: string;
+  phase: Extract<ApprovalPhase, { kind: "prompt" | "done" }>;
+};
+
+export default function ApprovalCard({ request }: { request: ApprovalRequest }) {
+  const [attempt, setAttempt] = useState<{ id: string; phase: ApprovalPhase }>();
+  const phase = request.phase.kind === "prompt" && attempt?.id === request.id
+    ? attempt.phase
+    : request.phase;
+
+  async function decide(allowed: boolean) {
+    const id = request.id;
+    const pending = { id, phase: { kind: "waiting", allowed } } as const;
+    setAttempt(pending);
+    try {
+      const response = await fetch("/api/tool-approvals/" + encodeURIComponent(id), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ allowed }),
+      });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const { allowed: confirmed } = await response.json();
+      if (typeof confirmed !== "boolean") throw new Error("Missing confirmed decision");
+      setAttempt((current) => current === pending ? { id, phase: { kind: "done", allowed: confirmed } } : current);
+    } catch (error) {
+      setAttempt((current) => current === pending ? { id, phase: { kind: "error", allowed } } : current);
+      throw error;
+    }
+  }
+
+  return (
+    <ToolApproval
+      requestId={request.id}
+      action={request.action}
+      resource={request.resource}
+      phase={phase}
+      onDecision={decide}
+    />
+  );
+}`,
   },
   "thinking-text": {
     behavior: "Передайте статус в label и показывайте компонент, пока операция выполняется.",

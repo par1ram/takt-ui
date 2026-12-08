@@ -41,6 +41,27 @@ assert.deepEqual(matches.map(item => item.name), ["chat-composer"]);
 const composer = await fetchJson(matches[0].guide);
 assert.ok(composer.related.some(path => path.endsWith("/message-thread.json")));
 
+const scenarios = ["chat-composer", "chat-post", "tool-approval"];
+for (const [locale, prefix] of [["en", ""], ["ru", "/ru"]]) {
+  const agentRoot = "/agents" + prefix;
+  const taskResponse = await fetch(origin + agentRoot + "/tasks.md");
+  assert.equal(taskResponse.status, 200);
+  const tasks = await taskResponse.text();
+  const machineResponse = await fetch(origin + agentRoot + "/search.json");
+  assert.ok(Buffer.byteLength(tasks) < (await machineResponse.arrayBuffer()).byteLength);
+  for (const slug of scenarios) {
+    const path = agentRoot + "/components/" + slug + ".md";
+    assert.ok(tasks.includes("](" + path + ")"), slug);
+    const response = await fetch(origin + path);
+    assert.equal(response.status, 200, path);
+    const markdown = await response.text();
+    const card = await fetchJson(agentRoot + "/components/" + slug + ".json");
+    assert.equal(card.locale, locale);
+    assert.ok(markdown.includes(card.example));
+    assert.ok(markdown.includes("](" + card.registryExample + ")"));
+  }
+}
+
 const app = await mkdtemp(join(tmpdir(), "takt-consumer-"));
 const shadcn = resolve("node_modules/.bin/shadcn");
 const execute = promisify(execFile);
@@ -91,13 +112,39 @@ try {
   await run(shadcn, ["add", "@takt/" + composer.name, "@takt/chat-post", "--yes"]);
   const demo = await fetchJson(composer.registryExample);
   assert.equal(demo.files[0].content, composer.example);
-  await run(shadcn, ["add", "@takt/" + demo.name, "@takt/message-reactions-demo", "--yes"]);
+  await run(shadcn, ["add", "@takt/" + demo.name, "@takt/message-reactions-demo", "@takt/chat-post-demo", "@takt/tool-approval-demo", "--yes"]);
 
   await put("app/page.tsx", `import TeamMessage from "@/components/chat-composer-demo";
 import Reactions from "@/components/message-reactions-demo";
 import { ChatPostBody } from "@/design/ui/chat-post";
 export default function Page() {
   return <><ChatPostBody post={{ id: "1", author: "Sam", initials: "S", time: "10:00", text: "Review", resource: { title: "Guide", detail: "v1", href: "/guide" } }}><Reactions /></ChatPostBody><TeamMessage /></>;
+}`);
+  await put("app/scenarios/page.tsx", `"use client";
+import { useState } from "react";
+import AssistantMessage from "@/components/chat-post-demo";
+import ApprovalCard from "@/components/tool-approval-demo";
+export default function Scenarios() {
+  const [id, setId] = useState("a");
+  return <>
+    <AssistantMessage reply={{ id: "reply-1", time: "10:00" }} />
+    <button onClick={() => setId("b")}>Next request</button>
+    <ApprovalCard request={{ id, action: "Request " + id, resource: "Report", phase: { kind: "prompt" } }} />
+  </>;
+}`);
+  await put("app/api/chat/replies/[id]/route.ts", `
+export function GET() {
+  const encoder = new TextEncoder();
+  const stream = new ReadableStream({
+    start(controller) {
+      controller.enqueue(encoder.encode("First part"));
+      setTimeout(() => {
+        controller.enqueue(encoder.encode(" and final part."));
+        controller.close();
+      }, 1200);
+    },
+  });
+  return new Response(stream, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }`);
   await run("bun", ["run", "next", "build"]);
   server = spawn(join(app, "node_modules/.bin/next"), ["start", "--hostname", "127.0.0.1", "--port", "0"], { cwd: app, stdio: ["ignore", "pipe", "inherit"] });
@@ -146,6 +193,34 @@ export default function Page() {
     await page.close();
   }
 
+  const scenarioPage = await browser.newPage();
+  let completeFirst;
+  await scenarioPage.route("**/api/tool-approvals/*", async route => {
+    const id = new URL(route.request().url()).pathname.split("/").pop();
+    assert.deepEqual(route.request().postDataJSON(), { allowed: true });
+    if (id === "a") {
+      await new Promise(resolve => { completeFirst = resolve; });
+    }
+    await route.fulfill({ json: { allowed: id === "a" } });
+  });
+  await scenarioPage.goto(address + "/scenarios");
+  const reply = scenarioPage.getByRole("article");
+  await reply.getByText("First part", { exact: true }).waitFor();
+  await reply.getByText("First part and final part.", { exact: true }).waitFor();
+  await scenarioPage.getByRole("button", { name: "Allow", exact: true }).click();
+  await scenarioPage.getByText("Checking the action…").waitFor();
+  await scenarioPage.getByRole("button", { name: "Next request" }).click();
+  await scenarioPage.getByText("Request b").waitFor();
+  await scenarioPage.getByRole("button", { name: "Allow", exact: true }).click();
+  await scenarioPage.getByText("Declined", { exact: true }).waitFor();
+  const firstResponse = scenarioPage.waitForResponse(response => response.url().endsWith("/api/tool-approvals/a"));
+  assert.equal(typeof completeFirst, "function", "The first approval must still be in flight");
+  completeFirst();
+  await firstResponse;
+  await scenarioPage.getByText("Declined", { exact: true }).waitFor();
+  assert.equal(await scenarioPage.getByText("Allowed", { exact: true }).count(), 0);
+  await scenarioPage.close();
+
   // Type-check each published example against the installed sources of the same locale.
   for (const [locale, namespace, root] of [["en", "@takt", "/agents"], ["ru", "@takt-ru", "/agents/ru"]]) {
     await run(shadcn, ["add", namespace + "/takt", "--yes", "--overwrite"]);
@@ -161,7 +236,7 @@ export default function Page() {
     await run("bun", ["run", "tsc", "--noEmit"]);
     console.log("Type-checked " + components.length + " installed " + locale + " examples.");
   }
-  console.log("Verified registry discovery, custom UI alias, scoped CSS and draft retry in a fresh Next.js app.");
+  console.log("Verified registry discovery, custom UI alias, scoped CSS, draft retry, incremental replies and distinct approval requests in a fresh Next.js app.");
 } finally {
   await browser?.close();
   if (server && server.exitCode === null && server.signalCode === null) {

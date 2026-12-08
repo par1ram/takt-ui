@@ -25,7 +25,10 @@ test("preview instructions use the request host, including its port and forwarde
   }));
   expect(response.headers.get("content-type")).toContain("text/plain");
   const guide = await response.text();
+  expect(guide).toContain("https://preview.example.org/agents/tasks.md");
+  expect(guide).toContain("https://preview.example.org/agents/ru/tasks.md");
   expect(guide).toContain("https://preview.example.org/agents/search.json");
+  expect(guide).not.toContain("/agents/components.json");
   expect(guide).toContain('https://preview.example.org/r/{name}.json');
   expect(guide).not.toContain("release.example.org");
 });
@@ -38,7 +41,9 @@ test("component and collection install prompts point to the same locale and host
   expect(single).toContain("shadcn@latest add " + origin + "/r/ru/message-thread.json");
   expect(single).toContain(item.symbol);
   const collection = installPrompt(null, "/r/", origin);
-  expect(collection).toContain(origin + "/agents/search.json");
+  expect(collection).toContain(origin + "/agents/tasks.md");
+  const chat = entries.find(entry => entry.slug === "chat-post");
+  expect(installPrompt(chat, "/r/ru/", origin)).toContain(origin + "/agents/ru/components/chat-post.md");
   expect(collection).toContain("shadcn@latest add " + origin + "/r/takt.json");
 });
 

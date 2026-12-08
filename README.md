@@ -42,7 +42,7 @@ For the full library run `bunx shadcn@latest add "$TAKT_ORIGIN/r/takt.json"`. Im
 
 ## Use a coding agent
 
-Use **Install → For agents** for the full collection. Open **For agents** in any component's install dialog to copy a prompt with its registry URL and named export. Start at `/llms.txt`, find the task in `/agents/search.json` and open its `guide`. Each card includes a copyable TSX example with the default UI alias, typed prop variants, referenced data models and a registry URL. The `parts` field lists smaller components in the same install. Russian cards start at `/agents/ru/search.json`. Paths resolve against the catalog origin.
+Use **Install → For agents** for the full collection. Open **For agents** in any component's install dialog to copy a prompt with its registry URL and named export. Start at `/llms.txt`, find the task in `/agents/tasks.md` and follow its guide. Tools that consume structured data can use `/agents/search.json` and its `guide` field. Each card includes a copyable TSX example with the default UI alias, typed prop variants, referenced data models and a registry URL. The `parts` field lists smaller components in the same install. The Russian index is available at `/agents/ru/tasks.md`. Paths resolve against the catalog origin.
 
 To keep Takt available across sessions, merge the namespace from **Install → Project registry** into your project's `components.json`. Add the published guide URL alongside the existing instructions in your app's `AGENTS.md`. The namespace also works with the [shadcn MCP server](https://ui.shadcn.com/docs/mcp).
 

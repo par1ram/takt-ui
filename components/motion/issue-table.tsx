@@ -130,7 +130,7 @@ export function IssueTable({
           </thead>
           <tbody>
             {ordered.map((issue) => (
-              <tr key={issue.id} className="border-t hover:bg-muted/35">
+              <tr key={issue.id} className="border-t">
                 <td className="px-2 py-2 align-middle">
                   <span className="block font-mono text-[9px] text-muted-foreground">
                     {issue.id}
@@ -180,7 +180,7 @@ export function IssueTable({
                         cancelEdit.current = false;
                         setEdit({ id: issue.id, text: issue.title });
                       }}
-                      className="block min-h-6 max-w-full rounded text-left text-xs leading-tight font-medium wrap-anywhere"
+                      className="block min-h-6 max-w-full rounded text-left text-xs leading-tight font-medium wrap-anywhere underline-offset-2 hover:underline"
                     >
                       {issue.title}
                     </button>

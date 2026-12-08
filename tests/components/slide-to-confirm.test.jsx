@@ -59,3 +59,36 @@ test("confirmation waits for the promise and a rejection returns the thumb", asy
   expect(screen.getByRole("alert").textContent).toBe("Не удалось подтвердить");
   expect(screen.getByRole("slider").value).toBe("0");
 });
+
+test("clicks can arm, cancel, confirm and retry without dragging", async () => {
+  const first = Promise.withResolvers();
+  const second = Promise.withResolvers();
+  const confirm = mock(() => confirm.mock.calls.length === 1 ? first.promise : second.promise);
+  render(<SlideToConfirm onConfirm={confirm} />);
+  const start = screen.getByRole("button", { name: "Подтвердить без жеста" });
+  fireEvent.click(start);
+  expect(confirm).not.toHaveBeenCalled();
+  const commit = screen.getByRole("button", { name: "Подтвердить", exact: true });
+  expect(document.activeElement).toBe(commit);
+  fireEvent.click(screen.getByRole("button", { name: "Отмена" }));
+  expect(confirm).not.toHaveBeenCalled();
+  expect(screen.getByRole("slider").value).toBe("0");
+  expect(document.activeElement).toBe(screen.getByRole("button", { name: "Подтвердить без жеста" }));
+
+  fireEvent.click(screen.getByRole("button", { name: "Подтвердить без жеста" }));
+  fireEvent.click(screen.getByRole("button", { name: "Подтвердить", exact: true }));
+  expect(confirm).toHaveBeenCalledTimes(1);
+  expect(screen.getByRole("slider").disabled).toBe(true);
+  expect(screen.getByRole("status").textContent).toBe("Подтверждаем…");
+  await act(async () => { first.reject(new Error("offline")); });
+
+  const retry = screen.getByRole("button", { name: "Повторить подтверждение" });
+  expect(document.activeElement).toBe(retry);
+  fireEvent.click(retry);
+  expect(confirm).toHaveBeenCalledTimes(1);
+  fireEvent.click(screen.getByRole("button", { name: "Подтвердить", exact: true }));
+  expect(confirm).toHaveBeenCalledTimes(2);
+  await act(async () => { second.resolve(); });
+  expect(document.activeElement).toBe(screen.getByRole("button", { name: "Сбросить подтверждение" }));
+  expect(screen.getByRole("status").textContent).toBe("Подтверждено");
+});

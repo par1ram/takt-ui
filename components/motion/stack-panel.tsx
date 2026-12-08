@@ -158,7 +158,7 @@ function StackPageBody({
   return (
     <div className="grid gap-2 p-2">
       {rows.length > 0 ? (
-        <div className="divide-y divide-border/65 overflow-clip rounded-xl bg-muted/65">
+        <div className="grid gap-0.5 rounded-xl bg-muted/65 p-1">
           {rows.map((row) => (
             <button
               key={row.id}
@@ -170,7 +170,7 @@ function StackPageBody({
                 if (!(label instanceof HTMLElement)) return;
                 onOpen(row, label);
               }}
-              className="flex min-h-11 w-full items-center gap-2.5 px-3 text-left text-[13px] hover:bg-foreground/5 focus-visible:-outline-offset-2!"
+              className="flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2 text-left text-[13px] hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-ring"
             >
               {row.icon ? (
                 <span

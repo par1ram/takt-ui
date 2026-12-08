@@ -80,3 +80,57 @@ test("a controlled phase stays on the prompt until the parent moves it", () => {
   view.rerender(<ToolApproval phase={{ kind: "done", allowed: true }} onPhaseChange={changed} />);
   expect(screen.getByText("Разрешено")).toBeTruthy();
 });
+
+test("the same mounted card ignores earlier decisions for a new request ID", async () => {
+  const first = Promise.withResolvers();
+  const second = Promise.withResolvers();
+  const changed = mock();
+  const view = render(<ToolApproval
+    requestId="first"
+    action="Первое действие"
+    onDecision={() => first.promise}
+    onPhaseChange={changed}
+  />);
+  const card = screen.getByText("Первое действие").closest("section");
+  fireEvent.click(screen.getByRole("button", { name: "Разрешить" }));
+  view.rerender(<ToolApproval
+    requestId="second"
+    action="Второе действие"
+    onDecision={() => second.promise}
+    onPhaseChange={changed}
+  />);
+  expect(screen.getByText("Второе действие").closest("section")).toBe(card);
+  fireEvent.click(screen.getByRole("button", { name: "Отклонить" }));
+  const waiting = screen.getByRole("status");
+  expect(document.activeElement).toBe(waiting);
+  await act(async () => { first.resolve(); });
+  expect(changed.mock.calls.map(([phase]) => phase)).toEqual([
+    { kind: "waiting", allowed: true },
+    { kind: "waiting", allowed: false },
+  ]);
+  expect(document.activeElement).toBe(waiting);
+  await act(async () => { second.resolve(); });
+  expect(screen.getByText("Отклонено")).toBeTruthy();
+});
+
+test("a server-owned outcome offers no local reset and survives a late response", async () => {
+  const first = Promise.withResolvers();
+  const view = render(<ToolApproval
+    requestId="first"
+    phase={{ kind: "prompt" }}
+    onDecision={() => first.promise}
+  />);
+  fireEvent.click(screen.getByRole("button", { name: "Разрешить" }));
+  view.rerender(<ToolApproval requestId="second" phase={{ kind: "done", allowed: false }} />);
+  const outside = document.createElement("button");
+  document.body.append(outside);
+  outside.focus();
+  try {
+    await act(async () => { first.reject(new Error("offline")); });
+    expect(screen.getByRole("status").textContent).toContain("Отклонено");
+    expect(screen.queryByRole("button", { name: "Сброс" })).toBeNull();
+    expect(document.activeElement).toBe(outside);
+  } finally {
+    outside.remove();
+  }
+});

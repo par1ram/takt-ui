@@ -468,6 +468,18 @@ const scenarios = {
   "like-burst": (s) => pressed(first(s)),
   "slide-to-confirm": async (s, p) => {
     const r = s.getByRole("slider");
+    const reset = button(s, "Сбросить подтверждение");
+    const start = button(s, "Подтвердить без жеста");
+    const commit = button(s, "Подтвердить");
+    await start.click();
+    assert(await commit.evaluate((el) => el === document.activeElement));
+    assert.equal(await reset.count(), 0);
+    await button(s, "Отмена").click();
+    assert(await start.evaluate((el) => el === document.activeElement));
+    await start.click();
+    await commit.click();
+    assert(await r.isDisabled());
+    await reset.click();
     await drag(r, p, 36, 0);
     assert.equal(await r.inputValue(), "0");
     const track = await r.boundingBox();
@@ -476,11 +488,23 @@ const scenarios = {
       await p.mouse.move(track.x + offset, y);
       await p.mouse.down();
       await p.mouse.move(track.x + track.width - 26, y, { steps: 4 });
-      assert(await r.isDisabled());
-      await p.mouse.move(track.x + track.width / 2, y + 30);
+      assert(await r.isEnabled());
       await p.mouse.up();
       assert(await r.isDisabled());
-      await button(s, "Сбросить подтверждение").click();
+      await reset.click();
+    }
+    for (const [x, endY] of [
+      [track.x + track.width - 26, y - 40],
+      [track.x + track.width / 2, y],
+    ]) {
+      await p.mouse.move(track.x + 25, y);
+      await p.mouse.down();
+      await p.mouse.move(track.x + track.width - 26, y, { steps: 4 });
+      assert(await r.isEnabled());
+      await p.mouse.move(x, endY);
+      await p.mouse.up();
+      assert(await r.isEnabled());
+      assert.equal(await r.inputValue(), "0");
     }
     await p.mouse.click(track.x + track.width - 10, y);
     assert.equal(await r.inputValue(), "0");
@@ -502,7 +526,7 @@ const scenarios = {
     });
     await p.mouse.up();
     assert(await r.isDisabled());
-    await button(s, "Сбросить подтверждение").click();
+    await reset.click();
     assert.equal(await r.inputValue(), "0");
   },
   "cart-button": async (s) => {

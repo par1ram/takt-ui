@@ -224,43 +224,39 @@ export function ChannelList({
             >
               {groupTitle(kind)}
             </p>
-            {group.map((channel) => {
+            {group.map((channel, index) => {
               const active = activeId === channel.id;
               const topic = channel.topic?.trim();
+              const topicId = headingId + "-topic-" + index;
               return (
-                <div
+                <button
                   key={channel.id}
                   ref={(node) => {
                     if (node) itemRefs.current.set(channel.id, node);
                     else itemRefs.current.delete(channel.id);
                   }}
-                  className="relative isolate"
+                  type="button"
+                  aria-current={active ? "true" : undefined}
+                  aria-disabled={pending ? true : undefined}
+                  aria-describedby={topic ? topicId : undefined}
+                  onClick={() => {
+                    void select(channel.id);
+                  }}
+                  className={cn(
+                    "flex min-h-9 w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sidebar-ring",
+                    !active && !pending && "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+                  )}
                 >
-                  <button
-                    type="button"
-                    aria-current={active ? "true" : undefined}
-                    aria-disabled={pending ? true : undefined}
-                    onClick={() => {
-                      void select(channel.id);
-                    }}
-                    className="absolute inset-0 z-10 rounded-lg outline-offset-1 hover:bg-muted focus-visible:outline focus-visible:outline-2"
-                  >
-                    <span className="sr-only">{channel.name}</span>
-                  </button>
-                  <div className="pointer-events-none flex min-h-9 items-center gap-2 px-2 py-1.5 text-left text-sm">
-                    <ChannelGlyph kind={kind} />
-                    <span className="min-w-0 flex-1">
-                      <span aria-hidden className="block truncate">
-                        {channel.name}
+                  <ChannelGlyph kind={kind} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate">{channel.name}</span>
+                    {topic ? (
+                      <span id={topicId} aria-hidden className="block truncate text-[11px] opacity-75">
+                        {topic}
                       </span>
-                      {topic ? (
-                        <span className="block truncate text-[11px] text-muted-foreground">
-                          {topic}
-                        </span>
-                      ) : null}
-                    </span>
-                  </div>
-                </div>
+                    ) : null}
+                  </span>
+                </button>
               );
             })}
           </div>

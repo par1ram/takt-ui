@@ -7,7 +7,7 @@
   "usage": "<ToolApproval action=\"Запустить сборку\" resource=\"package.json\" onDecision={allowed => console.info({ allowed })} />",
   "useCases": [
     "Перед созданием события ассистент показывает календарь и действие. Пользователь разрешает или отклоняет запрос, а приложение обрабатывает решение.",
-    "В рабочем пространстве агент предлагает изменить конкретный файл. Редактор проверяет имя ресурса перед подтверждением записи."
+    "Агент предлагает несколько действий одно за другим. Карточка показывает текущее действие и решение из серверного состояния."
   ],
   "registryItem": "/r/ru/tool-approval.json",
   "dependencies": [
@@ -30,6 +30,10 @@
         "required": false,
         "default": "\"project/brief.md\""
       },
+      "requestId": {
+        "type": "string | undefined",
+        "required": false
+      },
       "phase": {
         "type": "ApprovalPhase | undefined",
         "required": false
@@ -48,13 +52,14 @@
   "locale": "ru",
   "task": "Запрос разрешения на действие с успехом, отказом и ошибкой.",
   "page": "/ru/components/tool-approval",
-  "example": "\"use client\";\n\nimport { ToolApproval } from \"@/components/ui/tool-approval\";\n\nexport default function Example() {\n  return <ToolApproval action=\"Запустить сборку\" resource=\"package.json\" onDecision={allowed => console.info({ allowed })} />;\n}",
+  "example": "\"use client\";\n\nimport { useState } from \"react\";\nimport { ToolApproval, type ApprovalPhase } from \"@/components/ui/tool-approval\";\n\ntype ApprovalRequest = {\n  id: string;\n  action: string;\n  resource: string;\n  phase: Extract<ApprovalPhase, { kind: \"prompt\" | \"done\" }>;\n};\n\nexport default function ApprovalCard({ request }: { request: ApprovalRequest }) {\n  const [attempt, setAttempt] = useState<{ id: string; phase: ApprovalPhase }>();\n  const phase = request.phase.kind === \"prompt\" && attempt?.id === request.id\n    ? attempt.phase\n    : request.phase;\n\n  async function decide(allowed: boolean) {\n    const id = request.id;\n    const pending = { id, phase: { kind: \"waiting\", allowed } } as const;\n    setAttempt(pending);\n    try {\n      const response = await fetch(\"/api/tool-approvals/\" + encodeURIComponent(id), {\n        method: \"POST\",\n        headers: { \"Content-Type\": \"application/json\" },\n        body: JSON.stringify({ allowed }),\n      });\n      if (!response.ok) throw new Error(\"HTTP \" + response.status);\n      const { allowed: confirmed } = await response.json();\n      if (typeof confirmed !== \"boolean\") throw new Error(\"Missing confirmed decision\");\n      setAttempt((current) => current === pending ? { id, phase: { kind: \"done\", allowed: confirmed } } : current);\n    } catch (error) {\n      setAttempt((current) => current === pending ? { id, phase: { kind: \"error\", allowed } } : current);\n      throw error;\n    }\n  }\n\n  return (\n    <ToolApproval\n      requestId={request.id}\n      action={request.action}\n      resource={request.resource}\n      phase={phase}\n      onDecision={decide}\n    />\n  );\n}",
   "models": {
     "ApprovalPhase": "type ApprovalPhase =\n  | { kind: \"prompt\" }\n  | { kind: \"waiting\"; allowed: boolean }\n  | { kind: \"done\"; allowed: boolean }\n  | { kind: \"error\"; allowed: boolean };"
   },
-  "behavior": "Передайте описание действия и ресурса. phase и onPhaseChange держат приглашение, ожидание, результат или ошибку. onDecision сообщает выбор. Выполнение операции и проверка полномочий остаются в приложении.",
+  "behavior": "Передайте action, resource и стабильный requestId. Смена ID сбрасывает локальную фазу и игнорирует ответ старого onDecision. Для серверного состояния передайте phase. onPhaseChange сообщает локальные переходы, а без него управляемая карточка скрывает «Сброс». В примере POST /api/tool-approvals/:id принимает выбор и возвращает подтверждённое сервером поле allowed. Приложение проверяет полномочия и выполняет операцию.",
   "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: role=\"status\".",
   "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
+  "registryExample": "/r/ru/tool-approval-demo.json",
   "parts": [],
   "related": [],
   "files": [

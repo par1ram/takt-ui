@@ -2,7 +2,7 @@
 // Copyright (c) 2025 kokonutUI. Licensed under the MIT License.
 // Full license text: https://github.com/par1ram/takt-ui/blob/main/THIRD_PARTY_NOTICES.md
 "use client";
-import { useRef, useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Check, FileText, LoaderCircle, ShieldCheck, Undo2, X } from "lucide-react";
 import { useActionFocus } from "@/lib/takt-focus";
 import { cn } from "@/lib/utils";
@@ -44,6 +44,7 @@ export function ToolApproval({
   className,
   action = "Прочитать файл?",
   resource = "project/brief.md",
+  requestId,
   phase: phaseProp,
   onPhaseChange,
   onDecision,
@@ -51,20 +52,35 @@ export function ToolApproval({
   className?: string;
   action?: string;
   resource?: string;
+  requestId?: string;
   phase?: ApprovalPhase;
   onPhaseChange?: (phase: ApprovalPhase) => void;
   onDecision?: (allowed: boolean) => void | Promise<void>;
 }) {
   const { root, focusAfterRender } = useActionFocus<HTMLElement>();
   const request = useRef(0);
-  const [phaseState, setPhaseState] = useState<ApprovalPhase>({ kind: "prompt" });
-  const phase = phaseProp ?? phaseState;
+  const [local, setLocal] = useState<{ requestId?: string; phase: ApprovalPhase }>({
+    requestId,
+    phase: { kind: "prompt" },
+  });
+  if (local.requestId !== requestId) {
+    setLocal({ requestId, phase: { kind: "prompt" } });
+  }
+  const phase = phaseProp ?? local.phase;
+  const canReset = phaseProp === undefined || onPhaseChange !== undefined;
+  useLayoutEffect(() => {
+    return () => {
+      request.current += 1;
+    };
+  }, [requestId]);
+
   function move(next: ApprovalPhase) {
-    if (phaseProp === undefined) setPhaseState(next);
+    if (phaseProp === undefined) setLocal({ requestId, phase: next });
     onPhaseChange?.(next);
   }
 
   function respond(allowed: boolean) {
+    const generation = ++request.current;
     let decision: void | Promise<void>;
     try {
       decision = onDecision?.(allowed);
@@ -78,8 +94,6 @@ export function ToolApproval({
       move({ kind: "done", allowed });
       return;
     }
-    const generation = request.current + 1;
-    request.current = generation;
     focusAfterRender("[data-wait]");
     move({ kind: "waiting", allowed });
     decision.then(
@@ -101,6 +115,18 @@ export function ToolApproval({
     focusAfterRender("button");
     move({ kind: "prompt" });
   }
+
+  const resetButton = canReset ? (
+    <button
+      type="button"
+      className={cn("rounded p-1.5", phase.kind === "done" && "ml-auto")}
+      aria-label="Сброс"
+      data-reset
+      onClick={reset}
+    >
+      <Undo2 size={14} />
+    </button>
+  ) : null;
 
   let decision: ReactNode;
   switch (phase.kind) {
@@ -151,15 +177,7 @@ export function ToolApproval({
             <X size={15} className="text-rose-600" />
           )}{" "}
           {phaseLabel(phase)}
-          <button
-            type="button"
-            className="ml-auto rounded p-1.5"
-            aria-label="Сброс"
-            data-reset
-            onClick={reset}
-          >
-            <Undo2 size={14} />
-          </button>
+          {resetButton}
         </div>
       );
       break;
@@ -179,15 +197,7 @@ export function ToolApproval({
           >
             Повторить
           </button>
-          <button
-            type="button"
-            className="rounded p-1.5"
-            aria-label="Сброс"
-            data-reset
-            onClick={reset}
-          >
-            <Undo2 size={14} />
-          </button>
+          {resetButton}
         </div>
       );
       break;
