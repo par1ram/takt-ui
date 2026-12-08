@@ -14,45 +14,15 @@ Issue Board, Issue Table and Cycle Planner share the `TrackerIssue` type from th
 
 Open [Code Exercise](https://takt-ui.vercel.app/components/code-exercise) to try the connected lesson. The included runner compiles regular expressions in a disposable browser worker. To use your platform’s execution service, pass `onExecute(source, cases, signal, onRunning)` and return one boolean per case. Pass a lesson-specific `draftKey` to resume editing on the same device. Ask Tutor reuses Prompt Box and Lesson Citation. Connect `onAsk(question, context)` to your server and return `{ text, citation: { title, locator, excerpt, href } }`. The catalog uses a labeled local demo reply.
 
-## Start with a Next.js app
+## Install a component
 
-Use the recommended create-next-app defaults. If your app already has Tailwind and shadcn, go straight to installation. [Next.js installation guide](https://nextjs.org/docs/app/getting-started/installation)
-
-```sh
-bun create next-app@latest my-app --yes
-cd my-app
-bunx shadcn@latest init
-```
-
-Open **Install** on the published Takt site to copy commands with its actual domain. In the examples below, run `export TAKT_ORIGIN=https://takt-ui.vercel.app`.
-
-```sh
-bunx shadcn@latest add "$TAKT_ORIGIN/r/receipt-printer.json"
-```
-
-```tsx
-import { ReceiptPrinter } from "@/components/ui/receipt-printer";
-
-export default function Page() {
-  return <ReceiptPrinter />;
-}
-```
-
-For the full library run `bunx shadcn@latest add "$TAKT_ORIGIN/r/takt.json"`. Import components individually from your UI directory. The CLI installs their dependencies and shared helpers, respects the aliases in `components.json` and generates the shadcn button in your chosen style. For Russian default copy, use the corresponding item under `/r/ru/`.
+Choose a task, copy the shadcn command and import the component through your project's UI alias. The catalog's **Install** dialog also provides copyable commands for the current domain. [Installation guide](https://takt-ui.vercel.app/install.md)
 
 ## Use a coding agent
 
-Use **Install → For agents** for the full collection. Open **For agents** in any component's install dialog to copy a prompt with its registry URL and named export. Start at `/llms.txt`, find the task in `/agents/tasks.md` and follow its guide. Tools that consume structured data can use `/agents/search.json` and its `guide` field. Each card includes a copyable TSX example with the default UI alias, typed prop variants, referenced data models and a registry URL. The `parts` field lists smaller components in the same install. The Russian index is available at `/agents/ru/tasks.md`. Paths resolve against the catalog origin.
+Give the agent the installation guide URL and describe what you want to build. For a component you already chose, its catalog dialog has a **For agents** tab with a prompt that includes the package URL and named export. Agents that need a compact map can start at `/llms.txt`. [English guide](https://takt-ui.vercel.app/install.md) · [Russian guide](https://takt-ui.vercel.app/ru/install.md)
 
-To keep Takt available across sessions, merge the namespace from **Install → Project registry** into your project's `components.json`. Add the published guide URL alongside the existing instructions in your app's `AGENTS.md`. The namespace also works with the [shadcn MCP server](https://ui.shadcn.com/docs/mcp).
-
-```sh
-bunx shadcn@latest search @takt -q draft --type ui
-bunx shadcn@latest view @takt/chat-composer
-bunx shadcn@latest add @takt/chat-composer
-```
-
-For a composer on an existing page, open the Chat Composer guide. Its controlled example posts to your app’s `/api/messages` endpoint, clears the draft on success and preserves it on failure. Install the example and its dependencies with `bunx shadcn@latest add @takt/chat-composer-demo`. In a configured shadcn MCP client, search for items in `@takt` using “draft”, then ask for the `chat-composer-demo` example. For a read-only message, install `@takt/chat-post`. Its CSS module travels with the TSX file. [Chat Composer guide](https://takt-ui.vercel.app/agents/components/chat-composer.json)
+The Chat Composer example posts to your app’s `/api/messages` endpoint, clears the draft on success and preserves it on failure. [Chat Composer guide](https://takt-ui.vercel.app/agents/components/chat-composer.md)
 
 ## Run and publish the catalog
 

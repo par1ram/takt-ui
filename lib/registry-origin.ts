@@ -12,3 +12,14 @@ export function registryOrigin(requestUrl: string) {
   }
   return "";
 }
+
+export function requestRegistryOrigin(request: Request) {
+  const url = new URL(request.url);
+  const host = request.headers.get("host");
+  if (host && /^(?:[a-z0-9._-]+|\[[0-9a-f:.]+\])(?::\d+)?$/i.test(host)) {
+    url.port = "";
+    url.host = host;
+  }
+  if (request.headers.get("x-forwarded-proto") === "https") url.protocol = "https:";
+  return url.origin;
+}

@@ -4,6 +4,8 @@ import { installPrompt } from "../../components/catalog/install-prompt";
 import { entries, taskFor } from "../../lib/catalog";
 import { usageExample } from "../../lib/component-guides";
 import { GET } from "../../app/llms.txt/route";
+import { GET as GETInstall } from "../../app/install.md/route";
+import { GET as GETInstallRu } from "../../app/(ru)/ru/install.md/route";
 
 const original = process.env.NEXT_PUBLIC_TAKT_ORIGIN;
 afterEach(() => {
@@ -29,19 +31,40 @@ test("preview instructions use the request host, including its port and forwarde
   expect(guide).toContain("https://preview.example.org/agents/ru/tasks.md");
   expect(guide).toContain("https://preview.example.org/agents/search.json");
   expect(guide).not.toContain("/agents/components.json");
-  expect(guide).toContain('https://preview.example.org/r/{name}.json');
+  expect(guide).toContain("https://preview.example.org/install.md");
+  expect(guide).toContain("https://preview.example.org/ru/install.md");
+  expect(guide).not.toContain("shadcn@latest add");
   expect(guide).not.toContain("release.example.org");
+});
+
+test.each([
+  [GETInstall, "", "/r"],
+  [GETInstallRu, "/ru", "/r/ru"],
+])("the installation guide uses its locale and current origin", async (handler, prefix, registry) => {
+  process.env.NEXT_PUBLIC_TAKT_ORIGIN = "https://release.example.org";
+  const request = new Request("http://localhost:3000" + prefix + "/install.md", {
+    headers: { host: "preview.example.org:8443", "x-forwarded-proto": "https" },
+  });
+  const response = handler(request);
+  expect(response.headers.get("content-type")).toContain("text/plain");
+  const docs = await response.text();
+  const origin = "https://preview.example.org:8443";
+  expect(docs).toContain(origin + "/agents" + prefix + "/tasks.md");
+  expect(docs).toContain("npx shadcn@latest add '" + origin + registry + "/chat-composer.json'");
+  expect(docs).toContain('"@takt": "' + origin + registry + '/{name}.json"');
+  expect(docs).not.toContain("release.example.org");
 });
 
 test("component and collection install prompts point to the same locale and host", () => {
   const item = entries.find(entry => entry.slug === "message-thread");
   const origin = "https://preview.example.org";
   const single = installPrompt(item, "/r/ru/", origin);
+  expect(single).toContain(origin + "/ru/install.md");
   expect(single).toContain(origin + "/agents/ru/components/message-thread.json");
   expect(single).toContain("shadcn@latest add " + origin + "/r/ru/message-thread.json");
   expect(single).toContain(item.symbol);
   const collection = installPrompt(null, "/r/", origin);
-  expect(collection).toContain(origin + "/agents/tasks.md");
+  expect(collection).toContain(origin + "/install.md");
   const chat = entries.find(entry => entry.slug === "chat-post");
   expect(installPrompt(chat, "/r/ru/", origin)).toContain(origin + "/agents/ru/components/chat-post.md");
   expect(collection).toContain("shadcn@latest add " + origin + "/r/takt.json");

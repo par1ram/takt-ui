@@ -1,4 +1,4 @@
-import { agentDocsPath } from "@/lib/agent-docs";
+import { agentDocsPath, installDocsPath } from "@/lib/agent-docs";
 import type { Entry } from "@/lib/catalog";
 import { publishedOrigin } from "@/lib/registry-origin";
 
@@ -6,7 +6,7 @@ export function installPrompt(entry: Entry | null, registryPath: string, origin 
   const base = origin || publishedOrigin;
   const locale = registryPath === "/r/ru/" ? "ru" : "en";
   const registry = base + registryPath;
-  const guide = base + "/llms.txt";
+  const guide = base + installDocsPath(locale);
   const index = base + agentDocsPath(locale, entry?.slug);
   const item = registry + (entry?.slug ?? "takt") + ".json";
   const command = "bunx shadcn@latest add " + item;
@@ -18,8 +18,7 @@ export function installPrompt(entry: Entry | null, registryPath: string, origin 
     "Работай в проекте приложения. Прочитай его AGENTS.md, если он есть. Проверь package.json, Tailwind и алиасы в components.json.",
     "Инструкция Takt для установки: " + guide,
     "Выбери компонент по задаче и прочитай его карточку с примером и типами: " + index,
-    "Проверь список файлов и зависимостей пакета: " + item,
-    "Если shadcn ещё не настроен, инициализируй его в приложении. Выполни команду из корня приложения через его пакетный менеджер. Для Bun:",
+    "Выполни команду из корня приложения. Используй его пакетный менеджер.",
     command,
     entry
       ? "Используй именованный экспорт " + entry.symbol + " через UI-алиас приложения. Если место для компонента не указано, уточни его перед изменением страницы."

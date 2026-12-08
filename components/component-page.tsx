@@ -1,4 +1,5 @@
 import { InstallCommand } from "@/components/install-command";
+import { agentDocsPath, installDocsPath } from "@/lib/agent-docs";
 import { taskFor } from "@/lib/catalog";
 import * as ruGuides from "@/lib/component-guides";
 import * as enGuides from "@/generated/en/lib/component-guides";
@@ -14,7 +15,7 @@ export function ComponentPage({ lang, slug }: { lang: Locale; slug: string }) {
   if (!item) notFound();
   const guides = en ? enGuides : ruGuides;
   const guide = guides.guideFor(item.slug);
-  const card = (en ? "/agents" : "/agents/ru") + "/components/" + slug + ".json";
+  const card = agentDocsPath(lang, slug);
   const alternate = en ? "ru" : "en";
   const home = pagePath(lang);
   const category = en ? "Catalog" : "Каталог";
@@ -72,8 +73,8 @@ export function ComponentPage({ lang, slug }: { lang: Locale; slug: string }) {
       )}
       <footer className="flex flex-wrap gap-5 text-sm underline underline-offset-4">
         <a href={registryPath}>{en ? "Component source" : "Исходный код"}</a>
-        <a href={card}>{en ? "API & examples (JSON)" : "API и примеры (JSON)"}</a>
-        <a href="/llms.txt">{en ? "Agent instructions" : "Инструкция для агента"}</a>
+        <a href={card}>{en ? "API & examples" : "API и примеры"}</a>
+        <a href={installDocsPath(lang)}>{en ? "Installation guide" : "Инструкция по установке"}</a>
       </footer>
     </main>
   );

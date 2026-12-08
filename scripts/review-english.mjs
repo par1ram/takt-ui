@@ -74,13 +74,14 @@ export async function reviewEnglish(browser, origin, items) {
     await page.getByRole("button", { name: "Install", exact: true }).click();
     const dialog = page.getByRole("dialog");
     await dialog.getByRole("heading", { name: "Install the full library" }).waitFor();
+    assert.equal(await dialog.getByRole("link", { name: "Installation guide" }).getAttribute("href"), "/install.md");
     await dialog.getByRole("button", { name: "For agents" }).click();
     const fullPrompt = await dialog.locator("code").first().innerText();
     const command = fullPrompt.match(/bunx shadcn@latest add (https:\/\/[^\s]+)/);
     assert.ok(command, "Agent prompt includes a complete installation command");
     const registry = new URL(command[1]);
     assert.equal(registry.pathname, "/r/takt.json");
-    assert.ok(fullPrompt.includes(registry.origin + "/llms.txt"));
+    assert.ok(fullPrompt.includes(registry.origin + "/install.md"));
     assert.ok(fullPrompt.includes(registry.origin + "/agents/tasks.md"));
     assert.doesNotMatch(await dialog.innerText(), /localhost|127\.0\.0\.1/);
     await page.keyboard.press("Escape");

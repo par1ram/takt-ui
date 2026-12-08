@@ -188,7 +188,6 @@ async function publish() {
       ? { tasks: "Задачи, для которых подходит Takt", start: "Примеры интеграции", install: "Установка", example: "Пример", demo: "Устанавливаемый пример", api: "Типы, доступность и альтернативы" }
       : { tasks: "Find a Takt component by task", start: "Integration examples", install: "Install", example: "Example", demo: "Installable example", api: "Types, accessibility and alternatives" };
     const search = [];
-    const components = [];
     for (const { entry, item, api } of catalog) {
       const guide = guideFor(entry.slug);
       const summary = {
@@ -213,7 +212,6 @@ async function publish() {
         dependencies: item.dependencies ?? [], registryDependencies: item.registryDependencies ?? [],
         props: propsForLocale(api.props, locale), control: api.control,
       };
-      components.push(component);
       const parts = catalog.filter(other => other.item !== item && item.files.some(file => file.path === other.item.files[0].path));
       const example = usageExample({ ...entry, usage });
       await json(summary.guide, {
@@ -253,9 +251,6 @@ async function publish() {
       ...taskSections,
     ].join("\n"));
     await json(root + "/search.json", { version: 1, locale, components: search });
-    if (locale === "en") {
-      await json(root + "/components.json", { version: 1, locale, registry: "/r/registry.json", fullLibrary: "/r/takt.json", components });
-    }
   }
   console.log("Generated agent guides and search indexes for " + catalog.length + " components in both languages.");
 }

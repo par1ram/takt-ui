@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Работа с Takt
 
-Внешний агент начинает с `/llms.txt` на работающем сайте и ищет задачу в `/agents/tasks.md` или `/agents/ru/tasks.md` и открывает указанную карточку. Для программного поиска доступны JSON-индексы `/agents/search.json` и `/agents/ru/search.json`. В репозитории каталог редактируется в `lib/catalog.ts`, а экспорт и зависимости проверяются по `components/motion/` и `registry.json`. Для подключения демо используйте `components/catalog/demos.ts`.
+Внешний агент начинает с `/install.md` или `/ru/install.md` на работающем сайте, находит задачу в локализованном указателе и открывает выбранную карточку. `/llms.txt` содержит короткую карту этих маршрутов. Для программного поиска доступны JSON-индексы `/agents/search.json` и `/agents/ru/search.json`. В репозитории каталог редактируется в `lib/catalog.ts`, а экспорт и зависимости проверяются по `components/motion/` и `registry.json`. Для подключения демо используйте `components/catalog/demos.ts`.
 
 После изменений выполните `bun run build`. Сборка создаёт установочные пакеты shadcn и заново извлекает пропсы для индекса агентов из TypeScript. Сценарии состояний запускаются командой `bun run motion:review` при работающем каталоге.
 

@@ -42,7 +42,14 @@ const composer = await fetchJson(matches[0].guide);
 assert.ok(composer.related.some(path => path.endsWith("/message-thread.json")));
 
 const scenarios = ["chat-composer", "chat-post", "tool-approval"];
+const installItems = new Map();
 for (const [locale, prefix] of [["en", ""], ["ru", "/ru"]]) {
+  const install = await fetch(origin + prefix + "/install.md");
+  assert.equal(install.status, 200);
+  const command = (await install.text()).match(/^npx shadcn@latest add '([^']+)'$/m);
+  assert.ok(command, "Missing direct installation command for " + locale);
+  assert.equal(command[1], origin + "/r" + prefix + "/chat-composer.json");
+  installItems.set(locale, command[1]);
   const agentRoot = "/agents" + prefix;
   const taskResponse = await fetch(origin + agentRoot + "/tasks.md");
   assert.equal(taskResponse.status, 200);
@@ -109,7 +116,7 @@ try {
   const search = await run(shadcn, ["search", "@takt", "--query", "draft", "--json"]);
   assert.match(search, /chat-composer/);
   assert.match(await run(shadcn, ["view", "@takt/" + composer.name]), /ChatComposer/);
-  await run(shadcn, ["add", "@takt/" + composer.name, "@takt/chat-post", "--yes"]);
+  await run(shadcn, ["add", installItems.get("en"), "@takt/chat-post", "--yes"]);
   const demo = await fetchJson(composer.registryExample);
   assert.equal(demo.files[0].content, composer.example);
   await run(shadcn, ["add", "@takt/" + demo.name, "@takt/message-reactions-demo", "@takt/chat-post-demo", "@takt/tool-approval-demo", "--yes"]);
@@ -224,6 +231,7 @@ export function GET() {
   // Type-check each published example against the installed sources of the same locale.
   for (const [locale, namespace, root] of [["en", "@takt", "/agents"], ["ru", "@takt-ru", "/agents/ru"]]) {
     await run(shadcn, ["add", namespace + "/takt", "--yes", "--overwrite"]);
+    if (locale === "ru") await run(shadcn, ["add", installItems.get(locale), "--yes", "--overwrite"]);
     const { components } = await fetchJson(root + "/search.json");
     assert.deepEqual(components.map(item => item.name).sort(), index.components.map(item => item.name).sort());
     for (const item of components) {
@@ -236,7 +244,7 @@ export function GET() {
     await run("bun", ["run", "tsc", "--noEmit"]);
     console.log("Type-checked " + components.length + " installed " + locale + " examples.");
   }
-  console.log("Verified registry discovery, custom UI alias, scoped CSS, draft retry, incremental replies and distinct approval requests in a fresh Next.js app.");
+  console.log("Verified installation from both guides, registry discovery, custom UI alias, scoped CSS, draft retry, incremental replies and distinct approval requests in a fresh Next.js app.");
 } finally {
   await browser?.close();
   if (server && server.exitCode === null && server.signalCode === null) {

@@ -23,11 +23,24 @@ test("English previews, gallery controls and the install dialog match the publis
   await reviewEnglish(browser, origin, registry.items);
 });
 
-test("agent instructions and typed guides resolve against the requesting domain", async ({ request }) => {
-  const response = await request.get(process.env.TAKT_TEST_ORIGIN + "/llms.txt", { headers: { Host: "preview.example.org", "X-Forwarded-Proto": "https" } });
-  expect(await response.text()).toContain("https://preview.example.org/agents/ru/search.json");
+test("installation docs and typed guides resolve against the requesting domain", async ({ request }) => {
+  const origin = process.env.TAKT_TEST_ORIGIN;
+  const preview = { headers: { Host: "preview.example.org", "X-Forwarded-Proto": "https" } };
+  const entry = await request.get(origin + "/llms.txt", preview);
+  expect(entry.ok()).toBe(true);
+  const links = await entry.text();
+  expect((await request.get(origin + "/agents/components.json")).status()).toBe(404);
+
   for (const prefix of ["", "/ru"]) {
-    const origin = process.env.TAKT_TEST_ORIGIN;
+    const installPath = prefix + "/install.md";
+    expect(links).toContain("https://preview.example.org" + installPath);
+    const install = await request.get(origin + installPath, preview);
+    expect(install.ok()).toBe(true);
+    expect(install.headers()["content-type"]).toContain("text/plain");
+    const docs = await install.text();
+    expect(docs).toContain("https://preview.example.org/agents" + prefix + "/tasks.md");
+    expect(docs).toContain("https://preview.example.org/r" + prefix + "/chat-composer.json");
+
     const index = await (await request.get(origin + "/agents" + prefix + "/search.json")).json();
     const card = await (await request.get(origin + index.components.find(item => item.name === "chat-composer").guide)).json();
     const page = await request.get(origin + card.page);

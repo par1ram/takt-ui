@@ -1,6 +1,6 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
-import { agentDocsPath } from "@/lib/agent-docs";
+import { agentDocsPath, installDocsPath } from "@/lib/agent-docs";
 import { guideFor, usageExample } from "@/lib/component-guides";
 import { installPrompt } from "./install-prompt";
 import { registryOrigin } from "@/lib/registry-origin";
@@ -159,17 +159,7 @@ function Detail({
         )
       ) : (
         <>
-          {!entry && (
-            <>
-              <h3>Создайте приложение Next.js</h3>
-              <CopyCode value={"bun create next-app@latest my-app --yes\ncd my-app"} />
-              <h3>Подготовьте проект</h3>
-              <p>
-                Если в проекте ещё нет shadcn, выполните команду в его корне.
-              </p>
-              <CopyCode value="bunx shadcn@latest init" />
-            </>
-          )}
+          <a href={installDocsPath(locale)} className="underline">Инструкция по установке</a>
           <h3>
             {entry ? "Установка через shadcn" : "Установите первый компонент"}
           </h3>
