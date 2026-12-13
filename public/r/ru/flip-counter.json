@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "flip-counter",
   "title": "Flip Counter",
-  "description": "Цифры перекатываются при каждом шаге счётчика.",
+  "description": "Цифры перекатываются при каждом шаге счётчика. Условия распространения не подтверждены.",
   "dependencies": [
     "lucide-react"
   ],
@@ -13,5 +13,17 @@
       "type": "registry:ui"
     }
   ],
+  "meta": {
+    "distribution": {
+      "status": "unresolved",
+      "sources": [
+        {
+          "path": "components/motion/flip-counter.tsx",
+          "license": "unresolved"
+        }
+      ],
+      "notices": "/third-party-notices.md"
+    }
+  },
   "type": "registry:ui"
 }

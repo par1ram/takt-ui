@@ -46,6 +46,17 @@
     }
   ],
   "control": "both",
+  "distribution": {
+    "status": "MIT",
+    "sources": [
+      {
+        "path": "components/motion/siri-orb.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "en",
   "task": "An orb that visualizes six assistant states and responds to audio amplitude.",
   "page": "/components/siri-orb",

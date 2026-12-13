@@ -16,16 +16,16 @@
   "registryDependencies": [],
   "props": [
     {
-      "className": {
-        "type": "string | undefined",
-        "required": false
-      },
       "suggestions": {
         "type": "string[] | undefined",
         "required": false,
         "default": "[\"Найти идею\", \"Уточнить задачу\"]"
       },
       "value": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "draftKey": {
         "type": "string | undefined",
         "required": false
       },
@@ -36,24 +36,43 @@
       "onSend": {
         "type": "((text: string, signal: AbortSignal) => void | Promise<void>) | undefined",
         "required": false
+      },
+      "className": {
+        "type": "string | undefined",
+        "required": false
       }
     }
   ],
   "control": "both",
+  "distribution": {
+    "status": "MIT",
+    "sources": [
+      {
+        "path": "components/motion/prompt-box.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [
+    {
+      "title": "Learning Workspace",
+      "path": "/r/ru/learning-workspace.json"
+    }
+  ],
   "locale": "ru",
   "task": "Поле запроса с отправкой, отменой и текстом ошибки.",
   "page": "/ru/components/prompt-box",
   "example": "\"use client\";\n\nimport { PromptBox } from \"@/components/ui/prompt-box\";\n\nexport default function Example() {\n  return <PromptBox suggestions={[\"Объясни этот пример\"]} onSend={text => localStorage.setItem(\"last-prompt\", text)} />;\n}",
   "models": {},
-  "behavior": "Передайте подсказки в suggestions, а отправку запроса ассистенту подключите через onSend. Верните Promise запроса для отображения состояния отправки.",
-  "a11y": "Видимая подпись «Запрос» называет поле. Отмена возвращает фокус в это поле. С клавиатуры: Enter.",
-  "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
+  "behavior": "Передайте подсказки в suggestions. Возвращайте Promise из onSend(text, signal). Для отдельного черновика смените draftKey. При смене черновика или отмене сигнал прерывает запрос.",
+  "a11y": "Enter отправляет запрос. Shift + Enter добавляет строку. Escape отменяет отправку и возвращает фокус в поле.",
+  "motion": "Состояния меняются без анимации.",
   "parts": [],
   "related": [
     "/agents/ru/components/chat-composer.json"
   ],
   "files": [
-    "components/motion/prompt-box.tsx",
-    "lib/takt-surface.ts"
+    "components/motion/prompt-box.tsx"
   ]
 }

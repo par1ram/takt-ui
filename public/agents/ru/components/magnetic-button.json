@@ -39,6 +39,17 @@
     }
   ],
   "control": "uncontrolled",
+  "distribution": {
+    "status": "unresolved",
+    "sources": [
+      {
+        "path": "components/motion/magnetic-button.tsx",
+        "license": "unresolved"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "ru",
   "task": "Кнопка тянется за курсором и мягко возвращается на место.",
   "page": "/ru/components/magnetic-button",

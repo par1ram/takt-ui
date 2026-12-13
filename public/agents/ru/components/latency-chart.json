@@ -74,6 +74,26 @@
     }
   ],
   "control": "both",
+  "distribution": {
+    "status": "MIT",
+    "sources": [
+      {
+        "path": "components/motion/latency-chart.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "lib/takt-metric-reading.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [
+    {
+      "title": "Metrics Workspace",
+      "path": "/r/ru/metrics-workspace.json"
+    }
+  ],
   "locale": "ru",
   "task": "Сравнить задержку p50 и p95 по времени.",
   "page": "/ru/components/latency-chart",

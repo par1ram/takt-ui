@@ -73,6 +73,25 @@
     }
   ],
   "control": "both",
+  "distribution": {
+    "status": "unresolved",
+    "sources": [
+      {
+        "path": "components/motion/profile-card.tsx",
+        "license": "unresolved"
+      },
+      {
+        "path": "lib/takt-surface.ts",
+        "license": "MIT"
+      },
+      {
+        "path": "lib/takt-art-team.ts",
+        "license": "unresolved"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "ru",
   "task": "Карточка профиля с подпиской, счётчиком и сообщением.",
   "page": "/ru/components/profile-card",

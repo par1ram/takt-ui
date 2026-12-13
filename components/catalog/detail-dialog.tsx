@@ -1,42 +1,16 @@
 "use client";
-import { useState, useRef, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { agentDocsPath, installDocsPath } from "@/lib/agent-docs";
 import { guideFor, usageExample } from "@/lib/component-guides";
 import { installPrompt } from "./install-prompt";
 import { registryOrigin } from "@/lib/registry-origin";
 import { Dialog } from "radix-ui";
-import { Check, Copy, X } from "lucide-react";
+import { X } from "lucide-react";
 import { entries, type Entry } from "@/lib/catalog";
-function CopyCode({ value }: { value: string }) {
-  const [message, setMessage] = useState("");
-  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  useEffect(() => () => clearTimeout(timer.current), []);
-  return (
-    <div className="code-box">
-      <pre tabIndex={0}>
-        <code>{value}</code>
-      </pre>
-      <button
-        type="button"
-        title="Скопировать"
-        aria-label="Скопировать код"
-        onClick={async () => {
-          try {
-            await navigator.clipboard.writeText(value);
-            setMessage("Скопировано");
-          } catch {
-            setMessage("Выделите и скопируйте код");
-          }
-          clearTimeout(timer.current);
-          timer.current = setTimeout(() => setMessage(""), 2400);
-        }}
-      >
-        {message === "Скопировано" ? <Check size={16} /> : <Copy size={16} />}
-      </button>
-      <span role="status">{message}</span>
-    </div>
-  );
-}
+import { CopyCode } from "@/components/install-command";
+import { DistributionNotice } from "@/components/distribution-notice";
+import licenses from "@/public/r/licenses.json";
+import { blocks } from "@/lib/blocks";
 
 function Detail({
   locale,
@@ -70,7 +44,7 @@ function Detail({
       });
     return () => controller.abort();
   }, [entry, showCode, attempt, registryPath]);
-  const slug = entry?.slug ?? entries[0].slug;
+  const slug = entry?.slug ?? "takt-core";
   const install =
     "bunx shadcn@latest add " + installBase + registryPath + slug + ".json";
   return (
@@ -109,14 +83,25 @@ function Detail({
           </button>
         </div>
       }
+      {entry && (
+        <DistributionNotice
+          locale={locale}
+          unresolved={licenses.unresolved.includes(entry.slug)}
+        />
+      )}
       {tab === "agent" ? (
         <>
           <h3>Задание для агента</h3>
           <div className="whitespace-pre-wrap [&_pre]:whitespace-pre-wrap [&_pre]:wrap-anywhere">
-            <CopyCode value={installPrompt(entry, registryPath, publicOrigin)} />
+            <CopyCode
+              locale={locale}
+              value={installPrompt(entry, registryPath, publicOrigin)}
+            />
           </div>
           <a href={agentDocsPath(locale, entry?.slug)} className="underline">
-            {entry ? "Карточка компонента для агента" : "Каталог компонентов для агента"}
+            {entry
+              ? "Карточка компонента для агента"
+              : "Каталог компонентов для агента"}
           </a>
         </>
       ) : showCode ? (
@@ -136,7 +121,7 @@ function Detail({
                 ))}
               </select>
             )}
-            <CopyCode value={files[selected].content} />
+            <CopyCode locale={locale} value={files[selected].content} />
           </>
         ) : (
           <p role="status">
@@ -159,29 +144,92 @@ function Detail({
         )
       ) : (
         <>
-          <a href={installDocsPath(locale)} className="underline">Инструкция по установке</a>
+          <a href={installDocsPath(locale)} className="underline">
+            Инструкция по установке
+          </a>
           <h3>
-            {entry ? "Установка через shadcn" : "Установите первый компонент"}
+            {entry
+              ? "Установка через shadcn"
+              : "Takt Core · " + licenses.core.length}
           </h3>
-          <CopyCode value={install} />
-          {!publicOrigin && <p>{locale === "en" ? "Set TAKT_ORIGIN to your published Takt URL to use these commands." : "Для этих команд задайте TAKT_ORIGIN — публичный URL каталога."}</p>}
-          {!entry && <>
-            <h3>Установить всю библиотеку</h3>
-            <CopyCode value={`bunx shadcn@latest add ${installBase}${registryPath}takt.json`} />
-            <h3>Реестр проекта</h3>
-            <p>Скопируйте этот блок в настройки registries вашего components.json.</p>
-            <CopyCode value={JSON.stringify({ "@takt": (publicOrigin || "<published Takt origin>") + registryPath + "{name}.json" }, null, 2)} />
-          </>}
-          <p>Стили соберёт Tailwind вашего проекта. Акцент берётся из темы shadcn, а CLI добавит нужные компоненту вспомогательные файлы.</p>
-          {entry && <>
-            <h3>Сценарии использования</h3>
-            <ul className="list-disc space-y-2 pl-5 text-sm">
-              {entry.useCases.map(scenario => <li key={scenario}>{scenario}</li>)}
-            </ul>
-          </>}
+          {!entry && <DistributionNotice locale={locale} unresolved={false} />}
+          <CopyCode locale={locale} value={install} />
+          {!publicOrigin && (
+            <p>
+              {locale === "en"
+                ? "Set TAKT_ORIGIN to your published Takt URL to use these commands."
+                : "Для этих команд задайте TAKT_ORIGIN — публичный URL каталога."}
+            </p>
+          )}
+          {!entry && (
+            <>
+              <h3>Готовые блоки</h3>
+              {blocks.map((block) => (
+                <div key={block.name} className="mb-3">
+                  <p>{block.title}</p>
+                  <CopyCode
+                    locale={locale}
+                    value={
+                      "bunx shadcn@latest add " +
+                      installBase +
+                      registryPath +
+                      block.name +
+                      ".json"
+                    }
+                  />
+                </div>
+              ))}
+              <h3>Установить всю библиотеку</h3>
+              <DistributionNotice locale={locale} unresolved />
+              <CopyCode
+                locale={locale}
+                value={`bunx shadcn@latest add ${installBase}${registryPath}takt.json`}
+              />
+              <h3>Реестр проекта</h3>
+              <p>
+                Скопируйте этот блок в настройки registries вашего
+                components.json.
+              </p>
+              <CopyCode
+                locale={locale}
+                value={JSON.stringify(
+                  {
+                    "@takt":
+                      (publicOrigin || "<published Takt origin>") +
+                      registryPath +
+                      "{name}.json",
+                  },
+                  null,
+                  2,
+                )}
+              />
+            </>
+          )}
+          <p>
+            Стили соберёт Tailwind вашего проекта. Акцент берётся из темы
+            shadcn, а CLI добавит нужные компоненту вспомогательные файлы.
+          </p>
+          {entry && (
+            <>
+              <h3>Сценарии использования</h3>
+              <ul className="list-disc space-y-2 pl-5 text-sm">
+                {entry.useCases.map((scenario) => (
+                  <li key={scenario}>{scenario}</li>
+                ))}
+              </ul>
+            </>
+          )}
           <h3>Использование</h3>
-          {entry && guideFor(entry.slug) && <p>{guideFor(entry.slug)?.behavior}</p>}
-          <CopyCode value={usageExample(entry ?? entries[0])} />
+          {!entry && <p>Пример из Takt Core</p>}
+          {entry && guideFor(entry.slug) && (
+            <p>{guideFor(entry.slug)?.behavior}</p>
+          )}
+          <CopyCode
+            locale={locale}
+            value={usageExample(
+              entry ?? entries.find((item) => item.slug === "chat-composer")!,
+            )}
+          />
           {entry && entry.references.length > 0 && (
             <p className="source-links">
               Референсы ·{" "}

@@ -38,6 +38,17 @@
     }
   ],
   "control": "uncontrolled",
+  "distribution": {
+    "status": "unresolved",
+    "sources": [
+      {
+        "path": "components/motion/hold-to-publish.tsx",
+        "license": "unresolved"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "ru",
   "task": "Удержание заполняет кнопку публикации. После отправки она складывается в галочку.",
   "page": "/ru/components/hold-to-publish",

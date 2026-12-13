@@ -65,6 +65,29 @@
     }
   ],
   "control": "both",
+  "distribution": {
+    "status": "MIT",
+    "sources": [
+      {
+        "path": "components/motion/cart-button.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "lib/takt-focus.ts",
+        "license": "MIT"
+      },
+      {
+        "path": "lib/takt-art-orbit.ts",
+        "license": "MIT"
+      },
+      {
+        "path": "lib/takt-surface.ts",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "en",
   "task": "Expand the cart to adjust quantities and see the total.",
   "page": "/components/cart-button",

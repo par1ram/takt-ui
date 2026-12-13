@@ -69,6 +69,22 @@
     }
   ],
   "control": "both",
+  "distribution": {
+    "status": "MIT",
+    "sources": [
+      {
+        "path": "components/motion/lesson-citation.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [
+    {
+      "title": "Learning Workspace",
+      "path": "/r/ru/learning-workspace.json"
+    }
+  ],
   "locale": "ru",
   "task": "Ссылка на конкретный фрагмент урока с возвратом к задаче.",
   "page": "/ru/components/lesson-citation",

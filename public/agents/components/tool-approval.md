@@ -6,6 +6,8 @@ Pass action, resource, and a stable requestId. Changing the ID resets local stat
 
 ## Install
 
+[MIT](/third-party-notices.md)
+
 [shadcn registry item](/r/tool-approval.json)
 
 ## Example

@@ -92,6 +92,7 @@ export function CourseMessenger({
   const [channelId, select] = useState(channels[0]?.id);
   const [localMessages, setMessages] = useState(initialMessages);
   const messages = controlledMessages ?? localMessages;
+  const readOnly = controlledMessages !== undefined && !onSend;
   const [pending, setPending] = useState<Record<string, boolean>>({});
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [threadId, setThreadId] = useState<string | null>(null);
@@ -144,7 +145,7 @@ export function CourseMessenger({
         ? navTrigger.current
         : target === "thread"
           ? threadTrigger.current
-          : composer.current?.querySelector("textarea");
+          : (composer.current?.querySelector("textarea") ?? stream.current);
     node?.focus({ preventScroll: true });
   });
 
@@ -168,6 +169,12 @@ export function CourseMessenger({
       setPending((previous) => ({ ...previous, [key]: true }));
       try {
         await onSend(id, text, parentId);
+        // The channel may be hidden or remounted when the writer resolves.
+        setDrafts((previous) =>
+          previous[key]?.trim() === text
+            ? { ...previous, [key]: "" }
+            : previous,
+        );
       } finally {
         setPending((previous) => ({ ...previous, [key]: false }));
       }
@@ -275,6 +282,7 @@ export function CourseMessenger({
           </header>
           <div
             ref={stream}
+            tabIndex={0}
             className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain p-4 @min-[650px]:p-5"
           >
             {posts.length === 0 && (
@@ -287,7 +295,11 @@ export function CourseMessenger({
                 <div className="mt-2 flex flex-wrap items-center gap-2">
                   <MessageReactions
                     reactions={post.reactions ?? emptyReactions}
-                    onToggle={(emoji) => react(post.id, emoji)}
+                    onToggle={
+                      controlledMessages && !onToggleReaction
+                        ? undefined
+                        : (emoji) => react(post.id, emoji)
+                    }
                   />
                   <Button
                     variant="ghost"
@@ -301,6 +313,8 @@ export function CourseMessenger({
                     <MessageSquare />
                     {post.replies?.length ? (
                       <>Ответы · {post.replies.length}</>
+                    ) : readOnly ? (
+                      "Обсуждение"
                     ) : (
                       "Ответить"
                     )}
@@ -313,19 +327,23 @@ export function CourseMessenger({
             ref={composer}
             className="p-2.5 pt-0 @min-[650px]:p-4 @min-[650px]:pt-0"
           >
-            <ChatComposer
-              pending={pending[channelDraft]}
-              key={id}
-              value={drafts[channelDraft] ?? ""}
-              placeholder={"Сообщение в " + channel.name}
-              onChange={(text) => remember(channelDraft, text)}
-              onSend={(text) => send(text)}
-            />
+            {readOnly ? (
+              <p className="p-2 text-xs text-muted-foreground">Только чтение</p>
+            ) : (
+              <ChatComposer
+                pending={pending[channelDraft]}
+                key={id}
+                value={drafts[channelDraft] ?? ""}
+                placeholder={"Сообщение в " + channel.name}
+                onChange={(text) => remember(channelDraft, text)}
+                onSend={(text) => send(text)}
+              />
+            )}
           </div>
         </div>
         {thread && (
           <aside
-            key={thread.id}
+            key={threadDraft}
             onKeyDown={(event) => {
               if (event.key === "Escape") closeThread();
             }}
@@ -347,7 +365,7 @@ export function CourseMessenger({
               replies={thread.replies ?? []}
               draft={drafts[threadDraft] ?? ""}
               onDraftChange={(text) => remember(threadDraft, text)}
-              onReply={(text) => send(text, thread.id)}
+              onReply={readOnly ? undefined : (text) => send(text, thread.id)}
             />
           </aside>
         )}

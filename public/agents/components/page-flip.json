@@ -36,6 +36,17 @@
     }
   ],
   "control": "both",
+  "distribution": {
+    "status": "MIT",
+    "sources": [
+      {
+        "path": "components/motion/page-flip.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "en",
   "task": "Turn a double-sided page around its spine.",
   "page": "/components/page-flip",

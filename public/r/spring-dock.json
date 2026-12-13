@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "spring-dock",
   "title": "Spring Dock",
-  "description": "The indicator slides under the selected item.",
+  "description": "The indicator slides under the selected item. Redistribution terms are unresolved.",
   "dependencies": [
     "lucide-react",
     "motion"
@@ -15,5 +15,17 @@
       "type": "registry:ui"
     }
   ],
+  "meta": {
+    "distribution": {
+      "status": "unresolved",
+      "sources": [
+        {
+          "path": "components/motion/spring-dock.tsx",
+          "license": "unresolved"
+        }
+      ],
+      "notices": "/third-party-notices.md"
+    }
+  },
   "type": "registry:ui"
 }

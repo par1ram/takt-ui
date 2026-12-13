@@ -24,6 +24,7 @@ const sample: ReceiptOrder = {
   currency: "EUR",
 };
 type PrintedReceipt = {
+  mode: "demo" | "live";
   merchant: string;
   description: string;
   total: string;
@@ -122,15 +123,32 @@ type PrinterProps = {
   className?: string;
   merchant?: string;
   locale?: string;
-  order?: ReceiptOrder;
-  /** Resolve after confirmation. amount is in major currency units. */
-  onPay?: (order: ReceiptOrder, signal: AbortSignal) => Promise<PaymentReceipt>;
-};
+  disabled?: boolean;
+} & (
+  | { mode?: "demo"; order?: ReceiptOrder; onPay?: never }
+  | { mode: "loading"; order?: ReceiptOrder; onPay?: never }
+  | {
+      mode?: "live";
+      order: ReceiptOrder;
+      /** Resolve only after confirmation. The amount is in major currency units. */
+      onPay: (
+        order: ReceiptOrder,
+        signal: AbortSignal,
+      ) => Promise<PaymentReceipt>;
+    }
+);
 export function ReceiptPrinter(props: PrinterProps) {
-  const { order = sample, merchant = "Takt" } = props;
+  const { order = sample, merchant = "Takt", locale = "ru-RU" } = props;
+  // JavaScript hosts can attach the payment adapter after the first render.
+  const mode = props.mode ?? (props.onPay ? "live" : "demo");
+  const ready =
+    mode === "demo"
+      ? !props.onPay
+      : mode === "live" && !!props.order && typeof props.onPay === "function";
   return (
     <PrinterView
       key={JSON.stringify([
+        ready ? mode : "loading",
         merchant,
         order.id,
         order.description,
@@ -138,6 +156,8 @@ export function ReceiptPrinter(props: PrinterProps) {
         order.currency,
       ])}
       {...props}
+      locale={locale}
+      source={ready ? mode : "loading"}
     />
   );
 }
@@ -147,7 +167,9 @@ function PrinterView({
   locale = "ru-RU",
   order = sample,
   onPay,
-}: PrinterProps) {
+  source,
+  disabled = false,
+}: PrinterProps & { source: "live" | "loading" | "demo" }) {
   const [phase, setPhase] = useState<Phase>("idle");
   const [failure, setFailure] = useState<Failure>("none");
   const [receipt, setReceipt] = useState<PrintedReceipt | null>(null);
@@ -155,7 +177,18 @@ function PrinterView({
   const pending = useRef(false);
   const flight = useRef(0);
   const abort = useRef<AbortController | null>(null);
-  const demo = !onPay;
+  const demo = source === "demo";
+  useEffect(
+    () => () => {
+      if (!abort.current) return;
+      abort.current.abort();
+      abort.current = null;
+      pending.current = false;
+      setFailure("cancelled");
+      setPhase("error");
+    },
+    [],
+  );
   const reduced = useReducedMotion() === true;
   const titleId = useId();
   const statusId = useId();
@@ -165,7 +198,9 @@ function PrinterView({
     if (phase !== "processing" || !receipt) return;
     const timer = setTimeout(
       () =>
-        setPhase((current) => (current === "processing" ? "printing" : current)),
+        setPhase((current) =>
+          current === "processing" ? "printing" : current,
+        ),
       demo ? 1050 : 0,
     );
     return () => clearTimeout(timer);
@@ -180,9 +215,15 @@ function PrinterView({
     setPhase("error");
   }
   async function pay() {
-    if (pending.current || phase === "printing" || phase === "processing")
+    if (
+      source === "loading" ||
+      disabled ||
+      pending.current ||
+      phase === "printing" ||
+      phase === "processing"
+    )
       return;
-    if (receipt && phase === "complete") {
+    if (receipt?.mode === source && phase === "complete") {
       setPrint((n) => n + 1);
       setPhase("printing");
       return;
@@ -200,7 +241,9 @@ function PrinterView({
         ? await onPay({ ...order }, controller.signal)
         : { orderId: "DEMO-024" };
       if (flight.current !== id || controller.signal.aborted) return;
+      if (!result.orderId?.trim()) throw new Error("Missing order ID");
       setReceipt({
+        mode: source,
         merchant,
         description: order.description,
         total,
@@ -217,7 +260,8 @@ function PrinterView({
       }
     }
   }
-  const status = phaseStatus(phase, total);
+  const status =
+    source === "loading" ? "Загрузка оплаты…" : phaseStatus(phase, total);
   const alert = failureText(failure);
   return (
     <section
@@ -255,6 +299,7 @@ function PrinterView({
               <button
                 type="button"
                 onClick={pay}
+                disabled={disabled}
                 className="relative grid size-6 place-items-center rounded-full bg-white/70 dark:bg-white/10"
               >
                 <RotateCcw aria-hidden size={12} />
@@ -266,12 +311,14 @@ function PrinterView({
         <button
           type="button"
           aria-labelledby={statusId}
-          disabled={phaseLocked(phase)}
+          disabled={disabled || source === "loading" || phaseLocked(phase)}
           onClick={pay}
           className="flex min-h-9 w-full items-center justify-center gap-2 rounded-[9px] bg-[#fafbf8] px-2 text-[12px] font-medium shadow-[inset_0_0_0_1px_#ffffffb0] dark:bg-zinc-800 dark:shadow-[inset_0_0_0_1px_#ffffff25]"
         >
           {phaseIcon(phase)}
-          <span id={statusId} role="status">{status}</span>
+          <span id={statusId} role="status">
+            {status}
+          </span>
         </button>
         {alert !== null ? (
           <p role="alert" className="mt-2 text-center text-xs text-destructive">

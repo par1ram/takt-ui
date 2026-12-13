@@ -36,6 +36,34 @@
     }
   ],
   "control": "uncontrolled",
+  "distribution": {
+    "status": "MIT",
+    "sources": [
+      {
+        "path": "components/motion/ask-tutor.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "components/motion/prompt-box.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "components/motion/lesson-citation.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "lib/takt-surface.ts",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [
+    {
+      "title": "Learning Workspace",
+      "path": "/r/ru/learning-workspace.json"
+    }
+  ],
   "locale": "ru",
   "task": "Вопрос по материалу урока или ошибке с выбранными источниками.",
   "page": "/ru/components/ask-tutor",

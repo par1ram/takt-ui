@@ -41,6 +41,21 @@
     }
   ],
   "control": "both",
+  "distribution": {
+    "status": "unresolved",
+    "sources": [
+      {
+        "path": "components/motion/star-rating.tsx",
+        "license": "unresolved"
+      },
+      {
+        "path": "lib/takt-surface.ts",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "ru",
   "task": "Оценка от одной до пяти звёзд, которую хранит страница.",
   "page": "/ru/components/star-rating",

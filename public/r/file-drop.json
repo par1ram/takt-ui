@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "file-drop",
   "title": "File Drop",
-  "description": "Drop files into a folder and see their names and sizes.",
+  "description": "Drop files into a folder and see their names and sizes. Redistribution terms are unresolved.",
   "dependencies": [
     "lucide-react"
   ],
@@ -18,5 +18,21 @@
       "type": "registry:lib"
     }
   ],
+  "meta": {
+    "distribution": {
+      "status": "unresolved",
+      "sources": [
+        {
+          "path": "components/motion/file-drop.tsx",
+          "license": "unresolved"
+        },
+        {
+          "path": "lib/takt-focus.ts",
+          "license": "MIT"
+        }
+      ],
+      "notices": "/third-party-notices.md"
+    }
+  },
   "type": "registry:ui"
 }

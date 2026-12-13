@@ -42,6 +42,21 @@
     }
   ],
   "control": "both",
+  "distribution": {
+    "status": "unresolved",
+    "sources": [
+      {
+        "path": "components/motion/read-along.tsx",
+        "license": "unresolved"
+      },
+      {
+        "path": "lib/takt-surface.ts",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "en",
   "task": "Words light up at reading speed. Pause or step through them individually.",
   "page": "/components/read-along",

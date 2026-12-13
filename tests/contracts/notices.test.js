@@ -6,7 +6,7 @@ import { entries } from "../../lib/catalog";
 const notices = readFileSync("THIRD_PARTY_NOTICES.md", "utf8");
 const byId = new Map(manifest.items.map(item => [item.id, item]));
 const originals = new Set([
-  "receipt-printer", "lesson-outline", "code-exercise", "run-console", "test-results",
+  "prompt-box", "receipt-printer", "lesson-outline", "code-exercise", "run-console", "test-results",
   "ask-tutor", "lesson-citation", "predict-output", "execution-trace", "hint-ladder",
   "channel-list", "chat-composer", "message-reactions", "chat-post", "message-thread",
   "course-messenger", "latency-chart", "conversion-funnel", "cohort-retention",

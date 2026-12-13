@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "fan-cards",
   "title": "Fan Cards",
-  "description": "Колода раскрывается веером и мягко приподнимает карту под указателем.",
+  "description": "Колода раскрывается веером и мягко приподнимает карту под указателем. Условия распространения не подтверждены.",
   "dependencies": [
     "motion"
   ],
@@ -13,5 +13,17 @@
       "type": "registry:ui"
     }
   ],
+  "meta": {
+    "distribution": {
+      "status": "unresolved",
+      "sources": [
+        {
+          "path": "components/motion/fan-cards.tsx",
+          "license": "unresolved"
+        }
+      ],
+      "notices": "/third-party-notices.md"
+    }
+  },
   "type": "registry:ui"
 }

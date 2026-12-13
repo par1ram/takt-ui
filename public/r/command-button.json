@@ -18,5 +18,21 @@
       "type": "registry:lib"
     }
   ],
+  "meta": {
+    "distribution": {
+      "status": "MIT",
+      "sources": [
+        {
+          "path": "components/motion/command-button.tsx",
+          "license": "MIT"
+        },
+        {
+          "path": "lib/takt-surface.ts",
+          "license": "MIT"
+        }
+      ],
+      "notices": "/third-party-notices.md"
+    }
+  },
   "type": "registry:ui"
 }

@@ -42,6 +42,17 @@
     }
   ],
   "control": "both",
+  "distribution": {
+    "status": "unresolved",
+    "sources": [
+      {
+        "path": "components/motion/rolling-text.tsx",
+        "license": "unresolved"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "en",
   "task": "Letters roll into place one by one.",
   "page": "/components/rolling-text",

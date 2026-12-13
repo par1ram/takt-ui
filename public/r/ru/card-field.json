@@ -15,5 +15,17 @@
       "type": "registry:ui"
     }
   ],
+  "meta": {
+    "distribution": {
+      "status": "MIT",
+      "sources": [
+        {
+          "path": "components/motion/card-field.tsx",
+          "license": "MIT"
+        }
+      ],
+      "notices": "/third-party-notices.md"
+    }
+  },
   "type": "registry:ui"
 }

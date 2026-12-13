@@ -44,6 +44,21 @@
     }
   ],
   "control": "both",
+  "distribution": {
+    "status": "MIT",
+    "sources": [
+      {
+        "path": "components/motion/thinking-text.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "lib/takt-surface.ts",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "ru",
   "task": "Текстовый индикатор обработки, который страница включает и выключает.",
   "page": "/ru/components/thinking-text",

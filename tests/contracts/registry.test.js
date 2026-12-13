@@ -88,3 +88,53 @@ for (const locale of ["en", "ru"]) {
     });
   });
 }
+
+for (const prefix of ["", "/ru"]) {
+  const registry = "/r" + prefix;
+  const api = "/agents" + prefix + "/components/";
+  test(registry + " keeps unresolved files out of Core, workspaces and examples", () => {
+    const index = read(registry + "/registry.json");
+    const licenses = read("/r/licenses.json");
+    const full = read(registry + "/takt.json");
+    const core = read(registry + "/takt-core.json");
+    expect(full.meta.distribution.status).toBe("unresolved");
+    expect(core.meta.distribution.status).toBe("MIT");
+    expect(core.meta.components).toEqual(licenses.core);
+    expect(licenses.core).toContain("ask-tutor");
+    expect(licenses.core).toContain("code-exercise");
+    expect(licenses.core).toContain("prompt-box");
+    expect(licenses.unresolved).toContain("invite-people");
+    expect([...licenses.core, ...licenses.unresolved].sort()).toEqual(names);
+    const files = new Set(licenses.core.flatMap(name => sourceItems.get(name).files.map(file => file.path)));
+    expect(core.files.map(file => file.path).sort()).toEqual([...files].sort());
+    const unresolved = new Set(full.meta.distribution.sources.filter(source => source.license === "unresolved").map(source => source.path));
+    for (const entry of index.items) {
+      const item = read(registry + "/" + entry.name + ".json");
+      const status = item.files.some(file => unresolved.has(file.path)) ? "unresolved" : "MIT";
+      expect(item.meta.distribution.status).toBe(status);
+      expect(item.meta.distribution.sources.map(source => source.path)).toEqual(item.files.map(file => file.path));
+      if (item.type === "registry:ui") {
+        expect(read(api + item.name + ".json").distribution).toEqual(item.meta.distribution);
+        expect(licenses.core.includes(item.name)).toBe(status === "MIT");
+      } else if (item.name !== "takt") expect(status).toBe("MIT");
+    }
+  });
+  test(registry + " maps controlled data to verified callbacks and preserves live receipt requirements", () => {
+    for (const [slug, prop, writer] of [
+      ["message-thread", "replies", "onReply"], ["message-thread", "draft", "onDraftChange"],
+      ["course-messenger", "messages", "onSend"], ["issue-board", "issues", "onIssuesChange"],
+      ["issue-table", "issues", "onIssuesChange"], ["cycle-planner", "issues", "onIssuesChange"],
+    ]) {
+      const guide = read(api + slug + ".json");
+      expect(guide.control).toBe("both");
+      expect(guide.controlPairs[prop]).toBe(writer);
+      expect(guide.props.some(variant => variant[prop] && variant[writer])).toBe(true);
+      expect(guide.blocks.length).toBeGreaterThan(0);
+    }
+    const variants = read(api + "receipt-printer.json").props;
+    const live = variants.find(variant => variant.mode.type.includes('"live"'));
+    expect(live.order.required).toBe(true);
+    expect(live.onPay.required).toBe(true);
+    expect(live.order.default).toBeUndefined();
+  });
+}

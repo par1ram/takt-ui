@@ -42,14 +42,14 @@ export function ChatPostBody({
       )}
     >
       <Avatar className="size-8 shrink-0 rounded-xl">
-        <AvatarFallback className="rounded-xl bg-primary/10 font-mono text-[11px] font-bold text-primary">
+        <AvatarFallback className="rounded-xl bg-primary/10 font-mono text-xs font-bold text-primary">
           {post.initials}
         </AvatarFallback>
       </Avatar>
       <div className="min-w-0 flex-1">
         <header className="flex flex-wrap items-baseline gap-x-2">
           <strong className="text-sm font-semibold">{post.author}</strong>
-          <span className="text-[10px] tabular-nums text-muted-foreground">
+          <span className="text-xs tabular-nums text-muted-foreground">
             {post.time}
           </span>
         </header>
@@ -72,7 +72,7 @@ export function ChatPostBody({
               <strong className="block truncate text-xs">
                 {post.resource.title}
               </strong>
-              <span className="block truncate text-[11px] text-muted-foreground">
+              <span className="block truncate text-xs text-muted-foreground">
                 {post.resource.detail}
               </span>
             </span>
@@ -87,7 +87,7 @@ export function ChatPostBody({
         {post.code ? (
           <pre
             tabIndex={0}
-            className="mt-2 overflow-x-auto rounded-lg border bg-muted/55 px-2.5 py-2 font-mono text-[11px]"
+            className="mt-2 overflow-x-auto rounded-lg border bg-muted/55 px-2.5 py-2 font-mono text-xs"
           >
             <code>{post.code}</code>
           </pre>

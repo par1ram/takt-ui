@@ -41,6 +41,21 @@
     }
   ],
   "control": "both",
+  "distribution": {
+    "status": "unresolved",
+    "sources": [
+      {
+        "path": "components/motion/rubber-dock.tsx",
+        "license": "unresolved"
+      },
+      {
+        "path": "lib/takt-indicator.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "ru",
   "task": "Панель иконок с увеличением под курсором и выбранным пунктом.",
   "page": "/ru/components/rubber-dock",

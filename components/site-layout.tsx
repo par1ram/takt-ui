@@ -1,5 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
+import { AccentTheme } from "./accent";
 import "@/app/globals.css";
 
 const geistSans = Geist({
@@ -34,6 +35,7 @@ export function SiteLayout({ children, lang }: { children: React.ReactNode; lang
           enableSystem={false}
           disableTransitionOnChange
         >
+          <AccentTheme />
           <div id="content" tabIndex={-1} className="flex min-h-full flex-1 flex-col outline-none">
             {children}
           </div>

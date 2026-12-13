@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "spring-dropdown",
   "title": "Spring Dropdown",
-  "description": "A status list that opens from its button.",
+  "description": "A status list that opens from its button. Redistribution terms are unresolved.",
   "dependencies": [
     "lucide-react"
   ],
@@ -18,5 +18,21 @@
       "type": "registry:lib"
     }
   ],
+  "meta": {
+    "distribution": {
+      "status": "unresolved",
+      "sources": [
+        {
+          "path": "components/motion/spring-dropdown.tsx",
+          "license": "unresolved"
+        },
+        {
+          "path": "lib/takt-surface.ts",
+          "license": "MIT"
+        }
+      ],
+      "notices": "/third-party-notices.md"
+    }
+  },
   "type": "registry:ui"
 }

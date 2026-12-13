@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "stat-card",
   "title": "Stat Card",
-  "description": "График показывает значение в выбранной точке и меняет период.",
+  "description": "График показывает значение в выбранной точке и меняет период. Условия распространения не подтверждены.",
   "dependencies": [
     "lucide-react",
     "motion"
@@ -19,5 +19,21 @@
       "type": "registry:lib"
     }
   ],
+  "meta": {
+    "distribution": {
+      "status": "unresolved",
+      "sources": [
+        {
+          "path": "components/motion/stat-card.tsx",
+          "license": "unresolved"
+        },
+        {
+          "path": "lib/takt-surface.ts",
+          "license": "MIT"
+        }
+      ],
+      "notices": "/third-party-notices.md"
+    }
+  },
   "type": "registry:ui"
 }

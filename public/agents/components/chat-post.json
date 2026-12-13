@@ -35,6 +35,26 @@
     }
   ],
   "control": "uncontrolled",
+  "distribution": {
+    "status": "MIT",
+    "sources": [
+      {
+        "path": "components/motion/chat-post.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "components/motion/chat-post.module.css",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [
+    {
+      "title": "Messenger Workspace",
+      "path": "/r/messenger-workspace.json"
+    }
+  ],
   "locale": "en",
   "task": "Render a chat message or a live streamed assistant reply.",
   "page": "/components/chat-post",

@@ -36,6 +36,21 @@
     }
   ],
   "control": "both",
+  "distribution": {
+    "status": "MIT",
+    "sources": [
+      {
+        "path": "components/motion/undo-button.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "lib/takt-surface.ts",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "ru",
   "task": "Удаление записи с возвратом и текстом статуса.",
   "page": "/ru/components/undo-button",

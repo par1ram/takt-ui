@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "rolling-text",
   "title": "Rolling Text",
-  "description": "Буквы нового слова по очереди вкатываются в строку.",
+  "description": "Буквы нового слова по очереди вкатываются в строку. Условия распространения не подтверждены.",
   "dependencies": [
     "lucide-react",
     "motion"
@@ -15,5 +15,17 @@
       "type": "registry:ui"
     }
   ],
+  "meta": {
+    "distribution": {
+      "status": "unresolved",
+      "sources": [
+        {
+          "path": "components/motion/rolling-text.tsx",
+          "license": "unresolved"
+        }
+      ],
+      "notices": "/third-party-notices.md"
+    }
+  },
   "type": "registry:ui"
 }

@@ -46,6 +46,17 @@
     }
   ],
   "control": "both",
+  "distribution": {
+    "status": "unresolved",
+    "sources": [
+      {
+        "path": "components/motion/like-burst.tsx",
+        "license": "unresolved"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "en",
   "task": "A like toggle with a count and a burst.",
   "page": "/components/like-burst",

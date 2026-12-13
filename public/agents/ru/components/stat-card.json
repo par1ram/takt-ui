@@ -55,6 +55,21 @@
     }
   ],
   "control": "both",
+  "distribution": {
+    "status": "unresolved",
+    "sources": [
+      {
+        "path": "components/motion/stat-card.tsx",
+        "license": "unresolved"
+      },
+      {
+        "path": "lib/takt-surface.ts",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "ru",
   "task": "График показывает значение в выбранной точке и меняет период.",
   "page": "/ru/components/stat-card",

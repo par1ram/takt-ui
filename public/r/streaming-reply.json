@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "streaming-reply",
   "title": "Streaming Reply",
-  "description": "Play back a completed reply word by word with pause.",
+  "description": "Play back a completed reply word by word with pause. Redistribution terms are unresolved.",
   "dependencies": [
     "motion"
   ],
@@ -18,5 +18,21 @@
       "type": "registry:lib"
     }
   ],
+  "meta": {
+    "distribution": {
+      "status": "unresolved",
+      "sources": [
+        {
+          "path": "components/motion/streaming-reply.tsx",
+          "license": "unresolved"
+        },
+        {
+          "path": "lib/takt-surface.ts",
+          "license": "MIT"
+        }
+      ],
+      "notices": "/third-party-notices.md"
+    }
+  },
   "type": "registry:ui"
 }

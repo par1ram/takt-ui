@@ -74,6 +74,46 @@
     }
   ],
   "control": "both",
+  "distribution": {
+    "status": "MIT",
+    "sources": [
+      {
+        "path": "components/motion/code-exercise.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "components/motion/run-console.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "components/motion/test-results.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "components/motion/ask-tutor.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "components/motion/prompt-box.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "components/motion/lesson-citation.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "lib/takt-surface.ts",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [
+    {
+      "title": "Learning Workspace",
+      "path": "/r/learning-workspace.json"
+    }
+  ],
   "locale": "en",
   "task": "Edit an exercise, run a sample and investigate a failing test.",
   "page": "/components/code-exercise",
@@ -85,7 +125,7 @@
     "TutorAnswer": "type TutorAnswer = { text: string; citation?: Citation };",
     "Citation": "type Citation = Pick<\n  React.ComponentProps<typeof LessonCitation>,\n  \"title\" | \"locator\" | \"excerpt\" | \"href\"\n>;"
   },
-  "behavior": "Use a distinct draftKey per lesson to persist drafts. A custom onExecute receives source, cases, an AbortSignal and onRunning. Return one boolean per case in input order.",
+  "behavior": "Use a distinct draftKey per lesson. Changing the lesson, source or tests cancels the run and clears its results. onExecute receives source, tests, AbortSignal and onRunning. Return one boolean per case in the original order. The built-in runner requires a Web Worker.",
   "a11y": "Keyboard: Escape, Tab. Markup: aria-pressed.",
   "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [

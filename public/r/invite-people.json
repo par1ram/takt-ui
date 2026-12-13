@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "invite-people",
   "title": "Invite People",
-  "description": "Invite a teammate by email, validate the address and update the member list.",
+  "description": "Invite a teammate by email, validate the address and update the member list. Redistribution terms are unresolved.",
   "dependencies": [
     "lucide-react"
   ],
@@ -23,5 +23,25 @@
       "type": "registry:lib"
     }
   ],
+  "meta": {
+    "distribution": {
+      "status": "unresolved",
+      "sources": [
+        {
+          "path": "components/motion/invite-people.tsx",
+          "license": "unresolved"
+        },
+        {
+          "path": "lib/takt-surface.ts",
+          "license": "MIT"
+        },
+        {
+          "path": "lib/takt-art-team.ts",
+          "license": "unresolved"
+        }
+      ],
+      "notices": "/third-party-notices.md"
+    }
+  },
   "type": "registry:ui"
 }

@@ -43,6 +43,17 @@
     }
   ],
   "control": "both",
+  "distribution": {
+    "status": "MIT",
+    "sources": [
+      {
+        "path": "components/motion/swipe-tabs.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "ru",
   "task": "Горизонтальный жест сдвигает панель раздела и активную подложку вкладки.",
   "page": "/ru/components/swipe-tabs",

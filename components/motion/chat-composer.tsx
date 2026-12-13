@@ -3,7 +3,7 @@
 import { cn } from "@/lib/utils";
 
 import { ArrowUp, Check } from "lucide-react";
-import { useId, useRef, useState } from "react";
+import { useId, useLayoutEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 
 type ComposerStatus = "idle" | "sending" | "sent" | "error";
@@ -31,10 +31,14 @@ export function ChatComposer({
   onSend,
   placeholder = "Написать сообщение",
   pending = false,
+  disabled = false,
+  draftKey,
   className,
 }: {
   className?: string;
   pending?: boolean;
+  disabled?: boolean;
+  draftKey?: string;
   value?: string;
   onChange?: (text: string) => void;
   onSend?: (text: string) => void | Promise<void>;
@@ -42,29 +46,48 @@ export function ChatComposer({
 }) {
   const [internal, setInternal] = useState("");
   const [status, setStatus] = useState<ComposerStatus>("idle");
-  const sending = useRef(false);
+  const sending = useRef<symbol | null>(null);
   const input = useRef<HTMLTextAreaElement>(null);
   const errorId = useId();
   const fieldId = useId();
   const labelId = useId();
   const value = valueProp ?? internal;
   const busy = pending || status === "sending";
+  // An external edit or a new conversation supersedes the pending submission.
+  const [revision, setRevision] = useState({ value, draftKey });
+  if (revision.value !== value || revision.draftKey !== draftKey) {
+    setRevision({ value, draftKey });
+    if (revision.draftKey !== draftKey) setInternal("");
+    if (status !== "sent" || value || revision.draftKey !== draftKey)
+      setStatus("idle");
+  }
+  useLayoutEffect(
+    () => () => {
+      if (sending.current) {
+        sending.current = null;
+        setStatus("idle");
+      }
+    },
+    [value, draftKey],
+  );
   function update(next: string) {
     if (valueProp === undefined) setInternal(next);
     onChange?.(next);
   }
   async function submit() {
-    if (!value.trim() || busy || sending.current) return;
-    sending.current = true;
+    if (disabled || !value.trim() || busy || sending.current) return;
+    const submission = Symbol();
+    sending.current = submission;
     setStatus("sending");
     try {
       await onSend?.(value.trim());
+      if (sending.current !== submission) return;
       update("");
       setStatus("sent");
     } catch {
-      setStatus("error");
+      if (sending.current === submission) setStatus("error");
     } finally {
-      sending.current = false;
+      if (sending.current === submission) sending.current = null;
     }
   }
   return (
@@ -91,6 +114,7 @@ export function ChatComposer({
         aria-errormessage={status === "error" ? errorId : undefined}
         placeholder={placeholder}
         value={value}
+        disabled={disabled}
         readOnly={busy}
         onChange={(event) => {
           update(event.target.value);
@@ -113,7 +137,7 @@ export function ChatComposer({
         <span
           id={errorId}
           role="status"
-          className="flex items-center gap-1 px-1 text-[11px] text-muted-foreground"
+          className="flex items-center gap-1 px-1 text-xs text-muted-foreground"
         >
           {status === "sent" ? <Check size={13} /> : null}
           {statusText(status, busy)}
@@ -122,7 +146,7 @@ export function ChatComposer({
           type="submit"
           size="icon"
           aria-label="Отправить сообщение"
-          disabled={!value.trim() || busy}
+          disabled={disabled || !value.trim() || busy}
           className="rounded-full motion-safe:active:scale-90"
           onClick={() => input.current?.focus({ preventScroll: true })}
         >

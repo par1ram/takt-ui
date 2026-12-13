@@ -6,6 +6,8 @@
 
 ## Установка
 
+[MIT](/third-party-notices.md)
+
 [shadcn registry item](/r/ru/chat-post.json)
 
 ## Пример

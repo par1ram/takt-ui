@@ -30,8 +30,7 @@
       },
       "parent": {
         "type": "ChatPost | undefined",
-        "required": false,
-        "default": "{\n  id: \"review\",\n  author: \"Майя Ли\",\n  initials: \"ML\",\n  time: \"09:41\",\n  text: \"На ревью сегодня смотрим переход между состояниями. Какую пружину оставим для панели?\",\n  code: \"spring({ stiffness: 320, damping: 30 })\",\n}"
+        "required": false
       },
       "replies": {
         "type": "ChatPost[] | undefined",
@@ -46,7 +45,7 @@
         "required": false
       },
       "onReply": {
-        "type": "((text: string) => void | Promise<void>) | undefined",
+        "type": "((text: string) => void | ReplyReceipt | Promise<void | ReplyReceipt>) | undefined",
         "required": false
       },
       "self": {
@@ -55,17 +54,51 @@
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
+  "controlPairs": {
+    "replies": "onReply",
+    "draft": "onDraftChange"
+  },
+  "distribution": {
+    "status": "MIT",
+    "sources": [
+      {
+        "path": "components/motion/message-thread.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "components/motion/chat-composer.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "components/motion/chat-post.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "components/motion/chat-post.module.css",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [
+    {
+      "title": "Messenger Workspace",
+      "path": "/r/ru/messenger-workspace.json"
+    }
+  ],
   "locale": "ru",
   "task": "Показать исходное сообщение и ответы с отдельным полем ввода.",
   "page": "/ru/components/message-thread",
-  "example": "import { MessageThread } from \"@/components/ui/message-thread\";\n\nexport default function Example() {\n  return <MessageThread parent={{ id: \"24\", author: \"Sam\", initials: \"S\", time: \"10:00\", text: \"PR #24\" }} />;\n}",
+  "example": "\"use client\";\n\nimport { useState } from \"react\";\nimport { MessageThread, ownPost, type ChatPost } from \"@/components/ui/message-thread\";\n\nconst parent = { id: \"review\", author: \"Sam\", initials: \"S\", time: \"09:00\", text: \"PR #24\" };\n\nexport default function DelayedFeed() {\n  const [replies, setReplies] = useState<ChatPost[]>([]);\n  return (\n    <MessageThread parent={parent} replies={replies} onReply={async (text) => {\n      const saved = ownPost(text);\n      // Simulate a feed update after the write has been acknowledged.\n      setTimeout(() => setReplies((posts) => [...posts, saved]), 800);\n      return { id: saved.id };\n    }} />\n  );\n}",
   "models": {
-    "ChatPost": "type ChatPost = {\n  id: string;\n  author: string;\n  initials: string;\n  time: string;\n  text: string;\n  code?: string;\n  resource?: { title: string; detail: string; href: string };\n};"
+    "ChatPost": "type ChatPost = {\n  id: string;\n  author: string;\n  initials: string;\n  time: string;\n  text: string;\n  code?: string;\n  resource?: { title: string; detail: string; href: string };\n};",
+    "ReplyReceipt": "type ReplyReceipt = { id: string };"
   },
-  "behavior": "Передайте parent и replies из приложения. При управляемом списке добавляйте ответ в источник данных после onReply. Смена parent.id сбрасывает локальные ответы и статус отправки. Пара draft и onDraftChange сохраняет черновик при переключении веток.",
+  "behavior": "Без parent используется демо. Новый parent.id открывает пустую локальную ветку. При внешних replies без onReply доступно только чтение. Синхронный onReply добавляет запись сразу. Асинхронный обработчик подтверждает запись при выполнении Promise и отклоняет его при ошибке. Если лента обновится позже, верните { id } сохранённого ответа. До появления этого id повторная отправка заблокирована. Передайте draft и onDraftChange для хранения черновика ветки.",
   "a11y": "Отдельного обработчика клавиш в компоненте нет.",
   "motion": "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
+  "registryExample": "/r/ru/message-thread-demo.json",
   "parts": [
     "chat-composer",
     "chat-post"

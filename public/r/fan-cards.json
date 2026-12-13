@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "fan-cards",
   "title": "Fan Cards",
-  "description": "Fan out the deck and lift the card under your pointer.",
+  "description": "Fan out the deck and lift the card under your pointer. Redistribution terms are unresolved.",
   "dependencies": [
     "motion"
   ],
@@ -13,5 +13,17 @@
       "type": "registry:ui"
     }
   ],
+  "meta": {
+    "distribution": {
+      "status": "unresolved",
+      "sources": [
+        {
+          "path": "components/motion/fan-cards.tsx",
+          "license": "unresolved"
+        }
+      ],
+      "notices": "/third-party-notices.md"
+    }
+  },
   "type": "registry:ui"
 }

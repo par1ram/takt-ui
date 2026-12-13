@@ -52,6 +52,9 @@ test.each([
   expect(docs).toContain(origin + "/agents" + prefix + "/tasks.md");
   expect(docs).toContain("npx shadcn@latest add '" + origin + registry + "/chat-composer.json'");
   expect(docs).toContain('"@takt": "' + origin + registry + '/{name}.json"');
+  expect(docs).toContain(origin + registry + "/takt-core.json");
+  expect(docs).toContain(origin + registry + "/tracker-workspace.json");
+  expect(docs).toContain(origin + "/third-party-notices.md");
   expect(docs).not.toContain("release.example.org");
 });
 
@@ -67,7 +70,12 @@ test("component and collection install prompts point to the same locale and host
   expect(collection).toContain(origin + "/install.md");
   const chat = entries.find(entry => entry.slug === "chat-post");
   expect(installPrompt(chat, "/r/ru/", origin)).toContain(origin + "/agents/ru/components/chat-post.md");
-  expect(collection).toContain("shadcn@latest add " + origin + "/r/takt.json");
+  expect(collection).toContain("shadcn@latest add " + origin + "/r/takt-core.json");
+  expect(collection).not.toContain("/r/takt.json");
+  const port = entries.find(entry => entry.slug === "invite-people");
+  const warning = installPrompt(port, "/r/ru/", origin);
+  expect(warning.indexOf("не подтверждены")).toBeGreaterThan(0);
+  expect(warning.indexOf("не подтверждены")).toBeLessThan(warning.indexOf("shadcn@latest add"));
 });
 
 test("examples put callbacks behind a client boundary and preserve the named export", () => {

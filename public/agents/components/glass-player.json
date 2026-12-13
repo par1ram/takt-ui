@@ -69,6 +69,21 @@
     }
   ],
   "control": "uncontrolled",
+  "distribution": {
+    "status": "MIT",
+    "sources": [
+      {
+        "path": "components/motion/glass-player.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "lib/takt-art-fold.ts",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "en",
   "task": "An audio player with cover art, seeking, repeat and mute.",
   "page": "/components/glass-player",

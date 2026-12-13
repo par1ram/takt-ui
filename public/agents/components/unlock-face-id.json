@@ -85,6 +85,21 @@
     }
   ],
   "control": "uncontrolled",
+  "distribution": {
+    "status": "MIT",
+    "sources": [
+      {
+        "path": "components/motion/unlock-face-id.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "lib/takt-surface.ts",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "en",
   "task": "A face-scan demonstration with success, error, and cancel.",
   "page": "/components/unlock-face-id",

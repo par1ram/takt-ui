@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "goo-thinking",
   "title": "Goo Thinking",
-  "description": "Капли сливаются и раскрываются в ответ.",
+  "description": "Капли сливаются и раскрываются в ответ. Условия распространения не подтверждены.",
   "dependencies": [
     "lucide-react",
     "motion"
@@ -14,5 +14,17 @@
       "type": "registry:ui"
     }
   ],
+  "meta": {
+    "distribution": {
+      "status": "unresolved",
+      "sources": [
+        {
+          "path": "components/motion/goo-thinking.tsx",
+          "license": "unresolved"
+        }
+      ],
+      "notices": "/third-party-notices.md"
+    }
+  },
   "type": "registry:ui"
 }

@@ -46,6 +46,21 @@
     }
   ],
   "control": "uncontrolled",
+  "distribution": {
+    "status": "unresolved",
+    "sources": [
+      {
+        "path": "components/motion/glass-lens.tsx",
+        "license": "unresolved"
+      },
+      {
+        "path": "lib/takt-art-glass.ts",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "en",
   "task": "Move the lens over the artwork",
   "page": "/components/glass-lens",

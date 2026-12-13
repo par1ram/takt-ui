@@ -122,7 +122,7 @@ export function SlideToConfirm({
       }}
     >
       <div
-        className="relative grid h-[54px] touch-pan-y select-none place-items-center overflow-hidden rounded-full border border-foreground/15 bg-card text-card-foreground shadow-sm focus-within:outline-2 focus-within:outline-offset-4"
+        className="relative grid h-13.5 touch-pan-y select-none place-items-center overflow-hidden rounded-full border border-foreground/15 bg-card text-card-foreground shadow-sm focus-within:outline-2 focus-within:outline-offset-4"
         onPointerDown={(e) => {
           if (disabled || !e.isPrimary || e.button !== 0 ||
               phase === "choosing" || submitted.current || drag.current)
@@ -176,7 +176,7 @@ export function SlideToConfirm({
         <span className="relative text-xs font-semibold" role="status" data-pending-confirm tabIndex={-1}>
           {done ? "Подтверждено" : phase === "pending" ? "Подтверждаем…" : "Сдвиньте вправо"}
         </span>
-        <span className="pointer-events-none absolute inset-x-[5px] top-[5px] mr-11">
+        <span className="pointer-events-none absolute inset-x-1.25 top-1.25 mr-11">
           <span className="absolute inset-0" style={{ transform: "translateX(" + progress + "%)" }}>
           <i
             ref={thumb}
@@ -217,7 +217,7 @@ export function SlideToConfirm({
           aria-label="Сбросить подтверждение"
           data-reset-confirm
           disabled={disabled}
-          className="absolute top-[27px] left-2 grid size-9 -translate-y-1/2 place-items-center rounded-full text-muted-foreground disabled:opacity-40"
+          className="absolute top-6.75 left-2 grid size-9 -translate-y-1/2 place-items-center rounded-full text-muted-foreground disabled:opacity-40"
           onClick={() => {
             if (disabled) return;
             submitted.current = false;

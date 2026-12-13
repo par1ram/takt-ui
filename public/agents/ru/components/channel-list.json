@@ -42,6 +42,22 @@
     }
   ],
   "control": "both",
+  "distribution": {
+    "status": "MIT",
+    "sources": [
+      {
+        "path": "components/motion/channel-list.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [
+    {
+      "title": "Messenger Workspace",
+      "path": "/r/ru/messenger-workspace.json"
+    }
+  ],
   "locale": "ru",
   "task": "Список каналов курса и личных диалогов.",
   "page": "/ru/components/channel-list",

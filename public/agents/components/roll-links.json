@@ -31,6 +31,17 @@
     }
   ],
   "control": "uncontrolled",
+  "distribution": {
+    "status": "unresolved",
+    "sources": [
+      {
+        "path": "components/motion/roll-links.tsx",
+        "license": "unresolved"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "en",
   "task": "A link with two label lines for hover and focus.",
   "page": "/components/roll-links",

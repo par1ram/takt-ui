@@ -1266,10 +1266,6 @@
         {
           "path": "components/motion/prompt-box.tsx",
           "type": "registry:ui"
-        },
-        {
-          "path": "lib/takt-surface.ts",
-          "type": "registry:lib"
         }
       ]
     },

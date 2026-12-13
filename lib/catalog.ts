@@ -1375,12 +1375,7 @@ export const entries = [
     description: "Поле запроса с отправкой, отменой и текстом ошибки.",
     gesture: "Введите запрос и отправьте",
     usage: "<PromptBox suggestions={[\"Объясни этот пример\"]} onSend={text => localStorage.setItem(\"last-prompt\", text)} />",
-    references: [
-      {
-        id: "db-prompt-box",
-        name: "Prompt box",
-      },
-    ],
+    references: [],
     symbol: "PromptBox",
   },
   {

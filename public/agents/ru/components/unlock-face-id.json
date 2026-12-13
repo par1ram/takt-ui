@@ -85,6 +85,21 @@
     }
   ],
   "control": "uncontrolled",
+  "distribution": {
+    "status": "MIT",
+    "sources": [
+      {
+        "path": "components/motion/unlock-face-id.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "lib/takt-surface.ts",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "ru",
   "task": "Демонстрация сканирования лица с успехом, ошибкой и отменой.",
   "page": "/ru/components/unlock-face-id",

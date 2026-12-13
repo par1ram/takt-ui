@@ -47,6 +47,21 @@
     }
   ],
   "control": "uncontrolled",
+  "distribution": {
+    "status": "unresolved",
+    "sources": [
+      {
+        "path": "components/motion/parallax-ticket.tsx",
+        "license": "unresolved"
+      },
+      {
+        "path": "lib/takt-art-orbit.ts",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "ru",
   "task": "Билет с наклоном и оборотом.",
   "page": "/ru/components/parallax-ticket",

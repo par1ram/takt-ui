@@ -58,6 +58,26 @@
     }
   ],
   "control": "both",
+  "distribution": {
+    "status": "MIT",
+    "sources": [
+      {
+        "path": "components/motion/cohort-retention.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "lib/takt-metric-reading.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [
+    {
+      "title": "Metrics Workspace",
+      "path": "/r/ru/metrics-workspace.json"
+    }
+  ],
   "locale": "ru",
   "task": "Показать возвращаемость участников по когортам и периодам.",
   "page": "/ru/components/cohort-retention",

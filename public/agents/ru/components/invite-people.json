@@ -32,6 +32,25 @@
     }
   ],
   "control": "uncontrolled",
+  "distribution": {
+    "status": "unresolved",
+    "sources": [
+      {
+        "path": "components/motion/invite-people.tsx",
+        "license": "unresolved"
+      },
+      {
+        "path": "lib/takt-surface.ts",
+        "license": "MIT"
+      },
+      {
+        "path": "lib/takt-art-team.ts",
+        "license": "unresolved"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "ru",
   "task": "Приглашение по email с проверкой адреса и обновлением списка участников.",
   "page": "/ru/components/invite-people",

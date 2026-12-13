@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "plan-switch",
   "title": "Plan Switch",
-  "description": "Переключение периода пересчитывает месячную стоимость, итог и скидку.",
+  "description": "Переключение периода пересчитывает месячную стоимость, итог и скидку. Условия распространения не подтверждены.",
   "dependencies": [
     "lucide-react"
   ],
@@ -23,5 +23,25 @@
       "type": "registry:lib"
     }
   ],
+  "meta": {
+    "distribution": {
+      "status": "unresolved",
+      "sources": [
+        {
+          "path": "components/motion/plan-switch.tsx",
+          "license": "unresolved"
+        },
+        {
+          "path": "lib/takt-indicator.tsx",
+          "license": "MIT"
+        },
+        {
+          "path": "lib/takt-surface.ts",
+          "license": "MIT"
+        }
+      ],
+      "notices": "/third-party-notices.md"
+    }
+  },
   "type": "registry:ui"
 }

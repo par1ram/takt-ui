@@ -71,7 +71,8 @@ export function ParallaxTicket({
       <div className="relative flex h-28 flex-col justify-between p-3">
         {cover ? (
           <span className="pointer-events-none absolute inset-0 overflow-hidden">
-            <img
+            {/* eslint-disable-next-line @next/next/no-img-element -- Portable React source accepts host-provided image URLs. */}
+          <img loading="lazy" decoding="async"
               alt=""
               src={cover}
               className="size-full object-cover grayscale motion-safe:transition-transform motion-safe:duration-700 motion-reduce:transition-none"

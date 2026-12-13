@@ -66,6 +66,17 @@
     }
   ],
   "control": "both",
+  "distribution": {
+    "status": "MIT",
+    "sources": [
+      {
+        "path": "components/motion/boarding-pass.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "ru",
   "task": "Посадочный талон с маршрутом, номером выхода и раскрывающимся штрихкодом.",
   "page": "/ru/components/boarding-pass",

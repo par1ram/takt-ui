@@ -48,6 +48,29 @@
     }
   ],
   "control": "both",
+  "distribution": {
+    "status": "unresolved",
+    "sources": [
+      {
+        "path": "components/motion/expand-card.tsx",
+        "license": "unresolved"
+      },
+      {
+        "path": "lib/takt-art-glass.ts",
+        "license": "MIT"
+      },
+      {
+        "path": "lib/takt-art-orbit.ts",
+        "license": "MIT"
+      },
+      {
+        "path": "lib/takt-art-fold.ts",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "ru",
   "task": "Коллекция, которая раскрывается в карточку с обложкой.",
   "page": "/ru/components/expand-card",

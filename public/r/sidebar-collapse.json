@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "sidebar-collapse",
   "title": "Sidebar Collapse",
-  "description": "A studio sidebar that switches between workspaces.",
+  "description": "A studio sidebar that switches between workspaces. Redistribution terms are unresolved.",
   "dependencies": [
     "lucide-react"
   ],
@@ -13,5 +13,17 @@
       "type": "registry:ui"
     }
   ],
+  "meta": {
+    "distribution": {
+      "status": "unresolved",
+      "sources": [
+        {
+          "path": "components/motion/sidebar-collapse.tsx",
+          "license": "unresolved"
+        }
+      ],
+      "notices": "/third-party-notices.md"
+    }
+  },
   "type": "registry:ui"
 }

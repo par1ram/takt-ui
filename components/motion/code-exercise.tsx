@@ -81,7 +81,10 @@ const FOCUSABLE =
 
 function isFocusable(node: HTMLElement) {
   if (node.closest("[inert], [hidden]")) return false;
-  if (node.hasAttribute("disabled") || node.getAttribute("aria-hidden") === "true")
+  if (
+    node.hasAttribute("disabled") ||
+    node.getAttribute("aria-hidden") === "true"
+  )
     return false;
   return node.tabIndex >= 0;
 }
@@ -154,11 +157,7 @@ export function CodeExercise({
     },
     () => null,
   );
-  const testsKey = tests
-    .map((item) => item.input + "\0" + String(item.expected))
-    .join("\n");
-  const sourceKey = (draftKey ?? "") + "\0" + initialSource;
-  const [seenTests, setSeenTests] = useState(testsKey);
+  const sourceKey = JSON.stringify([draftKey, initialSource]);
   const [seenSource, setSeenSource] = useState(sourceKey);
   const [seenInput, setSeenInput] = useState(initialInput);
   const [internal, setInternal] = useState<string | undefined>(undefined);
@@ -174,38 +173,46 @@ export function CodeExercise({
   const returnTo = useRef<HTMLElement | null>(null);
   const nextFocus = useRef<HTMLElement | null>(null);
   const active = useRef<AbortController | null>(null);
-  const testsKeyRef = useRef(testsKey);
+  const value =
+    valueProp ??
+    (seenSource === sourceKey ? internal : undefined) ??
+    saved ??
+    initialSource;
+  const runKey = JSON.stringify([
+    sourceKey,
+    value,
+    initialInput,
+    tests.map(({ input, expected }) => [input, expected]),
+  ]);
+  const [seenRun, setSeenRun] = useState(runKey);
   const tutorTitle = useId();
   if (seenSource !== sourceKey) {
     setSeenSource(sourceKey);
     setInternal(undefined);
   }
-  if (seenInput !== initialInput) {
+  if (seenInput !== initialInput || seenSource !== sourceKey) {
     setSeenInput(initialInput);
     setInput(initialInput);
   }
-  if (seenTests !== testsKey) {
-    setSeenTests(testsKey);
+  if (seenRun !== runKey) {
+    setSeenRun(runKey);
     setResults([]);
     setState({ phase: "idle" });
     setQuestion(null);
     setTutorOpen(false);
     setView("editor");
   }
-  const value = valueProp ?? internal ?? saved ?? initialSource;
-
   useLayoutEffect(() => {
     nextFocus.current?.focus({ preventScroll: true });
     nextFocus.current = null;
   }, [view, tutorOpen]);
 
   useLayoutEffect(() => {
-    if (testsKeyRef.current === testsKey) return;
-    testsKeyRef.current = testsKey;
     if (!active.current) return;
-    active.current.abort();
+    const stale = active.current;
     active.current = null;
-  }, [testsKey]);
+    stale.abort();
+  }, [runKey]);
 
   function openTutor(context: string[], trigger: HTMLButtonElement) {
     returnTo.current = trigger;
@@ -235,7 +242,6 @@ export function CodeExercise({
   }
   async function run(check: boolean) {
     if (active.current) return;
-    const key = testsKey;
     const controller = new AbortController();
     active.current = controller;
     const started = performance.now();
@@ -254,7 +260,7 @@ export function CodeExercise({
       const values = await onExecute(value, batch, controller.signal, () => {
         if (active.current === controller) setState({ phase: "run" });
       });
-      if (testsKeyRef.current !== key || active.current !== controller) return;
+      if (active.current !== controller) return;
       if (values.length !== batch.length)
         throw new Error("Неполный ответ среды выполнения");
       const completed = batch.map((item, i) => ({
@@ -268,7 +274,7 @@ export function CodeExercise({
         output: check ? undefined : String(values[0]),
       });
     } catch (error) {
-      if (testsKeyRef.current === key && active.current === controller)
+      if (active.current === controller)
         setState({
           phase: "error",
           output: error instanceof Error ? error.message : "Ошибка запуска",

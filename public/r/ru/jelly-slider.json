@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "jelly-slider",
   "title": "Jelly Slider",
-  "description": "Потяните упругий бегунок",
+  "description": "Потяните упругий бегунок Условия распространения не подтверждены.",
   "dependencies": [
     "motion"
   ],
@@ -18,5 +18,21 @@
       "type": "registry:lib"
     }
   ],
+  "meta": {
+    "distribution": {
+      "status": "unresolved",
+      "sources": [
+        {
+          "path": "components/motion/jelly-slider.tsx",
+          "license": "unresolved"
+        },
+        {
+          "path": "lib/takt-surface.ts",
+          "license": "MIT"
+        }
+      ],
+      "notices": "/third-party-notices.md"
+    }
+  },
   "type": "registry:ui"
 }

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "dynamic-menu",
   "title": "Dynamic Menu",
-  "description": "A menu with a nested section and a chosen format.",
+  "description": "A menu with a nested section and a chosen format. Redistribution terms are unresolved.",
   "dependencies": [
     "lucide-react"
   ],
@@ -23,5 +23,25 @@
       "type": "registry:lib"
     }
   ],
+  "meta": {
+    "distribution": {
+      "status": "unresolved",
+      "sources": [
+        {
+          "path": "components/motion/dynamic-menu.tsx",
+          "license": "unresolved"
+        },
+        {
+          "path": "lib/takt-focus.ts",
+          "license": "MIT"
+        },
+        {
+          "path": "lib/takt-surface.ts",
+          "license": "MIT"
+        }
+      ],
+      "notices": "/third-party-notices.md"
+    }
+  },
   "type": "registry:ui"
 }

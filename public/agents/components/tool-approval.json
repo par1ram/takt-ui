@@ -49,6 +49,25 @@
     }
   ],
   "control": "both",
+  "distribution": {
+    "status": "MIT",
+    "sources": [
+      {
+        "path": "components/motion/tool-approval.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "lib/takt-focus.ts",
+        "license": "MIT"
+      },
+      {
+        "path": "lib/takt-surface.ts",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "en",
   "task": "An action approval with success, rejection, and an error.",
   "page": "/components/tool-approval",

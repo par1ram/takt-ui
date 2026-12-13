@@ -46,6 +46,21 @@
     }
   ],
   "control": "uncontrolled",
+  "distribution": {
+    "status": "unresolved",
+    "sources": [
+      {
+        "path": "components/motion/glass-lens.tsx",
+        "license": "unresolved"
+      },
+      {
+        "path": "lib/takt-art-glass.ts",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "ru",
   "task": "Перемещайте линзу по рисунку",
   "page": "/ru/components/glass-lens",

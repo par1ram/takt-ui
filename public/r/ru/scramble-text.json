@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "scramble-text",
   "title": "Scramble Text",
-  "description": "Строка, которая остаётся зашифрованной до раскрытия.",
+  "description": "Строка, которая остаётся зашифрованной до раскрытия. Условия распространения не подтверждены.",
   "files": [
     {
       "path": "components/motion/scramble-text.tsx",
@@ -10,5 +10,17 @@
       "type": "registry:ui"
     }
   ],
+  "meta": {
+    "distribution": {
+      "status": "unresolved",
+      "sources": [
+        {
+          "path": "components/motion/scramble-text.tsx",
+          "license": "unresolved"
+        }
+      ],
+      "notices": "/third-party-notices.md"
+    }
+  },
   "type": "registry:ui"
 }

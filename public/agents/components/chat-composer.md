@@ -2,9 +2,11 @@
 
 Send a message from an existing page and keep the draft on failure.
 
-Without onSend the form shows a local confirmation. Return a Promise from onSend to persist a message. The editor prevents duplicate sends while pending, clears the text on success and keeps it for retry on error. Supply value and onChange together for a controlled draft. This example expects your application to handle POST /api/messages.
+Without onSend the form confirms locally. Return a promise from onSend to submit. Success clears only the submitted draft revision. Failure keeps it for retry. Pass value with onChange and change draftKey when switching conversations. This example uses POST /api/messages in your app.
 
 ## Install
+
+[MIT](/third-party-notices.md)
 
 [shadcn registry item](/r/chat-composer.json)
 

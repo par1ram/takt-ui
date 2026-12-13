@@ -46,6 +46,25 @@
     }
   ],
   "control": "both",
+  "distribution": {
+    "status": "unresolved",
+    "sources": [
+      {
+        "path": "components/motion/plan-switch.tsx",
+        "license": "unresolved"
+      },
+      {
+        "path": "lib/takt-indicator.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "lib/takt-surface.ts",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "en",
   "task": "Switch billing periods to compare the monthly price, total and savings.",
   "page": "/components/plan-switch",

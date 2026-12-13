@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "glass-lens",
   "title": "Glass Lens",
-  "description": "Move the lens over the artwork",
+  "description": "Move the lens over the artwork Redistribution terms are unresolved.",
   "dependencies": [
     "lucide-react"
   ],
@@ -18,5 +18,21 @@
       "type": "registry:lib"
     }
   ],
+  "meta": {
+    "distribution": {
+      "status": "unresolved",
+      "sources": [
+        {
+          "path": "components/motion/glass-lens.tsx",
+          "license": "unresolved"
+        },
+        {
+          "path": "lib/takt-art-glass.ts",
+          "license": "MIT"
+        }
+      ],
+      "notices": "/third-party-notices.md"
+    }
+  },
   "type": "registry:ui"
 }

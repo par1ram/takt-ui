@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "morph-island",
   "title": "Morph Island",
-  "description": "A compact panel for a timer, an export and an incoming call.",
+  "description": "A compact panel for a timer, an export and an incoming call. Redistribution terms are unresolved.",
   "dependencies": [
     "lucide-react",
     "motion"
@@ -14,5 +14,17 @@
       "type": "registry:ui"
     }
   ],
+  "meta": {
+    "distribution": {
+      "status": "unresolved",
+      "sources": [
+        {
+          "path": "components/motion/morph-island.tsx",
+          "license": "unresolved"
+        }
+      ],
+      "notices": "/third-party-notices.md"
+    }
+  },
   "type": "registry:ui"
 }

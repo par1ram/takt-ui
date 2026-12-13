@@ -23,7 +23,8 @@ function checkItemImports(item) {
       const missing = item.name + " → " + file.path + " → " + specifier;
       if (specifier === "@/lib/utils") continue; // Provided by shadcn init.
       if (specifier.startsWith("@/components/ui/")) {
-        assert.ok(item.registryDependencies?.includes(specifier.slice("@/components/ui/".length)), missing);
+        const name = specifier.slice("@/components/ui/".length);
+        assert.ok(item.registryDependencies?.includes(name) || paths.has("components/motion/" + name + ".tsx"), missing);
       } else if (specifier.startsWith(".") || specifier.startsWith("@/")) {
         const path = specifier.startsWith(".") ? posix.join(posix.dirname(file.path), specifier) : specifier.slice(2);
         assert.ok([path, path + ".tsx", path + ".ts", path + "/index.tsx", path + "/index.ts"].some(candidate => paths.has(candidate)), missing);
@@ -121,6 +122,23 @@ try {
   assert.equal(demo.files[0].content, composer.example);
   await run(shadcn, ["add", "@takt/" + demo.name, "@takt/message-reactions-demo", "@takt/chat-post-demo", "@takt/tool-approval-demo", "--yes"]);
 
+  const blockNames = ["tracker-workspace", "messenger-workspace", "learning-workspace", "metrics-workspace"];
+  await run(shadcn, ["add", ...blockNames.map(name => "@takt/" + name), "@takt/message-thread-demo", "--yes", "--overwrite"]);
+  await put("app/blocks/page.tsx", `import Tracker from "@/components/blocks/tracker-workspace";
+import Messenger from "@/components/blocks/messenger-workspace";
+import Learning from "@/components/blocks/learning-workspace";
+import Metrics from "@/components/blocks/metrics-workspace";
+import DelayedFeed from "@/components/message-thread-demo";
+
+export default function Blocks() {
+  return <main>
+    <div id="tracker"><Tracker /></div>
+    <div id="messenger"><Messenger /></div>
+    <div id="learning"><Learning /></div>
+    <div id="metrics"><Metrics /></div>
+    <div id="thread"><DelayedFeed /></div>
+  </main>;
+}`);
   await put("app/page.tsx", `import TeamMessage from "@/components/chat-composer-demo";
 import Reactions from "@/components/message-reactions-demo";
 import { ChatPostBody } from "@/design/ui/chat-post";
@@ -228,8 +246,64 @@ export function GET() {
   assert.equal(await scenarioPage.getByText("Allowed", { exact: true }).count(), 0);
   await scenarioPage.close();
 
+  const blocksPage = await browser.newPage({ reducedMotion: "reduce" });
+  blocksPage.setDefaultTimeout(8000);
+  const errors = [];
+  blocksPage.on("pageerror", error => errors.push(error.message));
+  await blocksPage.goto(address + "/blocks");
+  const tracker = blocksPage.locator("#tracker");
+  await tracker.getByRole("button", { name: "Rename Test keyboard controls" }).click();
+  const rename = tracker.getByRole("table").getByRole("textbox");
+  await rename.fill("Verify focus");
+  await rename.press("Enter");
+  await tracker.locator('[data-issue="UI-1"]').getByText("Verify focus", { exact: true }).waitFor();
+  await tracker.getByRole("group", { name: "Cycle plan" }).getByRole("button", { name: /Verify focus/ }).waitFor();
+  const messenger = blocksPage.locator("#messenger");
+  const message = messenger.getByRole("textbox");
+  await message.fill("Message from installed block");
+  await message.press("Enter");
+  await messenger.getByText("Message from installed block", { exact: true }).waitFor();
+  const learning = blocksPage.locator("#learning");
+  const code = learning.locator("textarea").first();
+  await code.fill("^[0-9]$");
+  await learning.getByRole("button", { name: /Repeating a pattern/ }).click();
+  assert.equal(await code.inputValue(), "^UI-[0-9]$");
+  await learning.getByRole("button", { name: /Characters and classes/ }).click();
+  assert.equal(await code.inputValue(), "^[0-9]$");
+  for (const name of ["Response time", "Course funnel", "Cohort retention"]) {
+    await blocksPage.locator("#metrics").getByRole("heading", { name }).waitFor();
+  }
+  const thread = blocksPage.locator("#thread");
+  await thread.getByRole("textbox").fill("Delayed reply");
+  await thread.getByRole("textbox").press("Enter");
+  await thread.getByRole("log").getByText("Delayed reply", { exact: true }).waitFor();
+  assert.equal(await thread.getByRole("textbox").inputValue(), "");
+  assert.deepEqual(errors, []);
+  await blocksPage.close();
+
   // Type-check each published example against the installed sources of the same locale.
   for (const [locale, namespace, root] of [["en", "@takt", "/agents"], ["ru", "@takt-ru", "/agents/ru"]]) {
+    const registry = "/r" + (locale === "ru" ? "/ru" : "");
+    const catalog = await fetchJson(registry + "/registry.json");
+    const workspaces = catalog.items.filter((item) => item.type === "registry:block" && item.name.endsWith("-workspace"));
+    assert.equal(workspaces.length, 4);
+    for (const workspace of workspaces) {
+      const item = await fetchJson(registry + "/" + workspace.name + ".json");
+      checkItemImports(item);
+      assert.equal(item.meta.distribution.status, "MIT");
+    }
+    if (locale === "ru") {
+      await run(shadcn, ["add", ...workspaces.map((item) => namespace + "/" + item.name),
+        namespace + "/message-thread-demo", "--yes", "--overwrite"]);
+    }
+    for (const workspace of workspaces) {
+      const code = await readFile(join(app, "components/blocks/" + workspace.name + ".tsx"), "utf8");
+      assert.ok(code.includes("@/design/ui/"), workspace.name);
+    }
+    await run("bun", ["run", "tsc", "--noEmit"]);
+    await run(shadcn, ["add", namespace + "/takt-core", "--yes", "--overwrite"]);
+    await run("bun", ["run", "tsc", "--noEmit"]);
+    console.log("Installed and type-checked 4 blocks and Takt Core in " + locale + ".");
     await run(shadcn, ["add", namespace + "/takt", "--yes", "--overwrite"]);
     if (locale === "ru") await run(shadcn, ["add", installItems.get(locale), "--yes", "--overwrite"]);
     const { components } = await fetchJson(root + "/search.json");

@@ -28,6 +28,15 @@
       },
       "locale": {
         "type": "string | undefined",
+        "required": false,
+        "default": "\"ru-RU\""
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "mode": {
+        "type": "\"demo\" | undefined",
         "required": false
       },
       "order": {
@@ -36,12 +45,88 @@
         "default": "{\n  description: \"Takt Studio\",\n  amount: 24,\n  currency: \"EUR\",\n}"
       },
       "onPay": {
-        "type": "((order: ReceiptOrder, signal: AbortSignal) => Promise<PaymentReceipt>) | undefined",
+        "type": "undefined",
         "required": false
+      }
+    },
+    {
+      "className": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "merchant": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Takt\""
+      },
+      "locale": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"ru-RU\""
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "mode": {
+        "type": "\"loading\"",
+        "required": true
+      },
+      "order": {
+        "type": "ReceiptOrder | undefined",
+        "required": false,
+        "default": "{\n  description: \"Takt Studio\",\n  amount: 24,\n  currency: \"EUR\",\n}"
+      },
+      "onPay": {
+        "type": "undefined",
+        "required": false
+      }
+    },
+    {
+      "className": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "merchant": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"Takt\""
+      },
+      "locale": {
+        "type": "string | undefined",
+        "required": false,
+        "default": "\"ru-RU\""
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "mode": {
+        "type": "\"live\" | undefined",
+        "required": false
+      },
+      "order": {
+        "type": "ReceiptOrder",
+        "required": true
+      },
+      "onPay": {
+        "type": "(order: ReceiptOrder, signal: AbortSignal) => Promise<PaymentReceipt>",
+        "required": true
       }
     }
   ],
   "control": "uncontrolled",
+  "distribution": {
+    "status": "MIT",
+    "sources": [
+      {
+        "path": "components/motion/receipt-printer.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "ru",
   "task": "Напечатать чек после подтверждения оплаты.",
   "page": "/ru/components/receipt-printer",
@@ -50,7 +135,7 @@
     "ReceiptOrder": "type ReceiptOrder = {\n  id?: string;\n  description: string;\n  amount: number;\n  currency: string;\n};",
     "PaymentReceipt": "type PaymentReceipt = { orderId: string };"
   },
-  "behavior": "Без onPay используется демонстрационная оплата. Передайте order.amount в основных единицах валюты. Возвращайте { orderId } из onPay после подтверждения на сервере. Отклонённый Promise позволяет повторить оплату. Повторная печать использует сохранённый чек.",
+  "behavior": "По умолчанию работает демо. Пока обработчик загружается, используйте mode=\"loading\". Для mode=\"live\" нужны order и onPay. Передайте order.amount в основных единицах валюты. Возвращайте { orderId } после подтверждения на сервере. При ошибке отклоните Promise. Повторная печать использует сохранённый чек этого заказа.",
   "a11y": "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: role=\"status\", role=\"alert\".",
   "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [],

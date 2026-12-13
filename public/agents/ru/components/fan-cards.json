@@ -49,6 +49,17 @@
     }
   ],
   "control": "both",
+  "distribution": {
+    "status": "unresolved",
+    "sources": [
+      {
+        "path": "components/motion/fan-cards.tsx",
+        "license": "unresolved"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "ru",
   "task": "Колода раскрывается веером и мягко приподнимает карту под указателем.",
   "page": "/ru/components/fan-cards",

@@ -48,6 +48,29 @@
     }
   ],
   "control": "both",
+  "distribution": {
+    "status": "unresolved",
+    "sources": [
+      {
+        "path": "components/motion/expand-card.tsx",
+        "license": "unresolved"
+      },
+      {
+        "path": "lib/takt-art-glass.ts",
+        "license": "MIT"
+      },
+      {
+        "path": "lib/takt-art-orbit.ts",
+        "license": "MIT"
+      },
+      {
+        "path": "lib/takt-art-fold.ts",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "en",
   "task": "A collection row that opens into a card with a cover.",
   "page": "/components/expand-card",

@@ -203,7 +203,7 @@ export function ChannelList({
           className="min-w-0"
         >
           <strong className="block text-sm tracking-tight">{workspace}</strong>
-          <span className="block text-[11px] leading-tight text-muted-foreground">
+          <span className="block text-xs leading-tight text-muted-foreground">
             Пространство курса
           </span>
         </div>
@@ -220,7 +220,7 @@ export function ChannelList({
           >
             <p
               id={headingId}
-              className="mb-1 px-2 text-[11px] font-semibold text-muted-foreground"
+              className="mb-1 px-2 text-xs font-semibold text-muted-foreground"
             >
               {groupTitle(kind)}
             </p>
@@ -251,7 +251,7 @@ export function ChannelList({
                   <span className="min-w-0 flex-1">
                     <span className="block truncate">{channel.name}</span>
                     {topic ? (
-                      <span id={topicId} aria-hidden className="block truncate text-[11px] opacity-75">
+                      <span id={topicId} aria-hidden className="block truncate text-xs opacity-75">
                         {topic}
                       </span>
                     ) : null}

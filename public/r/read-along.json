@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "read-along",
   "title": "Read Along",
-  "description": "Words light up at reading speed. Pause or step through them individually.",
+  "description": "Words light up at reading speed. Pause or step through them individually. Redistribution terms are unresolved.",
   "dependencies": [
     "lucide-react",
     "motion"
@@ -19,5 +19,21 @@
       "type": "registry:lib"
     }
   ],
+  "meta": {
+    "distribution": {
+      "status": "unresolved",
+      "sources": [
+        {
+          "path": "components/motion/read-along.tsx",
+          "license": "unresolved"
+        },
+        {
+          "path": "lib/takt-surface.ts",
+          "license": "MIT"
+        }
+      ],
+      "notices": "/third-party-notices.md"
+    }
+  },
   "type": "registry:ui"
 }

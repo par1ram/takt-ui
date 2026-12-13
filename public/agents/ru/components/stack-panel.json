@@ -54,6 +54,17 @@
     }
   ],
   "control": "uncontrolled",
+  "distribution": {
+    "status": "MIT",
+    "sources": [
+      {
+        "path": "components/motion/stack-panel.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "ru",
   "task": "Вложенные панели проекта с возвратом на предыдущий уровень.",
   "page": "/ru/components/stack-panel",

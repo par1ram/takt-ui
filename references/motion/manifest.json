@@ -791,7 +791,7 @@
       "licenseNotice": null,
       "companionFiles": [],
       "install": null,
-      "target": "prompt-box",
+      "target": null,
       "directory": "sources/db-prompt-box/1a8b76fe825eabf0cba85298e25e719bfbd3484b9ebc11de2b637c5dc23c44be",
       "checksums": {
         "source.txt": "f5a1fa637d4ef79aa2d09c85a3f16aad1f25c1a121afbf3201973e46a09e2806",

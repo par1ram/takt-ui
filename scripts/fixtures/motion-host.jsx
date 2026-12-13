@@ -10,6 +10,10 @@ import { OtpCode } from "@/components/motion/otp-code";
 import { LetterLimit } from "@/components/motion/letter-limit";
 import { LoadingSuccess } from "@/components/motion/loading-success";
 import { InvitePeople } from "@/components/motion/invite-people";
+import { ChatComposer } from "@/components/motion/chat-composer";
+import { MessageThread } from "@/components/motion/message-thread";
+import { CourseMessenger } from "@/components/motion/course-messenger";
+import { CodeExercise } from "@/components/motion/code-exercise";
 import { PromptBox } from "@/components/motion/prompt-box";
 import { PullRefresh } from "@/components/motion/pull-refresh";
 import { VoiceInput } from "@/components/motion/voice-input";
@@ -46,6 +50,7 @@ function SharedTracker({ initial }) {
 }
 
 const components = {
+  ChatComposer, MessageThread, CourseMessenger, CodeExercise,
   SharedTracker,
   LatencyChart, ConversionFunnel, CohortRetention,
   ReceiptPrinter,
@@ -69,6 +74,7 @@ const components = {
 const root = createRoot(document.getElementById("fixture"));
 window.fixture = {
   calls: [],
+  edits: [],
   render(name, props = {}, callback) {
     const callbacks = callback
       ? {
@@ -81,6 +87,9 @@ window.fixture = {
           },
         }
       : {};
+    if (callback === "onSend" && props.value !== undefined) {
+      callbacks.onChange = value => window.fixture.edits.push(value);
+    }
     flushSync(() =>
       root.render(createElement(components[name], { ...props, ...callbacks })),
     );

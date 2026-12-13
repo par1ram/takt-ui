@@ -55,7 +55,50 @@
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
+  "controlPairs": {
+    "messages": "onSend"
+  },
+  "distribution": {
+    "status": "MIT",
+    "sources": [
+      {
+        "path": "components/motion/course-messenger.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "components/motion/channel-list.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "components/motion/chat-composer.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "components/motion/message-reactions.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "components/motion/message-thread.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "components/motion/chat-post.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "components/motion/chat-post.module.css",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [
+    {
+      "title": "Messenger Workspace",
+      "path": "/r/messenger-workspace.json"
+    }
+  ],
   "locale": "en",
   "task": "Build a messaging workspace with channels, direct messages, reactions and threads.",
   "page": "/components/course-messenger",
@@ -66,7 +109,7 @@
     "ChatReaction": "type ChatReaction = {\n  emoji: string;\n  label: string;\n  count: number;\n  mine: boolean;\n};",
     "ChatChannel": "type ChatChannel = {\n  id: string;\n  name: string;\n  kind: \"channel\" | \"direct\";\n  topic?: string;\n};"
   },
-  "behavior": "Use initialMessages for local state. For server-backed conversations pass messages keyed by channel ID, persist replies with onSend and update reactions through onToggleReaction. The third onSend argument identifies the parent message in a thread.",
+  "behavior": "initialMessages seeds the local feed. External messages without onSend are read-only. Persist messages with onSend(channelId, text, parentId?), update messages and reject the promise on failure. Supply onToggleReaction to manage reactions.",
   "a11y": "Keyboard: Escape.",
   "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
   "parts": [

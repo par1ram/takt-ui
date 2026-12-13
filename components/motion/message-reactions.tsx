@@ -44,6 +44,7 @@ export function MessageReactions({
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
   const items = reactions ?? local;
+  const readOnly = reactions !== undefined && !onToggle;
   const rootRef = useRef<HTMLDivElement>(null);
   const addRef = useRef<HTMLButtonElement>(null);
   const emptyRef = useRef<HTMLParagraphElement>(null);
@@ -93,6 +94,7 @@ export function MessageReactions({
           <button
             type="button"
             key={item.emoji}
+            disabled={readOnly}
             data-reaction={item.emoji}
             aria-label={item.label + ", " + item.count}
             aria-pressed={item.mine}
@@ -120,7 +122,7 @@ export function MessageReactions({
             {item.label}, {item.count}
           </button>
         ))}
-      {items.some((item) => !item.count) ? (
+      {!readOnly && items.some((item) => !item.count) ? (
         <Popover.Root open={open} onOpenChange={setOpen}>
           <Popover.Trigger asChild>
             <button

@@ -45,8 +45,31 @@ export function ownPost(
   };
 }
 
-export function MessageThread({
-  parent = studioPost,
+type ReplyReceipt = { id: string };
+type ThreadProps = {
+  className?: string;
+  pending?: boolean;
+  parent?: ChatPost;
+  replies?: ChatPost[];
+  draft?: string;
+  onDraftChange?: (text: string) => void;
+  onReply?: (
+    text: string,
+  ) => void | ReplyReceipt | Promise<void | ReplyReceipt>;
+  self?: { author: string; initials: string };
+};
+
+export function MessageThread(props: ThreadProps) {
+  return (
+    <Thread
+      key={JSON.stringify([props.parent?.id, props.replies !== undefined])}
+      {...props}
+    />
+  );
+}
+
+function Thread({
+  parent,
   replies,
   draft,
   onDraftChange,
@@ -54,22 +77,9 @@ export function MessageThread({
   self,
   pending,
   className,
-}: {
-  className?: string;
-  pending?: boolean;
-  parent?: ChatPost;
-  replies?: ChatPost[];
-  draft?: string;
-  onDraftChange?: (text: string) => void;
-  onReply?: (text: string) => void | Promise<void>;
-  self?: { author: string; initials: string };
-}) {
-  const [scope, setScope] = useState(parent.id);
-  const [local, setLocal] = useState([studioReply]);
-  if (scope !== parent.id) {
-    setScope(parent.id);
-    setLocal([studioReply]);
-  }
+}: ThreadProps) {
+  const [local, setLocal] = useState<ChatPost[]>(parent ? [] : [studioReply]);
+  const [waitingFor, setWaitingFor] = useState<string | null>(null);
   const items = replies ?? local;
   const itemsRef = useRef(items);
   const list = useRef<HTMLDivElement>(null);
@@ -80,20 +90,31 @@ export function MessageThread({
       list.current.scrollTop = list.current.scrollHeight;
     previousCount.current = items.length;
   }, [items]);
+  if (waitingFor && items.some((post) => post.id === waitingFor))
+    setWaitingFor(null);
+
   async function publish(text: string) {
-    const known = new Set(itemsRef.current.map((item) => item.id));
-    await onReply?.(text);
-    if (replies === undefined) {
-      flushSync(() => {
-        setLocal((previous) => [...previous, ownPost(text, self)]);
-      });
+    if (!replies) {
+      await onReply?.(text);
+      const post = ownPost(text, self);
+      setLocal((previous) => [...previous, post]);
       return;
     }
-    flushSync(() => undefined);
-    const landed = itemsRef.current.some(
-      (item) => !known.has(item.id) && item.text === text,
-    );
-    if (!landed) throw new Error("Reply was not added");
+    // A legacy synchronous writer must commit a new post in this transaction.
+    // Async writers acknowledge persistence independently of feed rendering.
+    const before = new Set(itemsRef.current.map((item) => item.id));
+    const result = flushSync(() => onReply?.(text));
+    if (result === undefined) {
+      if (!itemsRef.current.some((post) => !before.has(post.id)))
+        throw new Error("Reply was not acknowledged");
+      return;
+    }
+    const receipt = await result;
+    if (receipt) {
+      if (!receipt.id || before.has(receipt.id))
+        throw new Error("Invalid reply ID");
+      setWaitingFor(receipt.id);
+    }
   }
   return (
     <section
@@ -114,7 +135,7 @@ export function MessageThread({
         tabIndex={0}
         className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain p-4"
       >
-        <ChatPostBody post={parent} />
+        <ChatPostBody post={parent ?? studioPost} />
         <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
           <CornerDownRight size={14} />
           Ответы <span className="tabular-nums">{items.length}</span>
@@ -124,14 +145,22 @@ export function MessageThread({
         ))}
       </div>
       <div className="p-2 pt-0">
-        <ChatComposer
-          key={parent.id}
-          pending={pending}
-          value={draft}
-          onChange={onDraftChange}
-          placeholder="Ответить в треде"
-          onSend={publish}
-        />
+        {replies && !onReply ? (
+          <p className="p-2 text-xs text-muted-foreground">Только чтение</p>
+        ) : (
+          <ChatComposer
+            pending={pending || waitingFor !== null}
+            value={draft}
+            onChange={onDraftChange}
+            placeholder="Ответить в треде"
+            onSend={publish}
+          />
+        )}
+        {waitingFor && (
+          <p role="status" className="text-xs">
+            Ответ принят. Обновляем ленту…
+          </p>
+        )}
       </div>
     </section>
   );

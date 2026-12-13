@@ -16,16 +16,16 @@
   "registryDependencies": [],
   "props": [
     {
-      "className": {
-        "type": "string | undefined",
-        "required": false
-      },
       "suggestions": {
         "type": "string[] | undefined",
         "required": false,
         "default": "[\"Find an idea\", \"Refine the task\"]"
       },
       "value": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "draftKey": {
         "type": "string | undefined",
         "required": false
       },
@@ -36,24 +36,43 @@
       "onSend": {
         "type": "((text: string, signal: AbortSignal) => void | Promise<void>) | undefined",
         "required": false
+      },
+      "className": {
+        "type": "string | undefined",
+        "required": false
       }
     }
   ],
   "control": "both",
+  "distribution": {
+    "status": "MIT",
+    "sources": [
+      {
+        "path": "components/motion/prompt-box.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [
+    {
+      "title": "Learning Workspace",
+      "path": "/r/learning-workspace.json"
+    }
+  ],
   "locale": "en",
   "task": "A prompt field with send, cancel, and an error message.",
   "page": "/components/prompt-box",
   "example": "\"use client\";\n\nimport { PromptBox } from \"@/components/ui/prompt-box\";\n\nexport default function Example() {\n  return <PromptBox suggestions={[\"Explain this example\"]} onSend={text => localStorage.setItem(\"last-prompt\", text)} />;\n}",
   "models": {},
-  "behavior": "Pass suggestions for prompt starters and connect the assistant request through onSend. Return its Promise to reflect submission state.",
-  "a11y": "The visible label “Prompt” names the field. Cancel returns focus to that field. Keyboard: Enter.",
-  "motion": "The component reads prefers-reduced-motion and shortens the transition when it is on. The action still runs.",
+  "behavior": "Supply suggestions and return a promise from onSend(text, signal). Change draftKey for a different draft. Cancelling or replacing the draft aborts the request.",
+  "a11y": "Enter submits. Shift + Enter inserts a line break. Escape cancels and restores focus to the field.",
+  "motion": "States change without animation.",
   "parts": [],
   "related": [
     "/agents/components/chat-composer.json"
   ],
   "files": [
-    "components/motion/prompt-box.tsx",
-    "lib/takt-surface.ts"
+    "components/motion/prompt-box.tsx"
   ]
 }

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "weight-wave",
   "title": "Weight Wave",
-  "description": "Move across the letters or tap",
+  "description": "Move across the letters or tap Redistribution terms are unresolved.",
   "files": [
     {
       "path": "components/motion/weight-wave.tsx",
@@ -10,5 +10,17 @@
       "type": "registry:ui"
     }
   ],
+  "meta": {
+    "distribution": {
+      "status": "unresolved",
+      "sources": [
+        {
+          "path": "components/motion/weight-wave.tsx",
+          "license": "unresolved"
+        }
+      ],
+      "notices": "/third-party-notices.md"
+    }
+  },
   "type": "registry:ui"
 }

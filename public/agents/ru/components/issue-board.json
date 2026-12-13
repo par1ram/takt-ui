@@ -74,7 +74,34 @@
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
+  "controlPairs": {
+    "issues": "onIssuesChange"
+  },
+  "distribution": {
+    "status": "MIT",
+    "sources": [
+      {
+        "path": "components/motion/issue-board.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "components/motion/tracker-issues.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "components/motion/issue-property-menu.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [
+    {
+      "title": "Tracker Workspace",
+      "path": "/r/ru/tracker-workspace.json"
+    }
+  ],
   "locale": "ru",
   "task": "Канбан с переносом задач между статусами и быстрым созданием карточек.",
   "page": "/ru/components/issue-board",

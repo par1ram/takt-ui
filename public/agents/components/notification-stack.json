@@ -36,6 +36,21 @@
     }
   ],
   "control": "both",
+  "distribution": {
+    "status": "MIT",
+    "sources": [
+      {
+        "path": "components/motion/notification-stack.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "lib/takt-focus.ts",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "en",
   "task": "A notification stack that expands and dismisses a card.",
   "page": "/components/notification-stack",

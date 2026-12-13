@@ -90,7 +90,9 @@ test("a second locale build does not replace Russian registry output with Englis
     await writeFile(ruPath, await readFile(enPath, "utf8"));
     await buildLocales(options);
     const again = JSON.parse(await readFile(ruPath, "utf8"));
-    expect(again.description).toBe("Отправлено");
+    expect(again.description).toBe("Отправлено Условия распространения не подтверждены.");
+    expect(again.meta.distribution.status).toBe("unresolved");
+    expect(englishItem.description).toBe("Sent Redistribution terms are unresolved.");
     expect(again.files[0].content).toContain('label = "Отправлено"');
     expect(again.files[0].content).not.toContain("POISON");
     expect(again.files[0].content).not.toContain('label = "Sent"');

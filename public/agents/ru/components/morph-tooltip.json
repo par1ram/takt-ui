@@ -48,6 +48,17 @@
     }
   ],
   "control": "both",
+  "distribution": {
+    "status": "unresolved",
+    "sources": [
+      {
+        "path": "components/motion/morph-tooltip.tsx",
+        "license": "unresolved"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "ru",
   "task": "Кнопки действий появляются из подсказки и запоминают нажатие.",
   "page": "/ru/components/morph-tooltip",

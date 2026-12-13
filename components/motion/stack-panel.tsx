@@ -170,12 +170,12 @@ function StackPageBody({
                 if (!(label instanceof HTMLElement)) return;
                 onOpen(row, label);
               }}
-              className="flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2 text-left text-[13px] hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-ring"
+              className="flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2 text-left text-sm hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-ring"
             >
               {row.icon ? (
                 <span
                   aria-hidden
-                  className="grid size-7 shrink-0 place-items-center rounded-[8px] border bg-card text-card-foreground shadow-xs [&>svg]:size-3.5"
+                  className="grid size-7 shrink-0 place-items-center rounded-lg border bg-card text-card-foreground shadow-xs [&>svg]:size-3.5"
                 >
                   {row.icon}
                 </span>
@@ -400,7 +400,7 @@ export function StackPanel({
       <section
         tabIndex={0}
         className={cn(
-          "relative w-[286px] max-w-full overflow-hidden rounded-[19px] border bg-card text-card-foreground shadow-[0_6px_20px_-12px_#0005]",
+          "relative w-71.5 max-w-full overflow-hidden rounded-2xl border bg-card text-card-foreground shadow-md",
           className,
         )}
       >
@@ -417,7 +417,7 @@ export function StackPanel({
     <section
       ref={panel}
       className={cn(
-        "relative w-[286px] max-w-full overflow-hidden rounded-[19px] border bg-card text-card-foreground shadow-[0_6px_20px_-12px_#0005]",
+        "relative w-71.5 max-w-full overflow-hidden rounded-2xl border bg-card text-card-foreground shadow-md",
         className,
       )}
       onClickCapture={(e) => {

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "weight-wave",
   "title": "Weight Wave",
-  "description": "Проведите по буквам или нажмите",
+  "description": "Проведите по буквам или нажмите Условия распространения не подтверждены.",
   "files": [
     {
       "path": "components/motion/weight-wave.tsx",
@@ -10,5 +10,17 @@
       "type": "registry:ui"
     }
   ],
+  "meta": {
+    "distribution": {
+      "status": "unresolved",
+      "sources": [
+        {
+          "path": "components/motion/weight-wave.tsx",
+          "license": "unresolved"
+        }
+      ],
+      "notices": "/third-party-notices.md"
+    }
+  },
   "type": "registry:ui"
 }

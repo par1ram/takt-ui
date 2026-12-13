@@ -33,38 +33,59 @@ import "./catalog.css";
 const DetailDialog = dynamic(() =>
   import("./detail-dialog").then((module) => module.DetailDialog),
 );
+function normalize(text: string) {
+  return text
+    .trim()
+    .toLowerCase()
+    .replace(/^@takt(?:-ru)?\//, "")
+    .replace(/[-_\s]+/g, " ");
+}
+
 const searchIndex = new Map(
-  entries.map(
-    (entry) =>
+  entries.map((entry) => {
+    const names = [entry.slug, entry.symbol, entry.title].map(normalize);
+    const text = normalize(
       [
-        entry.slug,
-        [
-          entry.title,
-          entry.description,
-          taskFor(entry),
-          ...entry.useCases,
-          entry.category,
-          entry.gesture,
-          ...entry.references.map((ref) => ref.name),
-        ]
-          .join(" ")
-          .toLocaleLowerCase(),
-      ] as const,
-  ),
+        ...names,
+        entry.description,
+        taskFor(entry),
+        ...entry.useCases,
+        entry.category,
+        entry.gesture,
+        ...entry.references.map((ref) => ref.name),
+      ].join(" "),
+    );
+    return [entry.slug, { names, text }] as const;
+  }),
 );
 const filters = [
-  { label: "Все", icon: Grid2X2 },
-  { label: "Кнопки", icon: MousePointer2 },
-  { label: "Карточки", icon: Layers2 },
-  { label: "Навигация", icon: Navigation },
-  { label: "Текст", icon: Type },
-  { label: "Ввод", icon: TextCursorInput },
-  { label: "AI", icon: Sparkles },
-  { label: "Обучение", icon: GraduationCap },
-  { label: "Мессенджер", icon: MessagesSquare },
-  { label: "Метрики", icon: ChartNoAxesCombined },
-  { label: "Трекеры", icon: Columns3 },
+  { id: "all", label: "Все", icon: Grid2X2 },
+  { id: "buttons", label: "Кнопки", icon: MousePointer2 },
+  { id: "cards", label: "Карточки", icon: Layers2 },
+  { id: "navigation", label: "Навигация", icon: Navigation },
+  { id: "text", label: "Текст", icon: Type },
+  { id: "inputs", label: "Ввод", icon: TextCursorInput },
+  { id: "ai", label: "AI", icon: Sparkles },
+  { id: "learning", label: "Обучение", icon: GraduationCap },
+  { id: "messenger", label: "Мессенджер", icon: MessagesSquare },
+  { id: "metrics", label: "Метрики", icon: ChartNoAxesCombined },
+  { id: "trackers", label: "Трекеры", icon: Columns3 },
 ];
+
+type Selection = { query: string; category: string; savedOnly: boolean };
+function selectionParams(selection: Selection, params = new URLSearchParams()) {
+  const filter = filters.find((f) => f.label === selection.category);
+  for (const [name, value] of Object.entries({
+    q: selection.query,
+    category: filter?.id === "all" ? "" : filter?.id,
+    saved: selection.savedOnly ? "1" : "",
+  })) {
+    if (value) params.set(name, value);
+    else params.delete(name);
+  }
+  return params;
+}
+
 // Wait for hydration before accepting search input and exposing the saved theme.
 const subscribeToHydration = () => () => {};
 
@@ -75,15 +96,42 @@ export function Catalog({ locale = "ru" }: { locale?: "en" | "ru" }) {
     () => true,
     () => false,
   );
-  const [category, setCategory] = useState("Все");
-  const [savedOnly, setSavedOnly] = useState(false);
+  const [{ query, category, savedOnly }, setSelection] = useState({
+    query: "",
+    category: "Все",
+    savedOnly: false,
+  });
+  const params = selectionParams({ query, category, savedOnly });
+  const suffix = params.size ? "?" + params : "";
   const [saved, setSaved] = useState<string[]>([]);
-  const [query, setQuery] = useState("");
   const [modal, setModal] = useState<Entry | "install" | null>(null);
   const [initialCode, setInitialCode] = useState(false);
   const [opener, setOpener] = useState<HTMLElement | null>(null);
   const search = useRef<HTMLInputElement>(null);
   const library = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    function restore() {
+      const current = new URLSearchParams(location.search);
+      setSelection({
+        query: current.get("q") ?? "",
+        category:
+          filters.find((f) => f.id === current.get("category"))?.label ?? "Все",
+        savedOnly: current.get("saved") === "1",
+      });
+    }
+    restore();
+    window.addEventListener("popstate", restore);
+    return () => window.removeEventListener("popstate", restore);
+  }, []);
+
+  function select(next: Partial<Selection>) {
+    const selection = { query, category, savedOnly, ...next };
+    setSelection(selection);
+    const url = new URL(location.href);
+    selectionParams(selection, url.searchParams);
+    history.replaceState(null, "", url);
+  }
 
   useEffect(() => {
     function read() {
@@ -136,9 +184,7 @@ export function Catalog({ locale = "ru" }: { locale?: "en" | "ru" }) {
     }
   }
   function selectCollection(onlySaved: boolean) {
-    setSavedOnly(onlySaved);
-    setCategory("Все");
-    setQuery("");
+    select({ savedOnly: onlySaved, category: "Все", query: "" });
     library.current?.scrollIntoView({ behavior: "instant" });
   }
   function open(value: Entry | "install", trigger: HTMLElement, code = false) {
@@ -146,14 +192,20 @@ export function Catalog({ locale = "ru" }: { locale?: "en" | "ru" }) {
     setOpener(trigger);
     setModal(value);
   }
-  const normalized = query.trim().toLocaleLowerCase();
+  const normalized = normalize(query);
   const collection = !savedOnly && category === "Все" ? allEntries : entries;
   const visible = collection.filter(
     (e) =>
       (!savedOnly || saved.includes(e.slug)) &&
       (category === "Все" || e.category === category) &&
-      (!normalized || searchIndex.get(e.slug)?.includes(normalized)),
+      (!normalized || searchIndex.get(e.slug)?.text.includes(normalized)),
   );
+  if (normalized)
+    visible.sort(
+      (a, b) =>
+        Number(searchIndex.get(b.slug)?.names.includes(normalized)) -
+        Number(searchIndex.get(a.slug)?.names.includes(normalized)),
+    );
 
   return (
     <div className="catalog-app" id="top">
@@ -247,13 +299,13 @@ export function Catalog({ locale = "ru" }: { locale?: "en" | "ru" }) {
                   placeholder="Найти компонент"
                   value={query}
                   disabled={!mounted}
-                  onChange={(e) => setQuery(e.target.value)}
+                  onChange={(e) => select({ query: e.target.value })}
                 />
                 {query ? (
                   <button
                     aria-label="Очистить поиск"
                     onClick={() => {
-                      setQuery("");
+                      select({ query: "" });
                       search.current?.focus();
                     }}
                   >
@@ -264,7 +316,14 @@ export function Catalog({ locale = "ru" }: { locale?: "en" | "ru" }) {
                 )}
               </label>
               <AccentPicker />
-              <a className="grid h-[35px] min-w-9 place-items-center rounded-lg border text-xs font-semibold" href={locale === "en" ? "/ru" : "/"} hrefLang={locale === "en" ? "ru" : "en"} aria-label={locale === "en" ? "Русский" : "English"}>{locale === "en" ? "RU" : "EN"}</a>
+              <a
+                className="grid h-[35px] min-w-9 place-items-center rounded-lg border text-xs font-semibold"
+                href={(locale === "en" ? "/ru" : "/") + suffix}
+                hrefLang={locale === "en" ? "ru" : "en"}
+                aria-label={locale === "en" ? "RU · Русский" : "EN · English"}
+              >
+                {locale === "en" ? "RU" : "EN"}
+              </a>
             </div>
           </div>
           <div className="filters" role="group" aria-label="Категории">
@@ -272,7 +331,7 @@ export function Catalog({ locale = "ru" }: { locale?: "en" | "ru" }) {
               <button
                 key={label}
                 aria-pressed={category === label}
-                onClick={() => setCategory(label)}
+                onClick={() => select({ category: label })}
               >
                 <Icon size={14} />
                 {label}
@@ -282,8 +341,23 @@ export function Catalog({ locale = "ru" }: { locale?: "en" | "ru" }) {
           <div className="specimen-grid">
             {visible.map((entry) => (
               <article key={entry.slug} className="specimen">
-                <div className="stage-wrap">
-                  <Stage entry={entry} />
+                <Stage entry={entry} />
+                <div className="specimen-caption">
+                  <div>
+                    <span className="category-label">{entry.category}</span>
+                    <h2>
+                      <a
+                        href={
+                          (locale === "ru" ? "/ru" : "") +
+                          "/components/" +
+                          entry.slug +
+                          suffix
+                        }
+                      >
+                        {entry.title}
+                      </a>
+                    </h2>
+                  </div>
                   <button
                     className="bookmark"
                     aria-label={
@@ -301,16 +375,6 @@ export function Catalog({ locale = "ru" }: { locale?: "en" | "ru" }) {
                       }
                     />
                   </button>
-                </div>
-                <div className="specimen-caption">
-                  <div>
-                    <span className="category-label">{entry.category}</span>
-                    <h2>
-                      <a href={(locale === "ru" ? "/ru" : "") + "/components/" + entry.slug}>
-                        {entry.title}
-                      </a>
-                    </h2>
-                  </div>
                   <button
                     className="code-button"
                     title="Код компонента"

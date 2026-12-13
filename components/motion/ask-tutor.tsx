@@ -60,7 +60,7 @@ export function AskTutor({
   onReturn?: () => void;
   className?: string;
 }) {
-  const contextKey = context.join("\0");
+  const contextKey = JSON.stringify(context);
   const [scope, setScope] = useState(contextKey);
   const [removed, setRemoved] = useState<string[]>([]);
   const [stored, setStored] = useState<{ key: string; value: TutorAnswer } | null>(
@@ -123,6 +123,7 @@ export function AskTutor({
         })}
       </div>
       <PromptBox
+        draftKey={contextKey}
         className="w-full p-2 shadow-none"
         suggestions={suggestions}
         onSend={ask}

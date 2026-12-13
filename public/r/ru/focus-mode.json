@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "focus-mode",
   "title": "Focus Mode",
-  "description": "Уведомления сворачиваются, пока идёт сессия фокуса.",
+  "description": "Уведомления сворачиваются, пока идёт сессия фокуса. Условия распространения не подтверждены.",
   "dependencies": [
     "lucide-react"
   ],
@@ -13,5 +13,17 @@
       "type": "registry:ui"
     }
   ],
+  "meta": {
+    "distribution": {
+      "status": "unresolved",
+      "sources": [
+        {
+          "path": "components/motion/focus-mode.tsx",
+          "license": "unresolved"
+        }
+      ],
+      "notices": "/third-party-notices.md"
+    }
+  },
   "type": "registry:ui"
 }

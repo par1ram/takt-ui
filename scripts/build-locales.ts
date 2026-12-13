@@ -2,6 +2,8 @@ import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { guideFor } from "../lib/component-guides";
 import { entries } from "../lib/catalog";
+import { blocks } from "../lib/blocks";
+import { distribution } from "./distribution";
 import { english, englishSource } from "./localize";
 import { registryItemSchema, registrySchema } from "shadcn/schema";
 
@@ -100,15 +102,18 @@ export async function buildLocales({
         return { file, original, translated };
       }),
     );
+    const license = distribution(files.map(({ file }) => file));
+    const unresolved = license.status === "unresolved";
     const ru = registryItemSchema.parse({
       $schema: itemSchema,
       ...item,
-      description,
+      meta: { distribution: license },
+      description: description + (unresolved ? " Условия распространения не подтверждены." : ""),
       files: files.map(({ file, original }) => ({ ...file, content: original })),
     });
     const en = registryItemSchema.parse({
       ...ru,
-      description: english(description),
+      description: english(description) + (unresolved ? " Redistribution terms are unresolved." : ""),
       files: files.map(({ file, translated }) => ({ ...file, content: translated })),
     });
     await json(join(outDir, "ru", item.name + ".json"), ru);
@@ -127,25 +132,46 @@ export async function buildLocales({
   for (const lang of ["ru", "en"] as const) {
     const directory = lang === "en" ? outDir : join(outDir, "ru");
     const items = collections[lang];
-    const files = new Map(
-      items.flatMap((item) => (item.files ?? []).map((file) => [file.path, file] as const)),
-    );
-    const bundle = registryItemSchema.parse({
-      $schema: itemSchema,
-      name: "takt",
-      title: "Takt",
-      type: "registry:block",
-      description:
-        lang === "en"
-          ? "All Takt motion components and their shared helpers."
-          : "Все компоненты Takt и общие модули.",
-      dependencies: [...new Set(items.flatMap((item) => item.dependencies ?? []))],
-      registryDependencies: [
-        ...new Set(items.flatMap((item) => item.registryDependencies ?? [])),
-      ],
-      files: [...files.values()],
-    });
-    await json(join(directory, "takt.json"), bundle);
+    function bundle(name: string, title: string, members: Item[], first?: NonNullable<Item["files"]>[number]) {
+      const byPath = new Map(
+        members.flatMap((item) => (item.files ?? []).map((file) => [file.path, file] as const)),
+      );
+      const files = [...byPath.values()];
+      if (first) files.unshift(first);
+      const license = distribution(files);
+      return registryItemSchema.parse({
+        $schema: itemSchema, name, title, type: "registry:block",
+        description: license.status === "unresolved"
+          ? (lang === "en" ? "All components. Includes files with unresolved redistribution terms." : "Все компоненты. Условия распространения части файлов не подтверждены.")
+          : title + " · " + members.map((item) => item.title).join(", "),
+        dependencies: [...new Set(members.flatMap((item) => item.dependencies ?? []))],
+        registryDependencies: [...new Set(members.flatMap((item) => item.registryDependencies ?? []))],
+        meta: { distribution: license, components: members.map((item) => item.name) },
+        files,
+      });
+    }
+    const core = items.filter((item) => distribution(item.files ?? []).status === "MIT");
+    const packages = [bundle("takt", "Takt", items)];
+    if (core.length) packages.unshift(bundle("takt-core", "Takt Core", core));
+    for (const block of blocks) {
+      const members = items.filter((item) => block.members.some((slug) => slug === item.name));
+      if (members.length !== block.members.length) continue;
+      const path = "components/blocks/" + block.name + ".tsx";
+      const code = (await readSource(path)).replaceAll('"../motion/', '"@/components/ui/');
+      const product = bundle(block.name, block.title, members, {
+        path, type: "registry:component", content: localizeExample(code, lang),
+      });
+      if (distribution(product.files ?? []).status !== "MIT")
+        throw new Error("Unresolved dependency in " + block.name);
+      packages.push(product);
+    }
+    for (const product of packages) await json(join(directory, product.name + ".json"), product);
+    if (lang === "en") {
+      await json(join(outDir, "licenses.json"), {
+        core: core.map((item) => item.name),
+        unresolved: items.filter((item) => !core.includes(item)).map((item) => item.name),
+      });
+    }
     // Native shadcn examples can be discovered by the MCP examples tool and installed directly.
     const examples: Item[] = [];
     for (const entry of entries) {
@@ -159,6 +185,7 @@ export async function buildLocales({
         ...component,
         name,
         type: "registry:example",
+        meta: { distribution: distribution([{ path: "examples/" + name + ".tsx" }, ...(component.files ?? [])]) },
         title: entry.title + " · " + (lang === "en" ? "Integration" : "Интеграция"),
         description: lang === "en" ? english(guide.behavior) : guide.behavior,
         files: [
@@ -176,7 +203,7 @@ export async function buildLocales({
     await json(join(directory, "registry.json"), {
       ...catalog,
       homepage: host ? new URL(host).origin : "/",
-      items: [...items, bundle, ...examples].map((item) => ({
+      items: [...items, ...packages, ...examples].map((item) => ({
         ...item,
         files: item.files?.map((file) => ({
           path: file.path,
@@ -191,4 +218,5 @@ export async function buildLocales({
 const invoked = process.argv[1]?.replaceAll("\\", "/");
 if (invoked?.endsWith("/scripts/build-locales.ts") || invoked?.endsWith("/scripts/build-locales.js")) {
   await buildLocales();
+  await writeFile("public/third-party-notices.md", await readFile("THIRD_PARTY_NOTICES.md"));
 }

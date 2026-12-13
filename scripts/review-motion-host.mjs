@@ -193,6 +193,13 @@ export async function reviewHost(browser, origin) {
       amount: 19,
       currency: "EUR",
     };
+    await render("ReceiptPrinter", { order, merchant: "Studio" });
+    await labeled(/^Оплатить/).click();
+    await page.getByText("Демо", { exact: true }).waitFor();
+    await render("ReceiptPrinter", { order, merchant: "Studio" }, "onPay");
+    assert(await labeled(/^Оплатить/).isEnabled());
+    assert.equal(await page.getByText(/DEMO-024/).count(), 0);
+
     const beforePayment = await page.evaluate(
       () => window.fixture.calls.length,
     );
@@ -229,6 +236,45 @@ export async function reviewHost(browser, origin) {
       "onPay",
     );
     assert(await labeled(/^Оплатить/).isEnabled());
+
+    for (const component of ["ChatComposer", "PromptBox"]) {
+      await render(component, { value: "A" }, "onSend");
+      await field.press("Enter");
+      await page.locator("textarea[readonly]").waitFor();
+      await render(component, { value: "B" }, "onSend");
+      await page.evaluate(() => window.fixture.resolve());
+      assert.equal(await field.inputValue(), "B");
+      assert.deepEqual(await page.evaluate(() => window.fixture.edits), []);
+    }
+
+    const parent = { id: "a", author: "Sam", initials: "S", time: "09:00", text: "A" };
+    await render("MessageThread", { parent }, "onReply");
+    await field.fill("Первый ответ");
+    await field.press("Enter");
+    await render("MessageThread", { parent: { ...parent, id: "b", text: "B" } }, "onReply");
+    await page.evaluate(() => window.fixture.resolve());
+    assert.doesNotMatch(await page.getByRole("log").innerText(), /Первый ответ|Лев Ким/);
+
+    await render("MessageThread", { parent, replies: [] }, "onReply");
+    await field.fill("Новый ответ");
+    await field.press("Enter");
+    await page.evaluate(() => window.fixture.resolve());
+    await render("MessageThread", { parent, replies: [{ ...parent, id: "saved", text: "Новый ответ" }] }, "onReply");
+    await page.getByRole("log").getByText("Новый ответ").waitFor();
+    assert.equal(await field.inputValue(), "");
+    assert.equal(await page.getByText(/Ошибка отправки/).count(), 0);
+    await render("CourseMessenger", { messages: { studio: [] } });
+    await page.getByText("Только чтение").waitFor();
+    assert.equal(await field.count(), 0);
+
+    const tests = [{ input: "A", expected: true }];
+    await render("CodeExercise", { draftKey: "a", initialSource: "^A$", tests }, "onExecute");
+    await btn("Проверить решение").click();
+    await render("CodeExercise", { draftKey: "b", initialSource: "^B$", tests }, "onExecute");
+    assert.equal(await page.evaluate(() => window.fixture.calls.at(-1)[2].aborted), true);
+    await page.evaluate(() => window.fixture.resolve([true]));
+    assert.equal(await page.locator("textarea").first().inputValue(), "^B$");
+    assert.equal(await page.getByText("1 / 1").count(), 0);
 
     await render("VoiceInput", {});
     await btn("Записать голос").click();

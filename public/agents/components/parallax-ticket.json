@@ -47,6 +47,21 @@
     }
   ],
   "control": "uncontrolled",
+  "distribution": {
+    "status": "unresolved",
+    "sources": [
+      {
+        "path": "components/motion/parallax-ticket.tsx",
+        "license": "unresolved"
+      },
+      {
+        "path": "lib/takt-art-orbit.ts",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "en",
   "task": "A ticket that tilts and turns over.",
   "page": "/components/parallax-ticket",

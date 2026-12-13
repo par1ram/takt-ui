@@ -6,6 +6,8 @@ Pass post with the author, time, and text. code and resource add a snippet and a
 
 ## Install
 
+[MIT](/third-party-notices.md)
+
 [shadcn registry item](/r/chat-post.json)
 
 ## Example

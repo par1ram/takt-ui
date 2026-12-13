@@ -22,5 +22,21 @@
       "type": "registry:ui"
     }
   ],
+  "meta": {
+    "distribution": {
+      "status": "MIT",
+      "sources": [
+        {
+          "path": "components/motion/cycle-planner.tsx",
+          "license": "MIT"
+        },
+        {
+          "path": "components/motion/tracker-issues.tsx",
+          "license": "MIT"
+        }
+      ],
+      "notices": "/third-party-notices.md"
+    }
+  },
   "type": "registry:ui"
 }

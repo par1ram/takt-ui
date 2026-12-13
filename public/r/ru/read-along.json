@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "read-along",
   "title": "Read Along",
-  "description": "Слова подсвечиваются в ритме чтения с паузой и пошаговым переходом.",
+  "description": "Слова подсвечиваются в ритме чтения с паузой и пошаговым переходом. Условия распространения не подтверждены.",
   "dependencies": [
     "lucide-react",
     "motion"
@@ -19,5 +19,21 @@
       "type": "registry:lib"
     }
   ],
+  "meta": {
+    "distribution": {
+      "status": "unresolved",
+      "sources": [
+        {
+          "path": "components/motion/read-along.tsx",
+          "license": "unresolved"
+        },
+        {
+          "path": "lib/takt-surface.ts",
+          "license": "MIT"
+        }
+      ],
+      "notices": "/third-party-notices.md"
+    }
+  },
   "type": "registry:ui"
 }

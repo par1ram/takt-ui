@@ -69,6 +69,22 @@
     }
   ],
   "control": "both",
+  "distribution": {
+    "status": "MIT",
+    "sources": [
+      {
+        "path": "components/motion/lesson-citation.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [
+    {
+      "title": "Learning Workspace",
+      "path": "/r/learning-workspace.json"
+    }
+  ],
   "locale": "en",
   "task": "Read a cited lesson passage and return to the exercise.",
   "page": "/components/lesson-citation",

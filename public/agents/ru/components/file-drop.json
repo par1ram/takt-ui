@@ -40,6 +40,21 @@
     }
   ],
   "control": "uncontrolled",
+  "distribution": {
+    "status": "unresolved",
+    "sources": [
+      {
+        "path": "components/motion/file-drop.tsx",
+        "license": "unresolved"
+      },
+      {
+        "path": "lib/takt-focus.ts",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "ru",
   "task": "Папка принимает файлы и показывает список с размером каждого.",
   "page": "/ru/components/file-drop",

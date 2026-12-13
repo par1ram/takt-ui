@@ -35,6 +35,26 @@
     }
   ],
   "control": "uncontrolled",
+  "distribution": {
+    "status": "MIT",
+    "sources": [
+      {
+        "path": "components/motion/chat-post.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "components/motion/chat-post.module.css",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [
+    {
+      "title": "Messenger Workspace",
+      "path": "/r/ru/messenger-workspace.json"
+    }
+  ],
   "locale": "ru",
   "task": "Показать сообщение в ленте или живой потоковый ответ ассистента.",
   "page": "/ru/components/chat-post",

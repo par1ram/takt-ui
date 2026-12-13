@@ -38,6 +38,29 @@
     }
   ],
   "control": "both",
+  "distribution": {
+    "status": "unresolved",
+    "sources": [
+      {
+        "path": "components/motion/swipe-deck.tsx",
+        "license": "unresolved"
+      },
+      {
+        "path": "lib/takt-art-orbit.ts",
+        "license": "MIT"
+      },
+      {
+        "path": "lib/takt-art-fold.ts",
+        "license": "MIT"
+      },
+      {
+        "path": "lib/takt-art-glass.ts",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "en",
   "task": "Swipe through a stack of art prints to reveal the next poster.",
   "page": "/components/swipe-deck",

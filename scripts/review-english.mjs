@@ -80,7 +80,7 @@ export async function reviewEnglish(browser, origin, items) {
     const command = fullPrompt.match(/bunx shadcn@latest add (https:\/\/[^\s]+)/);
     assert.ok(command, "Agent prompt includes a complete installation command");
     const registry = new URL(command[1]);
-    assert.equal(registry.pathname, "/r/takt.json");
+    assert.equal(registry.pathname, "/r/takt-core.json");
     assert.ok(fullPrompt.includes(registry.origin + "/install.md"));
     assert.ok(fullPrompt.includes(registry.origin + "/agents/tasks.md"));
     assert.doesNotMatch(await dialog.innerText(), /localhost|127\.0\.0\.1/);

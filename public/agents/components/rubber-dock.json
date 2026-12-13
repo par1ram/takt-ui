@@ -41,6 +41,21 @@
     }
   ],
   "control": "both",
+  "distribution": {
+    "status": "unresolved",
+    "sources": [
+      {
+        "path": "components/motion/rubber-dock.tsx",
+        "license": "unresolved"
+      },
+      {
+        "path": "lib/takt-indicator.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "en",
   "task": "An icon dock that magnifies under the pointer and keeps a selection.",
   "page": "/components/rubber-dock",

@@ -55,7 +55,50 @@
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
+  "controlPairs": {
+    "messages": "onSend"
+  },
+  "distribution": {
+    "status": "MIT",
+    "sources": [
+      {
+        "path": "components/motion/course-messenger.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "components/motion/channel-list.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "components/motion/chat-composer.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "components/motion/message-reactions.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "components/motion/message-thread.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "components/motion/chat-post.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "components/motion/chat-post.module.css",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [
+    {
+      "title": "Messenger Workspace",
+      "path": "/r/ru/messenger-workspace.json"
+    }
+  ],
   "locale": "ru",
   "task": "Собрать рабочее пространство с каналами, личными сообщениями, реакциями и обсуждениями.",
   "page": "/ru/components/course-messenger",
@@ -66,7 +109,7 @@
     "ChatReaction": "type ChatReaction = {\n  emoji: string;\n  label: string;\n  count: number;\n  mine: boolean;\n};",
     "ChatChannel": "type ChatChannel = {\n  id: string;\n  name: string;\n  kind: \"channel\" | \"direct\";\n  topic?: string;\n};"
   },
-  "behavior": "initialMessages задаёт начальные данные локального режима. Для синхронизации с сервером передайте messages по ID канала, сохраняйте ответы через onSend и обновляйте reactions через onToggleReaction. Третий аргумент onSend указывает родительское сообщение в ветке.",
+  "behavior": "initialMessages задаёт локальную ленту. Внешний список messages без onSend доступен только для чтения. Для записи сохраните сообщение в onSend(channelId, text, parentId?), обновите messages и отклоните Promise при ошибке. Реакции управляются через onToggleReaction.",
   "a11y": "С клавиатуры: Escape.",
   "motion": "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   "parts": [

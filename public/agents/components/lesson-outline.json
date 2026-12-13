@@ -49,7 +49,30 @@
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
+  "controlPairs": {
+    "currentId": "onCurrentChange"
+  },
+  "distribution": {
+    "status": "MIT",
+    "sources": [
+      {
+        "path": "components/motion/lesson-outline.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "lib/takt-surface.ts",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [
+    {
+      "title": "Learning Workspace",
+      "path": "/r/learning-workspace.json"
+    }
+  ],
   "locale": "en",
   "task": "Browse lessons and resume a course.",
   "page": "/components/lesson-outline",

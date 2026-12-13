@@ -44,6 +44,25 @@
     }
   ],
   "control": "both",
+  "distribution": {
+    "status": "unresolved",
+    "sources": [
+      {
+        "path": "components/motion/dynamic-menu.tsx",
+        "license": "unresolved"
+      },
+      {
+        "path": "lib/takt-focus.ts",
+        "license": "MIT"
+      },
+      {
+        "path": "lib/takt-surface.ts",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "ru",
   "task": "Меню с вложенным разделом и выбранным форматом.",
   "page": "/ru/components/dynamic-menu",

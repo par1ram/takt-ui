@@ -28,5 +28,29 @@
       "type": "registry:lib"
     }
   ],
+  "meta": {
+    "distribution": {
+      "status": "MIT",
+      "sources": [
+        {
+          "path": "examples/tool-approval-demo.tsx",
+          "license": "MIT"
+        },
+        {
+          "path": "components/motion/tool-approval.tsx",
+          "license": "MIT"
+        },
+        {
+          "path": "lib/takt-focus.ts",
+          "license": "MIT"
+        },
+        {
+          "path": "lib/takt-surface.ts",
+          "license": "MIT"
+        }
+      ],
+      "notices": "/third-party-notices.md"
+    }
+  },
   "type": "registry:example"
 }

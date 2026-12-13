@@ -1,191 +1,203 @@
 "use client";
+
+import { useId, useLayoutEffect, useRef, useState } from "react";
+import {
+  CornerDownLeft,
+  PencilLine,
+  Square,
+  TextCursorInput,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useId, useRef, useState } from "react";
-import { ArrowUp, Check, LoaderCircle, Undo2 } from "lucide-react";
-import { panel } from "@/lib/takt-surface";
 
-const defaultSuggestions = ["Найти идею", "Уточнить задачу"];
+type RequestState =
+  | { kind: "ready" | "cancelled" | "failed" }
+  | { kind: "pending" }
+  | { kind: "sent"; message: string };
 
-type PromptStatus = "idle" | "error" | "cancelled";
-
-function promptNotice(status: PromptStatus): {
-  role: "alert" | "status";
-  text: string;
-} {
-  switch (status) {
-    case "error":
-      return { role: "alert", text: "Не удалось отправить" };
-    case "cancelled":
-      return { role: "status", text: "Отмена" };
-    case "idle":
-      return { role: "status", text: "Shift + Enter · новая строка" };
-    default: {
-      const unreachable: never = status;
-      return unreachable;
-    }
-  }
-}
-
-export function PromptBox({
-  className,
-  onSend,
-  onChange,
-  suggestions = defaultSuggestions,
-  value,
-}: {
-  className?: string;
+type PromptProps = {
   suggestions?: string[];
   value?: string;
+  draftKey?: string;
   onChange?: (text: string) => void;
   onSend?: (text: string, signal: AbortSignal) => void | Promise<void>;
-}) {
-  const [draft, setDraft] = useState("");
-  const [last, setLast] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [status, setStatus] = useState<PromptStatus>("idle");
-  const fieldId = useId();
-  const field = useRef<HTMLTextAreaElement>(null);
-  const pending = useRef(false);
-  const flight = useRef(0);
-  const abort = useRef<AbortController | null>(null);
-  const text = value ?? draft;
-  function update(next: string) {
-    if (value === undefined) setDraft(next);
+  className?: string;
+};
+
+export function PromptBox({
+  suggestions = ["Найти идею", "Уточнить задачу"],
+  draftKey,
+  value,
+  onChange,
+  onSend,
+  className,
+}: PromptProps) {
+  const hint = useId();
+  const editor = useRef<HTMLTextAreaElement>(null);
+  const [local, setLocal] = useState("");
+  const content = value ?? local;
+  const [state, setState] = useState<RequestState>({ kind: "ready" });
+  const [version, setVersion] = useState({ content, draftKey });
+  const current = useRef<AbortController | null>(null);
+  const submitting = state.kind === "pending";
+
+  if (version.content !== content || version.draftKey !== draftKey) {
+    setVersion({ content, draftKey });
+    if (version.draftKey !== draftKey) setLocal("");
+    if (version.draftKey !== draftKey || content || state.kind !== "sent")
+      setState({ kind: "ready" });
+  }
+  useLayoutEffect(
+    () => () => {
+      if (current.current) {
+        current.current.abort();
+        current.current = null;
+        setState({ kind: "ready" });
+      }
+    },
+    [content, draftKey],
+  );
+
+  function write(next: string) {
+    if (value === undefined) setLocal(next);
     onChange?.(next);
   }
-  function cancel() {
-    flight.current += 1;
-    abort.current?.abort();
-    abort.current = null;
-    pending.current = false;
-    setBusy(false);
-    setStatus("cancelled");
-    field.current?.focus();
+  function insert(next: string) {
+    setState({ kind: "ready" });
+    write(next);
+    editor.current?.focus();
   }
-  async function send() {
-    const message = text.trim();
-    if (!message || pending.current) return;
-    const controller = new AbortController();
-    const id = flight.current + 1;
-    flight.current = id;
-    abort.current = controller;
-    pending.current = true;
-    setBusy(true);
-    setStatus("idle");
+  function stop() {
+    current.current?.abort();
+    current.current = null;
+    setState({ kind: "cancelled" });
+    editor.current?.focus();
+  }
+  async function submit() {
+    const message = content.trim();
+    if (current.current || !message) return;
+    const request = new AbortController();
+    current.current = request;
+    setState({ kind: "pending" });
     try {
-      await onSend?.(message, controller.signal);
-      if (flight.current !== id || controller.signal.aborted) return;
-      setLast(message);
-      update("");
+      await onSend?.(message, request.signal);
+      if (request.signal.aborted) return;
+      setState({ kind: "sent", message });
+      write("");
     } catch {
-      if (flight.current !== id || controller.signal.aborted) return;
-      setStatus("error");
+      if (!request.signal.aborted) setState({ kind: "failed" });
     } finally {
-      if (flight.current === id) {
-        pending.current = false;
-        setBusy(false);
-        abort.current = null;
-      }
+      if (current.current === request) current.current = null;
     }
   }
-  const notice = promptNotice(status);
+
   return (
     <form
-      className={cn(panel + " grid w-72 max-w-full gap-2", className)}
-      onSubmit={(e) => {
-        e.preventDefault();
-        void send();
+      className={cn(
+        "flex w-80 max-w-full flex-col gap-3 rounded-xl border bg-card p-3 text-left text-card-foreground shadow-sm",
+        className,
+      )}
+      onSubmit={(event) => {
+        event.preventDefault();
+        void submit();
       }}
     >
-      {last.length > 0 ? (
-        <div className="flex items-center gap-1.5 rounded-lg bg-muted px-2 py-1.5 text-xs motion-safe:animate-in motion-safe:slide-in-from-bottom-1">
-          <Check size={13} />
-          <output className="min-w-0 flex-1 truncate">{last}</output>
-          <button
-            type="button"
-            aria-label="Редактировать прошлый запрос"
-            disabled={busy}
-            onClick={() => {
-              update(last);
-              setLast("");
-              field.current?.focus();
-            }}
-          >
-            <Undo2 size={14} />
-          </button>
-        </div>
-      ) : null}
-      {text.length === 0 && last.length === 0 && suggestions.length > 0 ? (
-        <div className="flex flex-wrap gap-1">
-          {suggestions.map((suggestion) => (
-            <button
-              type="button"
-              className="rounded-md border bg-muted px-2.5 py-1.5 text-[11px] hover:bg-background"
-              key={suggestion}
-              onClick={() => {
-                update(suggestion);
-                field.current?.focus();
-              }}
-            >
-              {suggestion}
-            </button>
-          ))}
-        </div>
-      ) : null}
-      <label htmlFor={fieldId} className="text-xs font-medium">
-        Запрос
+      <label className="grid min-w-0 gap-2 text-xs font-medium">
+        <span className="flex items-center gap-2">
+          <TextCursorInput size={16} aria-hidden />
+          Запрос
+        </span>
+        <textarea
+          ref={editor}
+          value={content}
+          aria-describedby={hint}
+          aria-invalid={state.kind === "failed" || undefined}
+          readOnly={submitting}
+          placeholder="О чём спросить?"
+          rows={3}
+          className="w-full min-w-0 resize-y rounded-lg border bg-background p-2 text-sm font-normal focus-visible:ring-2 focus-visible:ring-ring"
+          onChange={(event) => write(event.currentTarget.value)}
+          onKeyDown={(event) => {
+            if (
+              event.nativeEvent.isComposing ||
+              event.nativeEvent.keyCode === 229
+            )
+              return;
+            if (event.key === "Escape" && submitting) {
+              event.stopPropagation();
+              stop();
+            }
+            if (event.key === "Enter" && !event.shiftKey) {
+              event.preventDefault();
+              if (!event.repeat) void submit();
+            }
+          }}
+        />
       </label>
-      <textarea
-        ref={field}
-        id={fieldId}
-        rows={2}
-        readOnly={busy}
-        placeholder="О чём спросить?"
-        value={text}
-        onChange={(e) => {
-          update(e.target.value);
-          setStatus("idle");
-        }}
-        onKeyDown={(e) => {
-          if (e.nativeEvent.isComposing || e.keyCode === 229) return;
-          if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
-            e.preventDefault();
-            void send();
-          }
-        }}
-        className="min-w-0 resize-none rounded-md bg-transparent px-1 text-sm leading-relaxed outline-offset-2"
-      />
-      <div className="flex items-center justify-between border-t pt-2">
-        <small
-          role={notice.role}
-          className={
-            "text-[10px] " +
-            (status === "error" ? "text-destructive" : "text-muted-foreground")
-          }
+      {state.kind === "sent" ? (
+        <button
+          type="button"
+          className="flex min-w-0 items-center gap-2 rounded-md bg-muted p-2 text-xs"
+          onClick={() => insert(state.message)}
+          aria-label="Редактировать прошлый запрос"
         >
-          {notice.text}
-        </small>
-        {busy ? (
-          <button
-            type="button"
-            aria-label="Отмена"
-            onClick={cancel}
-            className="grid size-8 place-items-center rounded-full bg-primary text-primary-foreground"
-          >
-            <span className="motion-safe:animate-spin">
-              <LoaderCircle size={15} />
-            </span>
-          </button>
-        ) : (
-          <button
-            type="submit"
-            aria-label="Отправить"
-            disabled={text.trim().length === 0}
-            className="grid size-8 place-items-center rounded-full bg-primary text-primary-foreground motion-safe:transition-transform motion-safe:active:scale-90 disabled:opacity-35"
-          >
-            <ArrowUp size={16} />
-          </button>
-        )}
+          <PencilLine size={14} className="shrink-0" />
+          <span className="truncate">{state.message}</span>
+        </button>
+      ) : (
+        !content &&
+        suggestions.length > 0 && (
+          <div className="flex flex-wrap gap-1">
+            {suggestions.map((idea) => (
+              <button
+                type="button"
+                key={idea}
+                onClick={() => insert(idea)}
+                className="max-w-full rounded-full bg-secondary px-2 py-1 text-left text-xs wrap-anywhere hover:underline"
+              >
+                {idea}
+              </button>
+            ))}
+          </div>
+        )
+      )}
+      <div className="flex items-center justify-between gap-2">
+        <span
+          id={hint}
+          role={state.kind === "failed" ? "alert" : "status"}
+          className={cn(
+            "text-xs text-muted-foreground",
+            state.kind === "failed" && "text-destructive",
+          )}
+        >
+          {state.kind === "failed"
+            ? "Не удалось отправить"
+            : state.kind === "cancelled"
+              ? "Отмена"
+              : submitting
+                ? "Отправка…"
+                : state.kind === "sent"
+                  ? "Отправлено"
+                  : "Shift + Enter · новая строка"}
+        </span>
+        <button
+          key={submitting ? "cancel" : "send"}
+          type={submitting ? "button" : "submit"}
+          onClick={submitting ? stop : undefined}
+          disabled={!content.trim()}
+          className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-lg bg-primary px-2 text-xs text-primary-foreground disabled:opacity-50"
+        >
+          {submitting ? (
+            <>
+              <Square size={13} />
+              Отмена
+            </>
+          ) : (
+            <>
+              <CornerDownLeft size={14} />
+              Отправить
+            </>
+          )}
+        </button>
       </div>
     </form>
   );

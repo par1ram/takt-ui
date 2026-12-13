@@ -59,6 +59,21 @@
     }
   ],
   "control": "both",
+  "distribution": {
+    "status": "MIT",
+    "sources": [
+      {
+        "path": "components/motion/exposure-slider.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "lib/takt-art-fold.ts",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "en",
   "task": "Adjust photo brightness in EV and restore the original exposure.",
   "page": "/components/exposure-slider",

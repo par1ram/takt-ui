@@ -64,7 +64,30 @@
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
+  "controlPairs": {
+    "issues": "onIssuesChange"
+  },
+  "distribution": {
+    "status": "MIT",
+    "sources": [
+      {
+        "path": "components/motion/cycle-planner.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "components/motion/tracker-issues.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [
+    {
+      "title": "Tracker Workspace",
+      "path": "/r/ru/tracker-workspace.json"
+    }
+  ],
   "locale": "ru",
   "task": "Планирование цикла по оценкам задач с резервом и превышением ёмкости.",
   "page": "/ru/components/cycle-planner",

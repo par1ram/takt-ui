@@ -13,7 +13,7 @@ The mapping between a catalog id (first column) and the ported file is recorded 
 [`references/motion/manifest.json`](references/motion/manifest.json); the file installed by
 the shadcn registry is `components/motion/<slug>.tsx`.
 
-Components with no upstream entry in this file — Receipt Printer, Lesson Outline, Code
+Components with no upstream entry in this file — Prompt Box, Receipt Printer, Lesson Outline, Code
 Exercise, Run Console, Test Results, Ask Tutor, Lesson Citation, Predict Output, Execution
 Trace, Hint Ladder, Channel List, Chat Composer, Message Reactions, Chat Post, Message
 Thread, Course Messenger, Latency Chart, Conversion Funnel, Cohort Retention, Issue Board,
@@ -155,18 +155,21 @@ SOFTWARE.
 
 - `command-search` (upstream `db-command-button`) — https://designbookmark.com/motion#db-command-button
 
-## DesignBookmark (51 ports) — license status unresolved
+## DesignBookmark (50 ports) — license status unresolved
 
-**No license is asserted for the files listed below.** DesignBookmark publishes these
-examples as page source with prompts for use in a project, but the site grants no license for
-redistribution. Neither the Motion page, the terms of service nor the individual source files
-include a license statement: the HTML bundles open with "by DesignBookmark" and no terms, the
-site footer reads "© DesignBookmark 2026", and there is no public repository to check against.
+**No license is asserted for the files listed below.** We have not located
+permission for redistribution in the [Motion catalog](https://designbookmark.com/motion),
+[site terms](https://designbookmark.com/terms) or recorded source notices.
+The recommended `takt-core` bundle excludes these files and any package that includes them.
+The full `takt` bundle retains them for compatibility. Confirm the terms with the author
+before redistributing these sources.
 
-Attribution is recorded here, but redistribution of these ports and of every component that
-derives from them needs confirmation from DesignBookmark. See the pull request description for
-the decision the repository owner has to make; until then, the copyright notice below applies
-and no MIT grant is claimed.
+The portrait data in `lib/takt-art-team.ts` also lacks a separate source
+notice and is marked unresolved. It is included only by Invite People and
+Profile Card, both listed below.
+
+The former Prompt Box port has been replaced with a Takt form. The historical
+`db-prompt-box` reference remains archived with no installation target.
 
 - `bloom-menu` (upstream `db-goo-menu`) — https://designbookmark.com/motion#db-goo-menu
 - `checkbox-list` (upstream `db-checkbox-list`) — https://designbookmark.com/motion#db-checkbox-list
@@ -197,7 +200,6 @@ and no MIT grant is claimed.
 - `password-strength` (upstream `db-password-strength`) — https://designbookmark.com/motion#db-password-strength
 - `plan-switch` (upstream `db-plan-switch`) — https://designbookmark.com/motion#db-plan-switch
 - `profile-card` (upstream `db-profile-card`) — https://designbookmark.com/motion#db-profile-card
-- `prompt-box` (upstream `db-prompt-box`) — https://designbookmark.com/motion#db-prompt-box
 - `pull-refresh` (upstream `db-pull-refresh`) — https://designbookmark.com/motion#db-pull-refresh
 - `read-along` (upstream `db-read-along`) — https://designbookmark.com/motion#db-read-along
 - `roll-links` (upstream `db-roll-links`) — https://designbookmark.com/motion#db-roll-links

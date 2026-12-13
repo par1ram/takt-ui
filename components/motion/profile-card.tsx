@@ -234,7 +234,8 @@ export function ProfileCard({
           transition={reduced ? instant : portraitEase}
           className="size-12 shrink-0 overflow-hidden rounded-full bg-muted ring-1 ring-foreground/10"
         >
-          <img
+          {/* eslint-disable-next-line @next/next/no-img-element -- Portable React source accepts host-provided image URLs. */}
+          <img loading="lazy" decoding="async"
             alt=""
             src={portrait}
             className="size-full object-cover grayscale"

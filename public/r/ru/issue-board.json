@@ -29,5 +29,25 @@
       "type": "registry:ui"
     }
   ],
+  "meta": {
+    "distribution": {
+      "status": "MIT",
+      "sources": [
+        {
+          "path": "components/motion/issue-board.tsx",
+          "license": "MIT"
+        },
+        {
+          "path": "components/motion/tracker-issues.tsx",
+          "license": "MIT"
+        },
+        {
+          "path": "components/motion/issue-property-menu.tsx",
+          "license": "MIT"
+        }
+      ],
+      "notices": "/third-party-notices.md"
+    }
+  },
   "type": "registry:ui"
 }

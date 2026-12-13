@@ -46,6 +46,25 @@
     }
   ],
   "control": "both",
+  "distribution": {
+    "status": "unresolved",
+    "sources": [
+      {
+        "path": "components/motion/plan-switch.tsx",
+        "license": "unresolved"
+      },
+      {
+        "path": "lib/takt-indicator.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "lib/takt-surface.ts",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [],
   "locale": "ru",
   "task": "Переключение периода пересчитывает месячную стоимость, итог и скидку.",
   "page": "/ru/components/plan-switch",

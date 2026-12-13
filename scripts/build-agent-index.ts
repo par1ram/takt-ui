@@ -5,6 +5,8 @@ import { entries, taskFor } from "../lib/catalog";
 import { guideFor, usageExample } from "../lib/component-guides";
 import { english, englishSource } from "./localize";
 import registry from "../registry.json";
+import { blocks } from "../lib/blocks";
+import { distribution } from "./distribution";
 
 const config = ts.readConfigFile("tsconfig.json", ts.sys.readFile);
 const { options } = ts.parseJsonConfigFileContent(config.config, ts.sys, process.cwd());
@@ -68,13 +70,30 @@ function parameterDefaults(symbol: ts.Symbol) {
   return found;
 }
 
+const trackerControls = { issues: "onIssuesChange" };
+const controlPairs: Record<string, Record<string, string>> = {
+  MessageThread: { replies: "onReply", draft: "onDraftChange" },
+  CourseMessenger: { messages: "onSend" },
+  IssueBoard: trackerControls,
+  IssueTable: trackerControls,
+  CyclePlanner: trackerControls,
+  LessonOutline: { currentId: "onCurrentChange" },
+  MessageReactions: { reactions: "onToggle" },
+};
+
 function controlMode(
+  name: string,
   variants: Record<string, { required: boolean }>[],
 ): "uncontrolled" | "controlled" | "both" {
+  const pairs = controlPairs[name] ?? {};
+  for (const [value, callback] of Object.entries(pairs)) {
+    if (!variants.some((variant) => Object.hasOwn(variant, value) && Object.hasOwn(variant, callback)))
+      throw new Error("Invalid control pair for " + name + "." + value + " / " + callback);
+  }
   let present = false;
   let alwaysRequired = variants.length > 0;
   for (const variant of variants) {
-    const controls = [...controlProps].filter(name => Object.hasOwn(variant, name));
+    const controls = [...controlProps, ...Object.keys(pairs)].filter(key => Object.hasOwn(variant, key));
     if (controls.length === 0) {
       alwaysRequired = false;
       continue;
@@ -143,11 +162,11 @@ function componentApi(item: typeof registry.items[number], name: string) {
         type: typeText, required: !(property.flags & ts.SymbolFlags.Optional),
       };
       const fallback = defaults.get(property.name);
-      if (fallback !== undefined) record.default = fallback;
+      if (fallback !== undefined && !record.required) record.default = fallback;
       return [property.name, record];
     }),
   ));
-  return { props: propVariants, models, control: controlMode(propVariants) };
+  return { props: propVariants, models, control: controlMode(name, propVariants) };
 }
 
 function propsForLocale(props: ReturnType<typeof componentApi>["props"], locale: "en" | "ru") {
@@ -190,14 +209,18 @@ async function publish() {
     const search = [];
     for (const { entry, item, api } of catalog) {
       const guide = guideFor(entry.slug);
+      const license = distribution(item.files);
+      const warning = license.status === "unresolved"
+        ? (locale === "ru" ? "Условия распространения не подтверждены." : "Redistribution terms are unresolved.") : "";
       const summary = {
+        export: entry.symbol, license: license.status,
         name: entry.slug, title: entry.title, category: translate(entry.category),
         task: translate(taskFor(entry)), useCases: entry.useCases.map(translate),
         guide: root + "/components/" + entry.slug + ".json",
       };
       search.push(summary);
       const doc = agentDocsPath(locale, entry.slug);
-      const row = "- [" + entry.title + "](" + doc + ") — " + summary.task;
+      const row = "- [" + entry.title + "](" + doc + ") — " + summary.task + (warning ? " **" + warning + "**" : "");
       if (featuredAgentGuides.includes(entry.slug)) featured.set(entry.slug, row);
       const taskRows = tasks.get(summary.category) ?? [];
       taskRows.push(row);
@@ -211,6 +234,10 @@ async function publish() {
         export: entry.symbol, usage, useCases: summary.useCases, registryItem: packages + "/" + entry.slug + ".json",
         dependencies: item.dependencies ?? [], registryDependencies: item.registryDependencies ?? [],
         props: propsForLocale(api.props, locale), control: api.control,
+        ...(controlPairs[entry.symbol] && { controlPairs: controlPairs[entry.symbol] }),
+        distribution: license,
+        blocks: blocks.filter(block => block.members.some(member => items.get(member)?.files.some(file => file.path === item.files[0].path)))
+          .map(({ name, title }) => ({ title, path: packages + "/" + name + ".json" })),
       };
       const parts = catalog.filter(other => other.item !== item && item.files.some(file => file.path === other.item.files[0].path));
       const example = usageExample({ ...entry, usage });
@@ -233,6 +260,7 @@ async function publish() {
         await writeFile("public" + doc, [
           "# " + entry.title, "", summary.task, "", translate(guide.behavior), "",
           "## " + labels.install, "",
+          "[" + (warning || license.status) + "](" + license.notices + ")", "",
           "[shadcn registry item](" + component.registryItem + ")", "",
           "## " + labels.example, "",
           "```tsx", example, "```", "",
@@ -246,6 +274,8 @@ async function publish() {
     const taskSections = Array.from(tasks, ([category, rows]) => ["## " + category, "", ...rows, ""].join("\n"));
     await writeFile("public" + agentDocsPath(locale), [
       "# " + labels.tasks, "",
+      "[Takt Core](" + packages + "/takt-core.json) · [Licenses](/third-party-notices.md)", "",
+      ...blocks.map(({ name, title }) => "- [" + title + "](" + packages + "/" + name + ".json)"), "",
       "## " + labels.start, "",
       ...featuredAgentGuides.map(slug => featured.get(slug)!), "",
       ...taskSections,

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "spring-switch",
   "title": "Spring Switch",
-  "description": "Пружинный переключатель для двоичных настроек.",
+  "description": "Пружинный переключатель для двоичных настроек. Условия распространения не подтверждены.",
   "dependencies": [
     "lucide-react",
     "motion"
@@ -14,5 +14,17 @@
       "type": "registry:ui"
     }
   ],
+  "meta": {
+    "distribution": {
+      "status": "unresolved",
+      "sources": [
+        {
+          "path": "components/motion/spring-switch.tsx",
+          "license": "unresolved"
+        }
+      ],
+      "notices": "/third-party-notices.md"
+    }
+  },
   "type": "registry:ui"
 }

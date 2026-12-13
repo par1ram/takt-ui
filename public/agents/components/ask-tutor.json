@@ -36,6 +36,34 @@
     }
   ],
   "control": "uncontrolled",
+  "distribution": {
+    "status": "MIT",
+    "sources": [
+      {
+        "path": "components/motion/ask-tutor.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "components/motion/prompt-box.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "components/motion/lesson-citation.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "lib/takt-surface.ts",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [
+    {
+      "title": "Learning Workspace",
+      "path": "/r/learning-workspace.json"
+    }
+  ],
   "locale": "en",
   "task": "Ask about a lesson or failing test with selected context.",
   "page": "/components/ask-tutor",

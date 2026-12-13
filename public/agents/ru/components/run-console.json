@@ -35,6 +35,26 @@
     }
   ],
   "control": "both",
+  "distribution": {
+    "status": "MIT",
+    "sources": [
+      {
+        "path": "components/motion/run-console.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "lib/takt-surface.ts",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [
+    {
+      "title": "Learning Workspace",
+      "path": "/r/ru/learning-workspace.json"
+    }
+  ],
   "locale": "ru",
   "task": "Состояния компиляции и выполнения с выводом, временем и остановкой.",
   "page": "/ru/components/run-console",

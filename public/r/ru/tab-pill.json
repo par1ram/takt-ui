@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "tab-pill",
   "title": "Tab Pill",
-  "description": "Вкладки с общей подложкой и одной выбранной панелью.",
+  "description": "Вкладки с общей подложкой и одной выбранной панелью. Условия распространения не подтверждены.",
   "dependencies": [
     "motion"
   ],
@@ -13,5 +13,17 @@
       "type": "registry:ui"
     }
   ],
+  "meta": {
+    "distribution": {
+      "status": "unresolved",
+      "sources": [
+        {
+          "path": "components/motion/tab-pill.tsx",
+          "license": "unresolved"
+        }
+      ],
+      "notices": "/third-party-notices.md"
+    }
+  },
   "type": "registry:ui"
 }

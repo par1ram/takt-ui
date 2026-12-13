@@ -42,6 +42,22 @@
     }
   ],
   "control": "both",
+  "distribution": {
+    "status": "MIT",
+    "sources": [
+      {
+        "path": "components/motion/channel-list.tsx",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [
+    {
+      "title": "Messenger Workspace",
+      "path": "/r/messenger-workspace.json"
+    }
+  ],
   "locale": "en",
   "task": "Course channels and direct conversations.",
   "page": "/components/channel-list",

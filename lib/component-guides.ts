@@ -10,7 +10,7 @@ type Guide = {
 
 const guides: Record<Entry["slug"], Guide> = {
   "chat-composer": {
-    behavior: "Без onSend форма показывает локальное подтверждение. Для отправки верните Promise из onSend. Пока он выполняется, редактор блокирует повторную отправку. При успехе он очищает текст, при ошибке сохраняет его для повтора. В управляемом режиме передайте value и onChange вместе. Пример ожидает POST /api/messages в вашем приложении.",
+    behavior: "Для локального подтверждения достаточно формы без onSend. Для отправки верните Promise из onSend. При успехе очищается только отправленная версия черновика, при ошибке она сохраняется. Передавайте value и onChange вместе, а при смене диалога меняйте draftKey. Пример использует POST /api/messages в вашем приложении.",
     a11y: "С клавиатуры: Enter. В разметке: aria-invalid, role=\"status\".",
     motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["message-thread", "course-messenger", "prompt-box"],
@@ -90,13 +90,31 @@ function StreamedMessage({ reply }: { reply: Reply }) {
 }`,
   },
   "message-thread": {
-    behavior: "Передайте parent и replies из приложения. При управляемом списке добавляйте ответ в источник данных после onReply. Смена parent.id сбрасывает локальные ответы и статус отправки. Пара draft и onDraftChange сохраняет черновик при переключении веток.",
+    behavior: "Без parent используется демо. Новый parent.id открывает пустую локальную ветку. При внешних replies без onReply доступно только чтение. Синхронный onReply добавляет запись сразу. Асинхронный обработчик подтверждает запись при выполнении Promise и отклоняет его при ошибке. Если лента обновится позже, верните { id } сохранённого ответа. До появления этого id повторная отправка заблокирована. Передайте draft и onDraftChange для хранения черновика ветки.",
     a11y: "Отдельного обработчика клавиш в компоненте нет.",
     motion: "Компонент не читает prefers-reduced-motion, жест выполняется и при этой настройке.",
+    example: `"use client";
+
+import { useState } from "react";
+import { MessageThread, ownPost, type ChatPost } from "@/components/ui/message-thread";
+
+const parent = { id: "review", author: "Sam", initials: "S", time: "09:00", text: "PR #24" };
+
+export default function DelayedFeed() {
+  const [replies, setReplies] = useState<ChatPost[]>([]);
+  return (
+    <MessageThread parent={parent} replies={replies} onReply={async (text) => {
+      const saved = ownPost(text);
+      // Simulate a feed update after the write has been acknowledged.
+      setTimeout(() => setReplies((posts) => [...posts, saved]), 800);
+      return { id: saved.id };
+    }} />
+  );
+}`,
     related: ["chat-post", "chat-composer", "course-messenger"],
   },
   "course-messenger": {
-    behavior: "initialMessages задаёт начальные данные локального режима. Для синхронизации с сервером передайте messages по ID канала, сохраняйте ответы через onSend и обновляйте reactions через onToggleReaction. Третий аргумент onSend указывает родительское сообщение в ветке.",
+    behavior: "initialMessages задаёт локальную ленту. Внешний список messages без onSend доступен только для чтения. Для записи сохраните сообщение в onSend(channelId, text, parentId?), обновите messages и отклоните Promise при ошибке. Реакции управляются через onToggleReaction.",
     a11y: "С клавиатуры: Escape.",
     motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["channel-list", "chat-post", "chat-composer", "message-reactions", "message-thread"],
@@ -114,7 +132,7 @@ function StreamedMessage({ reply }: { reply: Reply }) {
     related: ["command-search", "command-button"],
   },
   "receipt-printer": {
-    behavior: "Без onPay используется демонстрационная оплата. Передайте order.amount в основных единицах валюты. Возвращайте { orderId } из onPay после подтверждения на сервере. Отклонённый Promise позволяет повторить оплату. Повторная печать использует сохранённый чек.",
+    behavior: "По умолчанию работает демо. Пока обработчик загружается, используйте mode=\"loading\". Для mode=\"live\" нужны order и onPay. Передайте order.amount в основных единицах валюты. Возвращайте { orderId } после подтверждения на сервере. При ошибке отклоните Promise. Повторная печать использует сохранённый чек этого заказа.",
     a11y: "Кнопка отвечает на Enter и Space, отдельных стрелок в коде нет. В разметке: role=\"status\", role=\"alert\".",
     motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["card-field"],
@@ -507,9 +525,9 @@ function StreamedMessage({ reply }: { reply: Reply }) {
     motion: "Столбики стоят на полной высоте и сжимаются через scaleY. Длительности пульсации 520, 610, 700 и 790 мс. При reduced motion пульсации нет.",
   },
   "prompt-box": {
-    behavior: "Передайте подсказки в suggestions, а отправку запроса ассистенту подключите через onSend. Верните Promise запроса для отображения состояния отправки.",
-    a11y: "Видимая подпись «Запрос» называет поле. Отмена возвращает фокус в это поле. С клавиатуры: Enter.",
-    motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
+    behavior: "Передайте подсказки в suggestions. Возвращайте Promise из onSend(text, signal). Для отдельного черновика смените draftKey. При смене черновика или отмене сигнал прерывает запрос.",
+    a11y: "Enter отправляет запрос. Shift + Enter добавляет строку. Escape отменяет отправку и возвращает фокус в поле.",
+    motion: "Состояния меняются без анимации.",
     related: ["chat-composer"],
   },
   "streaming-reply": {
@@ -628,7 +646,7 @@ export default function ApprovalCard({ request }: { request: ApprovalRequest }) 
     motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
   },
   "code-exercise": {
-    behavior: "Для сохранения черновика используйте отдельный draftKey на урок. Собственный onExecute получает исходник, тесты, AbortSignal и onRunning. Верните по одному результату boolean на тест в исходном порядке.",
+    behavior: "Используйте отдельный draftKey на урок. При смене урока, исходника или тестов компонент отменяет запуск и очищает результаты. onExecute получает исходник, тесты, AbortSignal и onRunning. Верните boolean для каждого теста в исходном порядке. Встроенный исполнитель требует Web Worker.",
     a11y: "С клавиатуры: Escape, Tab. В разметке: aria-pressed.",
     motion: "Компонент читает prefers-reduced-motion и при включённой настройке сокращает переход. Действие остаётся.",
     related: ["run-console", "test-results", "ask-tutor"],

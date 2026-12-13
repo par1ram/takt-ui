@@ -49,7 +49,30 @@
       }
     }
   ],
-  "control": "uncontrolled",
+  "control": "both",
+  "controlPairs": {
+    "currentId": "onCurrentChange"
+  },
+  "distribution": {
+    "status": "MIT",
+    "sources": [
+      {
+        "path": "components/motion/lesson-outline.tsx",
+        "license": "MIT"
+      },
+      {
+        "path": "lib/takt-surface.ts",
+        "license": "MIT"
+      }
+    ],
+    "notices": "/third-party-notices.md"
+  },
+  "blocks": [
+    {
+      "title": "Learning Workspace",
+      "path": "/r/ru/learning-workspace.json"
+    }
+  ],
   "locale": "ru",
   "task": "Программа курса с выбором урока и возвратом к обучению.",
   "page": "/ru/components/lesson-outline",

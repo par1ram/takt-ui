@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "swipe-deck",
   "title": "Swipe Deck",
-  "description": "Swipe through a stack of art prints to reveal the next poster.",
+  "description": "Swipe through a stack of art prints to reveal the next poster. Redistribution terms are unresolved.",
   "registryDependencies": [],
   "files": [
     {
@@ -26,5 +26,29 @@
       "type": "registry:lib"
     }
   ],
+  "meta": {
+    "distribution": {
+      "status": "unresolved",
+      "sources": [
+        {
+          "path": "components/motion/swipe-deck.tsx",
+          "license": "unresolved"
+        },
+        {
+          "path": "lib/takt-art-orbit.ts",
+          "license": "MIT"
+        },
+        {
+          "path": "lib/takt-art-fold.ts",
+          "license": "MIT"
+        },
+        {
+          "path": "lib/takt-art-glass.ts",
+          "license": "MIT"
+        }
+      ],
+      "notices": "/third-party-notices.md"
+    }
+  },
   "type": "registry:ui"
 }
