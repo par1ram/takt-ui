@@ -71,7 +71,7 @@ export function RunConsole({
   return (
     <section
       className={cn(
-        "grid w-72 max-w-full gap-3 rounded-xl border bg-card p-4 text-card-foreground shadow-sm",
+        "grid w-72 max-w-full gap-3 rounded-xl border border-[color:var(--border,color-mix(in_srgb,currentColor_12%,transparent))] bg-card p-4 text-card-foreground shadow-sm",
         className,
       )}
     >
@@ -86,7 +86,7 @@ export function RunConsole({
       </header>
       <div
         role="status"
-        className="grid min-h-16 content-start gap-2 rounded-lg bg-neutral-950 p-3 font-mono text-xs text-neutral-100 dark:border dark:border-white/10"
+        className="grid min-h-16 min-w-0 content-start gap-2 rounded-lg bg-neutral-950 p-3 font-mono text-xs text-neutral-100 dark:border dark:border-white/10"
       >
         <span
           key={current.phase}
@@ -102,7 +102,7 @@ export function RunConsole({
           {phaseLabel(current.phase)}
         </span>
         {current.output ? (
-          <pre className="max-h-28 overflow-auto whitespace-pre-wrap break-all border-t pt-2">
+          <pre className="max-h-28 overflow-auto whitespace-pre-wrap wrap-anywhere border-t border-white/15 pt-2">
             {current.output}
           </pre>
         ) : null}

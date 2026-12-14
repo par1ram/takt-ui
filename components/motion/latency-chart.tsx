@@ -28,7 +28,6 @@ import {
   usePlotArea,
   useXAxisScale,
   useYAxisScale,
-  Tooltip,
   XAxis,
   YAxis,
 } from "recharts";
@@ -159,11 +158,13 @@ function TraceCursor({
   series,
   target,
   visibility,
+  onInspect,
 }: {
   data: LatencySample[];
   series: "p50" | "p95";
   target: MotionValue<number>;
   visibility: MotionValue<number>;
+  onInspect: (position: number) => void;
 }) {
   const xScale = useXAxisScale();
   const yScale = useYAxisScale();
@@ -180,12 +181,15 @@ function TraceCursor({
     const progress = Math.min(data.length - 1, Math.max(0, position.get()));
     const i = Math.floor(progress);
     const j = Math.min(i + 1, data.length - 1);
-    const t = progress - i;
+    const fraction = progress - i;
+    // Invert bumpX's cubic x(t). X follows the pointer at constant speed
+    // while y follows the actual curve, including its horizontal tangents.
+    const t = fraction === 0 ? 0 : 0.5 + Math.sinh(Math.asinh(4 * fraction - 2) / 3);
     const a = data[i]?.[series];
     const b = data[j]?.[series];
     const x0 = xScale?.(i) ?? 0;
     const x1 = xScale?.(j) ?? x0;
-    const x = x0 + (x1 - x0) * t * (1.5 + t * (t - 1.5));
+    const x = x0 + (x1 - x0) * fraction;
     const value =
       t === 0
         ? a
@@ -198,9 +202,20 @@ function TraceCursor({
   const y = useTransform(point, (p) => p.y ?? 0);
   const opacity = useTransform(point, (p) => (p.y == null ? 0 : 1));
   if (!plot) return null;
+  function inspect(event: React.MouseEvent<SVGRectElement>) {
+    const box = event.currentTarget.getBoundingClientRect();
+    if (box.width) onInspect(((event.clientX - box.left) / box.width) * (data.length - 1));
+  }
   return (
-    <g aria-hidden pointerEvents="none">
+    <g aria-hidden>
+      <rect
+        {...plot}
+        fill="transparent"
+        onPointerMove={inspect}
+        onClick={inspect}
+      />
       <motion.g
+        pointerEvents="none"
         style={{
           x,
           opacity: reduced ? 1 : visibility,
@@ -271,24 +286,16 @@ const LatencyPlot = memo(function LatencyPlot({
     () => data.length === 1 || data.some((sample) => sample[series] === null),
     [data, series],
   );
-  function inspect(point: { activeTooltipIndex?: number | string | null }) {
-    if (point.activeTooltipIndex == null) return;
-    const next = Number(point.activeTooltipIndex);
-    if (Number.isInteger(next) && next >= 0 && next < data.length)
-      onInspect(next);
-  }
   return (
     <ChartContainer
       config={config}
-      className="h-32 w-full aspect-auto"
+      className="h-36 w-full aspect-auto"
       role="img"
       aria-label={title}
     >
       <AreaChart
         data={data}
-        margin={{ left: 1, right: 7, top: 8, bottom: 0 }}
-        onMouseMove={inspect}
-        onClick={inspect}
+        margin={{ left: 1, right: 10, top: 10, bottom: 3 }}
         accessibilityLayer={false}
       >
         <defs>
@@ -304,9 +311,10 @@ const LatencyPlot = memo(function LatencyPlot({
           tickFormatter={(i) => data[i]?.label ?? ""}
           axisLine={false}
           tickLine={false}
-          minTickGap={25}
+          interval="preserveStartEnd"
+          minTickGap={16}
           tickMargin={7}
-          height={21}
+          height={30}
         />
         <YAxis
           domain={[bounds.lower, bounds.upper]}
@@ -318,7 +326,6 @@ const LatencyPlot = memo(function LatencyPlot({
           tickLine={false}
           axisLine={false}
         />
-        <Tooltip content={() => null} cursor={false} />
         <Area
           type="bumpX"
           dataKey={series}
@@ -349,6 +356,7 @@ const LatencyPlot = memo(function LatencyPlot({
             target={target}
             series={series}
             visibility={visibility}
+            onInspect={onInspect}
           />
         </ZIndexLayer>
       </AreaChart>
@@ -406,23 +414,25 @@ export function LatencyChart({
       }),
     [samples],
   );
-  const index =
+  const position =
     data.length === 0
       ? -1
       : Math.min(
           data.length - 1,
-          Math.max(0, indexProp ?? uncontrolled ?? data.length - 1),
+          Math.max(0, indexProp != null && Number.isFinite(indexProp) ? indexProp : uncontrolled ?? data.length - 1),
         );
+  const index = Math.round(position);
   const sample = failure.length > 0 || loading ? undefined : data[index];
-  const target = useMotionValue(Math.max(0, index));
+  const target = useMotionValue(Math.max(0, position));
   const emptyRef = useRef<HTMLParagraphElement>(null);
   const hadSamples = useRef(false);
   const select = useCallback(
     (next: number) => {
       if (data.length === 0) return;
       const clamped = Math.min(data.length - 1, Math.max(0, next));
+      const nearest = Math.round(clamped);
       if (indexProp === undefined) setUncontrolled(clamped);
-      onIndexChange?.(clamped);
+      onIndexChange?.(nearest);
     },
     [data.length, indexProp, onIndexChange],
   );
@@ -432,8 +442,8 @@ export function LatencyChart({
     onSeriesChange?.(next);
   }
   useLayoutEffect(() => {
-    if (index >= 0) target.set(index);
-  }, [index, target]);
+    if (position >= 0) target.set(position);
+  }, [position, target]);
   useEffect(() => {
     if (
       failure.length === 0 &&
@@ -457,14 +467,14 @@ export function LatencyChart({
           {title}
         </h3>
         <div
-          className="relative flex rounded-full border bg-muted/55 p-0.5"
+          className="relative grid shrink-0 grid-cols-2 rounded-full border bg-muted p-0.5"
           role="group"
           aria-label="Перцентиль"
         >
           <span aria-hidden className="pointer-events-none absolute inset-0.5">
             <span
               aria-hidden
-              className="absolute inset-y-0 left-0 w-1/2 rounded-[inherit] bg-card shadow-sm motion-safe:transition-transform motion-reduce:transition-none"
+              className="absolute inset-y-0 left-0 w-1/2 rounded-full bg-card shadow-xs motion-safe:transition-transform motion-reduce:transition-none"
               style={{ transform: "translateX(" + seriesSlot(series) * 100 + "%)" }}
             />
           </span>
@@ -474,7 +484,7 @@ export function LatencyChart({
               type="button"
               aria-pressed={series === key}
               onClick={() => selectSeries(key)}
-              className="relative flex-1 rounded-full px-2 py-1 font-mono text-[10px] font-semibold uppercase text-muted-foreground aria-pressed:text-primary"
+              className="relative rounded-full px-2.5 py-1 font-mono text-[10px] font-semibold uppercase text-muted-foreground aria-pressed:text-primary"
             >
               {key}
             </button>

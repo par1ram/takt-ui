@@ -90,6 +90,14 @@ test("negative and non-finite samples are not shown as a missing measurement", (
   expect(screen.queryByText(/Нет замера/)).toBeNull();
 });
 
+test("a fractional cursor reads the nearest actual observation", () => {
+  const view = render(<LatencyChart samples={pair} index={0.45} />);
+  expect(screen.getByText(/95-й перцентиль · 10:00/)).toBeTruthy();
+  view.rerender(<LatencyChart samples={pair} index={0.55} />);
+  expect(screen.getByText(/95-й перцентиль · 10:05/)).toBeTruthy();
+  expect(screen.getByLabelText("Время ответа p95 4 мс")).toBeTruthy();
+});
+
 test("the selected index is reported and a controlled index waits for the host", () => {
   const changed = mock();
   const view = render(

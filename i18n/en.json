@@ -825,7 +825,7 @@
   "Ввести тестовый номер карты или подключить платёжное поле Stripe.": "Enter a test card number or mount a Stripe payment field.",
   "В режиме demo onChange получает тестовые цифры. Для mode=\"payment\" разместите компонент внутри настроенного Stripe Elements на HTTPS и используйте onCompleteChange для состояния заполнения.": "In demo mode onChange receives test digits. For mode=\"payment\", mount inside configured Stripe Elements over HTTPS and use onCompleteChange to track completion.",
   "Сравнить задержку p50 и p95 по времени.": "Compare p50 and p95 latency over time.",
-  "Передайте samples в хронологическом порядке. null означает отсутствие замера, а 0 отображается как измеренное значение.": "Pass samples in chronological order. A null value means no observation and zero is a measured value.",
+  "Передайте samples в хронологическом порядке. null означает отсутствие замера, а 0 отображается как измеренное значение. Дробный index перемещает маркер между точками. Подпись и время относятся к ближайшему замеру.": "Pass samples in chronological order. A null value means no observation and zero is a measured value. A fractional index moves the cursor between points. The readout and time refer to the nearest observation.",
   "Сравнить конверсию между последовательными этапами.": "Compare conversion between successive stages.",
   "Порядок stages задаёт последовательность воронки. Каждый count — число участников этапа.": "The stages array sets the order of the funnel. Each count is the number of participants at that stage.",
   "Показать возвращаемость участников по когортам и периодам.": "Show returning participants by cohort and period.",
