@@ -132,7 +132,7 @@ export function SidebarCollapse({
         })}
       </nav>
       <section className="min-w-0 flex-1 p-3.5">
-        <h4 className="mb-3 text-sm font-semibold">{current?.label}</h4>
+        <h3 className="mb-3 text-sm font-semibold">{current?.label}</h3>
         {files.length > 0 ? (
           <ul
             key={current?.id ?? current?.label}

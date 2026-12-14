@@ -5,6 +5,26 @@ import { CommandButton } from "../../components/motion/command-button";
 
 afterEach(cleanup);
 
+test("a closed popover leaves the command enabled and a dialog blocks it", () => {
+  const execute = mock();
+  const view = render(
+    <>
+      <CommandButton onExecute={execute} />
+      <div role="dialog" popover="auto" />
+    </>,
+  );
+  fireEvent.keyDown(window, { key: "Enter", ctrlKey: true });
+  expect(execute).toHaveBeenCalledTimes(1);
+  view.rerender(
+    <>
+      <CommandButton onExecute={execute} />
+      <div role="dialog" />
+    </>,
+  );
+  fireEvent.keyDown(window, { key: "Enter", ctrlKey: true });
+  expect(execute).toHaveBeenCalledTimes(1);
+});
+
 test("one page listener runs the first shortcut and leaves shortcut={false} to the click", () => {
   const first = mock();
   const second = mock();

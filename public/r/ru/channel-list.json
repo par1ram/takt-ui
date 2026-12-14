@@ -4,7 +4,6 @@
   "title": "Channel List",
   "description": "Список каналов курса и личных диалогов.",
   "dependencies": [
-    "motion",
     "lucide-react"
   ],
   "files": [

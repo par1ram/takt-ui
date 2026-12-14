@@ -11,7 +11,6 @@
   ],
   "registryItem": "/r/message-reactions.json",
   "dependencies": [
-    "motion",
     "radix-ui",
     "lucide-react"
   ],

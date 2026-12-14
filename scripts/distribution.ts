@@ -27,6 +27,7 @@ for (const path of [
   "lib/takt-indicator.tsx",
   "lib/takt-metric-reading.tsx",
   "components/motion/chat-post.module.css",
+  "components/motion/latency-plot.tsx",
   "components/motion/tracker-issues.tsx",
   "components/motion/issue-property-menu.tsx",
   ...blocks.map(({ name }) => "components/blocks/" + name + ".tsx"),

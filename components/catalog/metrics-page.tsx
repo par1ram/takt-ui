@@ -29,6 +29,7 @@ export function MetricsPage({ lang }: { lang: "en" | "ru" }) {
     <main className="mx-auto w-full max-w-5xl px-4 pb-16 text-foreground sm:px-8">
       <header className="flex h-16 items-center justify-between border-b">
         <Link
+          prefetch={false}
           href={prefix || "/"}
           className="flex items-center gap-2 text-sm font-medium"
         >
@@ -39,6 +40,7 @@ export function MetricsPage({ lang }: { lang: "en" | "ru" }) {
           <AccentPicker />
           <MessengerTheme />
           <Link
+            prefetch={false}
             className="grid size-9 place-items-center rounded-lg border text-xs font-semibold"
             href={lang === "ru" ? "/metrics" : "/ru/metrics"}
             hrefLang={lang === "ru" ? "en" : "ru"}
@@ -56,6 +58,7 @@ export function MetricsPage({ lang }: { lang: "en" | "ru" }) {
           этапами и возврат студентов по неделям.
         </p>
       </div>
+      <h2 className="sr-only">Интерактивные графики</h2>
       <div className="grid min-w-0 gap-5 sm:grid-cols-2">
         {panels.map(({ slug, name, widget }, index) => (
           <section
@@ -64,6 +67,7 @@ export function MetricsPage({ lang }: { lang: "en" | "ru" }) {
           >
             {widget}
             <Link
+              prefetch={false}
               href={prefix + "/components/" + slug}
               className="mt-2 inline-flex items-center gap-1.5 rounded-md px-1 text-xs font-medium text-muted-foreground hover:text-primary"
             >

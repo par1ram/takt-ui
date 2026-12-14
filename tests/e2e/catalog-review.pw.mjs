@@ -5,6 +5,24 @@ const axe = createRequire(import.meta.url).resolve("axe-core/axe.min.js");
 
 for (const prefix of ["", "/ru"]) {
   const language = prefix ? "ru" : "en";
+  test(language + " chart values are readable before scrolling or playing the entrance animation", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 720 });
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto(process.env.TAKT_TEST_ORIGIN + prefix + "/metrics");
+    const grid = page.getByRole("grid");
+    await expect(grid).not.toBeInViewport();
+    await expect(grid.getByRole("button").first()).toBeVisible();
+    await page.addScriptTag({ path: axe });
+    const issues = await page.evaluate(async () => {
+      const { violations } = await window.axe.run(document, {
+        runOnly: { type: "rule", values: ["heading-order", "color-contrast"] },
+      });
+      return violations.map(rule => [rule.id, rule.nodes.map(node => node.target)]);
+    });
+    expect(issues).toEqual([]);
+    await expect(page.locator(".recharts-area-curve")).toBeVisible();
+  });
+
   test(language + " finds each name, export and package first", async ({ page, request }) => {
     test.setTimeout(150_000);
     const origin = process.env.TAKT_TEST_ORIGIN;
@@ -96,13 +114,37 @@ for (const prefix of ["", "/ru"]) {
   });
 }
 
+test("the palette only blocks page shortcuts while open", async ({ page }) => {
+  await page.goto(process.env.TAKT_TEST_ORIGIN);
+  const search = page.locator(".search input");
+  await search.fill("CommandButton");
+  const count = page.locator(".stage-command-button output");
+  await expect(count).toHaveText("0");
+  await page.getByRole("button", { name: "Accent color" }).press("Enter");
+  const graphite = page.getByRole("button", { name: "Graphite" });
+  await expect(graphite).toBeFocused();
+  await page.keyboard.press("/");
+  await expect(graphite).toBeFocused();
+  await page.keyboard.press("Control+Enter");
+  await expect(count).toHaveText("0");
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("Control+Enter");
+  await expect(count).toHaveText("1");
+});
+
 test("filters, accent and the install command survive a round trip", async ({ page, context }) => {
   const origin = process.env.TAKT_TEST_ORIGIN;
   await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin });
   await page.goto(origin + "/ru");
-  await page.getByRole("button", { name: "Акцентный цвет" }).click();
+  await expect(page.locator(".search input")).toBeEnabled();
+  const palette = page.getByRole("button", { name: "Акцентный цвет" });
+  await palette.press("Enter");
+  await expect(page.getByRole("button", { name: "Графит" })).toBeFocused();
   await page.getByRole("button", { name: "Синий" }).click();
   await page.keyboard.press("Escape");
+  await expect(palette).toBeFocused();
+  await page.keyboard.press("/");
+  await expect(page.locator(".search input")).toBeFocused();
   await page.locator(".filters").getByText("Мессенджер").click();
   await page.locator(".search input").fill("ChatComposer");
   await page.locator("article h2 a").first().click();

@@ -69,7 +69,13 @@ export async function reviewMessenger(browser, origin) {
       assert.equal(await channelBox(studio).inputValue(), "Studio draft");
       await btn(text("Add reaction", "Добавить реакцию")).first().click();
       await btn(text("Applause", "Аплодисменты")).click();
-      await btn(text("Applause, 1", "Аплодисменты, 1")).waitFor();
+      const applause = btn(text("Applause, 1", "Аплодисменты, 1"));
+      await applause.waitFor();
+      const animated = await applause.evaluate((button) => {
+        const elements = [button.closest("article"), button.querySelector("span")];
+        return elements.map((node) => getComputedStyle(node).animationName !== "none");
+      });
+      assert.deepEqual(animated, [!mobile, !mobile], "Message and reaction respect reduced motion");
       assert(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth,

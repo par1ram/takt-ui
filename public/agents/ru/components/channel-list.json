@@ -11,7 +11,6 @@
   ],
   "registryItem": "/r/ru/channel-list.json",
   "dependencies": [
-    "motion",
     "lucide-react"
   ],
   "registryDependencies": [],

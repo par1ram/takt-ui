@@ -43,7 +43,7 @@ function isCommandShortcut(event: KeyboardEvent) {
   )
     return false;
   if (
-    document.querySelector('[role="dialog"], dialog[open]') ||
+    document.querySelector('[role="dialog"]:is(:not([popover]), :popover-open), dialog[open]') ||
     (event.target instanceof HTMLElement &&
       event.target.closest("input, textarea, [contenteditable=true]"))
   )

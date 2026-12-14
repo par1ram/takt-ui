@@ -82,6 +82,10 @@
         "license": "MIT"
       },
       {
+        "path": "components/motion/latency-plot.tsx",
+        "license": "MIT"
+      },
+      {
         "path": "lib/takt-metric-reading.tsx",
         "license": "MIT"
       }
@@ -112,6 +116,7 @@
   ],
   "files": [
     "components/motion/latency-chart.tsx",
+    "components/motion/latency-plot.tsx",
     "lib/takt-metric-reading.tsx"
   ]
 }

@@ -154,7 +154,7 @@ export function Catalog({ locale = "ru" }: { locale?: "en" | "ru" }) {
     function shortcut(e: KeyboardEvent) {
       if (
         e.key === "/" &&
-        !document.querySelector("[role=dialog], dialog[open]") &&
+        !document.querySelector('[role="dialog"]:is(:not([popover]), :popover-open), dialog[open]') &&
         !(
           e.target instanceof HTMLInputElement ||
           e.target instanceof HTMLTextAreaElement

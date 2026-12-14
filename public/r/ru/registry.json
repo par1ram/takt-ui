@@ -3183,7 +3183,6 @@
       "title": "Channel List",
       "description": "Список каналов курса и личных диалогов.",
       "dependencies": [
-        "motion",
         "lucide-react"
       ],
       "files": [
@@ -3243,7 +3242,6 @@
       "title": "Message Reactions",
       "description": "Реакции на сообщение со счётчиками участников.",
       "dependencies": [
-        "motion",
         "radix-ui",
         "lucide-react"
       ],
@@ -3273,7 +3271,6 @@
       "title": "Message Thread",
       "description": "Показать исходное сообщение и ответы с отдельным полем ввода.",
       "dependencies": [
-        "motion",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -3331,7 +3328,6 @@
       "title": "Course Messenger",
       "description": "Собрать рабочее пространство с каналами, личными сообщениями, реакциями и обсуждениями.",
       "dependencies": [
-        "motion",
         "lucide-react",
         "radix-ui"
       ],
@@ -3429,6 +3425,10 @@
           "type": "registry:ui"
         },
         {
+          "path": "components/motion/latency-plot.tsx",
+          "type": "registry:ui"
+        },
+        {
           "path": "lib/takt-metric-reading.tsx",
           "type": "registry:lib"
         }
@@ -3439,6 +3439,10 @@
           "sources": [
             {
               "path": "components/motion/latency-chart.tsx",
+              "license": "MIT"
+            },
+            {
+              "path": "components/motion/latency-plot.tsx",
               "license": "MIT"
             },
             {
@@ -3677,8 +3681,7 @@
       "title": "Chat Post",
       "description": "Показать сообщение в ленте или живой потоковый ответ ассистента.",
       "dependencies": [
-        "lucide-react",
-        "motion"
+        "lucide-react"
       ],
       "registryDependencies": [
         "avatar"
@@ -3954,6 +3957,10 @@
           "type": "registry:ui"
         },
         {
+          "path": "components/motion/latency-plot.tsx",
+          "type": "registry:ui"
+        },
+        {
           "path": "lib/takt-metric-reading.tsx",
           "type": "registry:lib"
         },
@@ -4208,6 +4215,10 @@
             },
             {
               "path": "components/motion/latency-chart.tsx",
+              "license": "MIT"
+            },
+            {
+              "path": "components/motion/latency-plot.tsx",
               "license": "MIT"
             },
             {
@@ -4759,6 +4770,10 @@
           "type": "registry:ui"
         },
         {
+          "path": "components/motion/latency-plot.tsx",
+          "type": "registry:ui"
+        },
+        {
           "path": "lib/takt-metric-reading.tsx",
           "type": "registry:lib"
         },
@@ -5228,6 +5243,10 @@
               "license": "MIT"
             },
             {
+              "path": "components/motion/latency-plot.tsx",
+              "license": "MIT"
+            },
+            {
               "path": "lib/takt-metric-reading.tsx",
               "license": "MIT"
             },
@@ -5378,7 +5397,6 @@
       "title": "Messenger Workspace",
       "description": "Messenger Workspace · Course Messenger",
       "dependencies": [
-        "motion",
         "lucide-react",
         "radix-ui"
       ],
@@ -5570,6 +5588,10 @@
           "type": "registry:ui"
         },
         {
+          "path": "components/motion/latency-plot.tsx",
+          "type": "registry:ui"
+        },
+        {
           "path": "lib/takt-metric-reading.tsx",
           "type": "registry:lib"
         },
@@ -5592,6 +5614,10 @@
             },
             {
               "path": "components/motion/latency-chart.tsx",
+              "license": "MIT"
+            },
+            {
+              "path": "components/motion/latency-plot.tsx",
               "license": "MIT"
             },
             {
@@ -5811,7 +5837,6 @@
       "title": "Message Reactions · Интеграция",
       "description": "При переданном reactions список управляется приложением. onToggle получает emoji, а экспорт toggleReaction вычисляет новый массив для обновления состояния. Пустой список объявляет «Реакций нет».",
       "dependencies": [
-        "motion",
         "radix-ui",
         "lucide-react"
       ],
@@ -5849,8 +5874,7 @@
       "title": "Chat Post · Интеграция",
       "description": "Передайте post с автором, временем и текстом. Поля code и resource добавляют фрагмент кода и ссылку. Через children можно подставить действия или реакции. Для потокового ответа читайте фрагменты в приложении и обновляйте post.text с прежним post.id. Пример читает UTF-8 текст из GET /api/chat/replies/:id в вашем приложении.",
       "dependencies": [
-        "lucide-react",
-        "motion"
+        "lucide-react"
       ],
       "registryDependencies": [
         "avatar"
@@ -5898,7 +5922,6 @@
       "title": "Message Thread · Интеграция",
       "description": "Без parent используется демо. Новый parent.id открывает пустую локальную ветку. При внешних replies без onReply доступно только чтение. Синхронный onReply добавляет запись сразу. Асинхронный обработчик подтверждает запись при выполнении Promise и отклоняет его при ошибке. Если лента обновится позже, верните { id } сохранённого ответа. До появления этого id повторная отправка заблокирована. Передайте draft и onDraftChange для хранения черновика ветки.",
       "dependencies": [
-        "motion",
         "lucide-react"
       ],
       "registryDependencies": [

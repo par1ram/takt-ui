@@ -1,6 +1,6 @@
 import "@happy-dom/global-registrator/register";
 import { afterEach, beforeEach, expect, mock, test } from "bun:test";
-const { cleanup, fireEvent, render, screen } = await import(
+const { cleanup, fireEvent, render, screen, waitFor } = await import(
   "@testing-library/react/pure"
 );
 import { hasReducedMotionListener, prefersReducedMotion } from "motion-dom";
@@ -164,10 +164,10 @@ test("reduced motion still changes the selected sample from the buttons", () => 
   preferReduced(false);
 });
 
-test("the area gradient id used in url(#) has no colons", () => {
+test("the area gradient id used in url(#) has no colons", async () => {
   const { container } = render(<LatencyChart samples={pair} />);
+  await waitFor(() => expect(container.querySelector("linearGradient")).toBeTruthy());
   const gradient = container.querySelector("linearGradient");
-  expect(gradient).toBeTruthy();
   expect(gradient.id.includes(":")).toBe(false);
   const painted = container.querySelector('[fill^="url(#"]');
   expect(painted?.getAttribute("fill")).toBe("url(#" + gradient.id + ")");

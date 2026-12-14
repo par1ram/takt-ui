@@ -15,7 +15,7 @@ test("custom section titles do not show the studio files", () => {
   expect(screen.queryByText("Типографика")).toBeNull();
   expect(screen.getByText("Нет файлов")).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "Команда" }));
-  expect(screen.getByText("Команда", { selector: "h4" }).textContent).toBe("Команда");
+  expect(screen.getByRole("heading", { name: "Команда", level: 3 })).toBeTruthy();
   expect(screen.queryByText("Сетка макета")).toBeNull();
 });
 

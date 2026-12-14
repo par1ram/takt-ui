@@ -12,8 +12,7 @@
   ],
   "registryItem": "/r/ru/chat-post.json",
   "dependencies": [
-    "lucide-react",
-    "motion"
+    "lucide-react"
   ],
   "registryDependencies": [
     "avatar"

@@ -5,7 +5,6 @@ import { cn } from "@/lib/utils";
 import { useLayoutEffect, useRef, useState } from "react";
 import { SmilePlus } from "lucide-react";
 import { Popover } from "radix-ui";
-import { motion, useReducedMotion } from "motion/react";
 
 export type ChatReaction = {
   emoji: string;
@@ -41,7 +40,6 @@ export function MessageReactions({
   onToggle?: (emoji: string) => void;
 }) {
   const [local, setLocal] = useState(studioReactions);
-  const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
   const items = reactions ?? local;
   const readOnly = reactions !== undefined && !onToggle;
@@ -108,17 +106,17 @@ export function MessageReactions({
             }}
             className="inline-flex min-h-7 cursor-pointer items-center gap-1.5 rounded-full border bg-card px-2 text-xs font-medium text-muted-foreground tabular-nums transition-colors hover:border-primary/40 aria-pressed:border-primary/40 aria-pressed:bg-primary/10 aria-pressed:text-primary"
           >
-            <motion.span
+            <span
               aria-hidden
               key={String(item.mine)}
-              initial={
-                item.mine && !reduce ? { scale: 0.75, rotate: -12 } : false
+              className={
+                item.mine
+                  ? "motion-safe:animate-in motion-safe:zoom-in-75 motion-safe:-spin-in-12 motion-safe:duration-300 motion-safe:ease-[cubic-bezier(.25,1.8,.5,1)]"
+                  : undefined
               }
-              animate={{ scale: 1, rotate: 0 }}
-              transition={{ type: "spring", stiffness: 420, damping: 15 }}
             >
               {item.emoji}
-            </motion.span>
+            </span>
             {item.label}, {item.count}
           </button>
         ))}

@@ -1,11 +1,19 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { ChatComposer } from "@/components/motion/chat-composer";
-import { ToolApproval } from "@/components/motion/tool-approval";
-import { ReceiptPrinter } from "@/components/motion/receipt-printer";
+import { lazy, useRef, useState } from "react";
 import type { Entry } from "@/lib/catalog";
 import { Stage } from "./preview";
+
+// Stage already provides Suspense and a retry boundary for each demo.
+const ChatComposer = lazy(() =>
+  import("@/components/motion/chat-composer").then(({ ChatComposer }) => ({ default: ChatComposer })),
+);
+const ToolApproval = lazy(() =>
+  import("@/components/motion/tool-approval").then(({ ToolApproval }) => ({ default: ToolApproval })),
+);
+const ReceiptPrinter = lazy(() =>
+  import("@/components/motion/receipt-printer").then(({ ReceiptPrinter }) => ({ default: ReceiptPrinter })),
+);
 
 const choices = [
   ["success", "Успех"],

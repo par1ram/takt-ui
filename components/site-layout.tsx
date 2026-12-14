@@ -1,24 +1,21 @@
-import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { AccentTheme } from "./accent";
 import "@/app/globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-export function SiteLayout({ children, lang }: { children: React.ReactNode; lang: "en" | "ru" }) {
+export function SiteLayout({
+  children,
+  lang,
+  fontClassName,
+}: {
+  children: React.ReactNode;
+  lang: "en" | "ru";
+  fontClassName: string;
+}) {
   return (
     <html
       lang={lang}
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${fontClassName} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <a

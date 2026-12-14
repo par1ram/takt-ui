@@ -85,7 +85,10 @@ export function ComponentPage({ lang, slug }: { lang: Locale; slug: string }) {
         <h1 className="text-4xl font-semibold tracking-tight">{item.title}</h1>
         <p className="mt-3 text-muted-foreground">{item.description}</p>
       </header>
-      <section aria-label={en ? "Interactive example" : "Интерактивный пример"}>
+      <section aria-labelledby="example">
+        <h2 className="sr-only" id="example">
+          {en ? "Interactive example" : "Интерактивный пример"}
+        </h2>
         <Demo entry={item} />
         <p className="mt-2 text-sm text-muted-foreground">{item.gesture}</p>
       </section>

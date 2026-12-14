@@ -1678,7 +1678,6 @@
       "title": "Channel List",
       "description": "Список каналов курса и личных диалогов.",
       "dependencies": [
-        "motion",
         "lucide-react"
       ],
       "files": [
@@ -1712,7 +1711,6 @@
       "title": "Message Reactions",
       "description": "Реакции на сообщение со счётчиками участников.",
       "dependencies": [
-        "motion",
         "radix-ui",
         "lucide-react"
       ],
@@ -1729,7 +1727,6 @@
       "title": "Message Thread",
       "description": "Ответы с контекстом исходного сообщения и отдельным редактором.",
       "dependencies": [
-        "motion",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -1762,7 +1759,6 @@
       "title": "Course Messenger",
       "description": "Рабочее пространство с каналами, личными сообщениями и тредами.",
       "dependencies": [
-        "motion",
         "lucide-react",
         "radix-ui"
       ],
@@ -1820,6 +1816,10 @@
       "files": [
         {
           "path": "components/motion/latency-chart.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/motion/latency-plot.tsx",
           "type": "registry:ui"
         },
         {
@@ -1961,8 +1961,7 @@
       "title": "Chat Post",
       "description": "Одно сообщение с автором, текстом, кодом и ссылкой на материал.",
       "dependencies": [
-        "lucide-react",
-        "motion"
+        "lucide-react"
       ],
       "registryDependencies": [
         "avatar"

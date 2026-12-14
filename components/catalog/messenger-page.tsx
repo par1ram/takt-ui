@@ -27,6 +27,7 @@ export function MessengerPage({ lang }: { lang: "ru" | "en" }) {
     <main className="mx-auto w-full max-w-6xl px-4 pb-16 text-foreground sm:px-8">
       <header className="flex h-16 items-center justify-between border-b">
         <Link
+          prefetch={false}
           href={prefix || "/"}
           className="flex items-center gap-2 text-sm font-medium"
         >
@@ -37,6 +38,7 @@ export function MessengerPage({ lang }: { lang: "ru" | "en" }) {
           <AccentPicker />
           <MessengerTheme />
           <Link
+            prefetch={false}
             className="grid size-9 place-items-center rounded-lg border text-xs font-semibold"
             href={lang === "ru" ? "/messenger" : "/ru/messenger"}
             hrefLang={lang === "ru" ? "en" : "ru"}
@@ -55,6 +57,7 @@ export function MessengerPage({ lang }: { lang: "ru" | "en" }) {
           </p>
         </div>
         <Link
+          prefetch={false}
           href={prefix + "/components/course-messenger"}
           className="inline-flex items-center gap-2 rounded-lg bg-primary px-3.5 py-2 text-sm font-medium text-primary-foreground"
         >
@@ -72,6 +75,7 @@ export function MessengerPage({ lang }: { lang: "ru" | "en" }) {
           return (
             <Link
               key={slug}
+              prefetch={false}
               href={prefix + "/components/" + slug}
               className="group flex items-start gap-3 rounded-xl border bg-card p-4 hover:border-primary/40"
             >

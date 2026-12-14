@@ -2,7 +2,6 @@
 
 import type { ReactNode } from "react";
 import { ArrowUpRight, Layers2 } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
 import styles from "./chat-post.module.css";
@@ -26,17 +25,13 @@ export function ChatPostBody({
   children?: ReactNode;
   className?: string;
 }) {
-  const reduce = useReducedMotion() === true;
   const bare =
     post.text.trim() === "" && !post.code && !post.resource;
   return (
-    <motion.article
+    <article
       tabIndex={bare ? 0 : undefined}
-      initial={reduce ? false : { y: 4 }}
-      animate={{ y: 0 }}
-      transition={{ duration: reduce ? 0 : 0.2 }}
       className={cn(
-        "flex min-w-0 items-start gap-2.5 text-left",
+        "flex min-w-0 items-start gap-2.5 text-left motion-safe:animate-in motion-safe:slide-in-from-bottom-1 motion-safe:duration-200",
         bare ? "outline-none" : undefined,
         className,
       )}
@@ -94,6 +89,6 @@ export function ChatPostBody({
         ) : null}
         {children}
       </div>
-    </motion.article>
+    </article>
   );
 }

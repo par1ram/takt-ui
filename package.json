@@ -22,6 +22,7 @@
     "test:integration": "bun run test:contracts && bun scripts/review-motion-host.mjs",
     "test:e2e": "playwright test",
     "test:a11y": "playwright test accessibility.pw.mjs",
+    "test:lighthouse": "node scripts/check-lighthouse.mjs",
     "test:all": "bun run test:coverage && bun run lint && bun run build && bun run test:integration && bun run test:e2e"
   },
   "dependencies": {

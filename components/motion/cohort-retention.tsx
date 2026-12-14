@@ -171,8 +171,6 @@ export function CohortRetention({
   const empty = useRef<HTMLDivElement>(null);
   const moveFocus = useRef(false);
   const inside = useRef(false);
-  // null is "not known yet". Treating it as reduced would hold the first
-  // frame at the hidden pose for people who did not ask for reduced motion.
   const reduce = useReducedMotion() === true;
   if (seen !== cohortsKey) {
     setSeen(cohortsKey);
@@ -341,9 +339,8 @@ export function CohortRetention({
                             onClick={() => choose(cohort.id, i, false)}
                             whileTap={reduce ? undefined : { scale: 0.94 }}
                             variants={{
-                              hidden: { opacity: 0.25, y: 5, scale: 0.88 },
+                              hidden: { y: 5, scale: 0.88 },
                               shown: {
-                                opacity: 1,
                                 y: 0,
                                 scale: 1,
                                 transition: reduce
@@ -356,7 +353,7 @@ export function CohortRetention({
                                     },
                               },
                             }}
-                            className="relative block h-8 w-full min-w-7 motion-reduce:opacity-100! motion-reduce:transform-none! motion-safe:transition-colors motion-safe:duration-300 rounded-md px-0.5 font-mono outline-offset-1"
+                            className="relative block h-8 w-full min-w-7 motion-reduce:transform-none! motion-safe:transition-colors motion-safe:duration-300 rounded-md px-0.5 font-mono outline-offset-1"
                             style={{
                               backgroundColor: `color-mix(in srgb, var(--primary) ${Math.round(tint)}%, var(--card))`,
                               color: strong
